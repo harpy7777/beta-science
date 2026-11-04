@@ -460,6 +460,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .rl-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .rl-sub{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:#e3f6ec;color:#0f7a4a}
 .rl-id{font-size:11px;color:var(--mt);font-family:ui-monospace,Menlo,monospace}
+.rl-info{font-size:12.5px;color:#5d6878;line-height:1.4;white-space:normal;word-break:keep-all}
+.rl-info b{font-size:12.5px;font-weight:600;color:#1b2330}
+.rl-info .none{color:#b42318}
 .rl-col{min-width:0}
 .rl-ph{font-size:13px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rl-ph.none{color:#9aa3b0;font-weight:600}
@@ -1058,7 +1061,7 @@ window.filterStudents=function(){
   const sf=isMobile?document.getElementById('m-sentFilter').value:document.getElementById('d-sentFilter').value;
   filtered=allStudents.filter(s=>{
     if(String(s.enrollStatus||'')==='퇴원')return false;   // ★ 2026-09 — 퇴원생은 발송 목록에서 뺀다
-    if(kw&&!((s.name||'').toLowerCase().includes(kw)||(s.id||'').toLowerCase().includes(kw)))return false;
+    if(kw&&!((s.name||'').toLowerCase().includes(kw)||(s.id||'').toLowerCase().includes(kw)||String(s.school||'').toLowerCase().includes(kw)||classNamesOf(s).join(' ').toLowerCase().includes(kw)))return false;
     if(gr&&s.grade!==gr)return false;
     if(sub&&s.subject!==sub)return false;
     if(sf==='none'&&lastOkOf(s.fireId))return false;
@@ -1313,6 +1316,23 @@ window.smsSend=async function(dryRun){
   }
 };
 
+/* 학교·반 한 줄 — 문자 보내기 전 학생 확인용 */
+function classNamesOf(s){
+  const snap=(s&&s.classes&&typeof s.classes==='object')?s.classes:{};
+  const ids=Array.isArray(s&&s.classIds)?s.classIds.filter(Boolean):[];
+  let out=ids.map(id=>snap[id]||'').filter(Boolean);
+  if(!out.length&&Array.isArray(s&&s.classNames))out=s.classNames.filter(Boolean).map(String);
+  if(!out.length&&s&&typeof s.className==='string'&&s.className.trim())out=[s.className.trim()];
+  return[...new Set(out.map(v=>String(v).trim()).filter(Boolean))];
+}
+function infoLine(s,tag){
+  if(!s)return'';
+  const sch=String(s.school||'').trim();
+  const cls=classNamesOf(s);
+  const schHtml=sch?`<b>${e(sch)}</b>`:'<span class="none">학교 미입력</span>';
+  const clsHtml=cls.length?e(cls.join(', ')):'<span class="none">반 없음</span>';
+  return`<${tag} class="rl-info">${schHtml} · ${clsHtml}</${tag}>`;
+}
 function gradeClassOf(grade){
   return{'중등1학년':'grade-mid1','중등2학년':'grade-mid2','중등3학년':'grade-mid3','고등1학년':'grade-high1','고등2학년':'grade-high2','고등3학년':'grade-high3'}[grade]||'grade-mid1';
 }
@@ -1393,7 +1413,7 @@ function renderDesktop(){
   grid.innerHTML=list.map(s=>{
     const on=s.fireId===selId;
     return`<button type="button" class="rl-row${on?' on':''}" data-id="${e(s.fireId)}" role="option" aria-selected="${on}" onclick="rlSelect('${e(s.fireId)}')">
-      <span class="rl-who"><b>${e(s.name||'이름없음')}</b><span class="rl-meta"><span class="grade-chip ${gradeClassOf(s.grade||'')}">${e(s.grade||'학년 없음')}</span>${s.subject?`<span class="rl-sub">${e(s.subject)}</span>`:''}</span></span>
+      <span class="rl-who"><b>${e(s.name||'이름없음')}</b><span class="rl-meta"><span class="grade-chip ${gradeClassOf(s.grade||'')}">${e(s.grade||'학년 없음')}</span>${s.subject?`<span class="rl-sub">${e(s.subject)}</span>`:''}</span>${infoLine(s,'span')}</span>
       ${lastCell(s.fireId)}
     </button>`;
   }).join('');
@@ -1413,6 +1433,7 @@ function panelHtml(s,list){
   return`<div class="rp-head">
       <div><h2>${e(nm)}</h2>
         <div class="rl-meta"><span class="grade-chip ${gradeClassOf(s.grade||'')}">${e(s.grade||'학년 없음')}</span>${s.subject?`<span class="rl-sub">${e(s.subject)}</span>`:''}<span class="rl-id">${e(s.id||'-')}</span></div>
+        ${infoLine(s,'div')}
       </div>
       <div class="rp-nav">
         <span class="rp-pos">${pos} / ${list.length}</span>
@@ -1456,7 +1477,7 @@ function renderMobile(){
     const fbL=fbLabel(s.fireId),ln=logsOf(s.fireId).length;
     return`<div class="rl-mcard">
       <div class="rl-mtop">
-        <div class="rl-who"><b>${e(nm)}</b><div class="rl-meta"><span class="grade-chip ${gradeClassOf(s.grade||'')}">${e(s.grade||'학년 없음')}</span>${s.subject?`<span class="rl-sub">${e(s.subject)}</span>`:''}</div></div>
+        <div class="rl-who"><b>${e(nm)}</b><div class="rl-meta"><span class="grade-chip ${gradeClassOf(s.grade||'')}">${e(s.grade||'학년 없음')}</span>${s.subject?`<span class="rl-sub">${e(s.subject)}</span>`:''}</div>${infoLine(s,'div')}</div>
         ${lastCell(s.fireId)}
       </div>
       <div class="rl-mph">${ph?`<span class="rl-ph">${e(fmtPhone(ph))}</span>`:'<span class="rl-ph none">번호 없음</span>'}</div>
@@ -1715,4 +1736,3 @@ function populateSubjects(){
 }
 </script>
 </body>
-</html>
