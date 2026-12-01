@@ -1256,7 +1256,7 @@ async function loadStats() {
   try {
     const st = await fetchStudents();
     /* ★ 2026-09 — 퇴원 처리한 학생은 재원생 수에서 뺀다 */
-    setTxt('qs-students', st.filter(s => String(s.enrollStatus || '') !== '퇴원').length+'명');
+    setTxt('qs-students', st.filter(s => { const v = String(s.enrollStatus || '').trim(); return v !== '퇴원' && v !== '휴원'; }).length+'명');  // ★ 대시보드 재원생과 같은 기준 (휴원·퇴원 제외)
   } catch { setTxt('qs-students','—'); }
   try {
     const now = new Date();
