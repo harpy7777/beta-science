@@ -158,6 +158,7 @@ export interface Exam {
   grade?: string;
   subject?: string;
   codepenUrl?: string;
+  isRetest?: boolean;   // ★ 2026-12 재시험(심화) 시험지 표시 — 대시보드 '재시험' 탭·클리닉 배포에서 따로 모아 보여 줌
 }
 
 // ★ 유형별 응시 현황 요약 (결과 화면 · 완료 판정에 사용)
