@@ -1243,7 +1243,12 @@ function examTypes(exam){
   const qs=Array.isArray(exam.questions)?exam.questions:[];
   return { hasOX: qs.some(q=>q.type==='ox'), hasMC: qs.some(q=>q.type==='multiple') };
 }
-function curList(){ return curSource==='online' ? (onlineCache||[]) : (masterCache||[]); }
+/* ★ 2026-12 재시험 칸: 온라인 시험 중 isRetest 인 것은 '재시험' 탭에만 모은다 */
+function curList(){
+  if(curSource==='master') return (masterCache||[]);
+  const all=onlineCache||[];
+  return curSource==='retest' ? all.filter(x=>x&&x.isRetest===true) : all.filter(x=>!(x&&x.isRetest===true));
+}
 function examSubject(e){ return (e.subject||'').trim(); }
 /* 과목 탭 그룹: '과학내신' 중등 시험은 학년별(중1과학/중2과학/중3과학)로 분리 */
 function examGroup(e){
@@ -1257,7 +1262,7 @@ function examGroup(e){
   }
   return subj;
 }
-function examTitle(e){ return curSource==='online' ? (e.title||'(제목 없음)') : (e.unitName||'(제목 없음)'); }
+function examTitle(e){ return curSource!=='master' ? (e.title||'(제목 없음)') : (e.unitName||'(제목 없음)'); }
 function sortByUnit(arr){
   return arr.slice().sort((a,b)=>{
     const ka=unitSortKey(examTitle(a)), kb=unitSortKey(examTitle(b));
@@ -1297,6 +1302,7 @@ function buildSrcTabs(){
     tabs.appendChild(b);
   };
   mk('🧪 온라인 테스트','online');
+  mk('🔁 재시험','retest');
   mk('📝 마스터테스트','master');
 }
 const SUBJECT_ORDER=['중1과학','중2과학','중3과학','통합과학1','통합과학2','화학','물질과 에너지','화학 반응의 세계'];
@@ -1326,7 +1332,7 @@ function renderExamList(){
   list=sortByUnit(list);
   if(list.length===0){ box.innerHTML='<div class="list-empty">해당 과목의 시험이 없습니다.</div>'; return; }
 
-  if(curSource==='online'){
+  if(curSource!=='master'){
     list.forEach(exam=>{
       const {hasOX,hasMC}=examTypes(exam);
       const row=el('div','exam-row');
