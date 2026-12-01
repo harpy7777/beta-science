@@ -52,7 +52,7 @@ function DeleteConfirmModal({
         <div className="mt-3 mb-5 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-center">
           <span className="font-bold text-gray-800 text-sm">"{exam.title}"</span>
           <div className="flex items-center justify-center gap-2 mt-1.5">
-            {exam.grade && <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">{exam.grade}</span>}
+            {exam.grade && <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#dce8fb] text-[#163f94]">{exam.grade}</span>}
             {exam.subject && <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{exam.subject}</span>}
             <span className="text-xs text-gray-400">총 {exam.questions.length}문항</span>
           </div>
@@ -75,7 +75,7 @@ function DeleteConfirmModal({
   );
 }
 
-const FIXED_SUBJECTS = ['전체', '중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계'];
+const FIXED_SUBJECTS = ['전체', '중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계', '물리', '역학과 에너지', '전자기와 양자'];
 
 // 탭(라벨)과 시험(exam)이 매칭되는지 판정.
 // 중등 탭(중1과학/중2과학/중3과학)은 학년+과목(과학내신) 조합으로 매칭하고,
@@ -158,7 +158,7 @@ export default function TeacherPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="w-8 h-8 border-4 border-pink-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-[#1d4fb8] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -169,7 +169,7 @@ export default function TeacherPage() {
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 w-full max-w-sm">
           <div className="flex items-center gap-3 mb-8 cursor-pointer" onClick={() => router.push('/')}>
             <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg,#f472b6,#db2777)' }}>
+              style={{ background: '#1d4fb8' }}>
               <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
                 <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
                 <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>
@@ -177,14 +177,14 @@ export default function TeacherPage() {
             </div>
             <div>
               <div className="font-bold text-gray-900 text-sm">인후쌤의 과학 수업 관리 시스템</div>
-              <div className="text-xs text-pink-500">선생님 로그인</div>
+              <div className="text-xs text-[#1d4fb8]">선생님 로그인</div>
             </div>
           </div>
           <div className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">이메일</label>
               <input type="email"
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-pink-400 transition-colors"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#1d4fb8] transition-colors"
                 placeholder="teacher@beta.com" value={email}
                 onChange={e => setEmail(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleLogin()} />
@@ -192,14 +192,14 @@ export default function TeacherPage() {
             <div>
               <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">비밀번호</label>
               <input type="password"
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-pink-400 transition-colors"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#1d4fb8] transition-colors"
                 placeholder="••••••••" value={password}
                 onChange={e => setPassword(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleLogin()} />
             </div>
             <button onClick={handleLogin} disabled={loginLoading}
               className="w-full py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity disabled:opacity-50"
-              style={{ background: 'linear-gradient(135deg,#f472b6,#db2777)' }}>
+              style={{ background: '#1d4fb8' }}>
               {loginLoading ? '로그인 중...' : '로그인'}
             </button>
           </div>
@@ -239,7 +239,7 @@ export default function TeacherPage() {
           <div className="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
             <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => router.push('/')}>
               <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,#f472b6,#db2777)' }}>
+                style={{ background: '#1d4fb8' }}>
                 <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
                   <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
                   <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>
@@ -250,13 +250,13 @@ export default function TeacherPage() {
             <div className="flex items-center gap-2">
               <button onClick={() => router.push('/teacher/audit')}
                 className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border transition-colors"
-                style={{ borderColor: '#fce7f3', color: '#db2777' }}>
+                style={{ borderColor: '#dce8fb', color: '#1d4fb8' }}>
                 <Search size={14} />
                 <span className="hidden sm:inline">정답 검사</span>
               </button>
               <button onClick={() => router.push('/teacher/create')}
                 className="flex items-center gap-1.5 text-sm font-semibold text-white px-4 py-2 rounded-xl transition-opacity hover:opacity-85"
-                style={{ background: 'linear-gradient(135deg,#f472b6,#db2777)' }}>
+                style={{ background: '#1d4fb8' }}>
                 <Plus size={15} />
                 <span className="hidden sm:inline">시험지 만들기</span>
                 <span className="sm:hidden">만들기</span>
@@ -272,12 +272,12 @@ export default function TeacherPage() {
 
         <main className="max-w-6xl mx-auto px-5 py-7">
 
-          <div className="rounded-2xl border border-pink-100 p-5 mb-7 flex items-center justify-between overflow-hidden relative"
-            style={{ background: 'linear-gradient(135deg, #fff0f7 0%, #fce7f3 40%, #fdf4ff 70%, #f0f9ff 100%)' }}>
+          <div className="rounded-2xl border border-[#e4e8ee] p-5 mb-7 flex items-center justify-between overflow-hidden relative"
+            style={{ background: '#eef3fc' }}>
 
             <div className="flex items-center gap-4 relative">
               <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-xl flex-shrink-0"
-                style={{ background: 'linear-gradient(135deg,#f472b6,#db2777)', boxShadow: '0 4px 12px rgba(219,39,119,0.25)' }}>
+                style={{ background: '#1d4fb8', boxShadow: '0 4px 12px rgba(29,79,184,0.25)' }}>
                 📋
               </div>
               <div>
@@ -286,7 +286,7 @@ export default function TeacherPage() {
               </div>
             </div>
             <div className="text-right hidden sm:block relative">
-              <div className="font-bold text-sm" style={{ color: '#db2777' }}>{dateStr}</div>
+              <div className="font-bold text-sm" style={{ color: '#1d4fb8' }}>{dateStr}</div>
               <div className="text-xs text-gray-400 mt-0.5">{dayStr}</div>
             </div>
           </div>
@@ -295,11 +295,11 @@ export default function TeacherPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
             {[
-              { emoji: '📚', label: '제작 시험지',      value: exams.length,  unit: '개',   color: '#db2777' },
+              { emoji: '📚', label: '제작 시험지',      value: exams.length,  unit: '개',   color: '#1d4fb8' },
               { emoji: '📝', label: '응시 가능 테스트', value: takeableCount, unit: '개',   color: '#16a34a' },
               { emoji: '🧮', label: '총 문항 수',       value: totalQ,        unit: '문항', color: '#2563eb' },
             ].map(({ emoji, label, value, unit, color }) => (
-              <div key={label} className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-3 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-pink-100">
+              <div key={label} className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-3 cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-[#e4e8ee]">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0 bg-gray-50">
                   {emoji}
                 </div>
@@ -328,7 +328,7 @@ export default function TeacherPage() {
                     onClick={() => setSelectedSubject(subject)}
                     className="flex flex-col items-center justify-center gap-0.5 text-xs font-semibold py-2 px-1 rounded-xl transition-all active:scale-95 w-full"
                     style={isActive
-                      ? { background: 'linear-gradient(135deg,#f472b6,#db2777)', color: '#fff', boxShadow: '0 2px 8px rgba(219,39,119,0.2)', minHeight: '54px' }
+                      ? { background: '#1d4fb8', color: '#fff', boxShadow: '0 2px 8px rgba(29,79,184,0.2)', minHeight: '54px' }
                       : { background: '#fff', border: '1.5px solid #e5e7eb', color: '#9ca3af', minHeight: '54px' }
                     }>
                     {/* 과목명 */}
@@ -345,7 +345,7 @@ export default function TeacherPage() {
                         fontSize: '11px',
                         ...(isActive
                           ? { background: 'rgba(255,255,255,0.25)', color: '#fff' }
-                          : { background: '#fce7f3', color: '#db2777' })
+                          : { background: '#dce8fb', color: '#1d4fb8' })
                       }}>
                       {count}
                     </span>
@@ -357,7 +357,7 @@ export default function TeacherPage() {
 
           {examsLoading ? (
             <div className="flex justify-center py-16">
-              <div className="w-8 h-8 border-4 border-pink-400 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-4 border-[#1d4fb8] border-t-transparent rounded-full animate-spin" />
             </div>
 
           ) : exams.length === 0 ? (
@@ -367,7 +367,7 @@ export default function TeacherPage() {
               <p className="text-sm text-gray-400 mb-6">첫 번째 시험지를 만들어보세요!</p>
               <button onClick={() => router.push('/teacher/create')}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-white px-4 py-2.5 rounded-xl"
-                style={{ background: 'linear-gradient(135deg,#f472b6,#db2777)' }}>
+                style={{ background: '#1d4fb8' }}>
                 <Plus size={16} />시험지 만들기
               </button>
             </div>
@@ -376,7 +376,7 @@ export default function TeacherPage() {
             <div className="bg-white rounded-2xl border-2 border-dashed border-gray-200 p-12 text-center">
               <div className="text-3xl mb-3">🔍</div>
               <div className="font-semibold text-gray-600 mb-1">
-                <span className="text-pink-500">"{selectedSubject}"</span> 과목의 시험지가 없어요
+                <span className="text-[#1d4fb8]">"{selectedSubject}"</span> 과목의 시험지가 없어요
               </div>
               <p className="text-sm text-gray-400">다른 과목을 선택하거나 새 시험지를 만들어보세요</p>
             </div>
@@ -418,7 +418,7 @@ export default function TeacherPage() {
                         const multipleCount = exam.questions.filter(q => q.type === 'multiple').length;
                         return (
                           <tr key={exam.id}
-                            className="border-b border-gray-50 hover:bg-pink-50/30 transition-colors"
+                            className="border-b border-gray-50 hover:bg-[#eef3fc]/30 transition-colors"
                             style={{ borderBottom: idx === filteredExams.length - 1 ? 'none' : undefined }}>
                             <td className="px-2 py-3.5 text-center">
                               <span className="text-xs font-bold text-gray-400">{idx + 1}</span>
@@ -430,7 +430,7 @@ export default function TeacherPage() {
                             </td>
                             <td className="px-2 py-3.5 text-center">
                               {exam.grade
-                                ? <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-50 text-pink-600 whitespace-nowrap">{exam.grade}</span>
+                                ? <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-[#eef3fc] text-[#1d4fb8] whitespace-nowrap">{exam.grade}</span>
                                 : <span className="text-xs text-gray-300">—</span>}
                             </td>
                             <td className="px-3 py-3.5 text-center">
@@ -455,7 +455,7 @@ export default function TeacherPage() {
                               <span className="text-xs text-gray-400 ml-0.5">개</span>
                             </td>
                             <td className="px-1 py-3.5 text-center whitespace-nowrap">
-                              <span className="text-sm font-black" style={{ color:'#db2777' }}>{exam.questions.length}</span>
+                              <span className="text-sm font-black" style={{ color:'#1d4fb8' }}>{exam.questions.length}</span>
                               <span className="text-xs text-gray-400 ml-0.5">문항</span>
                             </td>
                             <td className="px-2 py-3.5">
@@ -498,7 +498,7 @@ export default function TeacherPage() {
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                        {exam.grade && <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-50 text-pink-600">{exam.grade}</span>}
+                        {exam.grade && <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#eef3fc] text-[#1d4fb8]">{exam.grade}</span>}
                         {exam.subject && <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-600">{exam.subject}</span>}
                         <span className="text-xs text-gray-400">{formatDate(exam.regDate)}</span>
                       </div>
@@ -515,7 +515,7 @@ export default function TeacherPage() {
                         <div className="w-px h-8 bg-gray-200" />
                         <div className="flex-1 text-center">
                           <div className="text-xs text-gray-400 mb-0.5">총 문항</div>
-                          <div className="text-sm font-black whitespace-nowrap" style={{ color:'#db2777' }}>{exam.questions.length}<span className="text-xs font-normal text-gray-400 ml-0.5">문항</span></div>
+                          <div className="text-sm font-black whitespace-nowrap" style={{ color:'#1d4fb8' }}>{exam.questions.length}<span className="text-xs font-normal text-gray-400 ml-0.5">문항</span></div>
                         </div>
                       </div>
                       <div className="grid grid-cols-3 gap-2">

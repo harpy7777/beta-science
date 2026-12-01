@@ -16,7 +16,8 @@ import { LOGIN_PATH } from '@/lib/adminConfig';
 import { Plus, LogOut, Save, Trash2, ChevronDown, SlidersHorizontal, X, BookOpen, LayoutGrid } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-const PINK_GRAD = 'linear-gradient(135deg,#f472b6,#db2777)';
+// ★ 2026-12 사이트 공통 파랑 색 규칙 (포인트 #1d4fb8 · 진한 #163f94 · 연한 바탕 #eef3fc)
+const BRAND = '#1d4fb8';
 
 interface Part {
   id: number;
@@ -40,7 +41,7 @@ interface MasterTest {
   regDate: string;
 }
 
-const SUBJECTS = ['중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계'];
+const SUBJECTS = ['중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계', '물리', '역학과 에너지', '전자기와 양자'];
 const GRADES = ['중등1학년', '중등2학년', '중등3학년', '고등1학년', '고등2학년', '고등3학년'];
 const ANSWER_OPTIONS = ['1', '2', '3', '4', '5'];
 
@@ -207,7 +208,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
 
   const hasFilter = filterGrade || filterSubject;
 
-  const inputCls = "w-full border border-pink-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-pink-400 transition-colors bg-white";
+  const inputCls = "w-full border border-[#e4e8ee] rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#1d4fb8] transition-colors bg-white";
   const selectWrap = "relative";
   const selectCls = `${inputCls} appearance-none pr-8 cursor-pointer`;
 
@@ -215,7 +216,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
     <div className="min-h-screen bg-gray-50">
 
       {/* ── Header ── */}
-      <header className="bg-white border-b border-pink-100 sticky top-0 z-50">
+      <header className="bg-white border-b border-[#e4e8ee] sticky top-0 z-50">
         <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
           <div
             className="flex items-center gap-2.5 cursor-pointer min-w-0"
@@ -223,13 +224,13 @@ export default function MasterTestCreator({ user }: { user: User }) {
           >
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ background: PINK_GRAD }}
+              style={{ background: BRAND }}
             >
               <LayoutGrid size={15} className="text-white" />
             </div>
             <div className="min-w-0">
               <div className="font-semibold text-gray-900 text-sm leading-tight truncate">마스터테스트 만들기</div>
-              <div className="text-xs truncate" style={{ color: '#db2777' }}>인후쌤의 과학 수업 관리 시스템</div>
+              <div className="text-xs truncate" style={{ color: '#1d4fb8' }}>인후쌤의 과학 수업 관리 시스템</div>
             </div>
           </div>
 
@@ -238,7 +239,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
               onClick={handleSave}
               disabled={saving}
               className="flex items-center gap-1.5 text-sm font-semibold text-white px-3 py-2 rounded-xl transition-opacity disabled:opacity-50 hover:opacity-85"
-              style={{ background: PINK_GRAD }}
+              style={{ background: BRAND }}
             >
               <Plus size={15} />
               <span className="hidden sm:inline">{saving ? '저장 중...' : '테스트 저장'}</span>
@@ -247,7 +248,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
             <button
               onClick={handleLogout}
               className="px-3 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center"
-              style={{ borderColor: '#f4c8d4', color: '#e8375a' }}
+              style={{ borderColor: '#b9cdf0', color: '#1d4fb8' }}
               aria-label="로그아웃"
             >
               <LogOut size={15} />
@@ -260,13 +261,13 @@ export default function MasterTestCreator({ user }: { user: User }) {
 
         {/* Welcome Bar */}
         <div
-          className="rounded-2xl border border-pink-100 p-4 sm:p-5 mb-6 flex items-center justify-between gap-3"
-          style={{ background: 'linear-gradient(135deg,#fff0f7 0%,#fdf2f8 60%,#f0f9ff 100%)' }}
+          className="rounded-2xl border border-[#e4e8ee] p-4 sm:p-5 mb-6 flex items-center justify-between gap-3"
+          style={{ background: '#eef3fc' }}
         >
           <div className="flex items-center gap-3 min-w-0">
             <div
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-xl flex-shrink-0"
-              style={{ background: PINK_GRAD, boxShadow: '0 4px 12px rgba(219,39,119,0.25)' }}
+              style={{ background: BRAND, boxShadow: 'none' }}
             >
               ✏️
             </div>
@@ -276,24 +277,24 @@ export default function MasterTestCreator({ user }: { user: User }) {
             </div>
           </div>
           <div className="text-right flex-shrink-0">
-            <div className="font-bold text-xs sm:text-sm" style={{ color: '#db2777' }}>
+            <div className="font-bold text-xs sm:text-sm" style={{ color: '#1d4fb8' }}>
               {new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
             </div>
           </div>
         </div>
 
         {/* ── 기본 정보 ── */}
-        <div className="bg-white border border-pink-100 rounded-2xl p-5 mb-4">
+        <div className="bg-white border border-[#e4e8ee] rounded-2xl p-5 mb-4">
           <h2 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
             <span className="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-              style={{ background: '#db2777' }}>1</span>
+              style={{ background: '#1d4fb8' }}>1</span>
             기본 정보
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
             <div>
               <label className="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">
-                과목 <span className="text-pink-500">*</span>
+                과목 <span className="text-[#1d4fb8]">*</span>
               </label>
               <div className={selectWrap}>
                 <select value={subject} onChange={e => setSubject(e.target.value)} className={selectCls}>
@@ -305,7 +306,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-600 mb-1.5 tracking-wide">
-                학년 <span className="text-pink-500">*</span>
+                학년 <span className="text-[#1d4fb8]">*</span>
               </label>
               <div className={selectWrap}>
                 <select value={grade} onChange={e => setGrade(e.target.value)} className={selectCls}>
@@ -346,12 +347,12 @@ export default function MasterTestCreator({ user }: { user: User }) {
         {parts.map((part) => {
           const answerStr = answersToString(part.answers);
           return (
-          <div key={part.id} className="bg-white border border-pink-100 rounded-2xl p-5 mb-4">
+          <div key={part.id} className="bg-white border border-[#e4e8ee] rounded-2xl p-5 mb-4">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2 min-w-0">
                 <span
                   className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                  style={{ background: '#db2777' }}
+                  style={{ background: '#1d4fb8' }}
                 >
                   {part.id}
                 </span>
@@ -379,7 +380,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
                 value={answerStr.replace(/ /g, '')}
                 onChange={e => applyAnswerString(part.id, e.target.value)}
                 placeholder="1~5 숫자만 순서대로 입력 (아래 표에 자동 반영)"
-                className={inputCls + ' tracking-[0.3em] font-bold text-pink-700'}
+                className={inputCls + ' tracking-[0.3em] font-bold text-[#163f94]'}
               />
             </div>
 
@@ -401,8 +402,8 @@ export default function MasterTestCreator({ user }: { user: User }) {
                       <select
                         value={part.answers[qno]}
                         onChange={e => updateAnswer(part.id, qno, e.target.value)}
-                        className={`w-full appearance-none border rounded-lg text-center text-sm py-2 px-1 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition-colors ${
-                          filled ? 'border-pink-100 bg-white' : 'border-red-200 bg-red-50 text-red-400'
+                        className={`w-full appearance-none border rounded-lg text-center text-sm py-2 px-1 focus:outline-none focus:ring-2 focus:ring-[#93b4ea] focus:border-transparent transition-colors ${
+                          filled ? 'border-[#e4e8ee] bg-white' : 'border-red-200 bg-red-50 text-red-400'
                         }`}
                       >
                         <option value="">·</option>
@@ -415,7 +416,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
               </div>
             </div>
 
-            <div className="border-t border-pink-50 pt-4">
+            <div className="border-t border-[#e4e8ee] pt-4">
               <p className="text-xs font-bold text-gray-700 mb-3 tracking-wide">추가 과제 (오답별)</p>
               <div className="space-y-2.5">
                 {[
@@ -434,7 +435,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
                       type="text"
                       value={part[field] as string}
                       onChange={e => updatePart(part.id, field, e.target.value)}
-                      className="flex-1 min-w-0 border border-pink-100 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-pink-400 transition-colors"
+                      className="flex-1 min-w-0 border border-[#e4e8ee] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#1d4fb8] transition-colors"
                     />
                   </div>
                 ))}
@@ -447,8 +448,8 @@ export default function MasterTestCreator({ user }: { user: User }) {
         {/* 섹션 추가 버튼 */}
         <button
           onClick={addPart}
-          className="w-full py-3.5 border-2 border-dashed border-pink-200 rounded-2xl text-sm font-semibold hover:border-pink-400 hover:bg-pink-50 transition-colors mb-4 flex items-center justify-center gap-2"
-          style={{ color:'#db2777' }}
+          className="w-full py-3.5 border-2 border-dashed border-[#b9cdf0] rounded-2xl text-sm font-semibold hover:border-[#1d4fb8] hover:bg-[#eef3fc] transition-colors mb-4 flex items-center justify-center gap-2"
+          style={{ color:'#1d4fb8' }}
         >
           <Plus size={16} />
           섹션 추가
@@ -459,14 +460,14 @@ export default function MasterTestCreator({ user }: { user: User }) {
           onClick={handleSave}
           disabled={saving}
           className="w-full py-4 text-white font-bold rounded-2xl text-base transition-opacity mb-10 flex items-center justify-center gap-2 disabled:opacity-50 hover:opacity-85"
-          style={{ background: PINK_GRAD }}
+          style={{ background: BRAND }}
         >
           <Save size={18} />
           {saving ? '저장 중...' : '테스트 저장'}
         </button>
 
         {/* ── 등록된 테스트 목록 ── */}
-        <div className="border-t-2 border-pink-100 pt-8">
+        <div className="border-t-2 border-[#e4e8ee] pt-8">
 
           {/* 목록 헤더 */}
           <div className="flex items-center justify-between gap-2 mb-5">
@@ -474,7 +475,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
               <h2 className="text-lg font-black text-gray-800 tracking-tight">등록된 테스트</h2>
               <span
                 className="text-sm font-bold w-7 h-7 rounded-full flex items-center justify-center text-white shadow-sm flex-shrink-0"
-                style={{ background: PINK_GRAD }}
+                style={{ background: BRAND }}
               >
                 {tests.length}
               </span>
@@ -483,8 +484,8 @@ export default function MasterTestCreator({ user }: { user: User }) {
               onClick={() => setShowFilter(v => !v)}
               className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl border transition-colors flex-shrink-0 ${
                 hasFilter
-                  ? 'border-pink-300 text-pink-700 bg-pink-50'
-                  : 'border-pink-100 text-gray-600 bg-white hover:bg-gray-50'
+                  ? 'border-[#93b4ea] text-[#163f94] bg-[#eef3fc]'
+                  : 'border-[#e4e8ee] text-gray-600 bg-white hover:bg-gray-50'
               }`}
             >
               <SlidersHorizontal size={13} />
@@ -492,7 +493,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
               {hasFilter && (
                 <span
                   className="w-4 h-4 rounded-full text-white text-xs flex items-center justify-center leading-none"
-                  style={{ background:'#db2777' }}
+                  style={{ background:'#1d4fb8' }}
                 >
                   !
                 </span>
@@ -502,7 +503,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
 
           {/* 필터 패널 */}
           {showFilter && (
-            <div className="bg-white border border-pink-100 rounded-2xl p-4 mb-4">
+            <div className="bg-white border border-[#e4e8ee] rounded-2xl p-4 mb-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                 <div>
                   <label className="block text-xs font-semibold text-gray-500 mb-1.5 tracking-wide">학년</label>
@@ -539,19 +540,19 @@ export default function MasterTestCreator({ user }: { user: User }) {
 
           {/* 테스트 목록 */}
           {filtered.length === 0 ? (
-            <div className="bg-white border-2 border-dashed border-pink-200 rounded-2xl p-12 text-center">
-              <BookOpen size={44} className="mx-auto mb-4" style={{ color:'#f9a8d4' }} />
+            <div className="bg-white border-2 border-dashed border-[#b9cdf0] rounded-2xl p-12 text-center">
+              <BookOpen size={44} className="mx-auto mb-4" style={{ color:'#b9cdf0' }} />
               <div className="font-semibold text-gray-600 mb-2">등록된 테스트가 없습니다</div>
               <p className="text-sm text-gray-400 leading-relaxed">위에서 테스트를 생성하고 저장해보세요!</p>
             </div>
           ) : (
             <>
               {/* ── 데스크탑 테이블 (md 이상) ── */}
-              <div className="hidden md:block bg-white border border-pink-100 rounded-2xl overflow-hidden">
+              <div className="hidden md:block bg-white border border-[#e4e8ee] rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full" style={{ minWidth: '680px' }}>
                     <thead>
-                      <tr className="border-b border-pink-100" style={{ background: '#fdf2f8' }}>
+                      <tr className="border-b border-[#e4e8ee]" style={{ background: '#eef3fc' }}>
                         <th className="text-left   text-xs font-bold text-gray-500 tracking-wide px-6 py-4 whitespace-nowrap">단원명</th>
                         <th className="text-center text-xs font-bold text-gray-500 tracking-wide px-4 py-4 whitespace-nowrap">등록일</th>
                         <th className="text-center text-xs font-bold text-gray-500 tracking-wide px-4 py-4 whitespace-nowrap">등록 상태</th>
@@ -569,8 +570,8 @@ export default function MasterTestCreator({ user }: { user: User }) {
                         return (
                           <tr
                             key={t.fireId}
-                            className="hover:bg-pink-50/40 transition-colors"
-                            style={{ borderBottom: idx === filtered.length - 1 ? 'none' : '1px solid #f9f0f5' }}
+                            className="hover:bg-[#eef3fc]/40 transition-colors"
+                            style={{ borderBottom: idx === filtered.length - 1 ? 'none' : '1px solid #eef3fc' }}
                           >
                             <td className="px-6 py-5">
                               <span className="font-bold text-gray-900 text-sm">{t.unitName}</span>
@@ -588,7 +589,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
                             </td>
                             <td className="px-4 py-5 text-center">
                               {t.grade
-                                ? <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-pink-100 text-pink-700 whitespace-nowrap">{t.grade}</span>
+                                ? <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#dce8fb] text-[#163f94] whitespace-nowrap">{t.grade}</span>
                                 : <span className="text-xs text-gray-300">—</span>
                               }
                             </td>
@@ -599,7 +600,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
                               }
                             </td>
                             <td className="px-4 py-5 text-center">
-                              <span className="text-sm font-black" style={{ color:'#db2777' }}>{totalQ}</span>
+                              <span className="text-sm font-black" style={{ color:'#1d4fb8' }}>{totalQ}</span>
                               <span className="text-xs text-gray-400 ml-1">문항</span>
                             </td>
                             <td className="px-6 py-5">
@@ -630,7 +631,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
                   return (
                     <div
                       key={t.fireId}
-                      className="bg-white border border-pink-100 rounded-2xl p-4"
+                      className="bg-white border border-[#e4e8ee] rounded-2xl p-4"
                     >
                       {/* 상단: 단원명 + 상태 배지 */}
                       <div className="flex items-start justify-between gap-2 mb-3">
@@ -646,7 +647,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
                       {/* 뱃지 행: 학년 + 과목 + 등록일 */}
                       <div className="flex flex-wrap items-center gap-1.5 mb-3">
                         {t.grade && (
-                          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">
+                          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#dce8fb] text-[#163f94]">
                             {t.grade}
                           </span>
                         )}
@@ -664,7 +665,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
                       <div className="flex items-center gap-3 mb-3 py-2.5 px-3 rounded-xl bg-gray-50">
                         <div className="flex-1 text-center">
                           <div className="text-xs text-gray-400 mb-0.5">총 문항</div>
-                          <div className="text-sm font-black" style={{ color:'#db2777' }}>
+                          <div className="text-sm font-black" style={{ color:'#1d4fb8' }}>
                             {totalQ}<span className="text-xs font-normal text-gray-400 ml-0.5">문항</span>
                           </div>
                         </div>

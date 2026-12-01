@@ -19,14 +19,15 @@ import { CheckSquare, ClipboardList, LogOut, Lock, ArrowRight } from 'lucide-rea
 type Mode = 'basic' | 'master';
 type Gate = 'loading' | 'anon' | 'denied' | 'ok';
 
-const PINK_GRAD = 'linear-gradient(135deg,#f472b6,#db2777)';
+// ★ 2026-12 사이트 공통 파랑 색 규칙
+const BRAND = '#1d4fb8';
 
 function Spinner() {
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: '#fdf2f8' }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ background: '#eef3fc' }}>
       <div
         className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin"
-        style={{ borderColor: '#f472b6', borderTopColor: 'transparent' }}
+        style={{ borderColor: '#1d4fb8', borderTopColor: 'transparent' }}
       />
     </div>
   );
@@ -42,13 +43,13 @@ function GateScreen({
   onGo: (path: string) => void;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: '#fdf2f8' }}>
-      <div className="w-full max-w-sm bg-white border border-pink-100 rounded-2xl p-7 text-center">
+    <div className="min-h-screen flex items-center justify-center px-4 py-10" style={{ background: '#eef3fc' }}>
+      <div className="w-full max-w-sm bg-white border border-[#e4e8ee] rounded-2xl p-7 text-center">
         <div
           className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-          style={{ background: '#fce7f3' }}
+          style={{ background: '#dce8fb' }}
         >
-          <Lock size={26} style={{ color: '#db2777' }} />
+          <Lock size={26} style={{ color: '#1d4fb8' }} />
         </div>
 
         <h1 className="text-lg font-black text-gray-900 tracking-tight mb-2">
@@ -72,7 +73,7 @@ function GateScreen({
               <div className="h-px bg-gray-200" />
               <div>
                 <div className="text-[11px] font-semibold text-gray-400 mb-0.5">허용된 계정</div>
-                <div className="text-xs font-semibold break-all" style={{ color: '#db2777' }}>{ADMIN_EMAIL}</div>
+                <div className="text-xs font-semibold break-all" style={{ color: '#1d4fb8' }}>{ADMIN_EMAIL}</div>
               </div>
             </div>
           </div>
@@ -83,7 +84,7 @@ function GateScreen({
             <button
               onClick={onSignOut}
               className="w-full py-3 rounded-xl text-sm font-bold text-white transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
-              style={{ background: PINK_GRAD }}
+              style={{ background: BRAND }}
             >
               <LogOut size={15} />
               로그아웃하고 다시 로그인
@@ -94,12 +95,12 @@ function GateScreen({
             className={
               kind === 'anon'
                 ? 'w-full py-3 rounded-xl text-sm font-bold text-white transition-opacity hover:opacity-85'
-                : 'w-full py-3 rounded-xl text-sm font-semibold border transition-colors hover:bg-pink-50'
+                : 'w-full py-3 rounded-xl text-sm font-semibold border transition-colors hover:bg-[#eef3fc]'
             }
             style={
               kind === 'anon'
-                ? { background: PINK_GRAD }
-                : { borderColor: '#f4c8d4', color: '#db2777' }
+                ? { background: BRAND }
+                : { borderColor: '#b9cdf0', color: '#1d4fb8' }
             }
           >
             로그인 화면으로 이동
@@ -123,7 +124,7 @@ function ModePicker({ email, onPick, onSignOut }: {
   onSignOut: () => void;
 }) {
   const cards: {
-    mode: Mode; badge: string; badgeBg: string; badgeColor: string;
+    mode: Mode; badge: string; badgeBg: string; badgeColor: string; accent: string;
     title: string; desc: string; points: string[]; icon: React.ReactNode;
   }[] = [
     {
@@ -131,6 +132,7 @@ function ModePicker({ email, onPick, onSignOut }: {
       badge: 'OX · 4지선다',
       badgeBg: '#dcfce7',
       badgeColor: '#15803d',
+      accent: BRAND,
       title: '시험지 만들기',
       desc: '문제와 정답, 해설을 직접 입력해 학생에게 게시하는 시험지입니다.',
       points: ['여러 문제를 한 번에 붙여넣기', '문제별 해설 입력', '임시저장 후 이어서 작업'],
@@ -139,8 +141,9 @@ function ModePicker({ email, onPick, onSignOut }: {
     {
       mode: 'master',
       badge: '정답표 방식',
-      badgeBg: '#dbeafe',
-      badgeColor: '#1d4ed8',
+      badgeBg: '#eeeaf8',
+      badgeColor: '#5b4a9e',
+      accent: '#5b4a9e',   // ★ 마스터테스트는 보라로 구분
       title: '마스터테스트 만들기',
       desc: '종이 시험지의 정답만 등록해 두고, 학생이 OMR로 답을 제출하는 방식입니다.',
       points: ['정답을 한 줄로 빠르게 입력', '10문항 단위로 부 나누기', '오답 개수별 과제 자동 배정'],
@@ -151,12 +154,12 @@ function ModePicker({ email, onPick, onSignOut }: {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* 헤더 */}
-      <header className="bg-white border-b border-pink-100 sticky top-0 z-40">
+      <header className="bg-white border-b border-[#e4e8ee] sticky top-0 z-40">
         <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ background: PINK_GRAD }}
+              style={{ background: BRAND }}
             >
               <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
                 <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)" />
@@ -168,13 +171,13 @@ function ModePicker({ email, onPick, onSignOut }: {
             </div>
             <div className="min-w-0">
               <div className="font-semibold text-gray-900 text-sm leading-tight truncate">시험 스튜디오</div>
-              <div className="text-xs truncate" style={{ color: '#db2777' }}>인후쌤의 과학 수업 관리 시스템</div>
+              <div className="text-xs truncate" style={{ color: '#1d4fb8' }}>인후쌤의 과학 수업 관리 시스템</div>
             </div>
           </div>
           <button
             onClick={onSignOut}
             className="px-3 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center flex-shrink-0"
-            style={{ borderColor: '#f4c8d4', color: '#e8375a' }}
+            style={{ borderColor: '#b9cdf0', color: '#1d4fb8' }}
             aria-label="로그아웃"
           >
             <LogOut size={15} />
@@ -185,13 +188,13 @@ function ModePicker({ email, onPick, onSignOut }: {
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
         {/* 웰컴 바 */}
         <div
-          className="rounded-2xl border border-pink-100 p-4 sm:p-5 mb-6 flex items-center justify-between gap-3"
-          style={{ background: 'linear-gradient(135deg,#fff0f7 0%,#fdf2f8 60%,#f0f9ff 100%)' }}
+          className="rounded-2xl border border-[#e4e8ee] p-4 sm:p-5 mb-6 flex items-center justify-between gap-3"
+          style={{ background: '#eef3fc' }}
         >
           <div className="flex items-center gap-3 min-w-0">
             <div
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-xl flex-shrink-0"
-              style={{ background: PINK_GRAD, boxShadow: '0 4px 12px rgba(219,39,119,0.25)' }}
+              style={{ background: BRAND, boxShadow: 'none' }}
             >
               🧪
             </div>
@@ -201,7 +204,7 @@ function ModePicker({ email, onPick, onSignOut }: {
             </div>
           </div>
           <div className="text-right flex-shrink-0">
-            <div className="font-bold text-xs sm:text-sm" style={{ color: '#db2777' }}>
+            <div className="font-bold text-xs sm:text-sm" style={{ color: '#1d4fb8' }}>
               {new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
             </div>
           </div>
@@ -214,12 +217,12 @@ function ModePicker({ email, onPick, onSignOut }: {
               key={c.mode}
               type="button"
               onClick={() => onPick(c.mode)}
-              className="group h-full text-left bg-white border border-pink-100 rounded-2xl p-5 flex flex-col transition-all hover:border-pink-300 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-pink-200"
+              className="group h-full text-left bg-white border border-[#e4e8ee] rounded-2xl p-5 flex flex-col transition-all hover:border-[#93b4ea] hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#b9cdf0]"
             >
               <div className="flex items-center gap-2.5 mb-4">
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: PINK_GRAD, boxShadow: '0 4px 12px rgba(219,39,119,0.22)' }}
+                  style={{ background: c.accent, boxShadow: 'none' }}
                 >
                   {c.icon}
                 </div>
@@ -239,7 +242,7 @@ function ModePicker({ email, onPick, onSignOut }: {
                   <li key={p} className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed">
                     <span
                       className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
-                      style={{ background: '#f472b6' }}
+                      style={{ background: c.accent }}
                     />
                     {p}
                   </li>
@@ -249,7 +252,7 @@ function ModePicker({ email, onPick, onSignOut }: {
               {/* mt-auto → 카드 높이가 달라도 버튼 줄이 아래에서 정렬됨 */}
               <div
                 className="mt-auto w-full py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-1.5 transition-opacity group-hover:opacity-90"
-                style={{ background: PINK_GRAD }}
+                style={{ background: c.accent }}
               >
                 시작하기
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
