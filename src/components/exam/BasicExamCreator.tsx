@@ -22,7 +22,8 @@ import toast from 'react-hot-toast';
 
 type Step = 1 | 2 | 3;
 
-const PINK_GRAD = 'linear-gradient(135deg,#f472b6,#db2777)';
+// ★ 2026-12 사이트 공통 파랑 색 규칙 (포인트 #1d4fb8 · 진한 #163f94 · 연한 바탕 #eef3fc)
+const BRAND = '#1d4fb8';
 
 // ─────────────────────────────────────────────────────────────────────────────
 const GRADES = ['중1', '중2', '중3', '고1', '고2', '고3'];
@@ -142,6 +143,8 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
   const [grade, setGrade] = useState('');
   const [subject, setSubject] = useState('');
   const [codepenUrl, setCodepenUrl] = useState('');
+  // ★ 2026-12 재시험(심화) 시험지인지 — 저장할 때 isRetest 로 들어감
+  const [isRetest, setIsRetest] = useState(false);
 
   const [oxBulk, setOxBulk] = useState('');
   const [mcBulk, setMcBulk] = useState('');
@@ -187,6 +190,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
           setGrade(exam.grade ?? '');
           setSubject(exam.subject ?? '');
           setCodepenUrl(exam.codepenUrl ?? '');
+          setIsRetest(exam.isRetest === true);
           setOxParsed(exam.questions.filter(q => q.type === 'ox'));
           setMcParsed(exam.questions.filter(q => q.type === 'multiple'));
           setStep(2);
@@ -254,6 +258,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
         grade,
         subject,
         codepenUrl: codepenUrl.trim(),
+        isRetest,
       };
       if (editId) {
         await updateExam(editId, payload);
@@ -308,14 +313,14 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
 
   if (loadingExam) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#fdf2f8' }}>
-        <div className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin" style={{ borderColor: '#f472b6', borderTopColor: 'transparent' }} />
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#eef3fc' }}>
+        <div className="w-8 h-8 border-4 border-t-transparent rounded-full animate-spin" style={{ borderColor: '#1d4fb8', borderTopColor: 'transparent' }} />
       </div>
     );
   }
 
   // ── 공통 인풋 스타일
-  const inputCls = "w-full border border-pink-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-pink-400 transition-colors bg-white";
+  const inputCls = "w-full border border-[#e4e8ee] rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#1d4fb8] transition-colors bg-white";
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -331,14 +336,14 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
       )}
 
       {/* ── 헤더 ── */}
-      <header className="bg-white border-b border-pink-100 sticky top-0 z-40">
+      <header className="bg-white border-b border-[#e4e8ee] sticky top-0 z-40">
         <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
 
           {/* 왼쪽: 스튜디오로 돌아가기 + 타이틀 */}
           <div className="flex items-center gap-2.5 cursor-pointer min-w-0" onClick={() => router.push('/exam-studio')}>
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ background: PINK_GRAD }}
+              style={{ background: BRAND }}
             >
               <LayoutGrid size={15} className="text-white" />
             </div>
@@ -346,7 +351,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               <div className="font-semibold text-gray-900 text-sm leading-tight truncate">
                 {editId ? '시험지 수정' : '시험지 만들기'}
               </div>
-              <div className="text-xs truncate" style={{ color: '#db2777' }}>
+              <div className="text-xs truncate" style={{ color: '#1d4fb8' }}>
                 {grade && subject ? `${grade} · ${subject}` : title || '인후쌤의 과학 수업 관리 시스템'}
               </div>
             </div>
@@ -366,9 +371,9 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                 className="w-7 h-7 rounded-full text-xs font-bold transition-all flex items-center justify-center"
                 style={
                   step === s
-                    ? { background: PINK_GRAD, color: '#fff' }
+                    ? { background: BRAND, color: '#fff' }
                     : step > s
-                    ? { background: '#fce7f3', color: '#db2777' }
+                    ? { background: '#dce8fb', color: '#1d4fb8' }
                     : { background: '#f3f4f6', color: '#9ca3af' }
                 }
               >
@@ -383,7 +388,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               onClick={() => handleSave(false)}
               disabled={saving}
               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border transition-colors disabled:opacity-50"
-              style={{ borderColor: '#f4c8d4', color: '#e8375a' }}
+              style={{ borderColor: '#b9cdf0', color: '#1d4fb8' }}
             >
               <Save size={14} />
               <span className="hidden sm:inline">임시저장</span>
@@ -392,7 +397,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               onClick={() => { if (step < 3) { setStep(3); return; } handleSave(true); }}
               disabled={saving}
               className="flex items-center gap-1.5 text-sm font-semibold text-white px-3 py-2 rounded-xl transition-opacity disabled:opacity-50 hover:opacity-85"
-              style={{ background: PINK_GRAD }}
+              style={{ background: BRAND }}
             >
               {saving
                 ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -414,13 +419,13 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
 
         {/* ── Welcome Bar ── */}
         <div
-          className="rounded-2xl border border-pink-100 p-4 sm:p-5 mb-6 flex items-center justify-between gap-3"
-          style={{ background: 'linear-gradient(135deg,#fff0f7 0%,#fdf2f8 60%,#f0f9ff 100%)' }}
+          className="rounded-2xl border border-[#e4e8ee] p-4 sm:p-5 mb-6 flex items-center justify-between gap-3"
+          style={{ background: '#eef3fc' }}
         >
           <div className="flex items-center gap-3 min-w-0">
             <div
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-xl flex-shrink-0"
-              style={{ background: PINK_GRAD, boxShadow: '0 4px 12px rgba(219,39,119,0.25)' }}
+              style={{ background: BRAND, boxShadow: 'none' }}
             >
               📝
             </div>
@@ -434,7 +439,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
             </div>
           </div>
           <div className="text-right flex-shrink-0">
-            <div className="font-bold text-xs sm:text-sm" style={{ color: '#db2777' }}>
+            <div className="font-bold text-xs sm:text-sm" style={{ color: '#1d4fb8' }}>
               {new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
             </div>
           </div>
@@ -443,19 +448,50 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
         {/* ── STEP 1: 기본 정보 ── */}
         {step === 1 && (
           <div className="space-y-4">
-            <div className="bg-white border border-pink-100 rounded-2xl p-5">
+            <div className="bg-white border border-[#e4e8ee] rounded-2xl p-5">
               <h2 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
                 <span
                   className="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-                  style={{ background: '#db2777' }}
+                  style={{ background: '#1d4fb8' }}
                 >1</span>
                 기본 정보
               </h2>
 
+              {/* 시험 종류 (★ 2026-12 재시험 칸) */}
+              <div className="mb-4">
+                <span className="block text-xs font-semibold text-gray-600 mb-2 tracking-wide">시험 종류</span>
+                <div className="grid grid-cols-2 gap-2" role="group" aria-label="시험 종류">
+                  {[
+                    { v: false, label: '기본 시험' },
+                    { v: true, label: '재시험 (심화)' },
+                  ].map(o => (
+                    <button
+                      key={o.label}
+                      type="button"
+                      aria-pressed={isRetest === o.v}
+                      onClick={() => setIsRetest(o.v)}
+                      className="py-2.5 rounded-xl text-sm font-bold border-2 transition-all"
+                      style={
+                        isRetest === o.v
+                          ? { background: o.v ? '#c2410c' : BRAND, color: '#fff', borderColor: o.v ? '#c2410c' : '#1d4fb8' }
+                          : { borderColor: '#dce8fb', color: '#9ca3af' }
+                      }
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+                {isRetest && (
+                  <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                    대시보드 &lsquo;재시험&rsquo; 탭과 클리닉 배포의 &lsquo;재시험&rsquo; 칸에 따로 모여요. 단원명은 원래 시험과 똑같이 쓰고 끝에 &lsquo;· 재시험&rsquo;을 붙이면 찾기 쉬워요.
+                  </p>
+                )}
+              </div>
+
               {/* 학년 */}
               <div className="mb-4">
                 <label className="block text-xs font-semibold text-gray-600 mb-2 tracking-wide">
-                  학년 <span style={{ color: '#db2777' }}>*</span>
+                  학년 <span style={{ color: '#1d4fb8' }}>*</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {GRADES.map(g => (
@@ -466,8 +502,8 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                       className="py-2.5 rounded-xl text-sm font-bold border-2 transition-all"
                       style={
                         grade === g
-                          ? { background: PINK_GRAD, color: '#fff', borderColor: '#db2777' }
-                          : { borderColor: '#fce7f3', color: '#9ca3af' }
+                          ? { background: BRAND, color: '#fff', borderColor: '#1d4fb8' }
+                          : { borderColor: '#dce8fb', color: '#9ca3af' }
                       }
                     >
                       {g}
@@ -480,7 +516,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               {grade && (
                 <div className="mb-4">
                   <label className="block text-xs font-semibold text-gray-600 mb-2 tracking-wide">
-                    과목 <span style={{ color: '#db2777' }}>*</span>
+                    과목 <span style={{ color: '#1d4fb8' }}>*</span>
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {subjectList.map(s => (
@@ -491,8 +527,8 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                         className="px-4 py-2 rounded-xl text-sm font-bold border-2 transition-all"
                         style={
                           subject === s
-                            ? { background: PINK_GRAD, color: '#fff', borderColor: '#db2777' }
-                            : { borderColor: '#fce7f3', color: '#9ca3af' }
+                            ? { background: BRAND, color: '#fff', borderColor: '#1d4fb8' }
+                            : { borderColor: '#dce8fb', color: '#9ca3af' }
                         }
                       >
                         {s}
@@ -525,7 +561,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                 setStep(2);
               }}
               className="w-full py-4 text-white font-bold rounded-2xl text-base transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
-              style={{ background: PINK_GRAD }}
+              style={{ background: BRAND }}
             >
               다음: 문제 추가 →
             </button>
@@ -538,16 +574,16 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
 
             {/* 요약 배지 */}
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#fce7f3', color: '#db2777' }}>{grade}</span>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">{subject}</span>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#dce8fb', color: '#1d4fb8' }}>{grade}</span>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#e3f6ec', color: '#0f7a4a' }}>{subject}</span>
               <span className="text-sm font-semibold text-gray-700">{title}</span>
             </div>
 
             {/* OX 섹션 */}
-            <div className="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+            <div className="bg-white border border-[#e4e8ee] rounded-2xl overflow-hidden">
               <button
                 onClick={() => setOxOpen(o => !o)}
-                className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-pink-50/40 transition-colors"
+                className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#eef3fc]/60 transition-colors"
               >
                 <div className="flex items-center gap-3 flex-wrap">
                   <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: '#dcfce7', color: '#15803d' }}>OX 문제</span>
@@ -560,7 +596,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               </button>
 
               {oxOpen && (
-                <div className="px-5 pb-5 border-t border-pink-50">
+                <div className="px-5 pb-5 border-t border-[#e4e8ee]">
                   {/* 입력 형식 안내 */}
                   <div className="rounded-xl p-3 my-4 text-xs leading-relaxed" style={{ background: '#f0fdf4', color: '#166534' }}>
                     <strong>입력 형식</strong> (문제 사이 빈 줄로 구분)<br />
@@ -588,7 +624,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                     <button
                       onClick={handleOxParse}
                       className="text-sm font-semibold text-white px-4 py-2 rounded-xl transition-opacity hover:opacity-85 flex-shrink-0"
-                      style={{ background: PINK_GRAD }}
+                      style={{ background: BRAND }}
                     >
                       가져오기 →
                     </button>
@@ -689,7 +725,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                     <button
                       onClick={() => { const nq = makeQuestion('ox'); setOxParsed(prev => [...prev, nq]); setOxEditId(nq.id); }}
                       className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border transition-colors"
-                      style={{ borderColor: '#fce7f3', color: '#db2777' }}
+                      style={{ borderColor: '#dce8fb', color: '#1d4fb8' }}
                     >
                       <Plus size={13} /> OX 문제 1개 추가
                     </button>
@@ -708,10 +744,10 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
             </div>
 
             {/* 4지선다 섹션 */}
-            <div className="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+            <div className="bg-white border border-[#e4e8ee] rounded-2xl overflow-hidden">
               <button
                 onClick={() => setMcOpen(o => !o)}
-                className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-pink-50/40 transition-colors"
+                className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#eef3fc]/60 transition-colors"
               >
                 <div className="flex items-center gap-3 flex-wrap">
                   <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">4지선다</span>
@@ -724,7 +760,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               </button>
 
               {mcOpen && (
-                <div className="px-5 pb-5 border-t border-pink-50">
+                <div className="px-5 pb-5 border-t border-[#e4e8ee]">
                   <div className="rounded-xl p-3 my-4 text-xs leading-relaxed bg-blue-50 text-blue-800">
                     <strong>입력 형식</strong> (문제 사이 빈 줄로 구분)<br />
                     <code className="block mt-1 bg-white rounded p-2 text-blue-900 whitespace-pre overflow-x-auto">{`문제: 광합성을 하는 세포 소기관은?
@@ -751,7 +787,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                     <button
                       onClick={handleMcParse}
                       className="text-sm font-semibold text-white px-4 py-2 rounded-xl transition-opacity hover:opacity-85 flex-shrink-0"
-                      style={{ background: PINK_GRAD }}
+                      style={{ background: BRAND }}
                     >
                       가져오기 →
                     </button>
@@ -766,13 +802,13 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                         const open = mcEditId === q.id;
                         const validAns = ['1', '2', '3', '4'].includes(q.answer);
                         return (
-                          <div key={q.id} className={`rounded-xl border ${open ? 'border-pink-300 bg-white' : 'border-transparent bg-gray-50'}`}>
+                          <div key={q.id} className={`rounded-xl border ${open ? 'border-[#93b4ea] bg-white' : 'border-transparent bg-gray-50'}`}>
                             <div className="flex items-start gap-3 px-3 py-2.5">
                               <span className="text-xs text-gray-400 mt-0.5 shrink-0">Q{i + 1}</span>
                               <button
                                 type="button"
                                 onClick={() => setMcEditId(open ? null : q.id)}
-                                className="flex-1 text-left text-sm text-gray-700 line-clamp-1 hover:text-pink-600 transition-colors"
+                                className="flex-1 text-left text-sm text-gray-700 line-clamp-1 hover:text-[#163f94] transition-colors"
                               >
                                 {q.text || <span className="text-red-400">⚠ 문제 미입력</span>}
                               </button>
@@ -788,7 +824,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                               </button>
                             </div>
                             {open && (
-                              <div className="px-3 pb-3 pt-1 space-y-2.5 border-t border-pink-100">
+                              <div className="px-3 pb-3 pt-1 space-y-2.5 border-t border-[#e4e8ee]">
                                 <div>
                                   <label className="block text-[11px] font-semibold text-gray-500 mb-1">문제</label>
                                   <textarea
@@ -810,7 +846,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                                           onClick={() => updateMc(q.id, { answer: String(j + 1) })}
                                           className="w-7 h-7 rounded-lg text-xs font-bold border-2 shrink-0 transition-all"
                                           style={isAns
-                                            ? { background: PINK_GRAD, color: '#fff', borderColor: '#db2777' }
+                                            ? { background: BRAND, color: '#fff', borderColor: '#1d4fb8' }
                                             : { background: '#fff', borderColor: '#e5e7eb', color: '#9ca3af' }}
                                         >
                                           {j + 1}
@@ -841,7 +877,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                                     type="button"
                                     onClick={() => setMcEditId(null)}
                                     className="text-xs font-semibold px-3 py-1.5 rounded-lg text-white"
-                                    style={{ background: PINK_GRAD }}
+                                    style={{ background: BRAND }}
                                   >
                                     완료
                                   </button>
@@ -882,19 +918,19 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               <button
                 onClick={() => setStep(1)}
                 className="flex items-center gap-1.5 text-sm font-semibold px-4 py-2.5 rounded-xl border transition-colors"
-                style={{ borderColor: '#fce7f3', color: '#db2777' }}
+                style={{ borderColor: '#dce8fb', color: '#1d4fb8' }}
               >
                 <ArrowLeft size={14} /> 기본 정보 수정
               </button>
               <div className="flex items-center gap-3">
-                <span className="text-sm text-gray-500">총 <strong style={{ color: '#db2777' }}>{allQuestions.length}</strong>문항</span>
+                <span className="text-sm text-gray-500">총 <strong style={{ color: '#1d4fb8' }}>{allQuestions.length}</strong>문항</span>
                 <button
                   onClick={() => {
                     if (allQuestions.length === 0) { toast.error('문제를 1개 이상 입력하세요'); return; }
                     setStep(3);
                   }}
                   className="text-sm font-bold text-white px-5 py-2.5 rounded-xl transition-opacity hover:opacity-85"
-                  style={{ background: PINK_GRAD }}
+                  style={{ background: BRAND }}
                 >
                   미리보기 →
                 </button>
@@ -908,12 +944,15 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
           <div className="space-y-4">
 
             {/* 시험지 요약 카드 */}
-            <div className="bg-white border border-pink-100 rounded-2xl p-5">
+            <div className="bg-white border border-[#e4e8ee] rounded-2xl p-5">
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#fce7f3', color: '#db2777' }}>{grade}</span>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">{subject}</span>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#dce8fb', color: '#1d4fb8' }}>{grade}</span>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#e3f6ec', color: '#0f7a4a' }}>{subject}</span>
+                    {isRetest && (
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#c2410c', color: '#fff' }}>재시험</span>
+                    )}
                   </div>
                   <h2 className="text-lg font-black text-gray-800 tracking-tight">{title}</h2>
                   <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">
@@ -923,7 +962,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                 <button
                   onClick={() => setStep(2)}
                   className="text-xs font-semibold px-3 py-2 rounded-xl border transition-colors flex-shrink-0"
-                  style={{ borderColor: '#fce7f3', color: '#db2777' }}
+                  style={{ borderColor: '#dce8fb', color: '#1d4fb8' }}
                 >
                   수정하기
                 </button>
@@ -932,7 +971,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               {/* 문제 목록 */}
               <div className="space-y-2.5">
                 {allQuestions.map((q, i) => (
-                  <div key={q.id} className="border border-pink-50 rounded-xl p-4">
+                  <div key={q.id} className="border border-[#e4e8ee] rounded-xl p-4">
                     <div className="flex items-start gap-3">
                       <span
                         className="shrink-0 text-xs px-2 py-0.5 rounded font-bold mt-0.5"
@@ -975,7 +1014,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                                 className="px-2 py-1.5 rounded-lg text-xs border leading-relaxed"
                                 style={
                                   q.answer === String(j + 1)
-                                    ? { background: '#fce7f3', color: '#db2777', borderColor: '#f9a8d4', fontWeight: 600 }
+                                    ? { background: '#dce8fb', color: '#1d4fb8', borderColor: '#b9cdf0', fontWeight: 600 }
                                     : { background: '#f9fafb', color: '#6b7280', borderColor: '#e5e7eb' }
                                 }
                               >
@@ -997,10 +1036,10 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
             {/* 시험 백업 카드 */}
             <div
               className="bg-white border-2 border-dashed rounded-2xl p-5"
-              style={{ borderColor: '#f9a8d4' }}
+              style={{ borderColor: '#b9cdf0' }}
             >
               <div className="flex items-start gap-3 mb-3">
-                <Save size={20} className="shrink-0 mt-0.5" style={{ color: '#db2777' }} />
+                <Save size={20} className="shrink-0 mt-0.5" style={{ color: '#1d4fb8' }} />
                 <div className="flex-1">
                   <div className="font-bold text-gray-800 text-sm mb-1">시험 백업 받기</div>
                   <p className="text-xs text-gray-500 leading-relaxed">
@@ -1012,7 +1051,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
               <button
                 onClick={downloadTestsBackup}
                 className="w-full py-3 text-sm font-bold text-white rounded-xl transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
-                style={{ background: PINK_GRAD }}
+                style={{ background: BRAND }}
               >
                 <Save size={16} /> 전체 시험 백업 파일 받기
               </button>
@@ -1020,9 +1059,9 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
 
             {/* 저장 완료 메시지 */}
             {saved && (
-              <div className="rounded-2xl p-4 border flex items-center gap-2" style={{ background: '#fdf2f8', borderColor: '#f9a8d4' }}>
-                <CheckCircle size={16} style={{ color: '#db2777' }} className="flex-shrink-0" />
-                <span className="text-sm font-semibold leading-relaxed" style={{ color: '#db2777' }}>
+              <div className="rounded-2xl p-4 border flex items-center gap-2" style={{ background: '#eef3fc', borderColor: '#b9cdf0' }}>
+                <CheckCircle size={16} style={{ color: '#1d4fb8' }} className="flex-shrink-0" />
+                <span className="text-sm font-semibold leading-relaxed" style={{ color: '#1d4fb8' }}>
                   저장 완료! 학생들이 학년 · 과목으로 바로 찾을 수 있어요.
                 </span>
               </div>
@@ -1034,7 +1073,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                 onClick={() => handleSave(false)}
                 disabled={saving}
                 className="py-4 text-sm font-bold rounded-2xl border-2 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-                style={{ borderColor: '#f9a8d4', color: '#db2777' }}
+                style={{ borderColor: '#b9cdf0', color: '#1d4fb8' }}
               >
                 <Save size={16} /> 임시저장
               </button>
@@ -1042,7 +1081,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                 onClick={() => handleSave(true)}
                 disabled={saving}
                 className="py-4 text-base font-bold text-white rounded-2xl transition-opacity disabled:opacity-50 hover:opacity-85 flex items-center justify-center gap-2"
-                style={{ background: PINK_GRAD }}
+                style={{ background: BRAND }}
               >
                 {saving
                   ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
