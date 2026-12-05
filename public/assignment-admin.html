@@ -206,6 +206,13 @@ button { -webkit-user-select:none; user-select:none; }
 .lec-save:hover { background:#93370d; }
 .lec-save:active { transform:scale(.99); }
 .lec-save:disabled { opacity:.5; cursor:default; transform:none; }
+.lec-cancel { width:100%; margin-top:.5rem; min-height:42px; border:1px solid var(--bd); border-radius:10px; background:var(--wh); color:var(--chip-tx); font-size:13.5px; font-weight:700; font-family:inherit; cursor:pointer;
+  transition: background-color .15s var(--ease), transform .12s var(--ease); }
+.lec-cancel:hover { background:var(--chip); }
+.lec-cancel:active { transform:scale(.99); }
+.lec-cancel[hidden] { display:none; }
+.lec-reg.editing { border-color:var(--vid); background:var(--vid-lt); }
+.lec-row.editing { border-color:var(--vid); box-shadow: inset 3px 0 0 var(--vid); }
 .lec-row { display:flex; align-items:center; gap:10px; border:1px solid var(--bd); border-radius:14px; padding:.65rem .75rem; margin-bottom:.55rem; transition:border-color .15s var(--ease); }
 .lec-row:hover { border-color:#c9d3e0; }
 .lec-row .vid-thumb { width:96px; }
@@ -676,7 +683,7 @@ button { -webkit-user-select:none; user-select:none; }
     <div class="modal-filter" id="lecTabs"></div>
     <div class="modal-body">
       <details class="lec-reg" id="lecReg">
-        <summary>＋ 새 강의 등록 (한 번만 하면 돼요)</summary>
+        <summary id="lecRegTitle">＋ 새 강의 등록 (한 번만 하면 돼요)</summary>
         <div class="lec-grid">
           <div class="full">
             <label class="fld-label" for="lecUrl">유튜브 링크</label>
@@ -700,6 +707,7 @@ button { -webkit-user-select:none; user-select:none; }
           <div class="vid-state" id="lecState">링크를 붙여 넣으면 영상을 확인해요.</div>
         </div>
         <button class="lec-save" id="lecSave">등록하기</button>
+        <button class="lec-cancel" id="lecCancel" type="button" hidden>수정 취소</button>
       </details>
       <div id="lecBody"><div class="list-empty">불러오는 중…</div></div>
     </div>
@@ -1004,18 +1012,10 @@ function renderLecList(){
       toast('개념 강의를 담았습니다.');
     });
     const edit=el('button','lec-del lec-edit','✎');
-    edit.setAttribute('aria-label', (lec.title||'강의')+' 제목 고치기');
-    edit.title='제목 고치기';
-    edit.addEventListener('click', async ()=>{
-      const nt=prompt('강의 제목', lec.title||'');
-      if(nt==null) return;
-      const t=nt.trim();
-      if(!t || t===lec.title) return;
-      try{
-        await setDoc(doc(db,'lectures',lec.docId), { title:t }, { merge:true });
-        lec.title=t; renderLecList(); toast('제목을 고쳤어요.');
-      }catch(e){ console.error(e); toast('고치지 못했어요 — 권한을 확인하세요.'); }
-    });
+    edit.setAttribute('aria-label', (lec.title||'강의')+' 수정하기');
+    edit.title='수정하기 (링크·제목·과목·단원)';
+    edit.addEventListener('click', ()=>startEditLecture(lec));
+    if(editingLec && editingLec.docId===lec.docId) row.classList.add('editing');
     const del=el('button','lec-del','✕');
     del.setAttribute('aria-label', (lec.title||'강의')+' 목록에서 지우기');
     del.title='목록에서 지우기 (이미 보낸 클리닉은 그대로 재생돼요)';
@@ -1024,6 +1024,7 @@ function renderLecList(){
       try{
         await deleteDoc(doc(db,'lectures',lec.docId));
         lecCache=(lecCache||[]).filter(x=>x.docId!==lec.docId);
+        if(editingLec && editingLec.docId===lec.docId) resetLecForm();
         buildLecTabs(); renderLecList(); toast('목록에서 지웠습니다.');
       }catch(e){ console.error(e); toast('지우지 못했어요 — 권한을 확인하세요.'); }
     });
@@ -1034,6 +1035,39 @@ function renderLecList(){
 
 /* 등록 칸 */
 let lecChecked=null, lecLastId='';
+/* ★ 2026-12 강의 전체 수정 — ✎를 누르면 위 등록 칸이 '수정 칸'으로 바뀐다 */
+let editingLec=null;
+function setLecEditMode(lec){
+  editingLec=lec||null;
+  const on=!!editingLec;
+  $('lecReg').classList.toggle('editing',on);
+  $('lecRegTitle').textContent = on ? '✎ 강의 수정 중' : '＋ 새 강의 등록 (한 번만 하면 돼요)';
+  $('lecSave').textContent = on ? '수정 저장' : '등록하기';
+  $('lecCancel').hidden = !on;
+}
+function resetLecForm(){
+  $('lecUrl').value=''; $('lecTitle').value=''; $('lecUnit').value='';
+  lecChecked=null; lecLastId='';
+  setLecEditMode(null);
+  checkLecUrl();
+}
+function startEditLecture(lec){
+  fillLecSubjSelect();
+  setLecEditMode(lec);
+  $('lecReg').open=true;
+  $('lecUrl').value=(lec.short?'https://www.youtube.com/shorts/':'https://youtu.be/')+lec.videoId;
+  $('lecTitle').value=lec.title||'';
+  const sj=String(lec.subject||'기타');
+  const sel=$('lecSubj');
+  if(![...sel.options].some(o=>o.value===sj)){ const o=document.createElement('option'); o.value=sj; o.textContent=sj; sel.appendChild(o); }
+  sel.value=sj;
+  $('lecUnit').value=lec.unit||'';
+  lecLastId=lec.videoId;          // 제목을 다시 덮어쓰지 않게
+  checkLecUrl();
+  renderLecList();
+  try{ $('lecReg').scrollIntoView({block:'start', behavior:'smooth'}); }catch(e){}
+  try{ $('lecTitle').focus({preventScroll:true}); }catch(e){}
+}
 function fillLecSubjSelect(){
   const sel=$('lecSubj'); if(sel.options.length) return;
   LEC_SUBJECTS.forEach(sj=>{ const o=document.createElement('option'); o.value=sj; o.textContent=sj; sel.appendChild(o); });
@@ -1053,7 +1087,7 @@ async function checkLecUrl(){
   }
   lecChecked=v;
   th.className='vid-thumb'; th.textContent=''; th.style.backgroundImage=`url("https://i.ytimg.com/vi/${v.id}/mqdefault.jpg")`;
-  const dup=(lecCache||[]).find(x=>x.videoId===v.id);
+  const dup=(lecCache||[]).find(x=>x.videoId===v.id && !(editingLec && x.docId===editingLec.docId));
   if(dup){ st.className='vid-state bad'; st.textContent=`이미 등록된 강의예요 (${dup.subject||'기타'} · ${dup.title||''})`; }
   else { st.className='vid-state ok'; st.textContent=v.short?'✓ 쇼츠 영상을 찾았어요':'✓ 영상을 찾았어요'; }
   if(v.id===lecLastId) return;
@@ -1066,7 +1100,7 @@ async function checkLecUrl(){
 async function saveLecture(){
   const v=lecChecked || parseYouTube($('lecUrl').value);
   if(!v){ toast('유튜브 링크를 확인하세요.'); $('lecUrl').focus(); return; }
-  if((lecCache||[]).some(x=>x.videoId===v.id)){ toast('이미 등록된 강의예요.'); return; }
+  if((lecCache||[]).some(x=>x.videoId===v.id && !(editingLec && x.docId===editingLec.docId))){ toast('이미 등록된 강의예요.'); return; }
   const subject=$('lecSubj').value||'기타';
   const unit=$('lecUnit').value.trim();
   const btn=$('lecSave'); btn.disabled=true; btn.textContent='등록하는 중…';
@@ -1078,6 +1112,20 @@ async function saveLecture(){
     title=await fetchYouTubeTitle(v.id) || '';
     if(!title){ title=(unit||subject)+' 개념 강의'; tempTitle=true; }
     btn.textContent='등록하는 중…';
+  }
+  if(editingLec){
+    const target=editingLec;
+    try{
+      const upd={ videoId:v.id, title, subject, unit, short:!!v.short };
+      await setDoc(doc(db,'lectures',target.docId), upd, { merge:true });
+      Object.assign(target, upd);
+      const inCache=(lecCache||[]).find(x=>x.docId===target.docId); if(inCache && inCache!==target) Object.assign(inCache, upd);
+      resetLecForm();
+      curLecSubj=subject; buildLecTabs(); renderLecList();
+      toast('수정했어요. 이미 보낸 클리닉은 보낼 때 내용 그대로예요.');
+    }catch(err){ console.error('lecture update',err); toast('수정하지 못했어요 — 권한을 확인하세요.'); }
+    finally{ btn.disabled=false; btn.textContent=editingLec?'수정 저장':'등록하기'; }
+    return;
   }
   try{
     const ref=doc(collection(db,'lectures'));
@@ -1111,6 +1159,7 @@ $('lecModal').addEventListener('click',e=>{ if(e.target===$('lecModal')) $('lecM
 $('lecUrl').addEventListener('input',checkLecUrl);
 $('lecUrl').addEventListener('change',checkLecUrl);
 $('lecSave').addEventListener('click',saveLecture);
+$('lecCancel').addEventListener('click',()=>{ resetLecForm(); renderLecList(); });
 
 /* ── 시험 바로가기 카드 (담긴 시험) ── */
 function addExamLinkCard(payload){
