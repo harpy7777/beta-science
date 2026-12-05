@@ -1614,13 +1614,29 @@ function examGroup(e){
   return subj;
 }
 function examTitle(e){ return curSource!=='master' ? (e.title||'(제목 없음)') : (e.unitName||'(제목 없음)'); }
+/* ★ 2026-12 — 대시보드와 같은 정렬.
+   '[2차]' 같은 차수 표시는 떼고 단원끼리 자연 정렬(1-1→1-2→…→10-1, ①②③도 숫자로)하고,
+   단원이 같으면 원래 시험 → 2차 → 3차 순. 원래 시험 바로 밑에 2차가 붙는다. */
+const CIRCLED_NUMS='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+function normNum(s){ let o=''; for(const ch of String(s||'')){ const i=CIRCLED_NUMS.indexOf(ch); o+= i>=0?String(i+1):ch; } return o; }
+const ROUND_RE=/^\s*[\[(（]\s*(\d+)\s*차\s*[\])）]\s*|\s*[\[(（]\s*(\d+)\s*차\s*[\])）]\s*$/;
+function splitRound(s){ const t=String(s||''); const m=t.match(ROUND_RE); if(!m) return {base:t.trim(),round:1}; return {base:t.replace(ROUND_RE,'').trim(), round:parseInt(m[1]||m[2],10)||1}; }
+function cmpUnitRaw(n1,n2){
+  const a=normNum(n1), b=normNum(n2);
+  const ra=a.match(/\d+|\D+/g)||[], rb=b.match(/\d+|\D+/g)||[];
+  const len=Math.max(ra.length,rb.length);
+  for(let i=0;i<len;i++){
+    const x=ra[i], y=rb[i];
+    if(x===undefined) return -1;
+    if(y===undefined) return 1;
+    if(/^\d+$/.test(x) && /^\d+$/.test(y)){ const dx=parseInt(x,10), dy=parseInt(y,10); if(dx!==dy) return dx-dy; }
+    else { const c=x.localeCompare(y,'ko'); if(c!==0) return c; }
+  }
+  return 0;
+}
+function cmpUnit(n1,n2){ const r1=splitRound(n1), r2=splitRound(n2); const c=cmpUnitRaw(r1.base,r2.base); return c!==0 ? c : (r1.round-r2.round); }
 function sortByUnit(arr){
-  return arr.slice().sort((a,b)=>{
-    const ka=unitSortKey(examTitle(a)), kb=unitSortKey(examTitle(b));
-    if(ka[0]!==kb[0]) return ka[0]-kb[0];
-    if(ka[1]!==kb[1]) return ka[1]-kb[1];
-    return examTitle(a).localeCompare(examTitle(b),'ko');
-  });
+  return arr.slice().sort((a,b)=>cmpUnit(examTitle(a), examTitle(b)));
 }
 
 async function openExamModal(){
