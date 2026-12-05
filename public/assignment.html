@@ -130,6 +130,11 @@ a.concept-link:active { transform:scale(.995); }
 .vb-foot { display:flex; justify-content:flex-end; margin-top:.6rem; }
 .vb-open { font-size:12px; font-weight:700; color:var(--chip-tx); text-decoration:none; padding:6px 4px; border-radius:7px; }
 .vb-open:hover { color:var(--vid); }
+.vb-foot { align-items:center; justify-content:space-between; gap:8px; }
+.vb-prog { font-size:12px; font-weight:800; border-radius:7px; padding:0; color:var(--mt); }
+.vb-prog.part { background:#fff4dc; color:#a15c07; padding:3px 9px; }
+.vb-prog.done { background:var(--grn-lt); color:var(--grn); padding:3px 9px; }
+.vb-frame > div, .vb-frame > iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
 
 /* ── 퀴즈 박스 ── */
 .quiz-box { background:var(--wh); border:1px solid var(--bd); border-radius:16px; padding:1.2rem 1.3rem; margin-bottom:.8rem; }
@@ -335,7 +340,7 @@ a.concept-link:active { transform:scale(.995); }
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const cfg = {
   apiKey:"AIzaSyD5MQx_rXO_xRYelyKxK090TaKa3Gg2D3k",
@@ -431,6 +436,7 @@ function renderLink(it){
    · 쇼츠는 세로 화면으로 보여 준다
    · 화면이 안 나올 때를 위해 '유튜브에서 보기' 링크를 함께 둔다
    ══════════════════════════════════════════════════════════ */
+const VIDEO_TRACK=[];   // 시청 기록을 남길 영상들 { it, id, mount, prog }
 function renderVideo(it){
   const id=String(it.videoId||'').trim();
   const box=el('div','video-box');
@@ -441,22 +447,153 @@ function renderVideo(it){
     return box;
   }
   const frame=el('div','vb-frame'+(it.short?' short':''));
-  const f=document.createElement('iframe');
-  f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1';
-  f.title=(it.title||'개념 강의')+' 영상';
-  f.loading='lazy';
-  f.allow='accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-  f.allowFullscreen=true;
-  f.referrerPolicy='strict-origin-when-cross-origin';
-  frame.appendChild(f); box.appendChild(frame);
+  const mount=el('div'); mount.id='yt_'+id+'_'+VIDEO_TRACK.length;
+  frame.appendChild(mount); box.appendChild(frame);
   const foot=el('div','vb-foot');
+  const prog=el('span','vb-prog'); prog.setAttribute('aria-live','polite');
   const open=document.createElement('a');
   open.className='vb-open';
   open.href=(it.short?'https://www.youtube.com/shorts/':'https://www.youtube.com/watch?v=')+id;
   open.target='_blank'; open.rel='noopener';
   open.textContent='화면이 안 나오면 유튜브에서 보기 ›';
-  foot.appendChild(open); box.appendChild(foot);
+  foot.append(prog, open); box.appendChild(foot);
+  VIDEO_TRACK.push({ it, id, mount, prog });
   return box;
+}
+/* 유튜브 API를 못 불러오면 예전처럼 그냥 재생만 되는 화면으로 */
+function plainIframe(v){
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&playsinline=1';
+  f.title=(v.it.title||'개념 강의')+' 영상';
+  f.allow='accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+  f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  v.mount.replaceWith(f);
+}
+
+/* ══════════════════════════════════════════════════════════
+   ★ 2026-12 개념 강의 시청 기록
+   ──────────────────────────────────────────────────────────
+   · 영상을 5초 칸으로 나눠, 실제로 재생된 칸만 '봤음'으로 표시한다
+     (빨리 감기로 건너뛴 칸은 표시되지 않는다)
+   · 모든 칸을 다 보면 완료(100%)
+   · 기록: videoViews/{클리닉토큰}__{영상번호}
+       { token, videoId, studentId, studentName, title, duration,
+         buckets:'0101…', watchedPct, completed, firstAt, lastAt }
+   · 기록 저장이 막혀도(규칙 미설정 등) 영상 재생에는 영향이 없다
+   ══════════════════════════════════════════════════════════ */
+const BUCKET=5;
+function loadYTApi(){
+  return new Promise((resolve,reject)=>{
+    if(window.YT && window.YT.Player) return resolve(window.YT);
+    const tm=setTimeout(()=>reject(new Error('timeout')),10000);
+    const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){ clearTimeout(tm); try{ prev && prev(); }catch(e){} resolve(window.YT); };
+    const sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true;
+    sc.onerror=()=>{ clearTimeout(tm); reject(new Error('load')); };
+    document.head.appendChild(sc);
+  });
+}
+function paintProg(v){
+  if(!v.n){ v.prog.textContent=''; return; }
+  const done=v.marks.filter(Boolean).length;
+  const pct=Math.floor(done/v.n*100);
+  v.prog.className='vb-prog'+(done===v.n?' done':(done?' part':''));
+  v.prog.textContent = done===v.n ? '시청 완료 ✓' : (done ? `시청 ${pct}%` : '');
+}
+async function readSaved(v){
+  let str='';
+  try{ str=localStorage.getItem('vv_'+clinicToken+'_'+v.id)||''; }catch(e){}
+  try{
+    const snap=await getDoc(doc(db,'videoViews',clinicToken+'__'+v.id));
+    if(snap.exists()){ v.hasDoc=true; const d=snap.data(); if(typeof d.buckets==='string'){ str = mergeBuckets(str, d.buckets); } }
+  }catch(e){ /* 읽기 막힘 — 기기에 남은 기록만 쓴다 */ }
+  return str;
+}
+function mergeBuckets(a,b){ const n=Math.max(a.length,b.length); let o=''; for(let i=0;i<n;i++) o += (a[i]==='1'||b[i]==='1')?'1':'0'; return o; }
+function setupMarks(v, dur){
+  const n=Math.max(1, Math.ceil(dur/BUCKET));
+  if(v.n===n) return;
+  v.dur=dur; v.n=n;
+  v.marks=new Array(n).fill(false);
+  v.secs=new Array(n).fill(0);   // 칸마다 실제로 재생한 초 (이 화면에서만)
+  if(v.savedStr && v.savedStr.length===n){ for(let i=0;i<n;i++) v.marks[i]=v.savedStr[i]==='1'; }
+  paintProg(v);
+}
+/* from~to 사이를 실제로 재생했다고 보고 칸마다 초를 더한다.
+   한 칸은 (칸 길이 - 1.2초) 이상 재생해야 '봤음'이 된다 — 1초 간격으로 확인하는 오차만 봐준다 */
+function bucketLen(v,i){ return Math.max(0.1, Math.min(BUCKET, v.dur - i*BUCKET)); }
+function markRange(v, from, to){
+  if(!v.n || !(to>from)) return;
+  let changed=false;
+  const a=Math.max(0,Math.floor(from/BUCKET)), b=Math.min(v.n-1,Math.floor(to/BUCKET));
+  for(let i=a;i<=b;i++){
+    const s0=i*BUCKET, s1=s0+bucketLen(v,i);
+    const ov=Math.min(to,s1)-Math.max(from,s0);
+    if(ov>0) v.secs[i]+=ov;
+    if(!v.marks[i] && v.secs[i] >= bucketLen(v,i)-1.2){ v.marks[i]=true; changed=true; }
+  }
+  if(changed){ v.dirty=true; paintProg(v); }
+}
+async function saveView(v){
+  if(!v.n || !v.dirty || v.saving) return;
+  v.dirty=false; v.saving=true;
+  const str=v.marks.map(x=>x?'1':'0').join('');
+  try{ localStorage.setItem('vv_'+clinicToken+'_'+v.id, str); }catch(e){}
+  const done=v.marks.filter(Boolean).length;
+  const data={ token:clinicToken, videoId:v.id, studentId:clinicStudentId||'', studentName:clinicStudentName||'',
+    title:String(v.it.title||'개념 강의').slice(0,200), duration:Math.round(v.dur||0), buckets:str,
+    watchedPct:Math.floor(done/v.n*100), completed:done===v.n, lastAt:serverTimestamp() };
+  if(!v.hasDoc) data.firstAt=serverTimestamp();
+  try{ await setDoc(doc(db,'videoViews',clinicToken+'__'+v.id), data, { merge:true }); v.hasDoc=true; }
+  catch(e){ console.warn('시청 기록 저장 실패', e); }
+  finally{ v.saving=false; }
+}
+async function initVideoTracking(){
+  if(!VIDEO_TRACK.length) return;
+  let YT;
+  try{ YT=await loadYTApi(); }catch(e){ VIDEO_TRACK.forEach(plainIframe); return; }
+  for(const v of VIDEO_TRACK){
+    v.savedStr=await readSaved(v);
+    v.lastT=null;
+    v.player=new YT.Player(v.mount.id, {
+      videoId:v.id,
+      host:'https://www.youtube-nocookie.com',
+      playerVars:{ rel:0, playsinline:1, origin:location.origin },
+      events:{
+        onReady:(e)=>{ const d=e.target.getDuration(); if(d>0) setupMarks(v,d); },
+        onStateChange:(e)=>{
+          const st=e.data, P=YT.PlayerState;
+          if(!v.n){ const d=v.player.getDuration(); if(d>0) setupMarks(v,d); }
+          if(st===P.PLAYING){ v.lastT=v.player.getCurrentTime(); }
+          else if(st===P.ENDED){
+            if(v.lastT!=null && v.dur-v.lastT<=3) markRange(v, v.lastT, v.dur);
+            v.lastT=null; saveView(v);
+          } else { v.lastT=null; saveView(v); }
+        }
+      }
+    });
+    const fr=v.player.getIframe && v.player.getIframe();
+    if(fr){ fr.title=(v.it.title||'개념 강의')+' 영상'; }
+  }
+  /* 1초마다: 재생 중이면 지난번 위치부터 지금 위치까지 칸을 칠한다.
+     2.5초 넘게 건너뛰면(빨리 감기) 그 사이 칸은 칠하지 않는다 */
+  setInterval(()=>{
+    VIDEO_TRACK.forEach(v=>{
+      try{
+        if(!v.player || !v.player.getPlayerState) return;
+        if(v.player.getPlayerState()!==YT.PlayerState.PLAYING){ return; }
+        if(!v.n){ const d=v.player.getDuration(); if(d>0) setupMarks(v,d); else return; }
+        const t=v.player.getCurrentTime();
+        if(v.lastT!=null && t>=v.lastT && t-v.lastT<=2.5*(v.player.getPlaybackRate?v.player.getPlaybackRate():1)+0.5) markRange(v, v.lastT, t);
+        v.lastT=t;
+      }catch(e){}
+    });
+  },1000);
+  setInterval(()=>VIDEO_TRACK.forEach(saveView), 10000);
+  const flush=()=>VIDEO_TRACK.forEach(saveView);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flush(); });
+  window.addEventListener('pagehide', flush);
 }
 
 /* ── 시험 바로가기 (온라인 테스트 / 마스터테스트) ── */
@@ -752,6 +889,7 @@ async function load(){
     else if(it.type==='mc') box.appendChild(renderMC(it, ++mcN));
   });
   if(items.length===0) box.appendChild(el('div','state','등록된 학습 내용이 없습니다.'));
+  initVideoTracking();
 
   if(quizzes.length>0){
     $('gradeZone').style.display='block';
