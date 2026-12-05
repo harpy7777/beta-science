@@ -1535,7 +1535,17 @@ function renderSubjFilter(){const wrap=document.getElementById('subjFilter');if(
 /* ── 단원 순서 정렬 (형식 무관 자연 정렬: 1단원→2단원, 1-1→1-2→…→10-1, ①②③… 모두 숫자 크기대로) ── */
 const CIRCLED_NUMS='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 function normNum(s){let o='';for(const ch of String(s||'')){const i=CIRCLED_NUMS.indexOf(ch);o+= i>=0?String(i+1):ch;}return o;}
+/* ★ 2026-12 — '[2차]' 같은 차수 표시는 떼고 단원끼리 비교한다.
+   단원이 같으면 원래 시험(차수 없음=1차) → 2차 → 3차 순.
+   그래서 원래 시험 바로 밑에 그 단원의 2차가 붙는다. */
+const ROUND_RE=/^\s*[\[(（]\s*(\d+)\s*차\s*[\])）]\s*|\s*[\[(（]\s*(\d+)\s*차\s*[\])）]\s*$/;
+function splitRound(s){const t=String(s||'');const m=t.match(ROUND_RE);if(!m)return{base:t.trim(),round:1};return{base:t.replace(ROUND_RE,'').trim(),round:parseInt(m[1]||m[2],10)||1};}
 function cmpUnit(n1,n2){
+  const r1=splitRound(n1),r2=splitRound(n2);
+  const c=cmpUnitRaw(r1.base,r2.base);
+  return c!==0?c:(r1.round-r2.round);
+}
+function cmpUnitRaw(n1,n2){
   const a=normNum(n1),b=normNum(n2);
   const ra=a.match(/\d+|\D+/g)||[],rb=b.match(/\d+|\D+/g)||[];
   const len=Math.max(ra.length,rb.length);
