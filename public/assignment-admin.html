@@ -221,6 +221,8 @@ button { -webkit-user-select:none; user-select:none; }
 .lec-del { width:40px; height:40px; border-radius:9px; border:1px solid var(--bd); background:var(--wh); color:var(--red); font-size:13px; font-weight:800; cursor:pointer; font-family:inherit;
   transition: background-color .15s var(--ease); }
 .lec-del:hover { background:var(--red-lt); }
+.lec-edit { color:var(--chip-tx); }
+.lec-edit:hover { background:var(--p-lt); color:var(--p); }
 @media (max-width:520px){
   .lec-grid { grid-template-columns:minmax(0,1fr); }
   .lec-row { flex-wrap:wrap; }
@@ -682,7 +684,7 @@ button { -webkit-user-select:none; user-select:none; }
           </div>
           <div class="full">
             <label class="fld-label" for="lecTitle">강의 제목</label>
-            <input class="form-input" id="lecTitle" placeholder="비워 두면 유튜브 제목으로 채워져요">
+            <input class="form-input" id="lecTitle" placeholder="비워 두면 등록할 때 유튜브 제목으로 들어가요">
           </div>
           <div>
             <label class="fld-label" for="lecSubj">과목</label>
@@ -888,13 +890,21 @@ function parseYouTube(raw){
 }
 /* 유튜브 공식 oEmbed 로 제목 가져오기 — 실패하면 null (직접 입력하면 됨) */
 async function fetchYouTubeTitle(id){
-  try{
-    const url='https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id);
-    const r=await fetch(url);
-    if(!r.ok) return null;
-    const j=await r.json();
-    return (j && typeof j.title==='string' && j.title.trim()) ? j.title.trim() : null;
-  }catch(e){ return null; }
+  const watch='https://www.youtube.com/watch?v='+id;
+  const tries=[
+    'https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(watch),
+    'https://noembed.com/embed?url='+encodeURIComponent(watch)
+  ];
+  for(const url of tries){
+    try{
+      const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),5000);
+      const r=await fetch(url,{signal:ctl.signal}); clearTimeout(tm);
+      if(!r.ok) continue;
+      const j=await r.json();
+      if(j && typeof j.title==='string' && j.title.trim()) return j.title.trim();
+    }catch(e){ /* 다음 방법으로 */ }
+  }
+  return null;
 }
 /* ── 담긴 개념 강의 카드 ── */
 function addVideoCard(lec){
@@ -993,6 +1003,19 @@ function renderLecList(){
       add.textContent='담김 ✓'; add.classList.add('added');
       toast('개념 강의를 담았습니다.');
     });
+    const edit=el('button','lec-del lec-edit','✎');
+    edit.setAttribute('aria-label', (lec.title||'강의')+' 제목 고치기');
+    edit.title='제목 고치기';
+    edit.addEventListener('click', async ()=>{
+      const nt=prompt('강의 제목', lec.title||'');
+      if(nt==null) return;
+      const t=nt.trim();
+      if(!t || t===lec.title) return;
+      try{
+        await setDoc(doc(db,'lectures',lec.docId), { title:t }, { merge:true });
+        lec.title=t; renderLecList(); toast('제목을 고쳤어요.');
+      }catch(e){ console.error(e); toast('고치지 못했어요 — 권한을 확인하세요.'); }
+    });
     const del=el('button','lec-del','✕');
     del.setAttribute('aria-label', (lec.title||'강의')+' 목록에서 지우기');
     del.title='목록에서 지우기 (이미 보낸 클리닉은 그대로 재생돼요)';
@@ -1004,7 +1027,7 @@ function renderLecList(){
         buildLecTabs(); renderLecList(); toast('목록에서 지웠습니다.');
       }catch(e){ console.error(e); toast('지우지 못했어요 — 권한을 확인하세요.'); }
     });
-    btns.append(add,del);
+    btns.append(add,edit,del);
     row.append(th,info,btns); box.appendChild(row);
   });
 }
@@ -1044,11 +1067,18 @@ async function saveLecture(){
   const v=lecChecked || parseYouTube($('lecUrl').value);
   if(!v){ toast('유튜브 링크를 확인하세요.'); $('lecUrl').focus(); return; }
   if((lecCache||[]).some(x=>x.videoId===v.id)){ toast('이미 등록된 강의예요.'); return; }
-  const title=$('lecTitle').value.trim();
-  if(!title){ toast('강의 제목을 입력하세요.'); $('lecTitle').focus(); return; }
   const subject=$('lecSubj').value||'기타';
   const unit=$('lecUnit').value.trim();
   const btn=$('lecSave'); btn.disabled=true; btn.textContent='등록하는 중…';
+  /* 제목을 비워 두면 여기서 유튜브 제목을 가져온다. 그래도 못 가져오면
+     임시 제목으로 등록하고, 목록의 ✎ 버튼으로 나중에 고칠 수 있다 */
+  let title=$('lecTitle').value.trim(), tempTitle=false;
+  if(!title){
+    btn.textContent='유튜브 제목 가져오는 중…';
+    title=await fetchYouTubeTitle(v.id) || '';
+    if(!title){ title=(unit||subject)+' 개념 강의'; tempTitle=true; }
+    btn.textContent='등록하는 중…';
+  }
   try{
     const ref=doc(collection(db,'lectures'));
     const data={ videoId:v.id, title, subject, unit, short:!!v.short, createdAt:serverTimestamp(),
@@ -1058,7 +1088,7 @@ async function saveLecture(){
     $('lecUrl').value=''; $('lecTitle').value=''; $('lecUnit').value='';
     checkLecUrl();
     curLecSubj=subject; buildLecTabs(); renderLecList();
-    toast('등록했어요. 아래 목록에서 [담기]를 누르세요.');
+    toast(tempTitle ? '등록했어요. 유튜브 제목을 못 가져와 임시 제목을 넣었어요 — ✎로 고칠 수 있어요.' : '등록했어요. 아래 목록에서 [담기]를 누르세요.');
   }catch(err){
     console.error('lecture save',err);
     toast('등록 실패 — Firebase 보안 규칙에서 lectures 쓰기를 허용해야 해요.');
