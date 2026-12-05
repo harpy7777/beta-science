@@ -180,16 +180,55 @@ button { -webkit-user-select:none; user-select:none; }
 #pickVideoBtn { background: var(--wh); color: var(--vid); border-color: #f3c8a4; }
 #pickVideoBtn:hover { background: var(--vid-lt); border-color:#eab48a; }
 
-/* ── 개념 강의(유튜브) 카드 ── */
+/* ── 개념 강의(유튜브) — 담긴 카드 ── */
 .item-card[data-type="video"] { box-shadow: inset 3px 0 0 var(--vid); }
 .item-card[data-type="video"] .item-tag { color:var(--vid); background:var(--vid-lt); }
-.vid-row { display:flex; gap:10px; align-items:flex-start; margin-top:.55rem; }
-.vid-thumb { width:120px; aspect-ratio:16/9; border-radius:9px; background:var(--chip) center/cover no-repeat; flex-shrink:0; border:1px solid var(--bd); }
+.vc-row { display:flex; gap:10px; align-items:center; }
+.vc-title { font-size:13.5px; font-weight:700; line-height:1.5; color:var(--tx); word-break:keep-all; }
+.vc-sub { font-size:11.5px; color:var(--mt); margin-top:2px; }
+
+/* ── 개념 강의 모달: 등록 칸 + 목록 ── */
+.vid-thumb { width:112px; aspect-ratio:16/9; border-radius:8px; background:var(--chip) center/cover no-repeat; flex-shrink:0; border:1px solid var(--bd); }
 .vid-thumb.empty { display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--mt); }
 .vid-state { font-size:12px; line-height:1.6; color:var(--mt); min-width:0; word-break:break-all; }
 .vid-state.ok { color:var(--grn); font-weight:700; }
 .vid-state.bad { color:var(--red); font-weight:700; }
-@media (max-width:520px){ .vid-thumb { width:96px; } }
+.lec-reg { border:1px solid var(--bd); background:var(--bg); border-radius:14px; padding:.85rem .9rem; margin-bottom:.9rem; }
+.lec-reg summary { font-size:13.5px; font-weight:800; color:var(--vid); cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; min-height:32px; }
+.lec-reg summary::-webkit-details-marker { display:none; }
+.lec-reg summary::after { content:'펼치기 ▾'; font-size:12px; font-weight:700; color:var(--chip-tx); }
+.lec-reg[open] summary::after { content:'접기 ▴'; }
+.lec-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-top:.7rem; }
+.lec-grid .full { grid-column:1 / -1; }
+.lec-check { display:flex; gap:10px; align-items:center; margin-top:.6rem; }
+.lec-save { width:100%; margin-top:.75rem; min-height:46px; border:none; border-radius:10px; background:var(--vid); color:#fff; font-size:14px; font-weight:800; font-family:inherit; cursor:pointer;
+  transition: background-color .15s var(--ease), transform .12s var(--ease); }
+.lec-save:hover { background:#93370d; }
+.lec-save:active { transform:scale(.99); }
+.lec-save:disabled { opacity:.5; cursor:default; transform:none; }
+.lec-row { display:flex; align-items:center; gap:10px; border:1px solid var(--bd); border-radius:14px; padding:.65rem .75rem; margin-bottom:.55rem; transition:border-color .15s var(--ease); }
+.lec-row:hover { border-color:#c9d3e0; }
+.lec-row .vid-thumb { width:96px; }
+.lec-info { flex:1; min-width:0; }
+.lec-title { font-size:13.5px; font-weight:700; color:var(--tx); line-height:1.45; word-break:keep-all; }
+.lec-meta { font-size:11.5px; color:var(--mt); margin-top:2px; }
+.lec-btns { display:flex; gap:6px; flex-shrink:0; }
+.lec-add { background:var(--vid); color:#fff; border:none; border-radius:9px; padding:9px 13px; min-height:40px; font-size:12.5px; font-weight:700; white-space:nowrap; cursor:pointer; font-family:inherit;
+  transition: background-color .15s var(--ease), transform .12s var(--ease); }
+.lec-add:hover { background:#93370d; }
+.lec-add:active { transform:scale(.97); }
+.lec-add.added { background:var(--grn); pointer-events:none; }
+.lec-del { width:40px; height:40px; border-radius:9px; border:1px solid var(--bd); background:var(--wh); color:var(--red); font-size:13px; font-weight:800; cursor:pointer; font-family:inherit;
+  transition: background-color .15s var(--ease); }
+.lec-del:hover { background:var(--red-lt); }
+@media (max-width:520px){
+  .lec-grid { grid-template-columns:minmax(0,1fr); }
+  .lec-row { flex-wrap:wrap; }
+  .lec-row .vid-thumb { width:84px; }
+  .lec-btns { width:100%; }
+  .lec-add { flex:1 1 auto; min-height:44px; }
+  .lec-del { width:52px; height:44px; }
+}
 
 /* ── 아이템 카드 (담은 학습 내용) ── */
 .item-card { background:var(--wh); border:1px solid var(--bd); border-radius:14px; padding:.95rem 1.05rem; margin-bottom:.7rem; }
@@ -558,7 +597,7 @@ button { -webkit-user-select:none; user-select:none; }
     </div>
 
     <span class="fld-label" style="margin-top:4px;">학습 내용</span>
-    <div class="hint">시험을 담으면 학생이 눌러서 <strong>실제 시험을 풀러 가고, 점수는 성적에 자동 기록</strong>됩니다. <strong>개념 강의</strong>는 유튜브 링크를 붙여 넣으면 학생 화면에서 바로 재생돼요. 추가한 순서대로 학생에게 보입니다.</div>
+    <div class="hint">시험을 담으면 학생이 눌러서 <strong>실제 시험을 풀러 가고, 점수는 성적에 자동 기록</strong>됩니다. <strong>개념 강의</strong>는 한 번 등록해 둔 유튜브 강의를 골라 담으면 학생 화면에서 바로 재생돼요. 추가한 순서대로 학생에게 보입니다.</div>
     <div class="add-row">
       <button class="add-btn primary" id="pickExamBtn">📚 시험 담기 (풀러 가기)</button>
       <button class="add-btn primary" id="pickConceptBtn">📖 핵심내용 담기</button>
@@ -622,6 +661,46 @@ button { -webkit-user-select:none; user-select:none; }
     </div>
     <div class="modal-filter" id="conceptTabs"></div>
     <div class="modal-body" id="conceptBody"><div class="list-empty">과목을 선택하세요.</div></div>
+  </div>
+</div>
+
+<!-- ★ 2026-12 개념 강의 모달 — 한 번 등록해 두고 골라 담는다 -->
+<div class="modal-bg" id="lecModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title">🎬 개념 강의 담기</span>
+      <button class="modal-close" id="lecModalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-filter" id="lecTabs"></div>
+    <div class="modal-body">
+      <details class="lec-reg" id="lecReg">
+        <summary>＋ 새 강의 등록 (한 번만 하면 돼요)</summary>
+        <div class="lec-grid">
+          <div class="full">
+            <label class="fld-label" for="lecUrl">유튜브 링크</label>
+            <input class="form-input" id="lecUrl" type="url" inputmode="url" placeholder="유튜브 [공유 → 복사] 링크 붙여 넣기">
+          </div>
+          <div class="full">
+            <label class="fld-label" for="lecTitle">강의 제목</label>
+            <input class="form-input" id="lecTitle" placeholder="비워 두면 유튜브 제목으로 채워져요">
+          </div>
+          <div>
+            <label class="fld-label" for="lecSubj">과목</label>
+            <select class="form-select" id="lecSubj"></select>
+          </div>
+          <div>
+            <label class="fld-label" for="lecUnit">단원 (선택)</label>
+            <input class="form-input" id="lecUnit" placeholder="예: Ⅲ. 세포호흡과 광합성">
+          </div>
+        </div>
+        <div class="lec-check">
+          <div class="vid-thumb empty" id="lecThumb">미리보기</div>
+          <div class="vid-state" id="lecState">링크를 붙여 넣으면 영상을 확인해요.</div>
+        </div>
+        <button class="lec-save" id="lecSave">등록하기</button>
+      </details>
+      <div id="lecBody"><div class="list-empty">불러오는 중…</div></div>
+    </div>
   </div>
 </div>
 
@@ -780,7 +859,7 @@ document.querySelectorAll('.add-btn[data-add]').forEach(b=>b.addEventListener('c
 /* ══════════════════════════════════════════════════════════
    ★ 2026-12 개념 강의 (유튜브 영상) 담기
    ──────────────────────────────────────────────────────────
-   · 유튜브 링크를 붙여 넣으면 영상 번호(11자리)를 뽑아 저장한다
+   · 강의 등록 때 유튜브 링크에서 영상 번호(11자리)를 뽑아 저장한다
      (youtube.com/watch?v= · youtu.be/ · /shorts/ · /embed/ · /live/ 모두 됨)
    · 일부공개 영상도 그대로 재생된다
    · 제목을 비워 두면 유튜브에서 제목을 가져와 채운다 (못 가져오면 직접 입력)
@@ -817,70 +896,191 @@ async function fetchYouTubeTitle(id){
     return (j && typeof j.title==='string' && j.title.trim()) ? j.title.trim() : null;
   }catch(e){ return null; }
 }
-function addVideoCard(){
+/* ── 담긴 개념 강의 카드 ── */
+function addVideoCard(lec){
   const card=document.createElement('div');
   card.className='item-card'; card.dataset.type='video';
-
+  card.dataset.payload=JSON.stringify({type:'video', videoId:lec.videoId, title:lec.title||'개념 강의', short:!!lec.short});
   const head=el('div','item-head');
   head.appendChild(el('span','item-tag','🎬 개념 강의'));
   const ctrls=el('div','item-ctrls');
   const up=el('button','icbtn','↑'), down=el('button','icbtn','↓'), del=el('button','icbtn del','✕');
   up.setAttribute('aria-label','위로'); down.setAttribute('aria-label','아래로'); del.setAttribute('aria-label','빼기');
   ctrls.append(up,down,del); head.append(ctrls); card.appendChild(head);
-
-  const urlIn=document.createElement('input');
-  urlIn.className='form-input f-vurl'; urlIn.type='url'; urlIn.inputMode='url';
-  urlIn.placeholder='유튜브 링크 붙여 넣기 (예: https://youtu.be/…)';
-  urlIn.setAttribute('aria-label','유튜브 링크');
-  urlIn.style.marginBottom='.5rem';
-  const titleIn=document.createElement('input');
-  titleIn.className='form-input f-vtitle';
-  titleIn.placeholder='강의 제목 — 비워 두면 유튜브 제목으로 채워져요';
-  titleIn.setAttribute('aria-label','강의 제목');
-  card.append(urlIn,titleIn);
-
-  const row=el('div','vid-row');
-  const thumb=el('div','vid-thumb empty','미리보기');
-  const state=el('div','vid-state','링크를 붙여 넣으면 영상을 확인해요.');
-  row.append(thumb,state); card.appendChild(row);
-
-  let lastId='';
-  async function check(){
-    const v=parseYouTube(urlIn.value);
-    if(!urlIn.value.trim()){
-      lastId=''; card.dataset.vid=''; card.dataset.short='';
-      thumb.className='vid-thumb empty'; thumb.textContent='미리보기'; thumb.style.backgroundImage='';
-      state.className='vid-state'; state.textContent='링크를 붙여 넣으면 영상을 확인해요.';
-      return;
-    }
-    if(!v){
-      lastId=''; card.dataset.vid=''; card.dataset.short='';
-      thumb.className='vid-thumb empty'; thumb.textContent='✕'; thumb.style.backgroundImage='';
-      state.className='vid-state bad'; state.textContent='유튜브 링크가 아니에요. 유튜브의 [공유 → 복사] 링크를 붙여 넣어 주세요.';
-      return;
-    }
-    card.dataset.vid=v.id; card.dataset.short=v.short?'1':'';
-    thumb.className='vid-thumb'; thumb.textContent='';
-    thumb.style.backgroundImage=`url("https://i.ytimg.com/vi/${v.id}/mqdefault.jpg")`;
-    state.className='vid-state ok'; state.textContent=(v.short?'✓ 쇼츠 영상을 찾았어요':'✓ 영상을 찾았어요');
-    if(v.id===lastId) return;
-    lastId=v.id;
-    if(!titleIn.value.trim()){
-      const t=await fetchYouTubeTitle(v.id);
-      if(t && lastId===v.id && !titleIn.value.trim()){ titleIn.value=t; autofillRange(t); }
-    }
-  }
-  urlIn.addEventListener('input',check);
-  urlIn.addEventListener('change',check);
-  titleIn.addEventListener('change',()=>autofillRange(titleIn.value.trim()));
-
+  const row=el('div','vc-row');
+  const th=el('div','vid-thumb'); th.style.backgroundImage=`url("https://i.ytimg.com/vi/${lec.videoId}/mqdefault.jpg")`;
+  const info=el('div');
+  info.appendChild(el('div','vc-title', lec.title||'개념 강의'));
+  info.appendChild(el('div','vc-sub', '학생 화면에서 바로 재생돼요'+(lec.short?' · 쇼츠':'')));
+  row.append(th,info); card.appendChild(row);
   del.addEventListener('click',()=>card.remove());
   up.addEventListener('click',()=>{const p=card.previousElementSibling; if(p) card.parentNode.insertBefore(card,p);});
   down.addEventListener('click',()=>{const nx=card.nextElementSibling; if(nx) card.parentNode.insertBefore(nx,card);});
   $('items').appendChild(card);
-  urlIn.focus();
 }
-$('pickVideoBtn').addEventListener('click', addVideoCard);
+
+/* ══════════════════════════════════════════════════════════
+   ★ 2026-12 개념 강의 목록 (Firestore 'lectures' 컬렉션)
+   lectures/{자동ID} = { videoId, title, subject, unit, short, createdAt }
+   · 강의는 한 번만 등록 → 클리닉 만들 때 목록에서 [담기]만 누른다
+   · 학생 화면은 클리닉 문서에 들어간 videoId 만 쓰므로,
+     목록에서 강의를 지워도 이미 보낸 클리닉은 그대로 재생된다
+   ══════════════════════════════════════════════════════════ */
+const LEC_SUBJECTS=['중1과학','중2과학','중3과학','통합과학1','통합과학2','화학','물질과 에너지','화학 반응의 세계','물리','역학과 에너지','전자기와 양자','생명과학','지구과학','기타'];
+let lecCache=null, curLecSubj=null;
+
+async function loadLectures(force){
+  if(lecCache && !force) return lecCache;
+  try{
+    const snap=await getDocs(collection(db,'lectures'));
+    lecCache=snap.docs.map(d=>({ docId:d.id, ...d.data() })).filter(x=>x && /^[A-Za-z0-9_-]{11}$/.test(String(x.videoId||'')));
+  }catch(err){ console.error('lectures load',err); lecCache=null; throw err; }
+  return lecCache;
+}
+function lecTs(x){ const d=toDateSafe(x.createdAt); return d? d.getTime() : Date.now(); }
+function sortLectures(arr){
+  return arr.slice().sort((a,b)=>{
+    const ka=unitSortKey(a.unit||a.title), kb=unitSortKey(b.unit||b.title);
+    if(ka[0]!==kb[0]) return ka[0]-kb[0];
+    if(ka[1]!==kb[1]) return ka[1]-kb[1];
+    return lecTs(a)-lecTs(b);
+  });
+}
+function lecSubjOrder(a,b){
+  const ia=LEC_SUBJECTS.indexOf(a), ib=LEC_SUBJECTS.indexOf(b);
+  const ka=ia===-1?998:ia, kb=ib===-1?998:ib;
+  return ka!==kb ? ka-kb : a.localeCompare(b,'ko');
+}
+function defaultLecSubj(){
+  const g=selectedStudent? normalizeGrade(selectedStudent.grade):'';
+  if(g==='중1') return '중1과학';
+  if(g==='중2') return '중2과학';
+  if(g==='중3') return '중3과학';
+  return '전체';
+}
+
+function buildLecTabs(){
+  const subjects=[...new Set((lecCache||[]).map(x=>String(x.subject||'기타').trim()||'기타'))].sort(lecSubjOrder);
+  if(curLecSubj!=='전체' && !subjects.includes(curLecSubj)) curLecSubj='전체';
+  const tabs=$('lecTabs'); tabs.innerHTML='';
+  ['전체',...subjects].forEach(sj=>{
+    const b=el('button','subj-tab'+(sj===curLecSubj?' on':''), sj);
+    b.addEventListener('click',()=>{ curLecSubj=sj; if(sj!=='전체' && LEC_SUBJECTS.includes(sj)) $('lecSubj').value=sj; buildLecTabs(); renderLecList(); });
+    tabs.appendChild(b);
+  });
+}
+function renderLecList(){
+  const box=$('lecBody'); box.innerHTML='';
+  let list=lecCache||[];
+  if(curLecSubj && curLecSubj!=='전체') list=list.filter(x=>(String(x.subject||'기타').trim()||'기타')===curLecSubj);
+  list=sortLectures(list);
+  if(list.length===0){
+    box.appendChild(el('div','list-empty', (lecCache&&lecCache.length) ? '이 과목에 등록된 강의가 없어요.' : '아직 등록된 강의가 없어요.\n위의 [＋ 새 강의 등록]에서 유튜브 링크를 한 번만 등록해 두세요.'));
+    box.lastChild.style.whiteSpace='pre-line';
+    return;
+  }
+  list.forEach(lec=>{
+    const row=el('div','lec-row');
+    const th=el('div','vid-thumb'); th.style.backgroundImage=`url("https://i.ytimg.com/vi/${lec.videoId}/mqdefault.jpg")`;
+    const info=el('div','lec-info');
+    info.appendChild(el('div','lec-title', lec.title||'개념 강의'));
+    info.appendChild(el('div','lec-meta', [lec.subject||'기타', lec.unit||'', lec.short?'쇼츠':''].filter(Boolean).join(' · ')));
+    const btns=el('div','lec-btns');
+    const add=el('button','lec-add','담기');
+    add.addEventListener('click',()=>{
+      addVideoCard(lec);
+      autofillRange(lec.unit || lec.title);
+      add.textContent='담김 ✓'; add.classList.add('added');
+      toast('개념 강의를 담았습니다.');
+    });
+    const del=el('button','lec-del','✕');
+    del.setAttribute('aria-label', (lec.title||'강의')+' 목록에서 지우기');
+    del.title='목록에서 지우기 (이미 보낸 클리닉은 그대로 재생돼요)';
+    del.addEventListener('click', async ()=>{
+      if(!confirm(`'${lec.title||'이 강의'}'를 목록에서 지울까요?\n이미 보낸 클리닉에서는 그대로 재생돼요.`)) return;
+      try{
+        await deleteDoc(doc(db,'lectures',lec.docId));
+        lecCache=(lecCache||[]).filter(x=>x.docId!==lec.docId);
+        buildLecTabs(); renderLecList(); toast('목록에서 지웠습니다.');
+      }catch(e){ console.error(e); toast('지우지 못했어요 — 권한을 확인하세요.'); }
+    });
+    btns.append(add,del);
+    row.append(th,info,btns); box.appendChild(row);
+  });
+}
+
+/* 등록 칸 */
+let lecChecked=null, lecLastId='';
+function fillLecSubjSelect(){
+  const sel=$('lecSubj'); if(sel.options.length) return;
+  LEC_SUBJECTS.forEach(sj=>{ const o=document.createElement('option'); o.value=sj; o.textContent=sj; sel.appendChild(o); });
+}
+async function checkLecUrl(){
+  const raw=$('lecUrl').value, th=$('lecThumb'), st=$('lecState');
+  const v=parseYouTube(raw);
+  if(!raw.trim()){
+    lecChecked=null; lecLastId='';
+    th.className='vid-thumb empty'; th.textContent='미리보기'; th.style.backgroundImage='';
+    st.className='vid-state'; st.textContent='링크를 붙여 넣으면 영상을 확인해요.'; return;
+  }
+  if(!v){
+    lecChecked=null; lecLastId='';
+    th.className='vid-thumb empty'; th.textContent='✕'; th.style.backgroundImage='';
+    st.className='vid-state bad'; st.textContent='유튜브 링크가 아니에요. 유튜브의 [공유 → 복사] 링크를 붙여 넣어 주세요.'; return;
+  }
+  lecChecked=v;
+  th.className='vid-thumb'; th.textContent=''; th.style.backgroundImage=`url("https://i.ytimg.com/vi/${v.id}/mqdefault.jpg")`;
+  const dup=(lecCache||[]).find(x=>x.videoId===v.id);
+  if(dup){ st.className='vid-state bad'; st.textContent=`이미 등록된 강의예요 (${dup.subject||'기타'} · ${dup.title||''})`; }
+  else { st.className='vid-state ok'; st.textContent=v.short?'✓ 쇼츠 영상을 찾았어요':'✓ 영상을 찾았어요'; }
+  if(v.id===lecLastId) return;
+  lecLastId=v.id;
+  if(!$('lecTitle').value.trim()){
+    const t=await fetchYouTubeTitle(v.id);
+    if(t && lecLastId===v.id && !$('lecTitle').value.trim()) $('lecTitle').value=t;
+  }
+}
+async function saveLecture(){
+  const v=lecChecked || parseYouTube($('lecUrl').value);
+  if(!v){ toast('유튜브 링크를 확인하세요.'); $('lecUrl').focus(); return; }
+  if((lecCache||[]).some(x=>x.videoId===v.id)){ toast('이미 등록된 강의예요.'); return; }
+  const title=$('lecTitle').value.trim();
+  if(!title){ toast('강의 제목을 입력하세요.'); $('lecTitle').focus(); return; }
+  const subject=$('lecSubj').value||'기타';
+  const unit=$('lecUnit').value.trim();
+  const btn=$('lecSave'); btn.disabled=true; btn.textContent='등록하는 중…';
+  try{
+    const ref=doc(collection(db,'lectures'));
+    const data={ videoId:v.id, title, subject, unit, short:!!v.short, createdAt:serverTimestamp(),
+      createdBy: auth.currentUser ? auth.currentUser.uid : null };
+    await setDoc(ref,data);
+    (lecCache||(lecCache=[])).push({ docId:ref.id, ...data, createdAt:null });
+    $('lecUrl').value=''; $('lecTitle').value=''; $('lecUnit').value='';
+    checkLecUrl();
+    curLecSubj=subject; buildLecTabs(); renderLecList();
+    toast('등록했어요. 아래 목록에서 [담기]를 누르세요.');
+  }catch(err){
+    console.error('lecture save',err);
+    toast('등록 실패 — Firebase 보안 규칙에서 lectures 쓰기를 허용해야 해요.');
+  }finally{ btn.disabled=false; btn.textContent='등록하기'; }
+}
+async function openLecModal(){
+  $('lecModal').classList.add('open');
+  fillLecSubjSelect();
+  if(curLecSubj===null) curLecSubj=defaultLecSubj();
+  $('lecBody').innerHTML='<div class="list-empty">불러오는 중…</div>';
+  try{ await loadLectures(); }
+  catch(e){ $('lecBody').innerHTML='<div class="list-empty">강의 목록을 불러오지 못했어요. Firebase 보안 규칙에서 lectures 읽기를 허용해야 해요.</div>'; return; }
+  if(!lecCache.length) $('lecReg').open=true;
+  if(curLecSubj!=='전체' && LEC_SUBJECTS.includes(curLecSubj)) $('lecSubj').value=curLecSubj;
+  buildLecTabs(); renderLecList();
+}
+$('pickVideoBtn').addEventListener('click', openLecModal);
+$('lecModalClose').addEventListener('click',()=>$('lecModal').classList.remove('open'));
+$('lecModal').addEventListener('click',e=>{ if(e.target===$('lecModal')) $('lecModal').classList.remove('open'); });
+$('lecUrl').addEventListener('input',checkLecUrl);
+$('lecUrl').addEventListener('change',checkLecUrl);
+$('lecSave').addEventListener('click',saveLecture);
 
 /* ── 시험 바로가기 카드 (담긴 시험) ── */
 function addExamLinkCard(payload){
@@ -1649,10 +1849,7 @@ function collectItems(){
       return;
     }
     if(c.dataset.type==='video'){
-      const v=parseYouTube(c.querySelector('.f-vurl').value);
-      if(!v) throw `${n}번째 개념 강의의 유튜브 링크를 확인하세요.`;
-      const title=c.querySelector('.f-vtitle').value.trim() || '개념 강의';
-      items.push({type:'video', videoId:v.id, title, short:!!v.short});
+      try{ items.push(JSON.parse(c.dataset.payload)); }catch(e){ throw `${n}번째 개념 강의를 읽지 못했습니다.`; }
       return;
     }
     const type=c.dataset.type;
