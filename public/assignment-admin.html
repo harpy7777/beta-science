@@ -24,6 +24,7 @@
   --red-lt:#fdecec; --red:#b42318;
   --yel-lt:#fff4dc; --yel:#a15c07;
   --grn-lt:#e3f6ec; --grn:#0f7a4a;
+  --vid:#b54708; --vid-lt:#fff1e6;
   --ring:0 0 0 3px rgba(29,79,184,.18);
   --ease:cubic-bezier(.2,.8,.2,1);
 }
@@ -175,6 +176,20 @@ button { -webkit-user-select:none; user-select:none; }
 .add-btn.primary:hover { background: var(--p-dk); border-color:var(--p-dk); }
 #pickConceptBtn { background: var(--p-chip); color: var(--p-dk); border-color: var(--p-chip); }
 #pickConceptBtn:hover { background: #cddcf6; border-color:#cddcf6; }
+/* ★ 2026-12 개념 강의 담기 — 유튜브 영상은 주황으로 구분한다 */
+#pickVideoBtn { background: var(--wh); color: var(--vid); border-color: #f3c8a4; }
+#pickVideoBtn:hover { background: var(--vid-lt); border-color:#eab48a; }
+
+/* ── 개념 강의(유튜브) 카드 ── */
+.item-card[data-type="video"] { box-shadow: inset 3px 0 0 var(--vid); }
+.item-card[data-type="video"] .item-tag { color:var(--vid); background:var(--vid-lt); }
+.vid-row { display:flex; gap:10px; align-items:flex-start; margin-top:.55rem; }
+.vid-thumb { width:120px; aspect-ratio:16/9; border-radius:9px; background:var(--chip) center/cover no-repeat; flex-shrink:0; border:1px solid var(--bd); }
+.vid-thumb.empty { display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--mt); }
+.vid-state { font-size:12px; line-height:1.6; color:var(--mt); min-width:0; word-break:break-all; }
+.vid-state.ok { color:var(--grn); font-weight:700; }
+.vid-state.bad { color:var(--red); font-weight:700; }
+@media (max-width:520px){ .vid-thumb { width:96px; } }
 
 /* ── 아이템 카드 (담은 학습 내용) ── */
 .item-card { background:var(--wh); border:1px solid var(--bd); border-radius:14px; padding:.95rem 1.05rem; margin-bottom:.7rem; }
@@ -498,7 +513,7 @@ button { -webkit-user-select:none; user-select:none; }
     <div class="welcome-avatar">🩺</div>
     <div>
       <div class="welcome-greeting">주간 학습 클리닉</div>
-      <div class="welcome-sub">학생별 시험 바로가기 · 핵심내용 링크 만들기</div>
+      <div class="welcome-sub">학생별 시험 바로가기 · 핵심내용 · 개념 강의 링크 만들기</div>
     </div>
   </div>
 
@@ -543,10 +558,11 @@ button { -webkit-user-select:none; user-select:none; }
     </div>
 
     <span class="fld-label" style="margin-top:4px;">학습 내용</span>
-    <div class="hint">시험을 담으면 학생이 눌러서 <strong>실제 시험을 풀러 가고, 점수는 성적에 자동 기록</strong>됩니다. 핵심내용·OX·4지선다는 직접 추가할 수도 있어요. 추가한 순서대로 학생에게 보입니다.</div>
+    <div class="hint">시험을 담으면 학생이 눌러서 <strong>실제 시험을 풀러 가고, 점수는 성적에 자동 기록</strong>됩니다. <strong>개념 강의</strong>는 유튜브 링크를 붙여 넣으면 학생 화면에서 바로 재생돼요. 추가한 순서대로 학생에게 보입니다.</div>
     <div class="add-row">
       <button class="add-btn primary" id="pickExamBtn">📚 시험 담기 (풀러 가기)</button>
       <button class="add-btn primary" id="pickConceptBtn">📖 핵심내용 담기</button>
+      <button class="add-btn primary" id="pickVideoBtn">🎬 개념 강의 담기</button>
     </div>
     <div class="add-row" style="margin-top:-6px;">
       <button class="add-btn" data-add="ox">⭕ OX<span class="ab-sub"> 직접 추가</span></button>
@@ -760,6 +776,111 @@ function addCard(type){
   $('items').appendChild(card);
 }
 document.querySelectorAll('.add-btn[data-add]').forEach(b=>b.addEventListener('click',()=>addCard(b.dataset.add)));
+
+/* ══════════════════════════════════════════════════════════
+   ★ 2026-12 개념 강의 (유튜브 영상) 담기
+   ──────────────────────────────────────────────────────────
+   · 유튜브 링크를 붙여 넣으면 영상 번호(11자리)를 뽑아 저장한다
+     (youtube.com/watch?v= · youtu.be/ · /shorts/ · /embed/ · /live/ 모두 됨)
+   · 일부공개 영상도 그대로 재생된다
+   · 제목을 비워 두면 유튜브에서 제목을 가져와 채운다 (못 가져오면 직접 입력)
+   · 저장 형식: { type:'video', videoId, title, short }
+   ══════════════════════════════════════════════════════════ */
+function parseYouTube(raw){
+  let s=String(raw==null?'':raw).trim();
+  if(!s) return null;
+  const ID=/^[A-Za-z0-9_-]{11}$/;
+  if(ID.test(s)) return { id:s, short:false };
+  if(!/^https?:\/\//i.test(s)) s='https://'+s;
+  let u;
+  try{ u=new URL(s); }catch(e){ return null; }
+  const host=u.hostname.toLowerCase().replace(/^(www|m|music)\./,'');
+  let id='', short=false;
+  if(host==='youtu.be'){
+    id=(u.pathname.split('/')[1]||'');
+  } else if(host==='youtube.com' || host==='youtube-nocookie.com'){
+    if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+    else {
+      const m=u.pathname.match(/^\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/);
+      if(m){ id=m[2]; short=(m[1]==='shorts'); }
+    }
+  } else return null;
+  return ID.test(id) ? { id, short } : null;
+}
+/* 유튜브 공식 oEmbed 로 제목 가져오기 — 실패하면 null (직접 입력하면 됨) */
+async function fetchYouTubeTitle(id){
+  try{
+    const url='https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id);
+    const r=await fetch(url);
+    if(!r.ok) return null;
+    const j=await r.json();
+    return (j && typeof j.title==='string' && j.title.trim()) ? j.title.trim() : null;
+  }catch(e){ return null; }
+}
+function addVideoCard(){
+  const card=document.createElement('div');
+  card.className='item-card'; card.dataset.type='video';
+
+  const head=el('div','item-head');
+  head.appendChild(el('span','item-tag','🎬 개념 강의'));
+  const ctrls=el('div','item-ctrls');
+  const up=el('button','icbtn','↑'), down=el('button','icbtn','↓'), del=el('button','icbtn del','✕');
+  up.setAttribute('aria-label','위로'); down.setAttribute('aria-label','아래로'); del.setAttribute('aria-label','빼기');
+  ctrls.append(up,down,del); head.append(ctrls); card.appendChild(head);
+
+  const urlIn=document.createElement('input');
+  urlIn.className='form-input f-vurl'; urlIn.type='url'; urlIn.inputMode='url';
+  urlIn.placeholder='유튜브 링크 붙여 넣기 (예: https://youtu.be/…)';
+  urlIn.setAttribute('aria-label','유튜브 링크');
+  urlIn.style.marginBottom='.5rem';
+  const titleIn=document.createElement('input');
+  titleIn.className='form-input f-vtitle';
+  titleIn.placeholder='강의 제목 — 비워 두면 유튜브 제목으로 채워져요';
+  titleIn.setAttribute('aria-label','강의 제목');
+  card.append(urlIn,titleIn);
+
+  const row=el('div','vid-row');
+  const thumb=el('div','vid-thumb empty','미리보기');
+  const state=el('div','vid-state','링크를 붙여 넣으면 영상을 확인해요.');
+  row.append(thumb,state); card.appendChild(row);
+
+  let lastId='';
+  async function check(){
+    const v=parseYouTube(urlIn.value);
+    if(!urlIn.value.trim()){
+      lastId=''; card.dataset.vid=''; card.dataset.short='';
+      thumb.className='vid-thumb empty'; thumb.textContent='미리보기'; thumb.style.backgroundImage='';
+      state.className='vid-state'; state.textContent='링크를 붙여 넣으면 영상을 확인해요.';
+      return;
+    }
+    if(!v){
+      lastId=''; card.dataset.vid=''; card.dataset.short='';
+      thumb.className='vid-thumb empty'; thumb.textContent='✕'; thumb.style.backgroundImage='';
+      state.className='vid-state bad'; state.textContent='유튜브 링크가 아니에요. 유튜브의 [공유 → 복사] 링크를 붙여 넣어 주세요.';
+      return;
+    }
+    card.dataset.vid=v.id; card.dataset.short=v.short?'1':'';
+    thumb.className='vid-thumb'; thumb.textContent='';
+    thumb.style.backgroundImage=`url("https://i.ytimg.com/vi/${v.id}/mqdefault.jpg")`;
+    state.className='vid-state ok'; state.textContent=(v.short?'✓ 쇼츠 영상을 찾았어요':'✓ 영상을 찾았어요');
+    if(v.id===lastId) return;
+    lastId=v.id;
+    if(!titleIn.value.trim()){
+      const t=await fetchYouTubeTitle(v.id);
+      if(t && lastId===v.id && !titleIn.value.trim()){ titleIn.value=t; autofillRange(t); }
+    }
+  }
+  urlIn.addEventListener('input',check);
+  urlIn.addEventListener('change',check);
+  titleIn.addEventListener('change',()=>autofillRange(titleIn.value.trim()));
+
+  del.addEventListener('click',()=>card.remove());
+  up.addEventListener('click',()=>{const p=card.previousElementSibling; if(p) card.parentNode.insertBefore(card,p);});
+  down.addEventListener('click',()=>{const nx=card.nextElementSibling; if(nx) card.parentNode.insertBefore(nx,card);});
+  $('items').appendChild(card);
+  urlIn.focus();
+}
+$('pickVideoBtn').addEventListener('click', addVideoCard);
 
 /* ── 시험 바로가기 카드 (담긴 시험) ── */
 function addExamLinkCard(payload){
@@ -1525,6 +1646,13 @@ function collectItems(){
     }
     if(c.dataset.type==='link'){
       try{ items.push(JSON.parse(c.dataset.payload)); }catch(e){ throw `${n}번째 핵심내용을 읽지 못했습니다.`; }
+      return;
+    }
+    if(c.dataset.type==='video'){
+      const v=parseYouTube(c.querySelector('.f-vurl').value);
+      if(!v) throw `${n}번째 개념 강의의 유튜브 링크를 확인하세요.`;
+      const title=c.querySelector('.f-vtitle').value.trim() || '개념 강의';
+      items.push({type:'video', videoId:v.id, title, short:!!v.short});
       return;
     }
     const type=c.dataset.type;
