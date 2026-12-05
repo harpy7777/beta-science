@@ -12,6 +12,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko">
       <head>
+        {/* ★ 2026-12 파비콘 파랑 — 예전 src/app/icon.svg 는 배포본에 분홍 버전이 남아
+            계속 분홍으로 나왔다. 새 이름의 파일(public/favicon-blue.svg)을 직접 연결한다. */}
+        <link rel="icon" href="/favicon-blue.svg" type="image/svg+xml" />
         <link
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
           rel="stylesheet"
