@@ -16,7 +16,7 @@ const VALID_GRADES = Object.keys(GRADE_MAP);
 const SUBJECT_ORDER = [
   '과학내신', '과학선행',
   '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계',
-  '물리학', '역학과 에너지', '전자기와 양자',
+  '물리학', '역학과 에너지', '전자기와 양자', '생명과학',
 ];
 
 type Step = 'login' | 'pickgrade' | 'subject' | 'select';

@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="/favicon.js"></script><script type="module" src="/auth-guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>인후쌤의 과학 수업 관리 시스템 · 생명과학 · Ⅲ. 생명의 연속성과 다양성</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:        #163f94;
+  --royal:       #1d4fb8;
+  --blue-mid:    #3b82f6;
+  --blue-light:  #60a5fa;
+  --bg-tint:     #eff6ff;
+  --bg-tint2:    #dbeafe;
+  --border:      #bfdbfe;
+  --border-soft: #e0eaff;
+
+  --chem:        #1d4fb8;
+  --chem-dark:   #163f94;
+  --chem-mid:    #3b6fd6;
+  --chem-light:  #6b95e8;
+  --chem-tint:   #eef3fc;
+  --chem-tint2:  #dce7fa;
+  --chem-border: #bfd1f3;
+  --chem-border2:#7f9fdc;
+
+  --text: #1d1d1f; --muted: #6e6e73; --dim: #aeaeb2;
+  --bg: #f4f6fb; --white: #fff;
+
+  --green:#059669;--green-bg:#ecfdf5;--green-border:#a7f3d0;
+  --blue2:#1d4fb8;--blue-bg:#eef3fc;--blue-border:#bfd1f3;
+  --amber:#d97706;--amber-bg:#fffbeb;--amber-border:#fde68a;
+  --red:#dc2626;--red-bg:#fef2f2;--red-border:#fecaca;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-border:#ddd6fe;
+
+  --header-h: 52px;
+  --tabs-h:   46px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%}
+
+/* ── Header ── */
+.header{
+  background:#fff;
+  border-bottom:1px solid var(--border-soft);
+  padding:0 max(1rem,env(safe-area-inset-left));
+  padding-right:max(1rem,env(safe-area-inset-right));
+  height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:500;
+}
+.header-left{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;cursor:pointer;transition:opacity .15s;min-width:0}
+.header-left:hover{opacity:.75}
+.logo-mark{width:28px;height:28px;min-width:28px;background:linear-gradient(135deg,var(--chem-mid),var(--chem-dark));border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
+.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.back-btn{
+  padding:0 13px;height:34px;min-width:34px;
+  background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;
+  font-size:12px;font-weight:700;color:var(--chem-dark);white-space:nowrap;
+  transition:background .15s;display:flex;align-items:center;gap:4px;
+}
+.back-btn:hover{background:var(--chem-tint)}
+.back-btn:active{background:var(--chem-tint2);transform:scale(.97)}
+
+/* ── Hero ── */
+.hero{
+  background:linear-gradient(135deg,var(--chem-dark) 0%,var(--chem) 55%,var(--chem-mid) 100%);
+  padding:clamp(1.6rem,5vw,2.8rem) clamp(1rem,4vw,1.5rem) clamp(1.4rem,4vw,2.2rem);
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.breadcrumb{display:flex;align-items:center;gap:5px;margin-bottom:1rem;flex-wrap:wrap;justify-content:center}
+.bc-item{font-size:11.5px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;text-decoration:none;transition:color .15s}
+.bc-item:hover{color:#fff}
+.bc-sep{font-size:11px;color:rgba(255,255,255,.4)}
+.bc-current{font-size:11.5px;color:#fff;font-weight:700}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.hero-title{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
+.hero-desc{font-size:clamp(12.5px,3vw,13.5px);color:rgba(255,255,255,.85);line-height:1.7;max-width:560px;margin:0 auto 1.5rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero-stat-card{
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:12px;padding:.75rem 1rem;text-align:center;backdrop-filter:blur(6px);
+  min-width:72px;flex:0 0 auto;transition:background .2s;
+}
+.hero-stat-card:hover{background:rgba(255,255,255,.25)}
+.hs-num{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
+
+/* ── Tabs ── */
+.tabs-wrap{
+  background:var(--white);
+  border-bottom:2px solid var(--chem-border);
+  position:sticky;
+  top:var(--header-h);
+  z-index:400;
+}
+.tabs-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:0 max(.75rem,env(safe-area-inset-left));
+  padding-right:max(.75rem,env(safe-area-inset-right));
+}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:1 1 auto;min-width:0;
+  padding:0 16px;height:var(--tabs-h);min-height:44px;
+  font-size:13px;font-weight:700;color:var(--muted);
+  border:none;background:none;cursor:pointer;font-family:inherit;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;transition:all .2s;margin-bottom:-2px;
+  border-radius:8px 8px 0 0;
+}
+.tab-btn:hover{color:var(--chem);background:var(--chem-tint)}
+.tab-btn.active{color:var(--chem);border-bottom-color:var(--chem)}
+.tab-btn:active{transform:scale(.97)}
+
+/* ── Content ── */
+.content-wrap{
+  max-width:1100px;margin:0 auto;
+  padding:1.4rem max(1rem,env(safe-area-inset-left)) max(5rem,calc(5rem + env(safe-area-inset-bottom)));
+  padding-right:max(1rem,env(safe-area-inset-right));
+}
+.unit-section{display:none}.unit-section.visible{display:block}
+
+/* ── Unit Banner ── */
+.unit-banner{border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1rem}
+.ub-blue{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border)}
+.ub-emoji{font-size:2.2rem;flex-shrink:0;line-height:1;margin-top:2px}
+.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
+.ub-title{font-size:clamp(1.05rem,4vw,1.25rem);font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
+.ub-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ── Accordion ── */
+.acc-list{display:flex;flex-direction:column;gap:10px}
+.acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:11px;padding:1rem 1.1rem;cursor:pointer;user-select:none;transition:background .15s;-webkit-user-select:none}
+.acc-header:hover{background:var(--chem-tint)}
+.acc-header:active{background:var(--chem-tint2)}
+.acc-num{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--chem-dark)}
+.acc-item.open .acc-num{background:var(--chem);color:#fff}
+.acc-head-info{flex:1;min-width:0}
+.acc-subtitle{font-size:10px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-item.open .acc-subtitle{color:var(--chem)}
+.acc-htitle{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
+.acc-hdesc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acc-chevron{font-size:14px;color:var(--dim);transition:transform .25s;flex-shrink:0}
+.acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--chem)}
+.acc-body{display:none;padding:0 1.1rem 1.5rem;border-top:1px solid var(--chem-tint2)}
+.acc-item.open .acc-body{display:block}
+
+/* ── Section Title ── */
+.sec-title{font-size:11.5px;font-weight:800;color:var(--chem-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.3rem 0 .65rem;display:flex;align-items:center;gap:7px}
+.sec-title::before{content:'';width:4px;height:14px;background:var(--chem);border-radius:2px;display:block;flex-shrink:0}
+
+/* ── Content Boxes ── */
+.concept-box,.green-box,.amber-box,.blue-box,.red-box,.purple-box{
+  border-radius:11px;padding:.9rem 1rem;margin:.55rem 0;line-height:1.75;font-size:13px;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+.concept-box{background:var(--chem-tint);border:1.5px solid var(--chem-border);border-left:4px solid var(--chem)}
+.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green)}
+.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber)}
+.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2)}
+.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red)}
+.purple-box{background:var(--purple-bg);border:1.5px solid var(--purple-border);border-left:4px solid var(--purple)}
+.cb-title{font-weight:800;font-size:13.5px;margin-bottom:.4rem}
+.concept-box .cb-title{color:var(--chem-dark)}
+.green-box .cb-title{color:#065f46}
+.amber-box .cb-title{color:#92400e}
+.blue-box .cb-title{color:#1e40af}
+.red-box .cb-title{color:#991b1b}
+.purple-box .cb-title{color:#5b21b6}
+
+/* ── Table ── */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.75rem 0;border-radius:11px;border:1.5px solid var(--chem-border)}
+.table-wrap table{width:100%;min-width:420px;border-collapse:collapse;font-size:12.5px}
+.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
+.table-wrap tbody td{padding:9px 12px;border-top:1px solid #e5e7eb;line-height:1.55;word-break:keep-all}
+.table-wrap tbody tr:hover td{background:var(--chem-tint)}
+
+/* 원자 몰질량 테이블 — 열 많을 때 */
+.table-narrow{min-width:500px}
+
+/* ── Formula Box ── */
+.formula-box{
+  background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));
+  border:2px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.2rem;margin:.75rem 0;text-align:center;
+  overflow:hidden;
+}
+.formula-text{
+  font-size:clamp(.95rem,3.5vw,1.3rem);font-weight:900;color:var(--chem-dark);
+  letter-spacing:-.01em;font-style:italic;
+  word-break:break-all;overflow-wrap:break-word;line-height:1.5;
+}
+.formula-sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5;word-break:keep-all}
+
+/* ── Flow ── */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.75rem 0;font-size:13px}
+.flow-box{background:var(--white);border:1.5px solid var(--chem-border);border-radius:8px;padding:7px 11px;font-weight:700;color:var(--chem-dark);text-align:center;font-size:12px;line-height:1.4}
+.flow-arrow{color:var(--chem);font-size:16px;font-weight:900;flex-shrink:0}
+
+/* 모바일에서 flow 세로 정렬 */
+@media(max-width:480px){
+  .flow{flex-direction:column;align-items:stretch}
+  .flow-box{text-align:center}
+  .flow-arrow{text-align:center;transform:rotate(90deg);display:block;font-size:18px}
+}
+
+/* ── Point Cards ── */
+.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:8px;margin:.75rem 0}
+.point-card{background:var(--white);border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem;text-align:center}
+.pc-icon{font-size:1.6rem;margin-bottom:5px}
+.pc-title{font-size:12.5px;font-weight:800;color:var(--chem);margin-bottom:3px}
+.pc-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
+
+/* ── Highlight ── */
+.hp{color:var(--chem-dark);font-weight:800}
+.hg{color:var(--green);font-weight:800}
+.ha{color:var(--amber);font-weight:800}
+.hb{color:var(--blue2);font-weight:800}
+.hr{color:var(--red);font-weight:800}
+.hv{color:var(--purple);font-weight:800}
+
+/* ── Quiz ── */
+.quiz-wrap{
+  background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));
+  border:1.5px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.1rem;margin-top:1.4rem;
+}
+.quiz-label{font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.7;margin-bottom:.65rem;word-break:keep-all}
+.quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:.7rem}
+.choice{font-size:12.5px;color:var(--muted);padding:3px 0;line-height:1.55}
+.quiz-toggle{
+  background:var(--chem);color:#fff;border:none;border-radius:20px;
+  padding:9px 20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .15s, transform .1s;display:inline-block;
+  min-height:40px;
+}
+.quiz-toggle:hover{background:var(--chem-dark)}
+.quiz-toggle:active{transform:scale(.97)}
+.quiz-ans{display:none;margin-top:.75rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:9px;font-size:13px;color:var(--text);line-height:1.8;word-break:keep-all}
+
+/* ── Body text ── */
+body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+
+/* 큰 화면 */
+@media(min-width:769px){
+  .acc-header{padding:1.2rem 1.5rem}
+  .acc-body{padding:0 1.5rem 1.8rem}
+  .acc-num{width:32px;height:32px;font-size:13px}
+  .acc-htitle{font-size:15px}
+  .tab-btn{padding:0 28px}
+}
+
+/* 중간 모바일 (≤768px) */
+@media(max-width:768px){
+  .hero{padding:1.8rem 1rem 1.5rem}
+  .content-wrap{padding:1.1rem .85rem max(4.5rem,calc(4.5rem + env(safe-area-inset-bottom)))}
+  .unit-banner{flex-direction:row;gap:.9rem;padding:1rem 1.1rem}
+  .ub-emoji{font-size:1.9rem}
+  .hero-stats{gap:7px}
+  .header-badge{display:none} /* 좁은 화면에서 뱃지 숨김 */
+}
+
+/* 소형 모바일 (≤480px) */
+@media(max-width:480px){
+  :root{--header-h:50px;--tabs-h:44px}
+  .brand-name{font-size:13px}
+  .back-btn span+span{display:none} /* "뒤로" 텍스트 숨기고 아이콘만 */
+  .back-btn{padding:0 10px;font-size:14px}
+  .unit-banner{padding:.9rem 1rem}
+  .ub-title{font-size:1rem}
+  .acc-header{padding:.9rem 1rem}
+  .acc-body{padding:0 .9rem 1.3rem}
+  .acc-htitle{font-size:13.5px}
+  .acc-hdesc{font-size:11px}
+  .quiz-q{font-size:13px}
+  .quiz-ans{font-size:12.5px}
+  .formula-text{font-size:.88rem}
+  .table-wrap table{font-size:12px}
+  .table-wrap thead th{font-size:10px;padding:8px 10px}
+  .table-wrap tbody td{padding:8px 10px}
+  .point-box{grid-template-columns:1fr 1fr}
+  .hero-desc{font-size:12px}
+  .breadcrumb{gap:4px}
+  .bc-item,.bc-current{font-size:11px}
+}
+
+/* 극소형 (≤360px) */
+@media(max-width:360px){
+  .point-box{grid-template-columns:1fr}
+  .hero-title{font-size:1.25rem}
+  .acc-htitle{font-size:13px}
+  .formula-text{font-size:.82rem}
+}
+
+/* ── 생명과학: 탭 5개(옆으로 밀기) · 그림 · 분수 · 수식 ── */
+.tabs-inner .tab-btn{flex:1 0 auto;min-width:max-content}
+.fig{background:#fff;border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem 1rem .75rem;margin:.75rem 0;text-align:center}
+.fig svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:inherit}
+.fig figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.55;word-break:keep-all}
+.m i{font-family:'Times New Roman',Times,serif;font-size:1.08em}
+.formula-text{word-break:keep-all;font-style:normal}
+.nw,.formula-text .m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;font-size:.86em;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.unit-section[id],.acc-item[id]{scroll-margin-top:130px}
+.header a.back-btn{text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <a href="biology.html" class="header-left">
+    <div class="logo-mark">
+      <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
+        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <span class="brand-name" style="font-size:clamp(11px,3vw,14px);line-height:1.15">인후쌤의 과학 수업 관리 시스템</span>
+  </a>
+  <div class="header-right">
+    <div class="header-badge">2022개정 · 생명과학</div>
+    <a href="biology.html" class="back-btn">← 목록으로</a>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
+      <a href="biology.html" class="bc-item">생명과학 핵심 정리</a><span class="bc-sep">›</span>
+      <span class="bc-current">🌳 Ⅲ. 생명의 연속성과 다양성</span>
+    </div>
+    <div class="hero-eyebrow">📘 PART 03 · 생명의 연속성과 다양성 · UNIT 03</div>
+    <div class="hero-title">Ⅲ. 생명의 연속성과 다양성<br>완벽 상세 학습 가이드</div>
+    <div class="hero-desc">염색체와 세포분열, 생식세포와 유전적 다양성,<br>진화의 원리와 생물의 분류까지 그림과 문제로 정리합니다</div>
+    <div class="hero-stats">
+      <div class="hero-stat-card"><div class="hs-num">5</div><div class="hs-lbl">중단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">16</div><div class="hs-lbl">소단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">23</div><div class="hs-lbl">확인 문제</div></div>
+      <div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Tabs ── -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showUnit(1,this)">🧬 1단원 · 유전자와 염색체</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">🥚 2단원 · 생식세포의 형성과 생명의 연속성</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">🐢 3단원 · 진화의 원리</button>
+    <button class="tab-btn" onclick="showUnit(4,this)">🗂️ 4단원 · 생물의 분류체계</button>
+    <button class="tab-btn" onclick="showUnit(5,this)">🦋 5단원 · 동물계와 식물계</button>
+  </div>
+</div>
+
+<div class="content-wrap">
+
+<!-- ══════════ 중단원 1: 유전자와 염색체 ══════════ -->
+<div id="unit1" class="unit-section visible">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🧬</div>
+    <div>
+      <div class="ub-num">중단원 01</div>
+      <div class="ub-title">유전자와 염색체</div>
+      <div class="ub-desc">긴 DNA가 염색체 속에 담기는 방법과 사람의 핵형을 알아보고, 세포주기 동안 DNA가 복제되어 나뉘는 과정을 정리합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 염색체, DNA, 유전자의 관계 -->
+    <div class="acc-item" id="unit1-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Chromosome · DNA · Gene</div>
+          <div class="acc-htitle">염색체, DNA, 유전자의 관계</div>
+          <div class="acc-hdesc">염색체를 이루는 DNA의 특정 부위에 유전정보가 있다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">유전정보가 담긴 곳</div><div class="concept-box">
+<div class="cb-title">🧬 염색체</div>
+히스톤이라는 단백질과 이중나선구조의 DNA로 이루어집니다. 진핵생물의 핵 안에 있으며, 유전정보를 저장하고 전달합니다.
+</div><figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="유전자는 DNA의 특정 부위이고, 하나의 DNA에 수많은 유전자가 있다"><path d="M29 24 Q39 53.4 39 66 Q39 78.6 29 108" stroke="#1d4fb8" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 24 Q41 53.4 41 66 Q41 78.6 51 108" stroke="#1d4fb8" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="40" y="132" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">염색체</text><line x1="66" y1="66" x2="90.0" y2="66.0" stroke="#64748b" stroke-width="2"/><polygon points="98,66 90.0,70.5 90.0,61.5" fill="#64748b"/><text x="228" y="28" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">염색체를 이루는 DNA</text><rect x="108" y="52" width="240" height="28" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><rect x="128" y="52" width="50" height="28" rx="0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><rect x="206" y="52" width="36" height="28" rx="0" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><rect x="274" y="52" width="48" height="28" rx="0" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/><line x1="153" y1="82" x2="153" y2="98" stroke="#c2410c" stroke-width="1.5"/><line x1="224" y1="82" x2="224" y2="98" stroke="#059669" stroke-width="1.5"/><line x1="298" y1="82" x2="298" y2="98" stroke="#7c3aed" stroke-width="1.5"/><text x="153" y="113" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">유전자 1</text><text x="224" y="113" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">유전자 2</text><text x="298" y="113" fill="#7c3aed" text-anchor="middle" font-weight="700" font-size="12">유전자 3</text><text x="228" y="137" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">유전자마다 정해진 자리가 있음</text></svg><figcaption>유전자는 DNA의 특정 부위이고, 하나의 DNA에 수많은 유전자가 있다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">DNA</span></td><td>유전정보를 저장하는 이중나선구조의 물질</td></tr>
+<tr><td><span class="hp">유전자</span></td><td>형질을 결정하는 유전정보가 저장된 DNA의 특정 부위</td></tr>
+<tr><td><span class="hp">염색체</span></td><td>DNA와 히스톤으로 이루어진 구조</td></tr>
+<tr><td><span class="hp">유전체</span></td><td>한 생물이 저장하고 있는 모든 유전정보</td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">📖 유전자에 저장된 정보</div>
+• 단백질의 아미노산서열 정보<br>
+• 특정한 기능을 하는 RNA의 염기서열 정보
+</div><div class="blue-box">
+<div class="cb-title">🌱 모건의 초파리 연구</div>
+모건은 유전자가 염색체의 일정한 위치에 있고, 하나의 형질을 결정하는 유전자들이 상동염색체의 같은 위치에 있다는 것을 알아냈습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+염색체 하나에 유전자가 하나씩 있는 것이 아닙니다. 하나의 DNA에 수많은 유전자가 정해진 자리에 놓여 있습니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">다음 설명 중 옳은 것은?<br>① 염색체는 DNA로만 이루어진다.<br>② 하나의 DNA에는 유전자가 1개만 있다.<br>③ 유전자는 DNA의 특정 부위이다.<br>④ 유전체는 유전자 하나를 뜻한다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ③</strong><br><br>
+① 염색체에는 히스톤 단백질도 있습니다. ② 하나의 DNA에 수많은 유전자가 있습니다. ④ 유전체는 한 생물이 가진 모든 유전정보입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 염색체의 구조 -->
+    <div class="acc-item" id="unit1-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Chromosome Structure</div>
+          <div class="acc-htitle">염색체의 구조</div>
+          <div class="acc-hdesc">DNA가 히스톤을 휘감은 뉴클레오솜이 모여 응축된다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">긴 DNA를 담는 방법</div><div class="concept-box">
+<div class="cb-title">🧵 뉴클레오솜</div>
+DNA가 히스톤을 휘감아 만든 구조입니다. 수많은 뉴클레오솜이 이어지고 꼬여 응축되므로, 긴 DNA가 작은 세포 안에 들어갈 수 있습니다.
+</div><figure class="fig"><svg viewBox="0 0 360 215" role="img" aria-label="염색체를 풀면 뉴클레오솜이, 뉴클레오솜을 풀면 DNA가 나온다"><path d="M24 30 Q35 65.0 35 80 Q35 95.0 24 130" stroke="#1d4fb8" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 30 Q37 65.0 37 80 Q37 95.0 48 130" stroke="#1d4fb8" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="80" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="36" y="20" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">염색분체 2개</text><line x1="41" y1="80" x2="60" y2="80" stroke="#c2410c" stroke-width="1.5"/><text x="63" y="84" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">동원체</text><text x="36" y="154" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">염색체</text><line x1="108" y1="80" x2="128.0" y2="80.0" stroke="#64748b" stroke-width="2"/><polygon points="136,80 128.0,84.5 128.0,75.5" fill="#64748b"/><path d="M144 80 L340 80" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="164" cy="80" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><path d="M151 83 Q164 74 177 77" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M152 88 Q164 80 177 83" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="206" cy="80" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><path d="M193 83 Q206 74 219 77" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M194 88 Q206 80 219 83" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="248" cy="80" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><path d="M235 83 Q248 74 261 77" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M236 88 Q248 80 261 83" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="290" cy="80" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><path d="M277 83 Q290 74 303 77" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M278 88 Q290 80 303 83" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="330" cy="80" r="13" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><path d="M317 83 Q330 74 343 77" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M318 88 Q330 80 343 83" stroke="#1d4fb8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="248" y="44" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">뉴클레오솜이 줄줄이 이어진 모습</text><line x1="206" y1="95" x2="206" y2="112" stroke="#7c3aed" stroke-width="1.5"/><text x="206" y="126" fill="#7c3aed" text-anchor="middle" font-weight="700" font-size="12">히스톤(단백질)</text><line x1="310" y1="84" x2="310" y2="112" stroke="#1d4fb8" stroke-width="1.5"/><text x="310" y="126" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">휘감은 DNA</text><line x1="248" y1="134" x2="248.0" y2="152.0" stroke="#64748b" stroke-width="2"/><polygon points="248,160 243.5,152.0 252.5,152.0" fill="#64748b"/><line x1="189" y1="175.2" x2="189" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="195" y1="175" x2="195" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M184 180 Q192 164 200 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M184 180 Q192 196 200 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="205" y1="175.2" x2="205" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="211" y1="175" x2="211" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M200 180 Q208 196 216 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M200 180 Q208 164 216 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="221" y1="175.2" x2="221" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="227" y1="175" x2="227" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M216 180 Q224 164 232 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M216 180 Q224 196 232 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="237" y1="175.2" x2="237" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="243" y1="175" x2="243" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M232 180 Q240 196 248 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M232 180 Q240 164 248 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="253" y1="175.2" x2="253" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="259" y1="175" x2="259" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M248 180 Q256 164 264 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M248 180 Q256 196 264 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="269" y1="175.2" x2="269" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="275" y1="175" x2="275" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M264 180 Q272 196 280 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M264 180 Q272 164 280 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="285" y1="175.2" x2="285" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="291" y1="175" x2="291" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M280 180 Q288 164 296 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M280 180 Q288 196 296 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="301" y1="175.2" x2="301" y2="184.8" stroke="#94a3b8" stroke-width="1.2"/><line x1="307" y1="175" x2="307" y2="185" stroke="#94a3b8" stroke-width="1.2"/><path d="M296 180 Q304 196 312 180" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M296 180 Q304 164 312 180" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="174" y="184" fill="#163f94" text-anchor="end" font-weight="700" font-size="12">DNA 이중나선</text></svg><figcaption>염색체를 풀면 뉴클레오솜이, 뉴클레오솜을 풀면 DNA가 나온다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>시기</th><th>염색체의 모습</th><th>광학 현미경</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">분열하지 않을 때</span></td><td>가는 실 모양으로 핵 전체에 퍼져 있음</td><td>관찰하기 어려움</td></tr>
+<tr><td><span class="hp">분열할 때</span></td><td>더 꼬이고 응축된 짧고 굵은 막대 모양</td><td>관찰할 수 있음</td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">✂️ 염색분체와 동원체</div>
+• <b>염색분체</b>: 분열할 때의 염색체를 이루는 2개의 가닥이며, 유전정보가 서로 같습니다.<br>
+• <b>동원체</b>: 염색체의 잘록한 부위로, 방추사가 결합하는 곳입니다.
+</div><p>염색체가 응축되면 이동하거나 분리되기 쉬워, 유전정보가 손상되지 않고 두 딸세포에 정확히 나뉘어 들어갑니다.</p><div class="sec-title">핵형분석</div><div class="concept-box">
+<div class="cb-title">🔍 핵형</div>
+염색체의 수, 크기, 모양 등의 특징입니다. 생물종마다 고유하며, 분석하면 염색체 구성과 성별을 알 수 있습니다.
+</div><figure class="fig"><svg viewBox="0 0 360 212" role="img" aria-label="남자의 핵형 모식도: 1~22번 22쌍과 X·Y 1쌍, 모두 23쌍"><path d="M14.4 18.0 Q16.0 29.9 16.0 35.0 Q16.0 40.1 14.4 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M19.6 18.0 Q18.0 29.9 18.0 35.0 Q18.0 40.1 19.6 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M28.4 18.0 Q30.0 29.9 30.0 35.0 Q30.0 40.1 28.4 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.6 18.0 Q32.0 29.9 32.0 35.0 Q32.0 40.1 33.6 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="24.0" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">1</text><path d="M58.9 19.799999999999997 Q60.5 31.1 60.5 35.9 Q60.5 40.7 58.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M64.1 19.799999999999997 Q62.5 31.1 62.5 35.9 Q62.5 40.7 64.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M72.9 19.799999999999997 Q74.5 31.1 74.5 35.9 Q74.5 40.7 72.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M78.1 19.799999999999997 Q76.5 31.1 76.5 35.9 Q76.5 40.7 78.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="68.5" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">2</text><path d="M103.4 23.1 Q105.0 33.2 105.0 37.5 Q105.0 41.8 103.4 51.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M108.6 23.1 Q107.0 33.2 107.0 37.5 Q107.0 41.8 108.6 51.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M117.4 23.1 Q119.0 33.2 119.0 37.5 Q119.0 41.8 117.4 51.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M122.6 23.1 Q121.0 33.2 121.0 37.5 Q121.0 41.8 122.6 51.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="113.0" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">3</text><path d="M147.9 24.799999999999997 Q149.5 34.3 149.5 38.4 Q149.5 42.5 147.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M153.1 24.799999999999997 Q151.5 34.3 151.5 38.4 Q151.5 42.5 153.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M161.9 24.799999999999997 Q163.5 34.3 163.5 38.4 Q163.5 42.5 161.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M167.1 24.799999999999997 Q165.5 34.3 165.5 38.4 Q165.5 42.5 167.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="157.5" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">4</text><path d="M192.4 24.799999999999997 Q194.0 34.3 194.0 38.4 Q194.0 42.5 192.4 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M197.6 24.799999999999997 Q196.0 34.3 196.0 38.4 Q196.0 42.5 197.6 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M206.4 24.799999999999997 Q208.0 34.3 208.0 38.4 Q208.0 42.5 206.4 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M211.6 24.799999999999997 Q210.0 34.3 210.0 38.4 Q210.0 42.5 211.6 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="202.0" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">5</text><path d="M236.9 26.400000000000002 Q238.5 35.4 238.5 39.2 Q238.5 43.0 236.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M242.1 26.400000000000002 Q240.5 35.4 240.5 39.2 Q240.5 43.0 242.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M250.9 26.400000000000002 Q252.5 35.4 252.5 39.2 Q252.5 43.0 250.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M256.1 26.400000000000002 Q254.5 35.4 254.5 39.2 Q254.5 43.0 256.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="246.5" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">6</text><path d="M281.4 28.200000000000003 Q283.0 36.5 283.0 40.1 Q283.0 43.7 281.4 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M286.6 28.200000000000003 Q285.0 36.5 285.0 40.1 Q285.0 43.7 286.6 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M295.4 28.200000000000003 Q297.0 36.5 297.0 40.1 Q297.0 43.7 295.4 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300.6 28.200000000000003 Q299.0 36.5 299.0 40.1 Q299.0 43.7 300.6 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="291.0" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">7</text><path d="M325.9 30.0 Q327.5 37.7 327.5 41.0 Q327.5 44.3 325.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M331.1 30.0 Q329.5 37.7 329.5 41.0 Q329.5 44.3 331.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M339.9 30.0 Q341.5 37.7 341.5 41.0 Q341.5 44.3 339.9 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M345.1 30.0 Q343.5 37.7 343.5 41.0 Q343.5 44.3 345.1 52.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="335.5" y="69" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">8</text><path d="M14.4 96.0 Q16.0 103.7 16.0 107.0 Q16.0 110.3 14.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M19.6 96.0 Q18.0 103.7 18.0 107.0 Q18.0 110.3 19.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M28.4 96.0 Q30.0 103.7 30.0 107.0 Q30.0 110.3 28.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.6 96.0 Q32.0 103.7 32.0 107.0 Q32.0 110.3 33.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="24.0" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">9</text><path d="M58.9 96.0 Q60.5 103.7 60.5 107.0 Q60.5 110.3 58.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M64.1 96.0 Q62.5 103.7 62.5 107.0 Q62.5 110.3 64.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M72.9 96.0 Q74.5 103.7 74.5 107.0 Q74.5 110.3 72.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M78.1 96.0 Q76.5 103.7 76.5 107.0 Q76.5 110.3 78.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="68.5" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">10</text><path d="M103.4 96.0 Q105.0 103.7 105.0 107.0 Q105.0 110.3 103.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M108.6 96.0 Q107.0 103.7 107.0 107.0 Q107.0 110.3 108.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M117.4 96.0 Q119.0 103.7 119.0 107.0 Q119.0 110.3 117.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M122.6 96.0 Q121.0 103.7 121.0 107.0 Q121.0 110.3 122.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="113.0" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">11</text><path d="M147.9 97.6 Q149.5 104.7 149.5 107.8 Q149.5 110.9 147.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M153.1 97.6 Q151.5 104.7 151.5 107.8 Q151.5 110.9 153.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M161.9 97.6 Q163.5 104.7 163.5 107.8 Q163.5 110.9 161.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M167.1 97.6 Q165.5 104.7 165.5 107.8 Q165.5 110.9 167.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="157.5" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">12</text><path d="M192.4 99.4 Q194.0 105.9 194.0 108.7 Q194.0 111.5 192.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M197.6 99.4 Q196.0 105.9 196.0 108.7 Q196.0 111.5 197.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M206.4 99.4 Q208.0 105.9 208.0 108.7 Q208.0 111.5 206.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M211.6 99.4 Q210.0 105.9 210.0 108.7 Q210.0 111.5 211.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="202.0" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">13</text><path d="M236.9 100.19999999999999 Q238.5 106.4 238.5 109.1 Q238.5 111.8 236.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M242.1 100.19999999999999 Q240.5 106.4 240.5 109.1 Q240.5 111.8 242.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M250.9 100.19999999999999 Q252.5 106.4 252.5 109.1 Q252.5 111.8 250.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M256.1 100.19999999999999 Q254.5 106.4 254.5 109.1 Q254.5 111.8 256.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="246.5" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">14</text><path d="M281.4 101.0 Q283.0 107.0 283.0 109.5 Q283.0 112.0 281.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M286.6 101.0 Q285.0 107.0 285.0 109.5 Q285.0 112.0 286.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M295.4 101.0 Q297.0 107.0 297.0 109.5 Q297.0 112.0 295.4 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300.6 101.0 Q299.0 107.0 299.0 109.5 Q299.0 112.0 300.6 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="291.0" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">15</text><path d="M325.9 101.80000000000001 Q327.5 107.5 327.5 109.9 Q327.5 112.3 325.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M331.1 101.80000000000001 Q329.5 107.5 329.5 109.9 Q329.5 112.3 331.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M339.9 101.80000000000001 Q341.5 107.5 341.5 109.9 Q341.5 112.3 339.9 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M345.1 101.80000000000001 Q343.5 107.5 343.5 109.9 Q343.5 112.3 345.1 118.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="335.5" y="135" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">16</text><path d="M14.4 168.70000000000002 Q16.0 174.0 16.0 176.3 Q16.0 178.6 14.4 183.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M19.6 168.70000000000002 Q18.0 174.0 18.0 176.3 Q18.0 178.6 19.6 183.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M28.4 168.70000000000002 Q30.0 174.0 30.0 176.3 Q30.0 178.6 28.4 183.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M33.6 168.70000000000002 Q32.0 174.0 32.0 176.3 Q32.0 178.6 33.6 183.9" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="24.0" y="201" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">17</text><path d="M58.9 169.60000000000002 Q60.5 174.6 60.5 176.8 Q60.5 179.0 58.9 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M64.1 169.60000000000002 Q62.5 174.6 62.5 176.8 Q62.5 179.0 64.1 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M72.9 169.60000000000002 Q74.5 174.6 74.5 176.8 Q74.5 179.0 72.9 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M78.1 169.60000000000002 Q76.5 174.6 76.5 176.8 Q76.5 179.0 78.1 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="68.5" y="201" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">18</text><path d="M103.4 170.39999999999998 Q105.0 175.2 105.0 177.2 Q105.0 179.2 103.4 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M108.6 170.39999999999998 Q107.0 175.2 107.0 177.2 Q107.0 179.2 108.6 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M117.4 170.39999999999998 Q119.0 175.2 119.0 177.2 Q119.0 179.2 117.4 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M122.6 170.39999999999998 Q121.0 175.2 121.0 177.2 Q121.0 179.2 122.6 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="113.0" y="201" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">19</text><path d="M147.9 171.2 Q149.5 175.7 149.5 177.6 Q149.5 179.5 147.9 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M153.1 171.2 Q151.5 175.7 151.5 177.6 Q151.5 179.5 153.1 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M161.9 171.2 Q163.5 175.7 163.5 177.6 Q163.5 179.5 161.9 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M167.1 171.2 Q165.5 175.7 165.5 177.6 Q165.5 179.5 167.1 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="157.5" y="201" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">20</text><path d="M192.4 173.0 Q194.0 176.8 194.0 178.5 Q194.0 180.2 192.4 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M197.6 173.0 Q196.0 176.8 196.0 178.5 Q196.0 180.2 197.6 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M206.4 173.0 Q208.0 176.8 208.0 178.5 Q208.0 180.2 206.4 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M211.6 173.0 Q210.0 176.8 210.0 178.5 Q210.0 180.2 211.6 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="202.0" y="201" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">21</text><path d="M236.9 173.0 Q238.5 176.8 238.5 178.5 Q238.5 180.2 236.9 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M242.1 173.0 Q240.5 176.8 240.5 178.5 Q240.5 180.2 242.1 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M250.9 173.0 Q252.5 176.8 252.5 178.5 Q252.5 180.2 250.9 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M256.1 173.0 Q254.5 176.8 254.5 178.5 Q254.5 180.2 256.1 184.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="246.5" y="201" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">22</text><path d="M281.4 158 Q283.0 167.1 283.0 171 Q283.0 174.9 281.4 184" stroke="#c2410c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M286.6 158 Q285.0 167.1 285.0 171 Q285.0 174.9 286.6 184" stroke="#c2410c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M295.4 172 Q297.0 176.2 297.0 178 Q297.0 179.8 295.4 184" stroke="#059669" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300.6 172 Q299.0 176.2 299.0 178 Q299.0 179.8 300.6 184" stroke="#059669" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="283.0" y="201" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">X</text><text x="300.0" y="201" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">Y</text></svg><figcaption>남자의 핵형 모식도: 1~22번 22쌍과 X·Y 1쌍, 모두 23쌍</figcaption></figure><div class="flow">
+<div class="flow-box">분열 중인 세포의<br>염색체 관찰</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">크기·모양·줄무늬<br>동원체 위치 비교</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">특징이 같은 것끼리<br>짝 짓기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">수·구성·성별<br>확인</div>
+</div><div class="blue-box">
+<div class="cb-title">🌱 암세포를 찾는 핵형분석</div>
+암세포에서는 염색체의 수나 구조에 이상이 나타나기도 합니다. 그래서 핵형분석을 암세포 판별에 활용합니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+염색분체 2개는 DNA가 복제되어 생긴 것이라 유전정보가 같습니다. 부모에게서 하나씩 받은 상동염색체와는 다릅니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">핵형분석에서 짝을 지을 때 비교하는 특징이 <b>아닌</b> 것은?<br>① 염색체의 크기<br>② 동원체의 위치<br>③ 줄무늬<br>④ 대립유전자의 종류</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ④</strong><br><br>
+염색체의 크기, 모양, 줄무늬, 동원체의 위치를 비교해 짝을 짓습니다. 대립유전자의 종류는 비교하는 특징에 들어 있지 않습니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 사람의 염색체 -->
+    <div class="acc-item" id="unit1-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Human Chromosomes</div>
+          <div class="acc-htitle">사람의 염색체</div>
+          <div class="acc-hdesc">상염색체 22쌍과 성염색체 1쌍, 그리고 핵상</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">상동염색체</div><div class="concept-box">
+<div class="cb-title">👫 상동염색체</div>
+크기, 모양, 동원체의 위치 등이 같아 쌍을 이루는 염색체입니다. 부모에게서 하나씩 물려받습니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>뜻</th><th>사람의 체세포</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">상염색체</span></td><td>남녀가 공통으로 가진 염색체</td><td>22쌍(44개), 1~22번</td></tr>
+<tr><td><span class="hp">성염색체</span></td><td>남녀가 서로 다르게 가진 염색체. 성결정에 관여</td><td>1쌍(2개), 여자 XX · 남자 XY</td></tr>
+<tr><td><span class="hp">합계</span></td><td></td><td>23쌍(46개)</td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">🔤 대립유전자</div>
+상동염색체의 같은 위치에 있으면서 하나의 형질을 결정하는 유전자입니다. 부모에게서 하나씩 받으므로 서로 같을 수도, 다를 수도 있습니다.
+</div><figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="상동염색체의 같은 위치에 대립유전자가 있다"><path d="M107 40 Q119 80.6 119 98 Q119 115.4 107 156" stroke="#1d4fb8" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M133 40 Q121 80.6 121 98 Q121 115.4 133 156" stroke="#1d4fb8" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M227 40 Q239 80.6 239 98 Q239 115.4 227 156" stroke="#c2410c" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M253 40 Q241 80.6 241 98 Q241 115.4 253 156" stroke="#c2410c" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="120" y="24" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">아버지에게서</text><text x="240" y="24" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">어머니에게서</text><text x="92" y="62" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">A</text><text x="148" y="62" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">A</text><text x="212" y="62" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">A</text><text x="268" y="62" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">A</text><text x="92" y="148" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">d</text><text x="148" y="148" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">d</text><text x="212" y="148" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">D</text><text x="268" y="148" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">D</text><line x1="104" y1="58" x2="114" y2="58" stroke="#fff" stroke-width="2"/><line x1="126" y1="58" x2="136" y2="58" stroke="#fff" stroke-width="2"/><line x1="224" y1="58" x2="234" y2="58" stroke="#fff" stroke-width="2"/><line x1="246" y1="58" x2="256" y2="58" stroke="#fff" stroke-width="2"/><line x1="104" y1="143" x2="114" y2="143" stroke="#fff" stroke-width="2"/><line x1="126" y1="143" x2="136" y2="143" stroke="#fff" stroke-width="2"/><line x1="224" y1="143" x2="234" y2="143" stroke="#fff" stroke-width="2"/><line x1="246" y1="143" x2="256" y2="143" stroke="#fff" stroke-width="2"/><text x="44" y="62" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">같은 경우</text><text x="44" y="148" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">다른 경우</text><text x="180" y="186" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">상동염색체 1쌍 (염색분체는 4개)</text></svg><figcaption>상동염색체의 같은 위치에 대립유전자가 있다</figcaption></figure><div class="sec-title">핵상</div><p>한 세포에 들어 있는 염색체의 구성을 <b>핵상</b>이라 하고, 염색체의 상대적인 수로 나타냅니다.</p><div class="table-wrap"><table>
+<thead><tr><th>핵상</th><th>염색체 구성</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="m">2<i>n</i></span></span></td><td>모든 염색체가 상동염색체 쌍을 이룸 (2배체 세포)</td><td>사람의 체세포 <span class="m">2<i>n</i> = 46</span></td></tr>
+<tr><td><span class="hp"><span class="m"><i>n</i></span></span></td><td>상동염색체 중 하나씩만 있음 (홑배수체 세포)</td><td>사람의 정자·난자 <span class="m"><i>n</i> = 23</span></td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+X염색체와 Y염색체는 크기와 모양이 다르지만 상동염색체로 봅니다. 생식세포를 만들 때 접합하여 쌍을 이루기 때문입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">정상인 남자의 체세포 1개에 있는 상염색체 수와 성염색체 구성은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 상염색체 44개, 성염색체 XY</strong><br><br>
+상염색체는 22쌍이므로 44개입니다. 성염색체 2개를 더하면 모두 46개입니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">어떤 동물의 체세포는 <span class="m">2<i>n</i> = 8</span>이다. 이 동물의 체세포에 있는 상동염색체 쌍의 수와, 생식세포 1개의 염색체 수는?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 4쌍, 4개</strong><br><br>
+8개가 2개씩 쌍을 이루므로 4쌍입니다. 생식세포에는 쌍 중 하나씩만 있으므로 <span class="m"><i>n</i> = 4</span>입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 04 DNA의 복제와 분배 -->
+    <div class="acc-item" id="unit1-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04 · DNA Replication & Cell Cycle</div>
+          <div class="acc-htitle">DNA의 복제와 분배</div>
+          <div class="acc-hdesc">S기에 복제하고 분열기에 똑같이 나눈다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">세포주기</div><div class="concept-box">
+<div class="cb-title">🔄 세포주기</div>
+분열로 생긴 딸세포가 자라서 다시 분열을 마칠 때까지의 기간입니다. 간기와 분열기로 나뉩니다.
+</div><figure class="fig"><svg viewBox="0 0 360 220" role="img" aria-label="세포주기: 간기(G₁기 → S기 → G₂기)를 거쳐 분열기(M기)로"><path d="M120.0 14.0 A96 96 0 0 1 181.7 183.5 L150.9 146.8 A48 48 0 0 0 120.0 62.0 Z" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><path d="M181.7 183.5 A96 96 0 0 1 36.9 158.0 L78.4 134.0 A48 48 0 0 0 150.9 146.8 Z" fill="#dce7fa" stroke="#1d4fb8" stroke-width="1.5"/><path d="M36.9 158.0 A96 96 0 0 1 46.5 48.3 L83.2 79.1 A48 48 0 0 0 78.4 134.0 Z" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><path d="M46.5 48.3 A96 96 0 0 1 120.0 14.0 L120.0 62.0 A48 48 0 0 0 83.2 79.1 Z" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="187" y="88" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">G₁기</text><text x="110" y="187" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">S기</text><text x="48" y="120" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">G₂기</text><text x="91" y="49" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">M기</text><text x="120" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">세포주기</text><text x="120" y="124" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">시계 방향</text><text x="236" y="44" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">G₁기</text><text x="236" y="60" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">세포 성장</text><text x="236" y="86" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">S기</text><text x="236" y="102" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">성장 · DNA 복제</text><text x="236" y="128" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">G₂기</text><text x="236" y="144" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">성장 · 분열 준비</text><text x="236" y="170" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">M기(분열기)</text><text x="236" y="186" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">핵분열·세포질분열</text></svg><figcaption>세포주기: 간기(G₁기 → S기 → G₂기)를 거쳐 분열기(M기)로</figcaption></figure><div class="sec-title">체세포분열</div><figure class="fig"><svg viewBox="0 0 360 140" role="img" aria-label="체세포분열 (2n = 2로 단순하게 나타냄, 파랑·주황은 상동염색체)"><circle cx="36" cy="44" r="32" fill="#fff" stroke="#64748b" stroke-width="1.5"/><circle cx="36" cy="44" r="19" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M27 40 q5 -9 8 0 t8 0 M27 50 q5 -9 8 0 t8 0" stroke="#1d4fb8" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="108" cy="44" r="32" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M91 27 Q94 34.7 94 38 Q94 41.3 91 49" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 27 Q96 34.7 96 38 Q96 41.3 99 49" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 41 Q119 48.7 119 52 Q119 55.3 116 63" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M124 41 Q121 48.7 121 52 Q121 55.3 124 63" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="180" cy="44" r="32" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M152 44 Q180 0 208 44" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M152 44 Q180 44 208 44" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M152 44 Q180 88 208 44" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M176 21 Q179 28.0 179 31 Q179 34.0 176 41" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M184 21 Q181 28.0 181 31 Q181 34.0 184 41" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M176 47 Q179 54.0 179 57 Q179 60.0 176 67" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M184 47 Q181 54.0 181 57 Q181 60.0 184 67" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="252" cy="44" r="32" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M224 44 Q252 0 280 44" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M224 44 Q252 44 280 44" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M224 44 Q252 88 280 44" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M243 27 L235 34 L243 41" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M261 27 L269 34 L261 41" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M243 47 L235 54 L243 61" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M261 47 L269 54 L261 61" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="310" cy="44" r="19" fill="#fff" stroke="#64748b" stroke-width="1.5"/><circle cx="338" cy="44" r="19" fill="#fff" stroke="#64748b" stroke-width="1.5"/><circle cx="309" cy="44" r="12.5" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="339" cy="44" r="12.5" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M305 36 L305 52" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M313 36 L313 52" stroke="#c2410c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M335 36 L335 52" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M343 36 L343 52" stroke="#c2410c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="36" y="96" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">간기</text><text x="36" y="114" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">DNA</text><text x="36" y="130" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">복제</text><text x="108" y="96" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">전기</text><text x="108" y="114" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">염색체 응축</text><text x="108" y="130" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">핵막 사라짐</text><text x="180" y="96" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">중기</text><text x="180" y="114" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">세포 중앙에</text><text x="180" y="130" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">배열</text><text x="252" y="96" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">후기</text><text x="252" y="114" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">염색분체</text><text x="252" y="130" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">분리</text><text x="324" y="96" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">말기</text><text x="324" y="114" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">핵막 형성</text><text x="324" y="130" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">염색체 풀림</text></svg><figcaption>체세포분열 (2n = 2로 단순하게 나타냄, 파랑·주황은 상동염색체)</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>시기</th><th>일어나는 일</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">간기</span></td><td>S기에 DNA가 복제되고, 분열에 필요한 물질이 만들어짐</td></tr>
+<tr><td><span class="hp">전기</span></td><td>염색체가 응축되고 핵막이 사라짐. 방추사가 동원체에 결합</td></tr>
+<tr><td><span class="hp">중기</span></td><td>염색체가 세포 중앙에 배열됨</td></tr>
+<tr><td><span class="hp">후기</span></td><td>염색분체가 분리되어 양극으로 이동</td></tr>
+<tr><td><span class="hp">말기</span></td><td>핵막이 다시 생기고 염색체가 풀림. 방추사가 사라지고 세포질분열 시작</td></tr>
+</tbody>
+</table></div><p>염색체는 <b>분열기 중기</b>에 가장 많이 응축됩니다. 그래서 핵형분석에는 주로 중기의 세포를 이용합니다.</p><div class="sec-title">염색체 수와 핵형</div><div class="table-wrap"><table>
+<thead><tr><th>생물</th><th>체세포 1개당 염색체 수</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">초파리</span></td><td>8</td></tr>
+<tr><td><span class="hp">양파</span></td><td>16</td></tr>
+<tr><td><span class="hp">옥수수</span></td><td>20</td></tr>
+<tr><td><span class="hp">사람</span></td><td>46</td></tr>
+<tr><td><span class="hp">감자 · 침팬지</span></td><td>48</td></tr>
+<tr><td><span class="hp">소</span></td><td>60</td></tr>
+<tr><td><span class="hp">닭 · 개</span></td><td>78</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+• 염색체 수는 몸집이나 복잡한 정도와 관련이 없습니다.<br>
+• 감자와 침팬지처럼 염색체 수가 같아도, 크기와 모양이 다르면 핵형은 다릅니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">한 염색체를 이루는 두 염색분체의 유전정보가 같은 까닭은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 간기의 S기에 DNA가 복제되었기 때문이다</strong><br><br>
+원래의 DNA와 똑같은 DNA가 만들어져 각각 염색분체가 됩니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">체세포분열을 관찰하여 세 세포를 얻었다. 일어나는 순서대로 나열하시오.<br>(가) 염색체가 세포 중앙에 배열되어 있다.<br>(나) 염색분체가 양극으로 이동하고 있다.<br>(다) 핵막이 사라지고 염색체가 응축되고 있다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (다) → (가) → (나)</strong><br><br>
+(다)는 전기, (가)는 중기, (나)는 후기입니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit1 -->
+
+<!-- ══════════ 중단원 2: 생식세포의 형성과 생명의 연속성 ══════════ -->
+<div id="unit2" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🥚</div>
+    <div>
+      <div class="ub-num">중단원 02</div>
+      <div class="ub-title">생식세포의 형성과 생명의 연속성</div>
+      <div class="ub-desc">감수분열로 염색체 수가 반인 생식세포가 만들어집니다. 체세포분열과 비교하고, 생명의 연속성과 유전적 다양성을 알아봅니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 생식세포의 형성 -->
+    <div class="acc-item" id="unit2-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Meiosis</div>
+          <div class="acc-htitle">생식세포의 형성</div>
+          <div class="acc-hdesc">한 번 복제하고 두 번 분열하여 딸세포 4개를 만든다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">감수분열</div><div class="concept-box">
+<div class="cb-title">🌗 감수분열</div>
+염색체 수와 유전물질의 양이 모세포의 절반인 생식세포를 만드는 분열입니다. DNA는 1번 복제되고, 분열은 2번 연속해서 일어납니다.
+</div><p>암수 생식세포가 결합하여 새로운 개체를 만드는 방법을 <b>유성생식</b>, 결합 없이 만드는 방법을 <b>무성생식</b>이라고 합니다.</p><figure class="fig"><svg viewBox="0 0 360 292" role="img" aria-label="감수분열 (2n = 4, 파랑·주황은 부모에게서 하나씩 받은 상동염색체)"><text x="6" y="16" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">감수 1분열 — 상동염색체가 분리</text><circle cx="45" cy="62" r="36" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M28.5 43 Q31 52.1 31 56 Q31 59.9 28.5 69" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.5 43 Q33 52.1 33 56 Q33 59.9 35.5 69" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M37.5 43 Q40 52.1 40 56 Q40 59.9 37.5 69" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.5 43 Q42 52.1 42 56 Q42 59.9 44.5 69" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51.8 67 Q54 71.9 54 74 Q54 76.1 51.8 81" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.2 67 Q56 71.9 56 74 Q56 76.1 58.2 81" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M59.8 67 Q62 71.9 62 74 Q62 76.1 59.8 81" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M66.2 67 Q64 71.9 64 74 Q64 76.1 66.2 81" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="135" cy="62" r="36" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M103 62 Q135 14 167 62" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M103 62 Q135 110 167 62" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M126.5 38 Q129 47.1 129 51 Q129 54.9 126.5 64" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M133.5 38 Q131 47.1 131 51 Q131 54.9 133.5 64" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M136.5 38 Q139 47.1 139 51 Q139 54.9 136.5 64" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M143.5 38 Q141 47.1 141 51 Q141 54.9 143.5 64" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M126.8 71 Q129 75.9 129 78 Q129 80.1 126.8 85" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M133.2 71 Q131 75.9 131 78 Q131 80.1 133.2 85" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M136.8 71 Q139 75.9 139 78 Q139 80.1 136.8 85" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M143.2 71 Q141 75.9 141 78 Q141 80.1 143.2 85" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="225" cy="62" r="36" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M193 62 Q225 14 257 62" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M193 62 Q225 110 257 62" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M204.5 40 Q207 48.4 207 52 Q207 55.6 204.5 64" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M211.5 40 Q209 48.4 209 52 Q209 55.6 211.5 64" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M238.5 40 Q241 48.4 241 52 Q241 55.6 238.5 64" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M245.5 40 Q243 48.4 243 52 Q243 55.6 245.5 64" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M204.8 68 Q207 72.9 207 75 Q207 77.1 204.8 82" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M211.2 68 Q209 72.9 209 75 Q209 77.1 211.2 82" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M238.8 68 Q241 72.9 241 75 Q241 77.1 238.8 82" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M245.2 68 Q243 72.9 243 75 Q243 77.1 245.2 82" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="295" cy="62" r="20" fill="#fff" stroke="#64748b" stroke-width="1.5"/><circle cx="335" cy="62" r="20" fill="#fff" stroke="#64748b" stroke-width="1.5"/><circle cx="295" cy="62" r="15.5" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="335" cy="62" r="15.5" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M285.8 51 Q288 58.7 288 62 Q288 65.3 285.8 73" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M292.2 51 Q290 58.7 290 62 Q290 65.3 292.2 73" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M297.8 55 Q300 59.9 300 62 Q300 64.1 297.8 69" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M304.2 55 Q302 59.9 302 62 Q302 64.1 304.2 69" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M325.8 51 Q328 58.7 328 62 Q328 65.3 325.8 73" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M332.2 51 Q330 58.7 330 62 Q330 65.3 332.2 73" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M337.8 55 Q340 59.9 340 62 Q340 64.1 337.8 69" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M344.2 55 Q342 59.9 342 62 Q342 64.1 344.2 69" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="45" y="115" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">전기</text><text x="45" y="132" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">2가 염색체</text><text x="135" y="115" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">중기</text><text x="135" y="132" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">중앙에 배열</text><text x="225" y="115" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">후기</text><text x="225" y="132" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">상동염색체 분리</text><text x="315" y="115" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">말기</text><text x="315" y="132" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">딸세포 2개(<tspan font-style="italic">n</tspan>)</text><text x="6" y="168" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">감수 2분열 — 염색분체가 분리 (딸세포 중 하나만 그림)</text><circle cx="45" cy="214" r="32" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M32.2 198 Q35 206.4 35 210 Q35 213.6 32.2 222" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M39.8 198 Q37 206.4 37 210 Q37 213.6 39.8 222" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M52.6 213 Q55 217.9 55 220 Q55 222.1 52.6 227" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M59.4 213 Q57 217.9 57 220 Q57 222.1 59.4 227" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="135" cy="214" r="32" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M107 214 Q135 170 163 214" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M107 214 Q135 258 163 214" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M131.2 190 Q134 198.4 134 202 Q134 205.6 131.2 214" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M138.8 190 Q136 198.4 136 202 Q136 205.6 138.8 214" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M131.6 221 Q134 225.9 134 228 Q134 230.1 131.6 235" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M138.4 221 Q136 225.9 136 228 Q136 230.1 138.4 235" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="225" cy="214" r="32" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M197 214 Q225 170 253 214" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M197 214 Q225 258 253 214" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M216 196 L208 204 L216 212" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M234 196 L242 204 L234 212" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M216 221 L208 226 L216 231" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M234 221 L242 226 L234 231" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="295" cy="214" r="20" fill="#fff" stroke="#64748b" stroke-width="1.5"/><circle cx="335" cy="214" r="20" fill="#fff" stroke="#64748b" stroke-width="1.5"/><circle cx="295" cy="214" r="15.5" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="335" cy="214" r="15.5" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M290 204 L290 224" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 208 L300 220" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M330 204 L330 224" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M340 208 L340 220" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="45" y="267" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">전기</text><text x="45" y="284" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">복제 없이 시작</text><text x="135" y="267" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">중기</text><text x="135" y="284" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">중앙에 배열</text><text x="225" y="267" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">후기</text><text x="225" y="284" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">염색분체 분리</text><text x="315" y="267" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">말기</text><text x="315" y="284" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">모두 4개(<tspan font-style="italic">n</tspan>)</text></svg><figcaption>감수분열 (2n = 4, 파랑·주황은 부모에게서 하나씩 받은 상동염색체)</figcaption></figure><div class="concept-box">
+<div class="cb-title">🔗 2가 염색체</div>
+감수 1분열 전기에 상동염색체가 접합하여 만들어집니다. 염색분체 4개로 이루어져 4분 염색체라고도 합니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>감수 1분열</th><th>감수 2분열</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">분열 전 DNA 복제</span></td><td>간기의 S기에 1번</td><td>없음</td></tr>
+<tr><td><span class="hp">후기에 분리되는 것</span></td><td>상동염색체</td><td>염색분체</td></tr>
+<tr><td><span class="hp">핵상 변화</span></td><td><span class="m">2<i>n</i></span> → <span class="m"><i>n</i></span></td><td><span class="m"><i>n</i></span> → <span class="m"><i>n</i></span></td></tr>
+<tr><td><span class="hp">염색체 수</span></td><td>반으로 줄어듦</td><td>변하지 않음</td></tr>
+<tr><td><span class="hp">끝난 뒤 딸세포 수</span></td><td>2개</td><td>4개</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+체세포의 염색체 수가 <span class="m">2<i>n</i> = 8</span>인 동물의 감수분열에서 2가 염색체의 수, 감수 1분열로 생긴 딸세포의 염색체 수, 생식세포의 염색체 수는?<br><br>
+<strong>1단계:</strong> 상동염색체가 4쌍이므로 2가 염색체는 <b>4개</b>입니다.<br>
+<strong>2단계:</strong> 상동염색체가 하나씩 나뉘어 딸세포의 염색체는 <b>4개</b>입니다.<br>
+<strong>3단계:</strong> 감수 2분열에서는 염색분체만 나뉘므로 생식세포의 염색체도 <b>4개</b>입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+염색체 수와 핵상이 반으로 줄어드는 때는 감수 2분열이 아니라 <b>감수 1분열</b>입니다. 감수 2분열에서는 핵상이 그대로입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q">사람의 감수분열에서 2가 염색체가 만들어지는 시기와, 2가 염색체를 이루던 상동염색체가 분리되는 시기는?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 감수 1분열 전기, 감수 1분열 후기</strong><br><br>
+전기에 상동염색체가 접합하고, 중기에 세포 중앙에 배열된 뒤, 후기에 분리됩니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q">사람의 감수 1분열 중기 세포에 있는 2가 염색체와 염색분체는 각각 몇 개인가?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 2가 염색체 23개, 염색분체 92개</strong><br><br>
+상동염색체가 23쌍이므로 2가 염색체는 23개입니다. 2가 염색체마다 염색분체가 4개 있으므로 23 × 4 = 92개입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 체세포분열과 감수분열의 비교 -->
+    <div class="acc-item" id="unit2-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Mitosis vs Meiosis</div>
+          <div class="acc-htitle">체세포분열과 감수분열의 비교</div>
+          <div class="acc-hdesc">분열 횟수, 분리되는 것, DNA양의 변화를 비교한다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">한눈에 비교하기</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>체세포분열</th><th>감수분열</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">DNA 복제 횟수</span></td><td>1회</td><td>1회</td></tr>
+<tr><td><span class="hp">핵분열 횟수</span></td><td>1회</td><td>2회</td></tr>
+<tr><td><span class="hp">상동염색체의 접합</span></td><td>일어나지 않음</td><td>일어남 (2가 염색체)</td></tr>
+<tr><td><span class="hp">딸세포 수</span></td><td>2개</td><td>4개</td></tr>
+<tr><td><span class="hp">핵상 변화</span></td><td><span class="m">2<i>n</i></span> → <span class="m">2<i>n</i></span></td><td><span class="m">2<i>n</i></span> → <span class="m"><i>n</i></span></td></tr>
+<tr><td><span class="hp">핵 1개당 DNA양</span></td><td>모세포와 같음</td><td>모세포의 절반</td></tr>
+<tr><td><span class="hp">일어나는 곳</span></td><td>식물의 형성층, 뿌리나 줄기 끝 등</td><td>생식기관</td></tr>
+<tr><td><span class="hp">역할</span></td><td>발생과 성장, 조직의 재생</td><td>생식세포 형성</td></tr>
+</tbody>
+</table></div><div class="sec-title">핵 1개당 DNA양의 변화</div><figure class="fig"><svg viewBox="0 0 360 182" role="img" aria-label="핵 1개당 DNA 상대량의 변화"><line x1="24" y1="18" x2="24" y2="138" stroke="#64748b" stroke-width="1.5"/><line x1="24" y1="138" x2="164" y2="138" stroke="#64748b" stroke-width="1.5"/><text x="94.0" y="14" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">체세포분열</text><text x="19" y="42" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">2</text><line x1="24" y1="38" x2="164" y2="38" stroke="#e2e8f0" stroke-width="1"/><text x="19" y="92" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">1</text><line x1="24" y1="88" x2="164" y2="88" stroke="#e2e8f0" stroke-width="1"/><text x="41.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">G₁</text><line x1="58" y1="24" x2="58" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="72.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">S</text><line x1="86" y1="24" x2="86" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="100.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">G₂</text><line x1="114" y1="24" x2="114" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="139.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">분열기</text><path d="M24 88 L58 88 L86 38 L152 38 L152 88 L164 88" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="204" y1="18" x2="204" y2="138" stroke="#64748b" stroke-width="1.5"/><line x1="204" y1="138" x2="356" y2="138" stroke="#64748b" stroke-width="1.5"/><text x="280.0" y="14" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">감수분열</text><text x="199" y="42" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">2</text><line x1="204" y1="38" x2="356" y2="38" stroke="#e2e8f0" stroke-width="1"/><text x="199" y="92" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">1</text><line x1="204" y1="88" x2="356" y2="88" stroke="#e2e8f0" stroke-width="1"/><text x="199" y="117" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0.5</text><line x1="204" y1="113" x2="356" y2="113" stroke="#e2e8f0" stroke-width="1"/><text x="216.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">G₁</text><line x1="228" y1="24" x2="228" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="239.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">S</text><line x1="250" y1="24" x2="250" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="261.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">G₂</text><line x1="272" y1="24" x2="272" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="293.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1분열</text><line x1="314" y1="24" x2="314" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="335.0" y="154" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">2분열</text><path d="M204 88 L228 88 L250 38 L304 38 L304 88 L346 88 L346 113 L356 113" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="94" y="174" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">2 → 1 (한 번 반감)</text><text x="280" y="174" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">2 → 1 → 0.5 (두 번 반감)</text></svg><figcaption>핵 1개당 DNA 상대량의 변화</figcaption></figure><div class="concept-box">
+<div class="cb-title">📉 그래프 읽기</div>
+• 두 분열 모두 S기에 DNA양이 1에서 2로 늘어납니다.<br>
+• 체세포분열은 한 번 반감하여 처음과 같은 1이 됩니다.<br>
+• 감수분열은 두 번 연속 반감하여 처음의 절반인 0.5가 됩니다.
+</div><div class="blue-box">
+<div class="cb-title">🌱 어디에서 관찰할까?</div>
+백합의 뿌리나 줄기 끝에서는 체세포분열을, 생식기관인 수술과 암술에서는 감수분열을 관찰할 수 있습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+감수 1분열과 감수 2분열 사이에는 DNA가 복제되지 않습니다. 그래서 두 번째 분열에서 DNA양이 다시 반으로 줄어듭니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 9</div>
+<div class="quiz-q">사람의 체세포분열과 감수분열에서 염색분체가 분리되는 시기는 각각 언제인가?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 체세포분열은 분열기 후기, 감수분열은 감수 2분열 후기</strong><br><br>
+감수 1분열 후기에는 염색분체가 아니라 상동염색체가 분리됩니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 10</div>
+<div class="quiz-q">어떤 동물의 G₁기 세포에서 핵 1개당 DNA 상대량이 1이다. 감수 2분열 중기 세포와 생식세포의 핵 1개당 DNA 상대량은? (핵막이 사라진 시기는 세포에 있는 염색체 전체의 DNA양으로 본다.)</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 감수 2분열 중기 1, 생식세포 0.5</strong><br><br>
+S기에 2가 되고, 감수 1분열이 끝나면 1이 됩니다. 감수 2분열이 끝나면 0.5가 됩니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 생식세포 형성과 생명의 연속성 -->
+    <div class="acc-item" id="unit2-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Continuity of Life</div>
+          <div class="acc-htitle">생식세포 형성과 생명의 연속성</div>
+          <div class="acc-hdesc">감수분열과 수정으로 염색체 수가 일정하게 이어진다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">세대를 이어 가는 방법</div><div class="concept-box">
+<div class="cb-title">♾️ 생명의 연속성</div>
+유성생식을 하는 생물은 감수분열로 생식세포를 만들고, 수정으로 유전정보를 다음 세대에 전달합니다. 그래서 세대를 거듭해도 염색체 수가 같습니다.
+</div><figure class="fig"><svg viewBox="0 0 360 212" role="img" aria-label="감수분열로 반이 되고, 수정으로 다시 합쳐진다"><rect x="22" y="14" width="88" height="38" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="66.0" y="30.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">남자(2<tspan font-style="italic">n</tspan>)</text><text x="66.0" y="45.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">염색체 46개</text><rect x="250" y="14" width="88" height="38" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="294.0" y="30.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">여자(2<tspan font-style="italic">n</tspan>)</text><text x="294.0" y="45.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">염색체 46개</text><rect x="22" y="96" width="88" height="38" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="66.0" y="112.0" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">정자(<tspan font-style="italic">n</tspan>)</text><text x="66.0" y="127.0" fill="#c2410c" text-anchor="middle" font-weight="500" font-size="12">염색체 23개</text><rect x="250" y="96" width="88" height="38" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="294.0" y="112.0" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">난자(<tspan font-style="italic">n</tspan>)</text><text x="294.0" y="127.0" fill="#c2410c" text-anchor="middle" font-weight="500" font-size="12">염색체 23개</text><line x1="66" y1="54" x2="66.0" y2="85.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="66,93 61.5,85.0 70.5,85.0" fill="#1d4fb8"/><line x1="294" y1="54" x2="294.0" y2="85.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="294,93 289.5,85.0 298.5,85.0" fill="#1d4fb8"/><text x="74" y="78" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">감수분열</text><text x="286" y="78" fill="#1d4fb8" text-anchor="end" font-weight="700" font-size="12">감수분열</text><rect x="130" y="156" width="100" height="40" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="173.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">수정란(2<tspan font-style="italic">n</tspan>)</text><text x="180.0" y="188.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">염색체 46개</text><line x1="112" y1="122" x2="140.0" y2="146.7" stroke="#c2410c" stroke-width="2"/><polygon points="146,152 137.0,150.1 143.0,143.3" fill="#c2410c"/><line x1="248" y1="122" x2="220.0" y2="146.7" stroke="#c2410c" stroke-width="2"/><polygon points="214,152 217.0,143.3 223.0,150.1" fill="#c2410c"/><text x="180" y="122" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">수정</text><path d="M128 182 L5 182 L5 33 L12 33" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="8" y1="33" x2="12.0" y2="33.0" stroke="#059669" stroke-width="2"/><polygon points="20,33 12.0,37.5 12.0,28.5" fill="#059669"/><path d="M232 182 L355 182 L355 33 L348 33" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="352" y1="33" x2="348.0" y2="33.0" stroke="#059669" stroke-width="2"/><polygon points="340,33 348.0,28.5 348.0,37.5" fill="#059669"/><text x="66" y="200" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">체세포분열</text><text x="294" y="200" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">체세포분열</text></svg><figcaption>감수분열로 반이 되고, 수정으로 다시 합쳐진다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>과정</th><th>핵상</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">감수분열</span></td><td><span class="m">2<i>n</i></span> → <span class="m"><i>n</i></span></td><td>염색체 수를 반으로 줄임</td></tr>
+<tr><td><span class="hp">수정</span></td><td><span class="m"><i>n</i></span> + <span class="m"><i>n</i></span> → <span class="m">2<i>n</i></span></td><td>염색체 수를 부모와 같게 회복</td></tr>
+<tr><td><span class="hp">체세포분열</span></td><td><span class="m">2<i>n</i></span> → <span class="m">2<i>n</i></span></td><td>수정란이 성숙한 개체로 자람</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+사람이 체세포분열과 같은 방식으로 생식세포를 만든다면, 자손의 염색체 수는 어떻게 될까?<br><br>
+<strong>1단계:</strong> 정자와 난자의 염색체가 각각 46개가 됩니다.<br>
+<strong>2단계:</strong> 수정란의 염색체는 46 + 46 = <b>92개</b>가 됩니다.<br>
+<strong>3단계:</strong> 세대마다 염색체 수가 2배로 늘어나므로 일정하게 유지될 수 없습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+감수분열만으로 염색체 수가 유지되는 것이 아닙니다. 반으로 줄이는 감수분열과 다시 합치는 수정이 짝을 이루어야 합니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 11</div>
+<div class="quiz-q">소의 체세포에는 염색체가 60개 있다. 소의 정자, 수정란, 수정란이 자라서 된 송아지의 체세포에 있는 염색체 수를 차례대로 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 30개, 60개, 60개</strong><br><br>
+정자는 감수분열로 반이 되고, 수정으로 60개가 됩니다. 체세포분열로는 염색체 수가 변하지 않습니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 04 생식세포 형성과 유전적 다양성 -->
+    <div class="acc-item" id="unit2-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04 · Genetic Diversity</div>
+          <div class="acc-htitle">생식세포 형성과 유전적 다양성</div>
+          <div class="acc-hdesc">2가 염색체의 무작위 배열과 무작위 수정이 다양성을 만든다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">생식세포가 다양한 까닭</div><div class="concept-box">
+<div class="cb-title">🎲 무작위 배열과 독립적 분리</div>
+• 감수 1분열에 2가 염색체가 세포 중앙에 무작위로 배열됩니다.<br>
+• 한 쌍의 상동염색체가 분리되는 방향은 다른 쌍에 영향을 주지 않습니다.
+</div><figure class="fig"><svg viewBox="0 0 360 228" role="img" aria-label="위부터 감수 1분열 중기, 감수 2분열 중기, 생식세포 (2n = 4)"><text x="88" y="14" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">경우 1</text><circle cx="88" cy="60" r="36" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M56 60 Q88 12 120 60" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 60 Q88 108 120 60" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M79.5 36 Q82 45.1 82 49 Q82 52.9 79.5 62" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M86.5 36 Q84 45.1 84 49 Q84 52.9 86.5 62" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M89.5 36 Q92 45.1 92 49 Q92 52.9 89.5 62" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96.5 36 Q94 45.1 94 49 Q94 52.9 96.5 62" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M79.8 69 Q82 73.9 82 76 Q82 78.1 79.8 83" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M86.2 69 Q84 73.9 84 76 Q84 78.1 86.2 83" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M89.8 69 Q92 73.9 92 76 Q92 78.1 89.8 83" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96.2 69 Q94 73.9 94 76 Q94 78.1 96.2 83" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="61.6" y1="94" x2="49.6" y2="106.3" stroke="#64748b" stroke-width="2"/><polygon points="44,112 46.4,103.1 52.8,109.4" fill="#64748b"/><circle cx="44" cy="138" r="24" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M24 138 Q44 102 64 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 138 Q44 174 64 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.5 118 Q43 125.7 43 129 Q43 132.3 40.5 140" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M47.5 118 Q45 125.7 45 129 Q45 132.3 47.5 140" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.8 145 Q43 149.2 43 151 Q43 152.8 40.8 157" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M47.2 145 Q45 149.2 45 151 Q45 152.8 47.2 157" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="33.5" y1="164" x2="27.4" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="23,180 23.6,170.8 31.2,175.8" fill="#64748b"/><circle cx="23" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M18 190 L18 210" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 194 L28 206" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="54.5" y1="164" x2="60.6" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="65,180 56.8,175.8 64.4,170.8" fill="#64748b"/><circle cx="65" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M60 190 L60 210" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 194 L70 206" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="114.4" y1="94" x2="126.4" y2="106.3" stroke="#64748b" stroke-width="2"/><polygon points="132,112 123.2,109.4 129.6,103.1" fill="#64748b"/><circle cx="132" cy="138" r="24" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M112 138 Q132 102 152 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M112 138 Q132 174 152 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M128.5 118 Q131 125.7 131 129 Q131 132.3 128.5 140" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M135.5 118 Q133 125.7 133 129 Q133 132.3 135.5 140" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M128.8 145 Q131 149.2 131 151 Q131 152.8 128.8 157" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M135.2 145 Q133 149.2 133 151 Q133 152.8 135.2 157" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="121.5" y1="164" x2="115.4" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="111,180 111.6,170.8 119.2,175.8" fill="#64748b"/><circle cx="111" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M106 190 L106 210" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 194 L116 206" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="142.5" y1="164" x2="148.6" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="153,180 144.8,175.8 152.4,170.8" fill="#64748b"/><circle cx="153" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M148 190 L148 210" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M158 194 L158 206" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="272" y="14" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">경우 2</text><circle cx="272" cy="60" r="36" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M240 60 Q272 12 304 60" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M240 60 Q272 108 304 60" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M263.5 36 Q266 45.1 266 49 Q266 52.9 263.5 62" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M270.5 36 Q268 45.1 268 49 Q268 52.9 270.5 62" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M273.5 36 Q276 45.1 276 49 Q276 52.9 273.5 62" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M280.5 36 Q278 45.1 278 49 Q278 52.9 280.5 62" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M263.8 69 Q266 73.9 266 76 Q266 78.1 263.8 83" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M270.2 69 Q268 73.9 268 76 Q268 78.1 270.2 83" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M273.8 69 Q276 73.9 276 76 Q276 78.1 273.8 83" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M280.2 69 Q278 73.9 278 76 Q278 78.1 280.2 83" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="245.6" y1="94" x2="233.6" y2="106.3" stroke="#64748b" stroke-width="2"/><polygon points="228,112 230.4,103.1 236.8,109.4" fill="#64748b"/><circle cx="228" cy="138" r="24" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M208 138 Q228 102 248 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M208 138 Q228 174 248 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M224.5 118 Q227 125.7 227 129 Q227 132.3 224.5 140" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M231.5 118 Q229 125.7 229 129 Q229 132.3 231.5 140" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M224.8 145 Q227 149.2 227 151 Q227 152.8 224.8 157" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M231.2 145 Q229 149.2 229 151 Q229 152.8 231.2 157" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="217.5" y1="164" x2="211.4" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="207,180 207.6,170.8 215.2,175.8" fill="#64748b"/><circle cx="207" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M202 190 L202 210" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M212 194 L212 206" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="238.5" y1="164" x2="244.6" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="249,180 240.8,175.8 248.4,170.8" fill="#64748b"/><circle cx="249" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M244 190 L244 210" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M254 194 L254 206" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="298.4" y1="94" x2="310.4" y2="106.3" stroke="#64748b" stroke-width="2"/><polygon points="316,112 307.2,109.4 313.6,103.1" fill="#64748b"/><circle cx="316" cy="138" r="24" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M296 138 Q316 102 336 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M296 138 Q316 174 336 138" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M312.5 118 Q315 125.7 315 129 Q315 132.3 312.5 140" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M319.5 118 Q317 125.7 317 129 Q317 132.3 319.5 140" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M312.8 145 Q315 149.2 315 151 Q315 152.8 312.8 157" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M319.2 145 Q317 149.2 317 151 Q317 152.8 319.2 157" stroke="#1d4fb8" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="305.5" y1="164" x2="299.4" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="295,180 295.6,170.8 303.2,175.8" fill="#64748b"/><circle cx="295" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M290 190 L290 210" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 194 L300 206" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="326.5" y1="164" x2="332.6" y2="173.3" stroke="#64748b" stroke-width="2"/><polygon points="337,180 328.8,175.8 336.4,170.8" fill="#64748b"/><circle cx="337" cy="200" r="18" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M332 190 L332 210" stroke="#c2410c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M342 194 L342 206" stroke="#1d4fb8" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="180" y1="8" x2="180" y2="222" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/></svg><figcaption>위부터 감수 1분열 중기, 감수 2분열 중기, 생식세포 (2n = 4)</figcaption></figure><p>두 경우를 합치면 염색체 조합이 서로 다른 생식세포가 <b>4가지</b> 나올 수 있습니다.</p><div class="formula-box">
+<div class="formula-text">생식세포의 염색체 조합 = <span class="m">2<sup><i>n</i></sup></span>가지</div>
+<div class="formula-sub"><span class="m"><i>n</i></span>은 상동염색체 쌍의 수</div>
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+사람(상동염색체 23쌍)의 생식세포와 수정란에서 나타날 수 있는 염색체 조합은?<br><br>
+<strong>1단계:</strong> 생식세포: 2<sup>23</sup>가지로, 약 <b>839만 가지</b>입니다.<br>
+<strong>2단계:</strong> 정자와 난자가 무작위로 수정되므로 2<sup>23</sup> × 2<sup>23</sup>을 계산합니다.<br>
+<strong>3단계:</strong> 수정란: <b>2<sup>46</sup>가지</b>입니다.
+</div><div class="concept-box">
+<div class="cb-title">🌈 유전적 다양성</div>
+감수분열과 수정을 거치면 자손의 염색체 조합이 매우 다양해집니다. 그래서 같은 부모의 자손도 표현형이 서로 다를 수 있습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+2<sup><i>n</i></sup>의 <i>n</i>은 염색체 수가 아니라 상동염색체 <b>쌍의 수</b>입니다. 염색체가 4개(2쌍)이면 2<sup>4</sup>이 아니라 2<sup>2</sup> = 4가지입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 12</div>
+<div class="quiz-q">체세포의 염색체 수가 <span class="m">2<i>n</i> = 8</span>인 초파리가 만들 수 있는 생식세포의 염색체 조합은 몇 가지인가? (상동염색체의 무작위 배열만 생각한다.)</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 16가지</strong><br><br>
+상동염색체가 4쌍이므로 2<sup>4</sup> = 16가지입니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit2 -->
+
+<!-- ══════════ 중단원 3: 진화의 원리 ══════════ -->
+<div id="unit3" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🐢</div>
+    <div>
+      <div class="ub-num">중단원 03</div>
+      <div class="ub-title">진화의 원리</div>
+      <div class="ub-desc">다윈의 변이와 자연선택에서 출발해, 오늘날 대립유전자의 종류와 빈도로 설명하는 진화의 요인을 정리합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 변이와 자연선택 -->
+    <div class="acc-item" id="unit3-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Natural Selection</div>
+          <div class="acc-htitle">변이와 자연선택</div>
+          <div class="acc-hdesc">유리한 변이를 지닌 개체가 더 많은 자손을 남긴다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">다윈이 설명한 진화</div><div class="concept-box">
+<div class="cb-title">🧩 변이</div>
+같은 종의 개체들 사이에서 나타나는 형질의 차이입니다. 유전적 차이나 환경의 영향으로 생깁니다.
+</div><div class="concept-box">
+<div class="cb-title">🏆 자연선택</div>
+생존과 생식에 유리한 형질을 지닌 개체가 그렇지 않은 개체보다 많이 살아남아 더 많은 자손을 남기는 현상입니다.
+</div><div class="flow">
+<div class="flow-box">많은 자손과<br>다양한 변이</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">개체들 사이의<br>경쟁</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">유리한 변이를 지닌<br>개체의 생존</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">세대를 거듭해<br>진화</div>
+</div><figure class="fig"><svg viewBox="0 0 360 138" role="img" aria-label="땅과 색이 비슷한 개체가 자연선택되는 과정"><rect x="4" y="28" width="100" height="70" rx="6" fill="#e3d0b4" stroke="#c9b08d" stroke-width="1.5"/><rect x="130" y="28" width="100" height="70" rx="6" fill="#e3d0b4" stroke="#c9b08d" stroke-width="1.5"/><rect x="256" y="28" width="100" height="70" rx="6" fill="#e3d0b4" stroke="#c9b08d" stroke-width="1.5"/><circle cx="24.0" cy="43.0" r="7" fill="#3b62d6" stroke="#3b62d6" stroke-width="1"/><circle cx="44.0" cy="43.0" r="7" fill="#0f9f78" stroke="#0f9f78" stroke-width="1"/><circle cx="64.0" cy="43.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="84.0" cy="43.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="24.0" cy="63.0" r="7" fill="#3b62d6" stroke="#3b62d6" stroke-width="1"/><circle cx="44.0" cy="63.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="64.0" cy="63.0" r="7" fill="#0f9f78" stroke="#0f9f78" stroke-width="1"/><circle cx="84.0" cy="63.0" r="7" fill="#3b62d6" stroke="#3b62d6" stroke-width="1"/><circle cx="24.0" cy="83.0" r="7" fill="#0f9f78" stroke="#0f9f78" stroke-width="1"/><circle cx="44.0" cy="83.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="64.0" cy="83.0" r="7" fill="#3b62d6" stroke="#3b62d6" stroke-width="1"/><circle cx="84.0" cy="83.0" r="7" fill="#0f9f78" stroke="#0f9f78" stroke-width="1"/><circle cx="158.0" cy="52.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="180.0" cy="52.0" r="7" fill="#0f9f78" stroke="#0f9f78" stroke-width="1"/><circle cx="202.0" cy="52.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="158.0" cy="74.0" r="7" fill="#3b62d6" stroke="#3b62d6" stroke-width="1"/><circle cx="180.0" cy="74.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="202.0" cy="74.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="276.0" cy="43.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="296.0" cy="43.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="316.0" cy="43.0" r="7" fill="#0f9f78" stroke="#0f9f78" stroke-width="1"/><circle cx="336.0" cy="43.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="276.0" cy="63.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="296.0" cy="63.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="316.0" cy="63.0" r="7" fill="#3b62d6" stroke="#3b62d6" stroke-width="1"/><circle cx="336.0" cy="63.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="276.0" cy="83.0" r="7" fill="#3b62d6" stroke="#3b62d6" stroke-width="1"/><circle cx="296.0" cy="83.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="316.0" cy="83.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><circle cx="336.0" cy="83.0" r="7" fill="#7c5a3c" stroke="#7c5a3c" stroke-width="1"/><line x1="107" y1="63" x2="119.0" y2="63.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="127,63 119.0,67.5 119.0,58.5" fill="#1d4fb8"/><line x1="233" y1="63" x2="245.0" y2="63.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="253,63 245.0,67.5 245.0,58.5" fill="#1d4fb8"/><text x="54" y="18" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">다양한 변이</text><text x="180" y="18" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">포식자에게 잡아먹힘</text><text x="306" y="18" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">여러 세대 뒤</text><text x="54" y="116" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">색이 다양함</text><text x="180" y="116" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">땅과 색이 다른</text><text x="180" y="132" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">개체가 많이 죽음</text><text x="306" y="116" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">땅과 색이 비슷한</text><text x="306" y="132" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">개체가 많아짐</text></svg><figcaption>땅과 색이 비슷한 개체가 자연선택되는 과정</figcaption></figure><div class="blue-box">
+<div class="cb-title">🌱 갈라파고스 제도의 핀치</div>
+다윈은 비글호를 타고 항해하며 여러 생물의 특성을 조사했습니다. 갈라파고스 제도의 핀치는 단단한 씨앗, 선인장의 꽃과 열매, 곤충처럼 먹이가 다르고, 부리 모양도 먹이에 알맞게 다릅니다.
+</div><p>다윈은 모든 생물이 <b>공통조상</b>에서 진화한 후손이라 특정 형질을 공유하며, 변이와 자연선택을 거쳐 다양해졌다고 주장했습니다.</p><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+핀치의 부리 모양이 다른 까닭은 변이와 자연선택으로 설명합니다. 부리 모양의 다양한 변이 중 생존에 유리한 변이를 지닌 개체가 더 많이 살아남아 자손을 남긴 것입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 13</div>
+<div class="quiz-q">자연선택에 따른 진화를 순서대로 나열하시오.<br>(가) 유리한 변이를 지닌 개체가 많이 살아남아 자손을 남긴다.<br>(나) 여러 세대가 지나며 진화가 일어난다.<br>(다) 다양한 변이를 지닌 많은 자손이 태어난다.<br>(라) 개체들 사이에 경쟁이 일어난다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (다) → (라) → (가) → (나)</strong><br><br>
+변이가 먼저 있고, 경쟁에서 유리한 변이가 선택되는 과정이 반복되면서 진화가 일어납니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 진화를 일으키는 요인 -->
+    <div class="acc-item" id="unit3-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Causes of Evolution</div>
+          <div class="acc-htitle">진화를 일으키는 요인</div>
+          <div class="acc-hdesc">돌연변이, 자연선택, 유전적 부동, 유전자흐름</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">오늘날의 진화</div><div class="concept-box">
+<div class="cb-title">📊 진화</div>
+한 개체군에서 대립유전자의 종류와 빈도가 변하는 것입니다. 즉 개체군의 <b>유전자풀</b>이 변하는 현상입니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">유전자풀</span></td><td>한 개체군을 이루는 모든 개체의 대립유전자 전체</td></tr>
+<tr><td><span class="hp">대립유전자빈도</span></td><td>개체군에서 특정 대립유전자가 차지하는 상대적인 비율</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+개체 100마리가 지닌 대립유전자의 구성이 <i>AA</i> 50마리, <i>Aa</i> 40마리, <i>aa</i> 10마리이다. 대립유전자 <i>A</i>의 빈도는?<br><br>
+<strong>1단계:</strong> 전체 대립유전자는 100 × 2 = 200개입니다.<br>
+<strong>2단계:</strong> <i>A</i>는 50 × 2 + 40 = 140개입니다.<br>
+<strong>3단계:</strong> <i>A</i>의 빈도 = 140 ÷ 200 = <b>0.7</b>
+</div><div class="sec-title">네 가지 요인</div><div class="table-wrap"><table>
+<thead><tr><th>요인</th><th>내용</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">돌연변이</span></td><td>방사선, 화학 물질, 바이러스 등으로 DNA가 변해 새로운 대립유전자가 나타남</td><td>붉은 눈 초파리에서 눈 색이 다른 초파리가 나타남</td></tr>
+<tr><td><span class="hp">자연선택</span></td><td>환경에 적합한 형질의 대립유전자빈도가 세대를 거듭할수록 높아짐</td><td>종자가 깊이 있는 풍선덩굴을 먹는 무환자나무벌레의 입이 더 긺</td></tr>
+<tr><td><span class="hp">유전적 부동</span></td><td>우연한 사건으로 유전적 구성이 변함</td><td>창시자효과, 병목효과</td></tr>
+<tr><td><span class="hp">유전자흐름</span></td><td>개체의 이주나 생식세포의 이동으로 유전적 구성이 변함</td><td>다른 개체군에서 꽃가루가 날아옴</td></tr>
+</tbody>
+</table></div><div class="sec-title">유전적 부동</div><figure class="fig"><svg viewBox="0 0 360 236" role="img" aria-label="우연히 남은 소수의 개체가 새로운 개체군의 유전적 구성을 정한다"><text x="6" y="16" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">창시자효과</text><rect x="6" y="26" width="104" height="66" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="28.0" cy="39.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="48.0" cy="39.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="68.0" cy="39.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="88.0" cy="39.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="28.0" cy="59.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="48.0" cy="59.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="68.0" cy="59.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="88.0" cy="59.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="28.0" cy="79.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="48.0" cy="79.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="68.0" cy="79.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="88.0" cy="79.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><line x1="114" y1="59" x2="138.0" y2="59.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="146,59 138.0,63.5 138.0,54.5" fill="#1d4fb8"/><text x="130" y="50" fill="#1d4fb8" text-anchor="middle" font-weight="500" font-size="12">이주</text><rect x="150" y="38" width="56" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="162.0" cy="59.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="178.0" cy="59.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="194.0" cy="59.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><line x1="210" y1="59" x2="234.0" y2="59.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="242,59 234.0,63.5 234.0,54.5" fill="#1d4fb8"/><rect x="248" y="26" width="104" height="66" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="270.0" cy="39.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="290.0" cy="39.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="310.0" cy="39.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="330.0" cy="39.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="270.0" cy="59.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="290.0" cy="59.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="310.0" cy="59.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="330.0" cy="59.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="270.0" cy="79.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="290.0" cy="79.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="310.0" cy="79.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="330.0" cy="79.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><text x="58" y="108" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">원래의 개체군</text><text x="178" y="96" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">떨어져 나온</text><text x="178" y="111" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">소수</text><text x="300" y="108" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">새로운 개체군</text><text x="6" y="136" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">병목효과</text><rect x="6" y="146" width="104" height="66" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="28.0" cy="159.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="48.0" cy="159.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="68.0" cy="159.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="88.0" cy="159.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="28.0" cy="179.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="48.0" cy="179.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><circle cx="68.0" cy="179.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="88.0" cy="179.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="28.0" cy="199.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="48.0" cy="199.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="68.0" cy="199.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="88.0" cy="199.0" r="6.5" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><line x1="114" y1="179" x2="138.0" y2="179.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="146,179 138.0,183.5 138.0,174.5" fill="#1d4fb8"/><text x="130" y="170" fill="#1d4fb8" text-anchor="middle" font-weight="500" font-size="12">남획</text><polygon points="150,150 170,168 186,168 206,150" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><polygon points="150,208 170,190 186,190 206,208" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><circle cx="170.0" cy="179.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="186.0" cy="179.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><line x1="210" y1="179" x2="234.0" y2="179.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="242,179 234.0,183.5 234.0,174.5" fill="#1d4fb8"/><rect x="248" y="146" width="104" height="66" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="270.0" cy="159.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="290.0" cy="159.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="310.0" cy="159.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="330.0" cy="159.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="270.0" cy="179.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="290.0" cy="179.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="310.0" cy="179.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="330.0" cy="179.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="270.0" cy="199.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="290.0" cy="199.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><circle cx="310.0" cy="199.0" r="6.5" fill="#059669" stroke="#059669" stroke-width="1"/><circle cx="330.0" cy="199.0" r="6.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="58" y="228" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">원래의 개체군</text><text x="178" y="228" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">급격히 감소</text><text x="300" y="228" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">회복된 개체군</text></svg><figcaption>우연히 남은 소수의 개체가 새로운 개체군의 유전적 구성을 정한다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>현상</th><th>원인</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">창시자효과</span></td><td>소수의 개체가 떨어져 나와 새로운 집단을 만듦</td></tr>
+<tr><td><span class="hp">병목효과</span></td><td>자연재해, 질병, 남획 등으로 개체군의 크기가 급격히 줄어듦 (예: 북방코끼리물범)</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 바위주머니쥐의 털색</div>
+용암 지역의 쥐는 털이 어둡고, 모래와 바위 근처의 쥐는 털이 밝습니다. 돌연변이로 털색의 변이가 생겼고, 서식지와 색이 비슷한 쥐가 포식자에게 잡아먹힐 확률이 낮아 생존에 유리했습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+• 체세포에 생긴 돌연변이는 자손에게 전달되지 않습니다. 생식세포에 생긴 돌연변이만 전달됩니다.<br>
+• 자연선택은 유리한 대립유전자의 빈도를 높이지만, 유전적 부동은 어느 쪽으로 변할지 예측할 수 없습니다. 개체군이 작을수록 강하게 작용합니다.<br>
+• 유전자흐름이 일어나면 두 개체군의 유전적 차이는 줄어들 수 있습니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 14</div>
+<div class="quiz-q">다음 현상은 각각 어떤 진화 요인에 해당하는가?<br>(가) 산불로 개체 대부분이 우연히 죽어 유전적 구성이 달라졌다.<br>(나) 이웃 개체군의 꽃가루가 날아와 새로운 대립유전자가 들어왔다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 유전적 부동(병목효과), (나) 유전자흐름</strong><br><br>
+(가)는 우연한 사건으로 크기가 급격히 줄어든 경우이고, (나)는 생식세포가 이동한 경우입니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 15</div>
+<div class="quiz-q">도로 때문에 둘로 나뉜 동물 개체군이 있다. 두 개체군의 유전적 차이를 줄이는 방법과 그 원리를 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 생태통로로 서식지를 연결하면 유전자흐름이 일어난다</strong><br><br>
+개체들이 오가면 대립유전자가 교류되어 두 개체군의 유전적 차이가 줄어들 수 있습니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit3 -->
+
+<!-- ══════════ 중단원 4: 생물의 분류체계 ══════════ -->
+<div id="unit4" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🗂️</div>
+    <div>
+      <div class="ub-num">중단원 04</div>
+      <div class="ub-title">생물의 분류체계</div>
+      <div class="ub-desc">종을 나누는 기준과 학명을 알아보고, 계통수와 3역 6계 분류체계로 생물 전체의 관계를 정리합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 생물학적 종 -->
+    <div class="acc-item" id="unit4-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Biological Species</div>
+          <div class="acc-htitle">생물학적 종</div>
+          <div class="acc-hdesc">자연 상태에서 교배하여 생식 능력이 있는 자손을 낳는 무리</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">종의 뜻</div><div class="concept-box">
+<div class="cb-title">🐴 생물학적 종</div>
+자연 상태에서 서로 교배하여 <b>생식 능력이 있는 자손</b>을 낳을 수 있는 개체들의 무리입니다. 종은 생물분류의 기본 단위입니다.
+</div><figure class="fig"><svg viewBox="0 0 360 158" role="img" aria-label="자손의 생식 능력으로 같은 종인지 판단한다"><rect x="6" y="10" width="70" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="41.0" y="29.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">말</text><text x="88" y="30" fill="#64748b" text-anchor="middle" font-weight="700" font-size="16">×</text><rect x="100" y="10" width="70" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="135.0" y="29.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">당나귀</text><line x1="88" y1="44" x2="88.0" y2="62.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="88,70 83.5,62.0 92.5,62.0" fill="#1d4fb8"/><rect x="38" y="74" width="100" height="30" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="88.0" y="93.5" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">노새</text><text x="88" y="126" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">생식 능력 없음</text><text x="88" y="146" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">→ 서로 다른 종</text><line x1="180" y1="8" x2="180" y2="150" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><rect x="188" y="10" width="74" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="225.0" y="29.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">골든리트리버</text><text x="272" y="30" fill="#64748b" text-anchor="middle" font-weight="700" font-size="16">×</text><rect x="282" y="10" width="74" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="319.0" y="29.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">스탠다드푸들</text><line x1="272" y1="44" x2="272.0" y2="62.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="272,70 267.5,62.0 276.5,62.0" fill="#1d4fb8"/><rect x="222" y="74" width="100" height="30" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="272.0" y="93.5" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">골든두들</text><text x="272" y="126" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">생식 능력 있음</text><text x="272" y="146" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">→ 같은 종</text></svg><figcaption>자손의 생식 능력으로 같은 종인지 판단한다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>종의 개념</th><th>기준</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">린네의 종</span></td><td>형태가 비슷한 개체</td><td>환경이나 발생 단계에 따라 형태가 달라질 수 있어 한계가 있음</td></tr>
+<tr><td><span class="hp">생물학적 종</span></td><td>교배와 자손의 생식 능력</td><td>종이 변한다는 사실과 유전학의 발달을 바탕으로 등장</td></tr>
+</tbody>
+</table></div><p><b>생물분류</b>는 유연관계(가깝고 먼 관계)가 가까운 생물끼리 무리를 짓는 일입니다.</p><div class="sec-title">학명</div><div class="concept-box">
+<div class="cb-title">🏷️ 이명법</div>
+린네가 만든 방법으로, 종의 이름을 <b>속명 + 종소명</b>으로 나타냅니다. 뒤에 명명자를 쓰거나 생략할 수 있습니다.
+</div><div class="formula-box">
+<div class="formula-text"><i>Homo sapiens</i> Linné</div>
+<div class="formula-sub">속명 · 종소명 · 명명자 (사람의 학명)</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>표기 방법</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">언어</span></td><td>라틴어 또는 라틴어화한 단어</td></tr>
+<tr><td><span class="hp">글씨체</span></td><td>속명과 종소명은 이탤릭체</td></tr>
+<tr><td><span class="hp">대·소문자</span></td><td>속명의 첫 글자만 대문자, 나머지와 종소명은 소문자</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+• 자손이 태어난다고 모두 같은 종은 아닙니다. 노새는 생식 능력이 없으므로 말과 당나귀는 다른 종입니다.<br>
+• <b>자연 상태</b>에서의 교배가 기준입니다. 사람이 인위적으로 교배한 결과만으로 같은 종이라고 판단하지 않습니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 16</div>
+<div class="quiz-q">사람의 학명을 이명법에 맞게 쓴 것은?<br>① <i>homo sapiens</i><br>② <i>Homo Sapiens</i><br>③ <i>Homo sapiens</i><br>④ <i>Sapiens homo</i></div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ③</strong><br><br>
+속명이 앞에 오고 첫 글자만 대문자로 씁니다. 종소명은 모두 소문자입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 생물의 분류체계 -->
+    <div class="acc-item" id="unit4-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Classification System</div>
+          <div class="acc-htitle">생물의 분류체계</div>
+          <div class="acc-hdesc">계통수, 분류계급, 3역 6계</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">계통수</div><div class="concept-box">
+<div class="cb-title">🌳 계통수</div>
+생물의 진화 과정과 유연관계를 나뭇가지 모양으로 나타낸 그림입니다. 아래쪽에 공통조상, 가지 끝에 분류 단위가 되는 생물이 있습니다.
+</div><figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="분기점이 최근일수록 유연관계가 가깝다"><path d="M90 34 L90 116 L215 116 L215 78 M180 78 L250 78 M180 78 L180 34 M250 78 L250 34 M152 116 L152 146" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="90" y="24" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">종 A</text><text x="180" y="24" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">종 B</text><text x="250" y="24" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">종 C</text><circle cx="215" cy="78" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><circle cx="152" cy="116" r="4" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="224" y="95" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">최근의 분기점</text><text x="162" y="134" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">먼저 갈라진 분기점</text><text x="152" y="163" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">공통조상</text></svg><figcaption>분기점이 최근일수록 유연관계가 가깝다</figcaption></figure><p>과거에는 형태나 발생 과정을 주로 보았지만, 오늘날에는 <b>유전정보</b>를 가장 중요한 분류 기준으로 여깁니다. 여러 생물이 공통으로 가진 유전자의 염기서열을 프로그램으로 정렬해 비교하면 계통수를 그릴 수 있습니다.</p><div class="sec-title">분류계급</div><div class="flow">
+<div class="flow-box">종</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">속</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">과</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">목</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">강</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">문</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">계</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">역</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th>계급</th><th>사람</th><th>계급</th><th>사람</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">종</span></td><td>사람</td><td>강</td><td>포유강</td></tr>
+<tr><td><span class="hp">속</span></td><td>사람속</td><td>문</td><td>척삭동물문</td></tr>
+<tr><td><span class="hp">과</span></td><td>사람과</td><td>계</td><td>동물계</td></tr>
+<tr><td><span class="hp">목</span></td><td>영장목</td><td>역</td><td>진핵생물역</td></tr>
+</tbody>
+</table></div><p>문과 강 사이의 <b>아문</b>처럼, 필요하면 중간 단계를 둘 수 있습니다.</p><div class="sec-title">분류체계의 변화</div><div class="table-wrap"><table>
+<thead><tr><th>분류체계</th><th>제안</th><th>나눈 무리</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">2계</span></td><td>린네</td><td>식물계, 동물계</td></tr>
+<tr><td><span class="hp">3계</span></td><td>–</td><td>식물계, 원생생물계, 동물계</td></tr>
+<tr><td><span class="hp">5계</span></td><td>휘태커</td><td>식물계, 동물계, 균계, 원생생물계, 원핵생물계</td></tr>
+<tr><td><span class="hp">3역</span></td><td>우즈</td><td>세균역, 고균역, 진핵생물역</td></tr>
+<tr><td><span class="hp">3역 6계</span></td><td>오늘날 대부분 사용</td><td>진정세균계 / 고균계 / 원생생물계, 식물계, 균계, 동물계</td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 216" role="img" aria-label="3역 6계 분류체계의 계통수 (맨 왼쪽이 공통조상)"><line x1="30" y1="24" x2="290" y2="24" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="28.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">진정세균계</text><line x1="38" y1="20" x2="38" y2="28" stroke="#c2410c" stroke-width="3"/><text x="44" y="19" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">세균역</text><line x1="120" y1="54" x2="290" y2="54" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="58.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">고균계</text><line x1="128" y1="50" x2="128" y2="58" stroke="#c2410c" stroke-width="3"/><text x="134" y="49" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">고균역</text><line x1="212" y1="84" x2="290" y2="84" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="88.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">원생생물계</text><line x1="238" y1="114" x2="290" y2="114" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="118.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">식물계</text><line x1="264" y1="144" x2="290" y2="144" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="148.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">균계</text><line x1="264" y1="174" x2="290" y2="174" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="178.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">동물계</text><line x1="264" y1="144" x2="264" y2="174" stroke="#1d4fb8" stroke-width="2"/><line x1="238" y1="159.0" x2="264" y2="159.0" stroke="#1d4fb8" stroke-width="2"/><line x1="238" y1="114" x2="238" y2="159.0" stroke="#1d4fb8" stroke-width="2"/><line x1="212" y1="136.5" x2="238" y2="136.5" stroke="#1d4fb8" stroke-width="2"/><line x1="212" y1="84" x2="212" y2="136.5" stroke="#1d4fb8" stroke-width="2"/><line x1="120" y1="110.25" x2="212" y2="110.25" stroke="#1d4fb8" stroke-width="2"/><line x1="127" y1="106.25" x2="127" y2="114.25" stroke="#c2410c" stroke-width="3"/><text x="132" y="105.25" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">진핵생물역</text><line x1="120" y1="54" x2="120" y2="110.25" stroke="#1d4fb8" stroke-width="2"/><line x1="30" y1="82.125" x2="120" y2="82.125" stroke="#1d4fb8" stroke-width="2"/><line x1="30" y1="24" x2="30" y2="82.125" stroke="#1d4fb8" stroke-width="2"/><line x1="2" y1="53.0625" x2="30" y2="53.0625" stroke="#1d4fb8" stroke-width="2"/><text x="4" y="200" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">고균은 세균보다 진핵생물과 유연관계가 더 가깝습니다</text></svg><figcaption>3역 6계 분류체계의 계통수 (맨 왼쪽이 공통조상)</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>세균역</th><th>고균역</th><th>진핵생물역</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">세포의 종류</span></td><td>원핵생물</td><td>원핵생물</td><td>진핵생물</td></tr>
+<tr><td><span class="hp">펩티도글리칸 성분의 세포벽</span></td><td>있음</td><td>없음</td><td>식물계는 셀룰로스, 균계는 키틴질 성분. 동물계는 세포벽 없음</td></tr>
+<tr><td><span class="hp">DNA</span></td><td>주로 1개의 원형 DNA</td><td>1개의 원형 DNA, 비암호화 부위가 있음</td><td>비암호화 부위가 있음</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+고균은 핵이 없어 예전에는 세균과 함께 원핵생물계로 묶였습니다. 하지만 rRNA 염기서열, DNA 복제와 단백질합성 과정 등이 진핵생물과 더 비슷합니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 17</div>
+<div class="quiz-q">두 생물이 같은 목에 속한다. 반드시 같은 것은?<br>① 종<br>② 속<br>③ 과<br>④ 강</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ④</strong><br><br>
+목이 같으면 목보다 넓은 강, 문, 계, 역도 같습니다. 목보다 좁은 과, 속, 종은 다를 수 있습니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 18</div>
+<div class="quiz-q">5계 분류체계가 3역 6계 분류체계로 바뀌면서 둘로 나뉜 계는 무엇이며, 각각 어느 역이 되었는가?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 원핵생물계, 진정세균계는 세균역 · 고균계는 고균역</strong><br><br>
+나머지 원생생물계, 식물계, 균계, 동물계는 모두 진핵생물역으로 묶였습니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit4 -->
+
+<!-- ══════════ 중단원 5: 동물계와 식물계 ══════════ -->
+<div id="unit5" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🦋</div>
+    <div>
+      <div class="ub-num">중단원 05</div>
+      <div class="ub-title">동물계와 식물계</div>
+      <div class="ub-desc">동물은 배엽과 몸의 대칭, 식물은 관다발과 종자, 씨방을 기준으로 나눕니다. 각 문의 특징과 예를 정리합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 동물의 분류 기준 -->
+    <div class="acc-item" id="unit5-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Animal Classification</div>
+          <div class="acc-htitle">동물의 분류 기준</div>
+          <div class="acc-hdesc">몸의 대칭, 배엽의 수, 원구의 발달</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">동물의 공통점</div><div class="concept-box">
+<div class="cb-title">🐾 동물계</div>
+• 다세포 진핵생물입니다.<br>
+• 엽록체와 세포벽이 없습니다.<br>
+• 다른 생물을 먹는 종속영양을 합니다.
+</div><div class="sec-title">기준 1 · 몸의 대칭</div><figure class="fig"><svg viewBox="0 0 360 140" role="img" aria-label="몸을 절반으로 나누는 절단면의 수가 다르다"><line x1="44.0" y1="60.0" x2="136.0" y2="60.0" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="57.5" y1="27.5" x2="122.5" y2="92.5" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="90.0" y1="14.0" x2="90.0" y2="106.0" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="122.5" y1="27.5" x2="57.5" y2="92.5" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="90" cy="60" r="32" fill="#dce7fa" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="90" cy="60" r="10" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="112.0" cy="60.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="105.6" cy="75.6" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="90.0" cy="82.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="74.4" cy="75.6" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="68.0" cy="60.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="74.4" cy="44.4" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="90.0" cy="38.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="105.6" cy="44.4" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="90" y="122" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">방사 대칭</text><text x="90" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">절단면이 여러 개</text><ellipse cx="270" cy="60" rx="20" ry="36" fill="#dce7fa" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="262" cy="36" r="2.5" fill="#163f94" stroke="#163f94" stroke-width="1.5"/><circle cx="278" cy="36" r="2.5" fill="#163f94" stroke="#163f94" stroke-width="1.5"/><line x1="252" y1="48" x2="238" y2="52" stroke="#1d4fb8" stroke-width="2"/><line x1="252" y1="62" x2="238" y2="66" stroke="#1d4fb8" stroke-width="2"/><line x1="252" y1="76" x2="238" y2="80" stroke="#1d4fb8" stroke-width="2"/><line x1="288" y1="48" x2="302" y2="52" stroke="#1d4fb8" stroke-width="2"/><line x1="288" y1="62" x2="302" y2="66" stroke="#1d4fb8" stroke-width="2"/><line x1="288" y1="76" x2="302" y2="80" stroke="#1d4fb8" stroke-width="2"/><line x1="270" y1="10" x2="270" y2="108" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/><text x="270" y="122" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">좌우 대칭</text><text x="270" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">절단면이 1개뿐</text></svg><figcaption>몸을 절반으로 나누는 절단면의 수가 다르다</figcaption></figure><div class="sec-title">기준 2 · 배엽의 수</div><p><b>배엽</b>은 발생 초기에 나타나는 세포층으로, 나중에 여러 조직과 기관이 됩니다.</p><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>형성되는 배엽</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">배엽 없음</span></td><td>형성하지 않음</td><td>해면동물문</td></tr>
+<tr><td><span class="hp">2배엽동물</span></td><td>내배엽, 외배엽</td><td>자포동물문</td></tr>
+<tr><td><span class="hp">3배엽동물</span></td><td>내배엽, 중배엽, 외배엽</td><td>나머지 주요 7개 문</td></tr>
+</tbody>
+</table></div><div class="sec-title">기준 3 · 원구의 발달</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>원구가 되는 것</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">선구동물</span></td><td>입</td><td>편형 · 연체 · 환형 · 선형 · 절지동물문</td></tr>
+<tr><td><span class="hp">후구동물</span></td><td>항문</td><td>극피 · 척삭동물문</td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 262" role="img" aria-label="동물계 주요 9개 문의 계통수"><line x1="10" y1="24" x2="290" y2="24" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="28.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">해면동물문</text><line x1="18" y1="20" x2="18" y2="28" stroke="#c2410c" stroke-width="3"/><text x="24" y="19" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">배엽 형성하지 않음</text><line x1="73" y1="51" x2="290" y2="51" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="55.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">자포동물문</text><line x1="81" y1="47" x2="81" y2="55" stroke="#c2410c" stroke-width="3"/><text x="87" y="46" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">2배엽, 방사 대칭</text><line x1="284" y1="78" x2="290" y2="78" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="82.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">편형동물문</text><line x1="284" y1="105" x2="290" y2="105" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="109.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">연체동물문</text><line x1="284" y1="132" x2="290" y2="132" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="136.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">환형동물문</text><line x1="284" y1="78" x2="284" y2="132" stroke="#1d4fb8" stroke-width="2"/><line x1="221" y1="105.0" x2="284" y2="105.0" stroke="#1d4fb8" stroke-width="2"/><line x1="228" y1="101.0" x2="228" y2="109.0" stroke="#c2410c" stroke-width="3"/><text x="233" y="100.0" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">촉수·담륜</text><line x1="284" y1="159" x2="290" y2="159" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="163.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">선형동물문</text><line x1="284" y1="186" x2="290" y2="186" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="190.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">절지동물문</text><line x1="284" y1="159" x2="284" y2="186" stroke="#1d4fb8" stroke-width="2"/><line x1="221" y1="172.5" x2="284" y2="172.5" stroke="#1d4fb8" stroke-width="2"/><line x1="228" y1="168.5" x2="228" y2="176.5" stroke="#c2410c" stroke-width="3"/><text x="233" y="167.5" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">탈피</text><line x1="221" y1="105.0" x2="221" y2="172.5" stroke="#1d4fb8" stroke-width="2"/><line x1="165" y1="138.75" x2="221" y2="138.75" stroke="#1d4fb8" stroke-width="2"/><line x1="172" y1="134.75" x2="172" y2="142.75" stroke="#c2410c" stroke-width="3"/><text x="177" y="133.75" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">원구→입</text><line x1="284" y1="213" x2="290" y2="213" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="217.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">극피동물문</text><line x1="284" y1="240" x2="290" y2="240" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="244.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">척삭동물문</text><line x1="284" y1="213" x2="284" y2="240" stroke="#1d4fb8" stroke-width="2"/><line x1="165" y1="226.5" x2="284" y2="226.5" stroke="#1d4fb8" stroke-width="2"/><line x1="172" y1="222.5" x2="172" y2="230.5" stroke="#c2410c" stroke-width="3"/><text x="177" y="221.5" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">원구→항문</text><line x1="165" y1="138.75" x2="165" y2="226.5" stroke="#1d4fb8" stroke-width="2"/><line x1="73" y1="182.625" x2="165" y2="182.625" stroke="#1d4fb8" stroke-width="2"/><line x1="80" y1="178.625" x2="80" y2="186.625" stroke="#c2410c" stroke-width="3"/><text x="85" y="177.625" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">3배엽·좌우 대칭</text><line x1="73" y1="51" x2="73" y2="182.625" stroke="#1d4fb8" stroke-width="2"/><line x1="10" y1="116.8125" x2="73" y2="116.8125" stroke="#1d4fb8" stroke-width="2"/><line x1="17" y1="112.8125" x2="17" y2="120.8125" stroke="#c2410c" stroke-width="3"/><text x="22" y="111.8125" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">배엽 형성</text><line x1="10" y1="24" x2="10" y2="116.8125" stroke="#1d4fb8" stroke-width="2"/><line x1="2" y1="70.40625" x2="10" y2="70.40625" stroke="#1d4fb8" stroke-width="2"/></svg><figcaption>동물계 주요 9개 문의 계통수</figcaption></figure><p>선구동물은 다시 두 무리로 나뉩니다. <b>촉수담륜동물</b>은 촉수관이 있거나 담륜자 시기를 거치고, <b>탈피동물</b>은 큐티클층의 외골격이 있어 탈피하며 자랍니다.</p><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+불가사리 같은 극피동물은 성체가 방사 대칭이지만 3배엽동물입니다. 유생 시기에는 좌우 대칭입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 19</div>
+<div class="quiz-q">연체동물문, 절지동물문, 척삭동물문 중 유연관계가 가장 가까운 두 문과 그 까닭은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 연체동물문과 절지동물문, 둘 다 선구동물이다</strong><br><br>
+두 문은 원구가 입이 되고, 척삭동물문은 원구가 항문이 되는 후구동물입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 동물계 각 분류군의 특징 -->
+    <div class="acc-item" id="unit5-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Animal Phyla</div>
+          <div class="acc-htitle">동물계 각 분류군의 특징</div>
+          <div class="acc-hdesc">주요 9개 동물문의 특징과 예</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">배엽이 없거나 2개인 동물</div><div class="table-wrap"><table>
+<thead><tr><th>동물문</th><th>특징</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">해면동물문</span></td><td>대칭성과 배엽이 없음. 깃세포로 먹이를 걸러 잡음. 성체는 고착 생활</td><td>해면</td></tr>
+<tr><td><span class="hp">자포동물문</span></td><td>방사 대칭, 2배엽. 자세포와 촉수로 먹이를 잡고 강장에서 소화. 강장의 입구가 입과 항문 역할</td><td>해파리, 말미잘, 히드라, 산호</td></tr>
+</tbody>
+</table></div><div class="sec-title">선구동물</div><div class="table-wrap"><table>
+<thead><tr><th>동물문</th><th>특징</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">편형동물문</span></td><td>몸이 납작함. 항문이 없고 피부로 기체 교환</td><td>플라나리아, 디스토마, 촌충</td></tr>
+<tr><td><span class="hp">연체동물문</span></td><td>체절 없음. 외투막으로 덮임, 패각이 있는 경우가 많음. 주로 아가미 호흡</td><td>홍합, 오징어, 문어, 달팽이</td></tr>
+<tr><td><span class="hp">환형동물문</span></td><td>고리 모양의 체절. 폐쇄혈관계. 아가미나 피부로 호흡</td><td>지렁이, 거머리</td></tr>
+<tr><td><span class="hp">선형동물문</span></td><td>체절 없음. 긴 원통형, 큐티클층이 있어 탈피</td><td>예쁜꼬마선충, 회충, 요충</td></tr>
+<tr><td><span class="hp">절지동물문</span></td><td>체절과 다리의 관절. 키틴질 외골격, 탈피. 개방혈관계. 동물 종의 대부분을 차지</td><td>나비, 거미, 새우, 지네</td></tr>
+</tbody>
+</table></div><div class="sec-title">후구동물</div><div class="table-wrap"><table>
+<thead><tr><th>동물문</th><th>특징</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">극피동물문</span></td><td>유생은 좌우 대칭, 성체는 방사 대칭. 내골격이 있음. 수관계로 호흡과 순환, 관족으로 운동</td><td>불가사리, 성게, 해삼</td></tr>
+<tr><td><span class="hp">척삭동물문</span></td><td>발생 과정 중 또는 일생 동안 척삭이 있음. 체절이 있음</td><td>우렁쉥이, 창고기, 척추동물</td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">🦴 척삭과 척추</div>
+척삭은 등쪽을 따라 길게 뻗은 유연한 막대 모양의 지지 기관입니다. 척추동물은 발생 초기에 척삭이 나타나지만, 자라면서 퇴화하고 척추로 바뀝니다.
+</div><div class="sec-title">특징으로 계통수 그리기</div><figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="오징어·지렁이·거미의 유연관계"><line x1="200" y1="32" x2="290" y2="32" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="36.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">오징어</text><line x1="208" y1="28" x2="208" y2="36" stroke="#c2410c" stroke-width="3"/><text x="214" y="27" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">체절 없음</text><line x1="200" y1="76" x2="290" y2="76" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="80.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">지렁이</text><line x1="208" y1="72" x2="208" y2="80" stroke="#c2410c" stroke-width="3"/><text x="214" y="71" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">체절 있음</text><line x1="200" y1="32" x2="200" y2="76" stroke="#1d4fb8" stroke-width="2"/><line x1="90" y1="54.0" x2="200" y2="54.0" stroke="#1d4fb8" stroke-width="2"/><line x1="97" y1="50.0" x2="97" y2="58.0" stroke="#c2410c" stroke-width="3"/><text x="102" y="49.0" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">촉수담륜동물</text><line x1="90" y1="120" x2="290" y2="120" stroke="#1d4fb8" stroke-width="2"/><text x="294" y="124.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">거미</text><line x1="98" y1="116" x2="98" y2="124" stroke="#c2410c" stroke-width="3"/><text x="104" y="115" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">탈피함</text><line x1="90" y1="54.0" x2="90" y2="120" stroke="#1d4fb8" stroke-width="2"/><line x1="2" y1="87.0" x2="90" y2="87.0" stroke="#1d4fb8" stroke-width="2"/><line x1="9" y1="83.0" x2="9" y2="91.0" stroke="#c2410c" stroke-width="3"/><text x="14" y="82.0" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">원구가 입이 됨</text></svg><figcaption>오징어·지렁이·거미의 유연관계</figcaption></figure><p>오징어와 지렁이는 모두 촉수담륜동물이므로, 탈피를 하는 거미보다 서로 더 가깝습니다.</p><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+• 지렁이(환형)와 회충(선형)은 모두 길쭉하지만, 체절은 지렁이에게만 있고 탈피는 회충만 합니다.<br>
+• 정약전은 『자산어보』에서 따개비를 굴과 비슷한 생물로 소개했지만, 따개비는 절지동물입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 20</div>
+<div class="quiz-q">다음 특징을 모두 가진 동물문은?<br>• 원구가 입이 된다.<br>• 몸에 체절이 있다.<br>• 탈피를 하며 성장한다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 절지동물문</strong><br><br>
+체절이 있는 환형동물은 탈피를 하지 않고, 탈피를 하는 선형동물은 체절이 없습니다. 척삭동물은 체절이 있지만 후구동물입니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 21</div>
+<div class="quiz-q">꽃게, 홍합, 플라나리아, 참개구리 중 나머지 셋과 원구의 변화가 다른 동물은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 참개구리</strong><br><br>
+참개구리는 척삭동물문으로 원구가 항문이 되는 후구동물입니다. 나머지는 원구가 입이 되는 선구동물입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 식물의 분류 기준 -->
+    <div class="acc-item" id="unit5-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Plant Classification</div>
+          <div class="acc-htitle">식물의 분류 기준</div>
+          <div class="acc-hdesc">관다발, 종자, 씨방의 유무로 나눈다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">식물의 공통점</div><div class="concept-box">
+<div class="cb-title">🌿 식물계</div>
+• 다세포 진핵생물이며, 엽록체에서 광합성을 하는 독립영양생물입니다.<br>
+• 엽록소 a, 엽록소 b, 카로티노이드 등의 광합성색소가 있습니다.<br>
+• 세포벽은 셀룰로스 성분입니다.
+</div><div class="sec-title">육상 생활에 적응한 식물</div><p>식물은 원생생물계의 <b>녹조류</b>에서 기원한 것으로 알려져 있습니다. 물속과 달리 육지는 건조하므로, 물을 얻고 지키는 구조가 발달했습니다.</p><div class="table-wrap"><table>
+<thead><tr><th>구조</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">큐티클층, 기공</span></td><td>잎에서 수분이 손실되는 것을 막음</td></tr>
+<tr><td><span class="hp">뿌리</span></td><td>물과 양분을 흡수하고 몸을 지지</td></tr>
+<tr><td><span class="hp">관다발</span></td><td>물과 양분을 온몸으로 운반하고 몸을 지지</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 식물을 도운 곰팡이</div>
+곰팡이는 식물의 뿌리와 <b>균근</b>을 이루어 물과 무기물을 주고 광합성산물을 얻습니다. 균사는 뿌리털보다 가늘어 좁은 틈의 물도 흡수합니다.
+</div><div class="sec-title">분류 기준과 계통수</div><figure class="fig"><svg viewBox="0 0 360 290" role="img" aria-label="식물계의 계통수 (분류 기준: 관다발 → 종자 → 씨방)"><line x1="262" y1="22" x2="280" y2="22" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="26.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">선태식물문</text><line x1="262" y1="49" x2="280" y2="49" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="53.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">태류식물문</text><line x1="262" y1="76" x2="280" y2="76" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="80.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">각태류식물문</text><line x1="262" y1="22" x2="262" y2="76" stroke="#1d4fb8" stroke-width="2"/><line x1="10" y1="49.0" x2="262" y2="49.0" stroke="#1d4fb8" stroke-width="2"/><line x1="17" y1="45.0" x2="17" y2="53.0" stroke="#c2410c" stroke-width="3"/><text x="22" y="44.0" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">관다발 없음</text><line x1="262" y1="103" x2="280" y2="103" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="107.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">석송식물문</text><line x1="262" y1="130" x2="280" y2="130" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="134.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">양치식물문</text><line x1="262" y1="103" x2="262" y2="130" stroke="#1d4fb8" stroke-width="2"/><line x1="88" y1="116.5" x2="262" y2="116.5" stroke="#1d4fb8" stroke-width="2"/><line x1="95" y1="112.5" x2="95" y2="120.5" stroke="#c2410c" stroke-width="3"/><text x="100" y="111.5" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">종자 형성하지 않음</text><line x1="262" y1="157" x2="280" y2="157" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="161.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">은행식물문</text><line x1="262" y1="184" x2="280" y2="184" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="188.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">소철식물문</text><line x1="262" y1="211" x2="280" y2="211" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="215.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">구과식물문</text><line x1="262" y1="238" x2="280" y2="238" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="242.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">마황식물문</text><line x1="262" y1="157" x2="262" y2="238" stroke="#1d4fb8" stroke-width="2"/><line x1="172" y1="197.5" x2="262" y2="197.5" stroke="#1d4fb8" stroke-width="2"/><line x1="179" y1="193.5" x2="179" y2="201.5" stroke="#c2410c" stroke-width="3"/><text x="184" y="192.5" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">씨방 없음</text><line x1="172" y1="265" x2="280" y2="265" stroke="#1d4fb8" stroke-width="2"/><text x="284" y="269.5" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">속씨식물문</text><line x1="180" y1="261" x2="180" y2="269" stroke="#c2410c" stroke-width="3"/><text x="186" y="260" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">씨방 있음</text><line x1="172" y1="197.5" x2="172" y2="265" stroke="#1d4fb8" stroke-width="2"/><line x1="88" y1="231.25" x2="172" y2="231.25" stroke="#1d4fb8" stroke-width="2"/><line x1="95" y1="227.25" x2="95" y2="235.25" stroke="#c2410c" stroke-width="3"/><text x="100" y="226.25" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">종자 형성함</text><line x1="88" y1="116.5" x2="88" y2="231.25" stroke="#1d4fb8" stroke-width="2"/><line x1="10" y1="173.875" x2="88" y2="173.875" stroke="#1d4fb8" stroke-width="2"/><line x1="17" y1="169.875" x2="17" y2="177.875" stroke="#c2410c" stroke-width="3"/><text x="22" y="168.875" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">관다발 있음</text><line x1="10" y1="49.0" x2="10" y2="173.875" stroke="#1d4fb8" stroke-width="2"/><line x1="2" y1="111.4375" x2="10" y2="111.4375" stroke="#1d4fb8" stroke-width="2"/></svg><figcaption>식물계의 계통수 (분류 기준: 관다발 → 종자 → 씨방)</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>기준</th><th>없으면</th><th>있으면</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">관다발</span></td><td>비관다발식물</td><td>관다발식물</td></tr>
+<tr><td><span class="hp">종자 형성</span></td><td>비종자 관다발식물</td><td>종자식물</td></tr>
+<tr><td><span class="hp">씨방</span></td><td>겉씨식물</td><td>속씨식물</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+녹조류는 식물의 기원으로 알려져 있지만, 식물계가 아니라 원생생물계에 속합니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 22</div>
+<div class="quiz-q">관다발이 있고 종자를 만들지만 씨방이 없는 식물 무리의 이름과, 여기에 속하는 문을 두 가지 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 겉씨식물, 은행식물문 · 소철식물문 · 구과식물문 · 마황식물문 중 두 가지</strong><br><br>
+종자를 만들면 종자식물이고, 그중 씨방이 없으면 겉씨식물입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 04 식물계 각 분류군의 특징 -->
+    <div class="acc-item" id="unit5-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04 · Plant Groups</div>
+          <div class="acc-htitle">식물계 각 분류군의 특징</div>
+          <div class="acc-hdesc">비관다발, 비종자 관다발, 겉씨, 속씨식물</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">네 무리 비교</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>관다발</th><th>번식</th><th>사는 곳·특징</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">비관다발식물</span></td><td>없음</td><td>포자</td><td>습지나 물가. 수중에서 육상으로 옮겨 가는 중간 단계</td><td>솔이끼(선태), 우산이끼(태류), 뿔이끼(각태류)</td></tr>
+<tr><td><span class="hp">비종자 관다발식물</span></td><td>체관 + 헛물관</td><td>포자</td><td>그늘지고 습한 곳. 뿌리·줄기·잎이 뚜렷함</td><td>석송(석송), 고사리·쇠뜨기(양치)</td></tr>
+<tr><td><span class="hp">겉씨식물</span></td><td>체관 + 헛물관</td><td>종자</td><td>밑씨가 드러남. 꽃잎과 꽃받침이 발달하지 않음</td><td>은행나무, 소철, 구상나무(구과)</td></tr>
+<tr><td><span class="hp">속씨식물</span></td><td>체관 + 물관</td><td>종자</td><td>밑씨가 씨방에 싸임. 꽃이 발달</td><td>목련, 옥수수, 무궁화</td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">🌰 포자와 종자</div>
+• <b>포자</b>: 다른 생식세포와 결합하지 않고 단독으로 발생하여 개체가 됩니다.<br>
+• <b>종자</b>: 어린 식물체인 배와 양분인 배젖이 있습니다. 건조에 강해 자손을 널리 퍼뜨리기에 유리합니다.
+</div><div class="sec-title">겉씨식물과 속씨식물</div><figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="밑씨가 드러나 있으면 겉씨식물, 씨방에 싸여 있으면 속씨식물"><path d="M50 92 Q90 60 134 92" stroke="#64748b" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="78" cy="64" rx="11" ry="15" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><ellipse cx="106" cy="64" rx="11" ry="15" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><line x1="92" y1="78" x2="92" y2="112" stroke="#64748b" stroke-width="4"/><line x1="106" y1="48" x2="128" y2="30" stroke="#c2410c" stroke-width="1.5"/><text x="132" y="28" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">밑씨</text><text x="92" y="134" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">겉씨식물</text><path d="M270 18 Q264 34 262 42 Q236 60 240 86 Q246 108 270 108 Q294 108 300 86 Q304 60 278 42 Q276 34 270 18 Z" stroke="#1d4fb8" stroke-width="2" fill="#dce7fa" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="259" cy="80" rx="9" ry="13" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><ellipse cx="281" cy="80" rx="9" ry="13" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><line x1="290" y1="80" x2="312" y2="80" stroke="#c2410c" stroke-width="1.5"/><text x="315" y="84" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">밑씨</text><line x1="296" y1="58" x2="312" y2="46" stroke="#1d4fb8" stroke-width="1.5"/><text x="315" y="48" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">씨방</text><text x="270" y="134" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">속씨식물</text></svg><figcaption>밑씨가 드러나 있으면 겉씨식물, 씨방에 싸여 있으면 속씨식물</figcaption></figure><div class="concept-box">
+<div class="cb-title">🚰 물관과 헛물관</div>
+• <b>물관</b>: 세포 사이의 벽이 사라져 하나의 긴 관을 이룹니다.<br>
+• <b>헛물관</b>: 세포 사이가 완전히 뚫리지 않고 막공으로 연결됩니다.
+</div><div class="blue-box">
+<div class="cb-title">🌱 속씨식물이 가장 번성한 까닭</div>
+화려한 꽃은 꽃가루받이를 돕는 동물을 끌어들이고, 열매 속 종자는 동물의 배설물 등을 통해 멀리 퍼집니다. 이렇게 동물과 공생하며 다양한 종으로 진화했습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+솔이끼의 <b>헛뿌리</b>는 몸을 지지할 뿐, 물과 양분을 흡수해 온몸에 전달하지는 못합니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 23</div>
+<div class="quiz-q">다음 식물을 (가)~(다)에 알맞게 넣으시오: 무궁화, 고사리, 소철<br>(가) 포자로 번식한다.<br>(나) 종자를 만들고 밑씨가 드러나 있다.<br>(다) 관다발에 물관이 있다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 고사리, (나) 소철, (다) 무궁화</strong><br><br>
+고사리는 비종자 관다발식물, 소철은 겉씨식물, 무궁화는 속씨식물입니다. 제시된 셋 중 물관이 있는 것은 속씨식물인 무궁화입니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit5 -->
+
+</div><!-- /content-wrap -->
+
+<script>
+function showUnit(n, btn) {
+  ['unit1','unit2','unit3','unit4','unit5'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('visible');
+  });
+  const target = document.getElementById('unit'+n);
+  if (target) target.classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.parentElement.scrollLeft = btn.offsetLeft - 40;
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  const tabsTop = document.querySelector('.tabs-wrap').offsetTop;
+  window.scrollTo({top: tabsTop - 10, behavior:'smooth'});
+}
+
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) {
+    item.classList.add('open');
+    setTimeout(() => {
+      item.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }, 50);
+  }
+}
+
+function toggleQuiz(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.style.display === 'block';
+  ans.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '정답 확인 ▼' : '정답 닫기 ▲';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  }
+});
+
+// 주소로 중단원·소단원 바로 열기 — 통합과학과 같은 방식 (예: #unit2, #unit2-1)
+(function(){
+  const m = location.hash.match(/^#(?:s|unit)([1-5])(?:-([0-9]+))?$/);
+  const btn = m && document.querySelectorAll('.tab-btn')[m[1]-1];
+  if (!btn) return;
+  showUnit(+m[1], btn);
+  // 중단원만 고르면 첫 소단원을 펼친다
+  const item = document.getElementById('unit' + m[1] + '-' + (m[2] || 1));
+  if (!item) return;
+  const target = m[2] ? item : document.getElementById('unit' + m[1]);
+  toggleAcc(item.querySelector('.acc-header'));
+  setTimeout(function(){ target.scrollIntoView({block:'start'}); }, 400);
+})();
+</script>
+</body>
+</html>

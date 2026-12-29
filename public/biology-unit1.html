@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script src="/favicon.js"></script><script type="module" src="/auth-guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>인후쌤의 과학 수업 관리 시스템 · 생명과학 · Ⅰ. 생명 시스템의 구성</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:        #163f94;
+  --royal:       #1d4fb8;
+  --blue-mid:    #3b82f6;
+  --blue-light:  #60a5fa;
+  --bg-tint:     #eff6ff;
+  --bg-tint2:    #dbeafe;
+  --border:      #bfdbfe;
+  --border-soft: #e0eaff;
+
+  --chem:        #1d4fb8;
+  --chem-dark:   #163f94;
+  --chem-mid:    #3b6fd6;
+  --chem-light:  #6b95e8;
+  --chem-tint:   #eef3fc;
+  --chem-tint2:  #dce7fa;
+  --chem-border: #bfd1f3;
+  --chem-border2:#7f9fdc;
+
+  --text: #1d1d1f; --muted: #6e6e73; --dim: #aeaeb2;
+  --bg: #f4f6fb; --white: #fff;
+
+  --green:#059669;--green-bg:#ecfdf5;--green-border:#a7f3d0;
+  --blue2:#1d4fb8;--blue-bg:#eef3fc;--blue-border:#bfd1f3;
+  --amber:#d97706;--amber-bg:#fffbeb;--amber-border:#fde68a;
+  --red:#dc2626;--red-bg:#fef2f2;--red-border:#fecaca;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-border:#ddd6fe;
+
+  --header-h: 52px;
+  --tabs-h:   46px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%}
+
+/* ── Header ── */
+.header{
+  background:#fff;
+  border-bottom:1px solid var(--border-soft);
+  padding:0 max(1rem,env(safe-area-inset-left));
+  padding-right:max(1rem,env(safe-area-inset-right));
+  height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:500;
+}
+.header-left{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;cursor:pointer;transition:opacity .15s;min-width:0}
+.header-left:hover{opacity:.75}
+.logo-mark{width:28px;height:28px;min-width:28px;background:linear-gradient(135deg,var(--chem-mid),var(--chem-dark));border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
+.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.back-btn{
+  padding:0 13px;height:34px;min-width:34px;
+  background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;
+  font-size:12px;font-weight:700;color:var(--chem-dark);white-space:nowrap;
+  transition:background .15s;display:flex;align-items:center;gap:4px;
+}
+.back-btn:hover{background:var(--chem-tint)}
+.back-btn:active{background:var(--chem-tint2);transform:scale(.97)}
+
+/* ── Hero ── */
+.hero{
+  background:linear-gradient(135deg,var(--chem-dark) 0%,var(--chem) 55%,var(--chem-mid) 100%);
+  padding:clamp(1.6rem,5vw,2.8rem) clamp(1rem,4vw,1.5rem) clamp(1.4rem,4vw,2.2rem);
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.breadcrumb{display:flex;align-items:center;gap:5px;margin-bottom:1rem;flex-wrap:wrap;justify-content:center}
+.bc-item{font-size:11.5px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;text-decoration:none;transition:color .15s}
+.bc-item:hover{color:#fff}
+.bc-sep{font-size:11px;color:rgba(255,255,255,.4)}
+.bc-current{font-size:11.5px;color:#fff;font-weight:700}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.hero-title{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
+.hero-desc{font-size:clamp(12.5px,3vw,13.5px);color:rgba(255,255,255,.85);line-height:1.7;max-width:560px;margin:0 auto 1.5rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero-stat-card{
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:12px;padding:.75rem 1rem;text-align:center;backdrop-filter:blur(6px);
+  min-width:72px;flex:0 0 auto;transition:background .2s;
+}
+.hero-stat-card:hover{background:rgba(255,255,255,.25)}
+.hs-num{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
+
+/* ── Tabs ── */
+.tabs-wrap{
+  background:var(--white);
+  border-bottom:2px solid var(--chem-border);
+  position:sticky;
+  top:var(--header-h);
+  z-index:400;
+}
+.tabs-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:0 max(.75rem,env(safe-area-inset-left));
+  padding-right:max(.75rem,env(safe-area-inset-right));
+}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:1 1 auto;min-width:0;
+  padding:0 16px;height:var(--tabs-h);min-height:44px;
+  font-size:13px;font-weight:700;color:var(--muted);
+  border:none;background:none;cursor:pointer;font-family:inherit;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;transition:all .2s;margin-bottom:-2px;
+  border-radius:8px 8px 0 0;
+}
+.tab-btn:hover{color:var(--chem);background:var(--chem-tint)}
+.tab-btn.active{color:var(--chem);border-bottom-color:var(--chem)}
+.tab-btn:active{transform:scale(.97)}
+
+/* ── Content ── */
+.content-wrap{
+  max-width:1100px;margin:0 auto;
+  padding:1.4rem max(1rem,env(safe-area-inset-left)) max(5rem,calc(5rem + env(safe-area-inset-bottom)));
+  padding-right:max(1rem,env(safe-area-inset-right));
+}
+.unit-section{display:none}.unit-section.visible{display:block}
+
+/* ── Unit Banner ── */
+.unit-banner{border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1rem}
+.ub-blue{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border)}
+.ub-emoji{font-size:2.2rem;flex-shrink:0;line-height:1;margin-top:2px}
+.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
+.ub-title{font-size:clamp(1.05rem,4vw,1.25rem);font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
+.ub-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ── Accordion ── */
+.acc-list{display:flex;flex-direction:column;gap:10px}
+.acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:11px;padding:1rem 1.1rem;cursor:pointer;user-select:none;transition:background .15s;-webkit-user-select:none}
+.acc-header:hover{background:var(--chem-tint)}
+.acc-header:active{background:var(--chem-tint2)}
+.acc-num{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--chem-dark)}
+.acc-item.open .acc-num{background:var(--chem);color:#fff}
+.acc-head-info{flex:1;min-width:0}
+.acc-subtitle{font-size:10px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-item.open .acc-subtitle{color:var(--chem)}
+.acc-htitle{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
+.acc-hdesc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acc-chevron{font-size:14px;color:var(--dim);transition:transform .25s;flex-shrink:0}
+.acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--chem)}
+.acc-body{display:none;padding:0 1.1rem 1.5rem;border-top:1px solid var(--chem-tint2)}
+.acc-item.open .acc-body{display:block}
+
+/* ── Section Title ── */
+.sec-title{font-size:11.5px;font-weight:800;color:var(--chem-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.3rem 0 .65rem;display:flex;align-items:center;gap:7px}
+.sec-title::before{content:'';width:4px;height:14px;background:var(--chem);border-radius:2px;display:block;flex-shrink:0}
+
+/* ── Content Boxes ── */
+.concept-box,.green-box,.amber-box,.blue-box,.red-box,.purple-box{
+  border-radius:11px;padding:.9rem 1rem;margin:.55rem 0;line-height:1.75;font-size:13px;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+.concept-box{background:var(--chem-tint);border:1.5px solid var(--chem-border);border-left:4px solid var(--chem)}
+.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green)}
+.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber)}
+.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2)}
+.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red)}
+.purple-box{background:var(--purple-bg);border:1.5px solid var(--purple-border);border-left:4px solid var(--purple)}
+.cb-title{font-weight:800;font-size:13.5px;margin-bottom:.4rem}
+.concept-box .cb-title{color:var(--chem-dark)}
+.green-box .cb-title{color:#065f46}
+.amber-box .cb-title{color:#92400e}
+.blue-box .cb-title{color:#1e40af}
+.red-box .cb-title{color:#991b1b}
+.purple-box .cb-title{color:#5b21b6}
+
+/* ── Table ── */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.75rem 0;border-radius:11px;border:1.5px solid var(--chem-border)}
+.table-wrap table{width:100%;min-width:420px;border-collapse:collapse;font-size:12.5px}
+.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
+.table-wrap tbody td{padding:9px 12px;border-top:1px solid #e5e7eb;line-height:1.55;word-break:keep-all}
+.table-wrap tbody tr:hover td{background:var(--chem-tint)}
+
+/* 원자 몰질량 테이블 — 열 많을 때 */
+.table-narrow{min-width:500px}
+
+/* ── Formula Box ── */
+.formula-box{
+  background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));
+  border:2px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.2rem;margin:.75rem 0;text-align:center;
+  overflow:hidden;
+}
+.formula-text{
+  font-size:clamp(.95rem,3.5vw,1.3rem);font-weight:900;color:var(--chem-dark);
+  letter-spacing:-.01em;font-style:italic;
+  word-break:break-all;overflow-wrap:break-word;line-height:1.5;
+}
+.formula-sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5;word-break:keep-all}
+
+/* ── Flow ── */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.75rem 0;font-size:13px}
+.flow-box{background:var(--white);border:1.5px solid var(--chem-border);border-radius:8px;padding:7px 11px;font-weight:700;color:var(--chem-dark);text-align:center;font-size:12px;line-height:1.4}
+.flow-arrow{color:var(--chem);font-size:16px;font-weight:900;flex-shrink:0}
+
+/* 모바일에서 flow 세로 정렬 */
+@media(max-width:480px){
+  .flow{flex-direction:column;align-items:stretch}
+  .flow-box{text-align:center}
+  .flow-arrow{text-align:center;transform:rotate(90deg);display:block;font-size:18px}
+}
+
+/* ── Point Cards ── */
+.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:8px;margin:.75rem 0}
+.point-card{background:var(--white);border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem;text-align:center}
+.pc-icon{font-size:1.6rem;margin-bottom:5px}
+.pc-title{font-size:12.5px;font-weight:800;color:var(--chem);margin-bottom:3px}
+.pc-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
+
+/* ── Highlight ── */
+.hp{color:var(--chem-dark);font-weight:800}
+.hg{color:var(--green);font-weight:800}
+.ha{color:var(--amber);font-weight:800}
+.hb{color:var(--blue2);font-weight:800}
+.hr{color:var(--red);font-weight:800}
+.hv{color:var(--purple);font-weight:800}
+
+/* ── Quiz ── */
+.quiz-wrap{
+  background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));
+  border:1.5px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.1rem;margin-top:1.4rem;
+}
+.quiz-label{font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.7;margin-bottom:.65rem;word-break:keep-all}
+.quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:.7rem}
+.choice{font-size:12.5px;color:var(--muted);padding:3px 0;line-height:1.55}
+.quiz-toggle{
+  background:var(--chem);color:#fff;border:none;border-radius:20px;
+  padding:9px 20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .15s, transform .1s;display:inline-block;
+  min-height:40px;
+}
+.quiz-toggle:hover{background:var(--chem-dark)}
+.quiz-toggle:active{transform:scale(.97)}
+.quiz-ans{display:none;margin-top:.75rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:9px;font-size:13px;color:var(--text);line-height:1.8;word-break:keep-all}
+
+/* ── Body text ── */
+body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+
+/* 큰 화면 */
+@media(min-width:769px){
+  .acc-header{padding:1.2rem 1.5rem}
+  .acc-body{padding:0 1.5rem 1.8rem}
+  .acc-num{width:32px;height:32px;font-size:13px}
+  .acc-htitle{font-size:15px}
+  .tab-btn{padding:0 28px}
+}
+
+/* 중간 모바일 (≤768px) */
+@media(max-width:768px){
+  .hero{padding:1.8rem 1rem 1.5rem}
+  .content-wrap{padding:1.1rem .85rem max(4.5rem,calc(4.5rem + env(safe-area-inset-bottom)))}
+  .unit-banner{flex-direction:row;gap:.9rem;padding:1rem 1.1rem}
+  .ub-emoji{font-size:1.9rem}
+  .hero-stats{gap:7px}
+  .header-badge{display:none} /* 좁은 화면에서 뱃지 숨김 */
+}
+
+/* 소형 모바일 (≤480px) */
+@media(max-width:480px){
+  :root{--header-h:50px;--tabs-h:44px}
+  .brand-name{font-size:13px}
+  .back-btn span+span{display:none} /* "뒤로" 텍스트 숨기고 아이콘만 */
+  .back-btn{padding:0 10px;font-size:14px}
+  .unit-banner{padding:.9rem 1rem}
+  .ub-title{font-size:1rem}
+  .acc-header{padding:.9rem 1rem}
+  .acc-body{padding:0 .9rem 1.3rem}
+  .acc-htitle{font-size:13.5px}
+  .acc-hdesc{font-size:11px}
+  .quiz-q{font-size:13px}
+  .quiz-ans{font-size:12.5px}
+  .formula-text{font-size:.88rem}
+  .table-wrap table{font-size:12px}
+  .table-wrap thead th{font-size:10px;padding:8px 10px}
+  .table-wrap tbody td{padding:8px 10px}
+  .point-box{grid-template-columns:1fr 1fr}
+  .hero-desc{font-size:12px}
+  .breadcrumb{gap:4px}
+  .bc-item,.bc-current{font-size:11px}
+}
+
+/* 극소형 (≤360px) */
+@media(max-width:360px){
+  .point-box{grid-template-columns:1fr}
+  .hero-title{font-size:1.25rem}
+  .acc-htitle{font-size:13px}
+  .formula-text{font-size:.82rem}
+}
+
+/* ── 생명과학: 탭 5개(옆으로 밀기) · 그림 · 분수 · 수식 ── */
+.tabs-inner .tab-btn{flex:1 0 auto;min-width:max-content}
+.fig{background:#fff;border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem 1rem .75rem;margin:.75rem 0;text-align:center}
+.fig svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:inherit}
+.fig figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.55;word-break:keep-all}
+.m i{font-family:'Times New Roman',Times,serif;font-size:1.08em}
+.formula-text{word-break:keep-all;font-style:normal}
+.nw,.formula-text .m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;font-size:.86em;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.unit-section[id],.acc-item[id]{scroll-margin-top:130px}
+.header a.back-btn{text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <a href="biology.html" class="header-left">
+    <div class="logo-mark">
+      <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
+        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <span class="brand-name" style="font-size:clamp(11px,3vw,14px);line-height:1.15">인후쌤의 과학 수업 관리 시스템</span>
+  </a>
+  <div class="header-right">
+    <div class="header-badge">2022개정 · 생명과학</div>
+    <a href="biology.html" class="back-btn">← 목록으로</a>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
+      <a href="biology.html" class="bc-item">생명과학 핵심 정리</a><span class="bc-sep">›</span>
+      <span class="bc-current">🌿 Ⅰ. 생명 시스템의 구성</span>
+    </div>
+    <div class="hero-eyebrow">📘 PART 01 · 생명 시스템의 구성 · UNIT 01</div>
+    <div class="hero-title">Ⅰ. 생명 시스템의 구성<br>완벽 상세 학습 가이드</div>
+    <div class="hero-desc">생물의 특성과 물질대사, 기관계의 통합적 작용,<br>생태계의 물질 순환과 천이까지 그림과 문제로 정리합니다</div>
+    <div class="hero-stats">
+      <div class="hero-stat-card"><div class="hs-num">5</div><div class="hs-lbl">중단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">16</div><div class="hs-lbl">소단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">22</div><div class="hs-lbl">확인 문제</div></div>
+      <div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Tabs ── -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showUnit(1,this)">🔬 1단원 · 생명과학의 이해</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">⚡ 2단원 · 물질대사와 에너지</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">🩺 3단원 · 물질대사와 건강</button>
+    <button class="tab-btn" onclick="showUnit(4,this)">♻️ 4단원 · 물질 순환과 에너지흐름</button>
+    <button class="tab-btn" onclick="showUnit(5,this)">🌲 5단원 · 개체군과 군집의 상호작용</button>
+  </div>
+</div>
+
+<div class="content-wrap">
+
+<!-- ══════════ 중단원 1: 생명과학의 이해 ══════════ -->
+<div id="unit1" class="unit-section visible">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🔬</div>
+    <div>
+      <div class="ub-num">중단원 01</div>
+      <div class="ub-title">생명과학의 이해</div>
+      <div class="ub-desc">생물은 비생물과 무엇이 다를까요? 생물의 특성, 세포에서 생태계까지의 구성 단계, 현대 생명과학의 성과를 알아봅니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 생물의 특성 -->
+    <div class="acc-item" id="unit1-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Characteristics of Life</div>
+          <div class="acc-htitle">생물의 특성</div>
+          <div class="acc-hdesc">세포로 구성, 물질대사, 항상성, 생식과 유전, 발생과 성장, 적응과 진화</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">생물이 함께 가지는 특성</div><div class="table-wrap"><table>
+<thead><tr><th>특성</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">세포로 구성</span></td><td>세포는 생물을 이루는 구조적·기능적 기본 단위</td><td>단세포생물: 대장균, 아메바<br>다세포생물: 사람, 양파</td></tr>
+<tr><td><span class="hp">물질대사</span></td><td>생명체에서 일어나는 화학 반응. 에너지가 흡수되거나 방출됨</td><td>광합성, 세포호흡</td></tr>
+<tr><td><span class="hp">자극에 대한 반응과 항상성</span></td><td>자극에 알맞게 반응해 몸속 환경을 안정하게 유지</td><td>식물이 빛을 향해 굽어 자람<br>더우면 땀을 흘려 체온 조절</td></tr>
+<tr><td><span class="hp">생식과 유전</span></td><td>닮은 자손을 만들고 유전정보를 전달</td><td>짚신벌레는 분열법으로 번식<br>새끼 곰은 어미 곰을 닮음</td></tr>
+<tr><td><span class="hp">발생과 성장</span></td><td>발생: 수정란이 하나의 개체가 됨<br>성장: 세포 수가 늘어 몸집이 커짐</td><td>다세포생물에서 나타남</td></tr>
+<tr><td><span class="hp">적응과 진화</span></td><td>적응: 환경에 알맞은 특성을 갖게 됨<br>진화: 오랜 시간 유전적 구성이 변해 새로운 종이 나타나기도 함</td><td>캥거루쥐의 진한 오줌<br>가랑잎벌레의 잎 모양 몸</td></tr>
+</tbody>
+</table></div><div class="sec-title">바이러스는 생물일까?</div><div class="table-wrap"><table>
+<thead><tr><th>생물과 다른 점</th><th>생물과 비슷한 점</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">세포로 구성되어 있지 않음</span></td><td>살아 있는 숙주 세포 안에서 증식함</td></tr>
+<tr><td><span class="hp">스스로 물질대사를 하지 못함</span></td><td>증식할 때 유전 현상을 나타내고, 돌연변이가 나타나기도 함</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+바이러스는 유전물질과 단백질 껍질로 이루어져 있습니다. 세포로 구성되어 있지 않으므로 단세포생물이 아닙니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+발생과 성장은 다릅니다. 수정란이 세포분열과 분화를 거쳐 개체가 되는 것이 발생, 어린 개체의 세포 수가 늘어 몸집이 커지는 것이 성장입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">다음 현상과 가장 관련 깊은 생물의 특성을 각각 쓰시오.<br>(가) 사막에 사는 캥거루쥐는 진한 오줌을 조금만 내보낸다.<br>(나) 사람은 더울 때 땀을 흘려 체온을 일정하게 유지한다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 적응과 진화, (나) 자극에 대한 반응과 항상성</strong><br><br>
+(가)는 물이 부족한 환경에 알맞은 특성을 갖게 된 예이고, (나)는 몸속 환경을 안정하게 유지하려는 예입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 생명 시스템의 구성 단계 -->
+    <div class="acc-item" id="unit1-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Levels of Organization</div>
+          <div class="acc-htitle">생명 시스템의 구성 단계</div>
+          <div class="acc-hdesc">세포 → 조직 → 기관 → 개체 → 개체군 → 군집 → 생태계</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">세포에서 생태계까지</div><figure class="fig"><svg viewBox="0 0 360 232" role="img" aria-label="아래 단계가 모여 위 단계를 이룬다"><rect x="14" y="20" width="72" height="40" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="50.0" y="44.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">세포</text><rect x="100" y="20" width="72" height="40" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="136.0" y="44.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">조직</text><rect x="186" y="20" width="72" height="40" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="222.0" y="44.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">기관</text><rect x="272" y="20" width="72" height="40" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="308.0" y="44.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">개체</text><line x1="87" y1="40" x2="91.0" y2="40.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="99,40 91.0,44.5 91.0,35.5" fill="#1d4fb8"/><line x1="173" y1="40" x2="177.0" y2="40.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="185,40 177.0,44.5 177.0,35.5" fill="#1d4fb8"/><line x1="259" y1="40" x2="263.0" y2="40.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="271,40 263.0,44.5 263.0,35.5" fill="#1d4fb8"/><line x1="308" y1="62" x2="308.0" y2="80.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="308,88 303.5,80.0 312.5,80.0" fill="#1d4fb8"/><rect x="272" y="92" width="72" height="40" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="308.0" y="116.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">개체군</text><rect x="150" y="92" width="72" height="40" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="186.0" y="116.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">군집</text><rect x="28" y="92" width="72" height="40" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="64.0" y="116.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">생태계</text><line x1="271" y1="112" x2="232.0" y2="112.0" stroke="#059669" stroke-width="2"/><polygon points="224,112 232.0,107.5 232.0,116.5" fill="#059669"/><line x1="149" y1="112" x2="110.0" y2="112.0" stroke="#059669" stroke-width="2"/><polygon points="102,112 110.0,107.5 110.0,116.5" fill="#059669"/><text x="14" y="82" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">한 생물 안의 단계</text><text x="28" y="154" fill="#059669" text-anchor="start" font-weight="700" font-size="12">여러 생물이 모인 단계</text><rect x="28" y="168" width="316" height="50" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="186" y="188" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">임팔라: 근육세포 → 근육조직 → 위 → 임팔라 한 마리</text><text x="186" y="207" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">→ 임팔라 개체군 → 군집 → 생태계</text></svg><figcaption>아래 단계가 모여 위 단계를 이룬다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">세포</span></td><td>생물의 구조적·기능적 기본 단위. 세포막과 여러 세포소기관으로 구성</td></tr>
+<tr><td><span class="hp">조직</span></td><td>모양과 기능이 비슷한 세포의 모임</td></tr>
+<tr><td><span class="hp">기관</span></td><td>여러 조직이 모여 고유한 모양과 기능을 갖춘 것</td></tr>
+<tr><td><span class="hp">개체</span></td><td>여러 기관이 모인 독립된 생명체</td></tr>
+<tr><td><span class="hp">개체군</span></td><td>일정한 지역에 사는 <b>같은 종</b> 개체의 집단</td></tr>
+<tr><td><span class="hp">군집</span></td><td>일정한 지역에 사는 <b>여러 개체군</b>의 집단</td></tr>
+<tr><td><span class="hp">생태계</span></td><td>군집이 다른 생물, 환경과 서로 영향을 주고받는 통합된 시스템</td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">🔗 하나의 시스템</div>
+각 단계는 구성 요소들이 끊임없이 상호작용하는 시스템입니다. 그래서 아래 단계에는 없던 새로운 특성이 나타납니다. 예를 들어 세포 하나에서는 볼 수 없던 심장박동과 혈액 순환이 심장에서는 나타납니다.
+</div><div class="blue-box">
+<div class="cb-title">🌱 시스템 생물학</div>
+생명 현상을 낱낱의 요소가 아니라 요소들의 관계와 상호작용으로 이해하려는 학문 분야입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+개체군과 군집을 구별해야 합니다. 같은 종만 모이면 개체군, 여러 종의 개체군이 모이면 군집입니다. 군집에 빛, 물, 토양 같은 환경까지 더해야 생태계입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">어떤 초원에 임팔라 무리, 사자 무리, 여러 풀이 함께 산다. 다음은 각각 어느 단계인가?<br>(가) 이 초원의 임팔라 전체<br>(나) 이 초원의 임팔라, 사자, 풀 전체</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 개체군, (나) 군집</strong><br><br>
+(가)는 한 종이므로 개체군이고, (나)는 여러 종의 개체군이 모였으므로 군집입니다. 햇빛, 물, 토양이 빠져 있어 (나)는 생태계가 아닙니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 현대 생명과학의 성과 -->
+    <div class="acc-item" id="unit1-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Modern Life Science</div>
+          <div class="acc-htitle">현대 생명과학의 성과</div>
+          <div class="acc-hdesc">여러 학문과 연계되어 발달하는 생명과학</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">🧬 통합적으로 발달하는 생명과학</div>
+생명과학은 생명체의 특성과 생명 현상을 탐구하며, 다른 학문의 원리와 도구를 함께 사용합니다. 반대로 생명과학의 성과도 다른 학문에 영향을 줍니다.
+</div><div class="sec-title">다른 학문과의 연계</div><div class="table-wrap"><table>
+<thead><tr><th>연계된 분야</th><th>성과</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">물리학</span></td><td>현미경의 발달로 세포의 구조를 밝힘</td></tr>
+<tr><td><span class="hp">화학</span></td><td>화학적 분석 방법으로 생명체를 이루는 물질의 구조와 기능을 밝힘</td></tr>
+<tr><td><span class="hp">물리학 · 화학</span></td><td>X선 회절 사진 등을 바탕으로 왓슨과 크릭이 DNA 구조를 밝힘</td></tr>
+<tr><td><span class="hp">수학 · 정보학</span></td><td>생명 정보학: DNA 염기서열, 아미노산서열 같은 방대한 자료를 빠르게 분석</td></tr>
+<tr><td><span class="hp">공학</span></td><td>환경오염, 식량, 에너지 문제의 해결 방법 연구</td></tr>
+<tr><td><span class="hp">인류학 · 심리학</span></td><td>인류의 삶과 사회적 행동을 이해</td></tr>
+</tbody>
+</table></div><div class="sec-title">성과의 활용</div><div class="point-box">
+<div class="point-card"><div class="pc-icon">🧾</div><div class="pc-title">유전자 감식</div><div class="pc-desc">범죄 현장의 DNA를<br>혐의 입증 증거로 사용</div></div>
+<div class="point-card"><div class="pc-icon">🐐</div><div class="pc-title">형질전환 동물</div><div class="pc-desc">염소의 젖에서 사람의<br>혈액응고 단백질을 얻음</div></div>
+<div class="point-card"><div class="pc-icon">🐍</div><div class="pc-title">생체 모방 로봇</div><div class="pc-desc">뱀의 움직임을 본떠<br>좁은 재난 현장 탐색</div></div>
+<div class="point-card"><div class="pc-icon">💊</div><div class="pc-title">맞춤 의학</div><div class="pc-desc">유전체 정보를 빠르게<br>분석하면서 발달</div></div>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+DNA 구조는 생명과학자 혼자 밝힌 것이 아닙니다. 화학자 프랭클린의 X선 회절 사진, 물리학자 크릭과 생명과학자 왓슨의 연구가 합쳐진 결과입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">개인의 유전체 정보를 빠르게 분석할 수 있게 되면서 맞춤 의학이 발달했다. 방대한 염기서열을 분석하기 위해 생명과학과 수학, 정보학이 연계된 분야는?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 생명 정보학</strong><br><br>
+생명 정보학은 DNA 염기서열과 단백질의 아미노산서열 같은 방대한 자료를 빠르게 분석하고 처리합니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit1 -->
+
+<!-- ══════════ 중단원 2: 물질대사와 에너지 ══════════ -->
+<div id="unit2" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">⚡</div>
+    <div>
+      <div class="ub-num">중단원 02</div>
+      <div class="ub-title">물질대사와 에너지</div>
+      <div class="ub-desc">생물은 물질대사로 에너지를 얻고 ATP에 저장해 씁니다. 소화계, 순환계, 호흡계, 배설계가 함께 일하는 모습도 알아봅니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 물질대사와 에너지전환 -->
+    <div class="acc-item" id="unit2-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Metabolism & Energy</div>
+          <div class="acc-htitle">물질대사와 에너지전환</div>
+          <div class="acc-hdesc">동화작용과 이화작용, ATP의 합성과 분해</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">🔥 물질대사</div>
+생명을 유지하기 위해 생명체에서 일어나는 모든 화학 반응입니다. 여러 단계로 일어나며, 단계마다 특정한 효소가 관여합니다. 에너지의 출입이 함께 일어납니다.
+</div><div class="sec-title">동화작용과 이화작용</div><figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="합성할 때는 에너지를 흡수하고, 분해할 때는 방출한다"><rect x="118" y="12" width="124" height="34" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="33.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">크고 복잡한 물질</text><rect x="118" y="104" width="124" height="34" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="125.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">작고 간단한 물질</text><line x1="152" y1="100" x2="152.0" y2="60.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="152,52 156.5,60.0 147.5,60.0" fill="#1d4fb8"/><line x1="208" y1="50" x2="208.0" y2="90.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="208,98 203.5,90.0 212.5,90.0" fill="#c2410c"/><text x="142" y="72" fill="#1d4fb8" text-anchor="end" font-weight="700" font-size="13">동화작용</text><text x="142" y="89" fill="#1d4fb8" text-anchor="end" font-weight="500" font-size="12">에너지 흡수</text><text x="218" y="72" fill="#c2410c" text-anchor="start" font-weight="700" font-size="13">이화작용</text><text x="218" y="89" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">에너지 방출</text></svg><figcaption>합성할 때는 에너지를 흡수하고, 분해할 때는 방출한다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>동화작용</th><th>이화작용</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">물질 변화</span></td><td>작고 간단한 물질 → 크고 복잡한 물질</td><td>크고 복잡한 물질 → 작고 간단한 물질</td></tr>
+<tr><td><span class="hp">에너지</span></td><td>흡수</td><td>방출</td></tr>
+<tr><td><span class="hp">예</span></td><td>아미노산 → 단백질, 광합성</td><td>포도당 → 이산화 탄소와 물 (세포호흡)</td></tr>
+</tbody>
+</table></div><div class="sec-title">ATP와 에너지전환</div><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="ATP가 분해될 때 나온 에너지가 생명활동에 쓰인다"><rect x="18" y="28" width="52" height="38" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="44.0" y="44.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">아데닌</text><text x="44.0" y="59.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">라이보스</text><circle cx="88" cy="47" r="14" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="88" y="52" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">P</text><circle cx="120" cy="47" r="14" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="120" y="52" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">P</text><circle cx="152" cy="47" r="14" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="152" y="52" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">P</text><text x="94" y="20" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">ATP</text><rect x="18" y="128" width="52" height="38" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="44.0" y="144.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">아데닌</text><text x="44.0" y="159.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">라이보스</text><circle cx="88" cy="147" r="14" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="88" y="152" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">P</text><circle cx="120" cy="147" r="14" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="120" y="152" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">P</text><text x="160" y="152" fill="#64748b" text-anchor="middle" font-weight="700" font-size="14">+</text><circle cx="186" cy="147" r="14" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="186" y="152" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">P</text><text x="80" y="182" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">ADP</text><text x="186" y="182" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">인산기</text><line x1="62" y1="124" x2="62.0" y2="80.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="62,72 66.5,80.0 57.5,80.0" fill="#1d4fb8"/><text x="54" y="102" fill="#1d4fb8" text-anchor="end" font-weight="700" font-size="12">합성</text><line x1="122" y1="72" x2="122.0" y2="116.0" stroke="#c2410c" stroke-width="2"/><polygon points="122,124 117.5,116.0 126.5,116.0" fill="#c2410c"/><text x="130" y="102" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">분해</text><line x1="172" y1="97" x2="218.0" y2="97.0" stroke="#c2410c" stroke-width="2"/><polygon points="226,97 218.0,101.5 218.0,92.5" fill="#c2410c"/><rect x="232" y="56" width="118" height="82" rx="6" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="291.0" y="79.0" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">에너지 방출</text><text x="291.0" y="94.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">발성 · 운동 · 발광</text><text x="291.0" y="109.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">체온 유지 · 성장</text><text x="291.0" y="124.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">발전</text></svg><figcaption>ATP가 분해될 때 나온 에너지가 생명활동에 쓰인다</figcaption></figure><div class="concept-box">
+<div class="cb-title">🔋 ATP</div>
+인산기 3개가 나란히 연결되어 있고, 인산기 사이의 결합에 많은 에너지가 저장됩니다. 물질대사에서 나온 에너지로 ADP와 인산기가 결합해 ATP가 되고, ATP가 다시 분해될 때 에너지가 나옵니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>생명활동</th><th>ATP에서 나온 에너지의 전환</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">오리의 비행</span></td><td>운동 에너지</td></tr>
+<tr><td><span class="hp">식물의 성장</span></td><td>화학 에너지 (물질 합성)</td></tr>
+<tr><td><span class="hp">반딧불이의 발광</span></td><td>빛에너지</td></tr>
+<tr><td><span class="hp">전기뱀장어의 발전</span></td><td>전기 에너지</td></tr>
+<tr><td><span class="hp">체온 유지</span></td><td>열에너지</td></tr>
+<tr><td><span class="hp">발성</span></td><td>소리 에너지</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+ATP가 <b>합성</b>될 때는 에너지가 저장되고, <b>분해</b>될 때 방출됩니다. 생명활동에 바로 쓰이는 것은 ATP가 분해될 때 나온 에너지입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">다음 중 옳은 것은?<br>① 단백질이 아미노산으로 분해될 때 에너지가 흡수된다.<br>② 세포호흡은 동화작용이다.<br>③ 아미노산이 단백질로 합성될 때 에너지가 흡수된다.<br>④ ADP와 인산기가 결합할 때 에너지가 방출된다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ③</strong><br><br>
+① 분해는 이화작용이므로 에너지가 방출됩니다. ② 세포호흡은 이화작용입니다. ④ ATP가 합성될 때는 에너지가 저장됩니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 기관계의 통합적 작용 -->
+    <div class="acc-item" id="unit2-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Organ Systems</div>
+          <div class="acc-htitle">기관계의 통합적 작용</div>
+          <div class="acc-hdesc">소화계, 순환계, 호흡계, 배설계가 함께 생명을 유지한다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">네 기관계의 역할</div><figure class="fig"><svg viewBox="0 0 360 222" role="img" aria-label="순환계가 다른 기관계와 조직 세포를 이어 준다"><rect x="8" y="20" width="92" height="48" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/><text x="54.0" y="41.0" fill="#92400e" text-anchor="middle" font-weight="700" font-size="12">소화계</text><text x="54.0" y="56.0" fill="#92400e" text-anchor="middle" font-weight="500" font-size="12">영양소 흡수</text><rect x="260" y="20" width="92" height="48" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="306.0" y="41.0" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">호흡계</text><text x="306.0" y="56.0" fill="#065f46" text-anchor="middle" font-weight="500" font-size="12">기체 교환</text><rect x="118" y="82" width="124" height="52" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="105.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">순환계</text><text x="180.0" y="120.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="13">물질 운반</text><rect x="118" y="170" width="124" height="42" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="188.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">조직 세포</text><text x="180.0" y="203.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">세포호흡</text><rect x="260" y="150" width="92" height="48" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/><text x="306.0" y="171.0" fill="#5b21b6" text-anchor="middle" font-weight="700" font-size="12">배설계</text><text x="306.0" y="186.0" fill="#5b21b6" text-anchor="middle" font-weight="500" font-size="12">노폐물 배설</text><line x1="78" y1="70" x2="109.1" y2="88.0" stroke="#d97706" stroke-width="2"/><polygon points="116,92 106.8,91.9 111.3,84.1" fill="#d97706"/><text x="84" y="98" fill="#92400e" text-anchor="end" font-weight="500" font-size="12">영양소</text><line x1="280" y1="70" x2="251.0" y2="86.1" stroke="#059669" stroke-width="2"/><polygon points="244,90 248.8,82.2 253.2,90.0" fill="#059669"/><line x1="226" y1="80" x2="251.4" y2="62.5" stroke="#64748b" stroke-width="2"/><polygon points="258,58 254.0,66.2 248.9,58.8" fill="#64748b"/><text x="284" y="92" fill="#065f46" text-anchor="start" font-weight="500" font-size="12">산소</text><text x="230" y="62" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">이산화 탄소</text><line x1="150" y1="136" x2="150.0" y2="160.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="150,168 145.5,160.0 154.5,160.0" fill="#1d4fb8"/><line x1="210" y1="168" x2="210.0" y2="144.0" stroke="#64748b" stroke-width="2"/><polygon points="210,136 214.5,144.0 205.5,144.0" fill="#64748b"/><text x="142" y="150" fill="#1d4fb8" text-anchor="end" font-weight="500" font-size="12">산소</text><text x="142" y="165" fill="#1d4fb8" text-anchor="end" font-weight="500" font-size="12">영양소</text><line x1="244" y1="122" x2="277.3" y2="143.6" stroke="#7c3aed" stroke-width="2"/><polygon points="284,148 274.8,147.4 279.7,139.9" fill="#7c3aed"/><text x="284" y="132" fill="#5b21b6" text-anchor="start" font-weight="500" font-size="12">노폐물</text></svg><figcaption>순환계가 다른 기관계와 조직 세포를 이어 준다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>기관계</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">소화계</span></td><td>영양소를 세포가 흡수할 수 있는 크기로 분해하고 흡수</td></tr>
+<tr><td><span class="hp">순환계</span></td><td>산소와 영양소를 조직 세포로, 이산화 탄소와 노폐물을 호흡계와 배설계로 운반</td></tr>
+<tr><td><span class="hp">호흡계</span></td><td>산소를 받아들이고 이산화 탄소를 내보냄</td></tr>
+<tr><td><span class="hp">배설계</span></td><td>질소 노폐물과 여분의 물 등을 오줌으로 내보냄</td></tr>
+</tbody>
+</table></div><div class="sec-title">질소 노폐물이 나가는 길</div><div class="flow">
+<div class="flow-box">아미노산 분해</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">암모니아<br>(독성 강함)</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">간에서<br>요소로 전환</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">순환계가 운반</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">콩팥 → 오줌</div>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+암모니아를 요소로 바꾸는 간은 <b>소화계</b>에 속합니다. 배설계인 콩팥이 요소를 만드는 것이 아닙니다.
+</div><div class="sec-title">탐구 · 소화제의 작용</div><p>녹말 용액과 알부민(단백질) 용액에 각각 소화제, 아밀레이스, 펩신을 넣고 37 °C에 둔 뒤 색깔 변화를 증류수를 넣은 대조군과 비교합니다.</p><div class="table-wrap"><table>
+<thead><tr><th>검출 용액</th><th>검출하는 영양소</th><th>색깔</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">아이오딘–아이오딘화 칼륨 용액</span></td><td>녹말</td><td>청람색</td></tr>
+<tr><td><span class="hp">뷰렛 용액</span></td><td>단백질</td><td>보라색</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+소화제 용액을 넣었더니 녹말 용액의 청람색이 사라졌다. 이 소화제에 들어 있는 효소는?<br><br>
+<strong>1단계:</strong> 청람색은 녹말이 있다는 뜻입니다.<br>
+<strong>2단계:</strong> 색이 사라졌으므로 녹말이 분해되었습니다.<br>
+<strong>3단계:</strong> 따라서 아밀레이스처럼 <b>녹말을 분해하는 효소</b>가 들어 있습니다.
+</div><div class="sec-title">운동할 때의 통합적 작용</div><div class="table-wrap"><table>
+<thead><tr><th>기관계</th><th>변화</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">호흡계</span></td><td>호흡량이 늘어 기체 교환이 빨라짐</td></tr>
+<tr><td><span class="hp">순환계</span></td><td>근육으로 가는 혈액량이 늘어남</td></tr>
+<tr><td><span class="hp">소화계</span></td><td>간에서 글라이코젠을 포도당으로 분해해 혈액에 공급</td></tr>
+<tr><td><span class="hp">배설계</span></td><td>혈액 속 질소 노폐물을 제거</td></tr>
+</tbody>
+</table></div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">순환계에 이상이 생기면 조직 세포의 에너지 생산이 줄어든다. 까닭을 두 기관계와 관련지어 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 소화계에서 흡수한 영양소와 호흡계에서 흡수한 산소가 세포에 잘 전달되지 않기 때문</strong><br><br>
+세포호흡에는 영양소와 산소가 모두 필요하고, 두 물질은 순환계가 운반합니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">단백질을 세포호흡에 이용할 때 생긴 암모니아가 몸 밖으로 나가기까지 관여하는 기관계를 순서대로 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 순환계 → 소화계(간) → 순환계 → 배설계</strong><br><br>
+조직 세포에서 생긴 암모니아는 혈액을 따라 간으로 가서 요소로 바뀌고, 다시 혈액을 따라 콩팥으로 이동해 오줌으로 나갑니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit2 -->
+
+<!-- ══════════ 중단원 3: 물질대사와 건강 ══════════ -->
+<div id="unit3" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🩺</div>
+    <div>
+      <div class="ub-num">중단원 03</div>
+      <div class="ub-title">물질대사와 건강</div>
+      <div class="ub-desc">물질대사에 이상이 생기면 어떤 질병이 나타날까요? 대사성 질환의 종류와 예방하는 생활 습관을 알아봅니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 대사성 질환의 종류 -->
+    <div class="acc-item" id="unit3-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Metabolic Diseases</div>
+          <div class="acc-htitle">대사성 질환의 종류</div>
+          <div class="acc-hdesc">당뇨병, 지질 혈증, 통풍, 고혈압, 동맥경화</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">🩸 대사성 질환</div>
+물질대사의 이상으로 생기는 질병입니다. 효소 생성이나 호르몬 분비 등에 이상이 생겨, 처리되어야 할 물질이 몸에 지나치게 쌓이거나 부족해져서 나타납니다.
+</div><div class="sec-title">여러 가지 대사성 질환</div><div class="table-wrap"><table>
+<thead><tr><th>질환</th><th>무엇이 문제인가</th><th>생길 수 있는 문제</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">당뇨병</span></td><td>당 대사 이상. 혈당량이 정상보다 높은 상태가 지속됨</td><td>뇌혈관 질환, 심장 질환, 시력 상실</td></tr>
+<tr><td><span class="hp">지질 혈증</span></td><td>지질 대사 이상. 혈액 속 지질이 정상보다 많음</td><td>혈관벽 염증, 심혈관계 질환</td></tr>
+<tr><td><span class="hp">통풍</span></td><td>단백질 분해 산물인 요산의 대사 이상. 요산이 관절에 쌓임</td><td>관절 염증과 변형, 심장·콩팥 기능 이상</td></tr>
+<tr><td><span class="hp">고혈압</span></td><td>혈압이 정상보다 높음</td><td>뇌혈관·심장·콩팥 질환</td></tr>
+<tr><td><span class="hp">동맥경화</span></td><td>혈관벽에 콜레스테롤 등이 쌓여 좁아지고 탄력을 잃음</td><td>뇌졸중, 심근 경색, 협심증</td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 140" role="img" aria-label="콜레스테롤 등이 쌓이면 혈관이 좁아진다"><circle cx="95" cy="62" r="44" fill="#fee2e2" stroke="#dc2626" stroke-width="6"/><circle cx="95" cy="62" r="38" fill="#fff" stroke="#fecaca" stroke-width="1"/><text x="95" y="67" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">혈액이 흐름</text><text x="95" y="128" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">정상 혈관</text><circle cx="265" cy="62" r="44" fill="#fee2e2" stroke="#dc2626" stroke-width="6"/><circle cx="265" cy="62" r="38" fill="#fde68a" stroke="#d97706" stroke-width="1"/><ellipse cx="272" cy="70" rx="18" ry="15" fill="#fff" stroke="#d97706" stroke-width="1.5"/><line x1="290" y1="40" x2="322" y2="28" stroke="#d97706" stroke-width="1.5"/><text x="326" y="24" fill="#92400e" text-anchor="start" font-weight="500" font-size="12">쌓인</text><text x="326" y="39" fill="#92400e" text-anchor="start" font-weight="500" font-size="12">물질</text><text x="265" y="128" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">동맥경화</text></svg><figcaption>콜레스테롤 등이 쌓이면 혈관이 좁아진다</figcaption></figure><div class="blue-box">
+<div class="cb-title">🌱 당뇨병과 인슐린</div>
+인슐린은 혈당량을 낮추는 호르몬입니다. 인슐린의 분비나 작용에 이상이 생기면 당뇨병에 걸릴 수 있습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+고혈압과 동맥경화도 대사성 질환에 포함됩니다. 당뇨병이나 지질 혈증 같은 질환이 원인이 되어 나타날 수 있습니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q">어떤 환자의 관절에 요산이 쌓여 심한 염증이 생겼다. 이 질환의 이름과, 어떤 영양소의 분해 산물과 관련 있는지 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 통풍, 단백질</strong><br><br>
+교과서에서는 요산을 단백질의 분해 산물로 설명합니다. 요산의 대사에 이상이 생겨 관절에 쌓이면 통풍이 됩니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 대사성 질환의 예방과 치료 -->
+    <div class="acc-item" id="unit3-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Prevention</div>
+          <div class="acc-htitle">대사성 질환의 예방과 치료</div>
+          <div class="acc-hdesc">대사 증후군의 진단 기준과 올바른 생활 습관</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">📋 대사 증후군</div>
+한 사람에게 고혈당, 고혈압, 복부 비만, 지질 혈증 등의 초기 증상이 겹쳐 있는 상태입니다. 처음에는 뚜렷한 증상이 없을 수 있지만, 대사성 질환으로 진행할 가능성이 크고 암 발생과도 관련이 있습니다.
+</div><div class="sec-title">대사 증후군 진단 기준</div><p>아래 다섯 가지 중 <b>3개 이상</b> 해당하면 대사 증후군으로 진단합니다.</p><div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>기준</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">공복 혈당</span></td><td>100 mg/dL 이상</td><td>고혈당</td></tr>
+<tr><td><span class="hp">혈압</span></td><td>130/85 mmHg 이상</td><td>고혈압</td></tr>
+<tr><td><span class="hp">허리둘레</span></td><td>남 90 cm 이상, 여 85 cm 이상</td><td>복부 비만</td></tr>
+<tr><td><span class="hp">중성 지방</span></td><td>150 mg/dL 이상</td><td>지질 혈증</td></tr>
+<tr><td><span class="hp">HDL 콜레스테롤</span></td><td>남 40 mg/dL 미만, 여 50 mg/dL 미만</td><td>지질 혈증</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+어떤 남학생의 공복 혈당은 105 mg/dL, 혈압은 120/80 mmHg, 허리둘레는 93 cm, 중성 지방은 160 mg/dL, HDL 콜레스테롤은 45 mg/dL이다. 대사 증후군일까?<br><br>
+<strong>1단계:</strong> 해당하는 항목: 공복 혈당, 허리둘레, 중성 지방<br>
+<strong>2단계:</strong> 해당하지 않는 항목: 혈압, HDL 콜레스테롤(남자 기준 40 이상)<br>
+<strong>3단계:</strong> 3개가 해당하므로 <b>대사 증후군</b>입니다.
+</div><div class="sec-title">LDL과 HDL 콜레스테롤</div><div class="table-wrap"><table>
+<thead><tr><th>종류</th><th>역할</th><th>동맥경화 위험</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">LDL (저밀도)</span></td><td>혈관벽에 쌓임</td><td>높임</td></tr>
+<tr><td><span class="hp">HDL (고밀도)</span></td><td>혈액 속 LDL 콜레스테롤을 제거</td><td>낮춤</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+다른 항목은 수치가 <b>높을수록</b> 위험하지만, HDL 콜레스테롤은 <b>낮을수록</b> 위험합니다.
+</div><div class="sec-title">원인과 예방</div><p>유전적 요인도 있지만 잘못된 식습관, 에너지 소모량 부족, 지나친 스트레스, 수면 부족 같은 생활 습관이 원인이 됩니다. 여러 증상이 함께 나타날 때가 많고 치료에 많은 시간과 노력이 들어 예방이 중요합니다.</p><div class="point-box">
+<div class="point-card"><div class="pc-icon">🥗</div><div class="pc-title">균형 잡힌 식사</div><div class="pc-desc">영양소를 고르게<br>규칙적으로 적당량</div></div>
+<div class="point-card"><div class="pc-icon">🏃</div><div class="pc-title">꾸준한 운동</div><div class="pc-desc">에너지 소모량을<br>늘리기</div></div>
+<div class="point-card"><div class="pc-icon">😴</div><div class="pc-title">휴식과 수면</div><div class="pc-desc">충분히 쉬고<br>스트레스 관리</div></div>
+<div class="point-card"><div class="pc-icon">🩺</div><div class="pc-title">정기 건강 검진</div><div class="pc-desc">증상을 미리<br>파악하고 관리</div></div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q">다음 여성은 대사 증후군인가?<br>공복 혈당 95 mg/dL, 혈압 135/88 mmHg, 허리둘레 87 cm, 중성 지방 140 mg/dL, HDL 콜레스테롤 46 mg/dL</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 대사 증후군이다 (3개 해당)</strong><br><br>
+혈압, 허리둘레(여 85 cm 이상), HDL 콜레스테롤(여 50 mg/dL 미만)이 기준에 해당합니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit3 -->
+
+<!-- ══════════ 중단원 4: 물질 순환과 에너지흐름 ══════════ -->
+<div id="unit4" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">♻️</div>
+    <div>
+      <div class="ub-num">중단원 04</div>
+      <div class="ub-title">물질 순환과 에너지흐름</div>
+      <div class="ub-desc">물질은 생태계를 돌고 돌지만 에너지는 한 방향으로 흐릅니다. 탄소와 질소의 순환, 에너지효율, 생태계평형을 알아봅니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 생태계의 유기적 구성 -->
+    <div class="acc-item" id="unit4-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Ecosystem Structure</div>
+          <div class="acc-htitle">생태계의 유기적 구성</div>
+          <div class="acc-hdesc">생물요소와 비생물요소가 하나의 시스템을 이룬다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">생태계의 구성 요소</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>구성 요소</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">비생물요소</span></td><td>빛, 물, 온도, 공기, 토양, 산성도, 지형, 무기염류</td><td>생물이 살아가는 환경</td></tr>
+<tr><td><span class="hp">생산자</span></td><td>식물 등</td><td>광합성으로 빛에너지를 유기물의 화학 에너지로 전환</td></tr>
+<tr><td><span class="hp">소비자</span></td><td>1차·2차·3차 소비자</td><td>다른 생물을 먹어 유기물을 얻음</td></tr>
+<tr><td><span class="hp">분해자</span></td><td>세균, 균류 등</td><td>사체와 배설물을 분해</td></tr>
+</tbody>
+</table></div><div class="sec-title">물질은 순환하고 에너지는 흐른다</div><figure class="fig"><svg viewBox="0 0 360 206" role="img" aria-label="파란 선은 물질, 주황 선은 에너지의 이동"><rect x="12" y="16" width="60" height="32" rx="6" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="42.0" y="36.5" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">태양</text><rect x="100" y="16" width="82" height="36" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="141.0" y="38.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">생산자</text><rect x="238" y="16" width="82" height="36" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="279.0" y="38.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">소비자</text><rect x="169" y="88" width="82" height="36" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="210.0" y="110.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">분해자</text><rect x="28" y="152" width="304" height="34" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="173.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">비생물환경</text><line x1="73" y1="32" x2="90.0" y2="32.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="98,32 90.0,36.5 90.0,27.5" fill="#c2410c"/><line x1="183" y1="28" x2="228.0" y2="28.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="236,28 228.0,32.5 228.0,23.5" fill="#c2410c"/><line x1="183" y1="42" x2="228.0" y2="42.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="236,42 228.0,46.5 228.0,37.5" fill="#1d4fb8"/><line x1="150" y1="54" x2="174.5" y2="80.2" stroke="#1d4fb8" stroke-width="2"/><polygon points="180,86 171.2,83.2 177.8,77.1" fill="#1d4fb8"/><line x1="162" y1="54" x2="186.5" y2="80.2" stroke="#c2410c" stroke-width="2"/><polygon points="192,86 183.2,83.2 189.8,77.1" fill="#c2410c"/><line x1="270" y1="54" x2="243.7" y2="80.3" stroke="#1d4fb8" stroke-width="2"/><polygon points="238,86 240.5,77.2 246.8,83.5" fill="#1d4fb8"/><line x1="258" y1="54" x2="231.7" y2="80.3" stroke="#c2410c" stroke-width="2"/><polygon points="226,86 228.5,77.2 234.8,83.5" fill="#c2410c"/><line x1="118" y1="150" x2="118.0" y2="62.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="118,54 122.5,62.0 113.5,62.0" fill="#1d4fb8"/><line x1="106" y1="54" x2="106.0" y2="142.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="106,150 101.5,142.0 110.5,142.0" fill="#1d4fb8"/><line x1="196" y1="126" x2="196.0" y2="142.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="196,150 191.5,142.0 200.5,142.0" fill="#1d4fb8"/><line x1="300" y1="54" x2="300.0" y2="142.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="300,150 295.5,142.0 304.5,142.0" fill="#1d4fb8"/><line x1="222" y1="126" x2="222.0" y2="142.0" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3"/><polygon points="222,150 217.5,142.0 226.5,142.0" fill="#c2410c"/><line x1="312" y1="54" x2="312.0" y2="142.0" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3"/><polygon points="312,150 307.5,142.0 316.5,142.0" fill="#c2410c"/><line x1="130" y1="54" x2="130.0" y2="142.0" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3"/><polygon points="130,150 125.5,142.0 134.5,142.0" fill="#c2410c"/><text x="182" y="202" fill="#c2410c" text-anchor="middle" font-weight="500" font-size="12">점선: 열에너지로 방출</text></svg><figcaption>파란 선은 물질, 주황 선은 에너지의 이동</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>물질</th><th>에너지</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">이동 방식</span></td><td>생물과 환경 사이를 <b>순환</b></td><td>먹이사슬을 따라 <b>한 방향</b>으로 이동</td></tr>
+<tr><td><span class="hp">마지막</span></td><td>다시 생산자가 이용</td><td>열에너지로 방출되어 다시 쓰지 못함</td></tr>
+<tr><td><span class="hp">생태계 유지</span></td><td>생태계 안에서 끊임없이 순환</td><td>외부에서 끊임없이 유입되어야 함</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 바닷물의 산성화</div>
+대기의 이산화 탄소가 늘면 바닷물에 녹아 탄산이 되어 바닷물이 산성화됩니다. 바다달팽이의 석회질 껍데기가 녹아 수가 줄면, 이를 먹는 물고기와 고래까지 연쇄적으로 영향을 받습니다. 기체는 찬물에 더 잘 녹으므로 북극과 남극 근처 바다에서 더 빨리 진행됩니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+에너지는 순환하지 않습니다. 그래서 물질과 달리 외부에서 계속 들어와야 생태계가 유지됩니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 9</div>
+<div class="quiz-q">생물요소 중 생태계로 에너지를 들여오는 것은 무엇이며, 어떤 작용으로 들여오는가?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 생산자, 광합성</strong><br><br>
+생산자는 태양의 빛에너지를 유기물 속 화학 에너지로 전환하고, 이 에너지가 먹이사슬을 따라 이동합니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 물질 순환 -->
+    <div class="acc-item" id="unit4-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Nutrient Cycling</div>
+          <div class="acc-htitle">물질 순환</div>
+          <div class="acc-hdesc">탄소와 질소는 생물과 환경 사이를 순환한다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">탄소순환</div><figure class="fig"><svg viewBox="0 0 360 224" role="img" aria-label="대기의 이산화 탄소가 생물을 거쳐 다시 대기로 돌아간다"><rect x="20" y="10" width="320" height="32" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="30.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">대기 중 이산화 탄소</text><rect x="48" y="88" width="72" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="84.0" y="109.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">식물</text><rect x="150" y="88" width="66" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="183.0" y="109.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">동물</text><rect x="76" y="162" width="96" height="34" rx="6" fill="#fff" stroke="#64748b" stroke-width="1.5"/><text x="124.0" y="183.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">사체 · 배설물</text><rect x="204" y="162" width="60" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="234.0" y="183.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">분해자</text><rect x="282" y="162" width="70" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/><text x="317.0" y="183.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">화석연료</text><line x1="64" y1="44" x2="64.0" y2="78.0" stroke="#059669" stroke-width="2.5"/><polygon points="64,86 59.5,78.0 68.5,78.0" fill="#059669"/><text x="58" y="69" fill="#059669" text-anchor="end" font-weight="500" font-size="12">광합성</text><line x1="102" y1="86" x2="102.0" y2="52.0" stroke="#c2410c" stroke-width="2"/><polygon points="102,44 106.5,52.0 97.5,52.0" fill="#c2410c"/><text x="108" y="69" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">호흡</text><line x1="183" y1="86" x2="183.0" y2="52.0" stroke="#c2410c" stroke-width="2"/><polygon points="183,44 187.5,52.0 178.5,52.0" fill="#c2410c"/><text x="177" y="69" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">호흡</text><line x1="122" y1="105" x2="140.0" y2="105.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="148,105 140.0,109.5 140.0,100.5" fill="#1d4fb8"/><text x="135" y="98" fill="#1d4fb8" text-anchor="middle" font-weight="500" font-size="12">섭취</text><line x1="98" y1="124" x2="98.0" y2="152.0" stroke="#64748b" stroke-width="2"/><polygon points="98,160 93.5,152.0 102.5,152.0" fill="#64748b"/><line x1="160" y1="124" x2="160.0" y2="152.0" stroke="#64748b" stroke-width="2"/><polygon points="160,160 155.5,152.0 164.5,152.0" fill="#64748b"/><line x1="174" y1="179" x2="194.0" y2="179.0" stroke="#64748b" stroke-width="2"/><polygon points="202,179 194.0,183.5 194.0,174.5" fill="#64748b"/><line x1="240" y1="160" x2="240.0" y2="52.0" stroke="#c2410c" stroke-width="2"/><polygon points="240,44 244.5,52.0 235.5,52.0" fill="#c2410c"/><text x="246" y="104" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">호흡</text><path d="M124 197 L124 212 L317 212 L317 206" stroke="#64748b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="317" y1="208" x2="317.0" y2="206.0" stroke="#64748b" stroke-width="2"/><polygon points="317,198 321.5,206.0 312.5,206.0" fill="#64748b"/><text x="220" y="208" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">오래 퇴적</text><line x1="317" y1="160" x2="317.0" y2="52.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="317,44 321.5,52.0 312.5,52.0" fill="#c2410c"/><text x="311" y="104" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">연소</text></svg><figcaption>대기의 이산화 탄소가 생물을 거쳐 다시 대기로 돌아간다</figcaption></figure><div class="concept-box">
+<div class="cb-title">🌿 탄소순환</div>
+식물은 광합성으로 이산화 탄소를 유기물로 바꿉니다. 유기물은 먹이사슬을 따라 이동하고, 생물의 호흡과 분해자의 분해로 다시 이산화 탄소가 됩니다. 분해되지 않고 오래 퇴적된 유기물은 화석연료가 되고, 연소하면 대기로 돌아갑니다. 바다에서는 탄산수소 이온으로도 존재합니다.
+</div><div class="blue-box">
+<div class="cb-title">🌱 기후 변화</div>
+화석연료를 많이 쓰면서 대기 중 이산화 탄소 농도가 높아져 지구 온난화가 심해지고 있습니다.
+</div><div class="sec-title">질소순환</div><p>질소는 핵산과 단백질의 주요 구성 원소이지만, 대부분의 생물은 대기 중의 질소를 직접 쓰지 못합니다.</p><div class="table-wrap"><table>
+<thead><tr><th>과정</th><th>변화</th><th>관여하는 것</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">질소고정</span></td><td>대기 중 질소 → 암모늄 이온</td><td>질소고정 세균(뿌리혹세균 등)</td></tr>
+<tr><td><span class="hp">공중 방전</span></td><td>대기 중 질소 → 질소 화합물</td><td>번개</td></tr>
+<tr><td><span class="hp">질산화 작용</span></td><td>암모늄 이온 → 질산 이온</td><td>질산화세균</td></tr>
+<tr><td><span class="hp">흡수와 합성</span></td><td>암모늄 이온, 질산 이온 → 핵산, 단백질 등</td><td>식물</td></tr>
+<tr><td><span class="hp">분해</span></td><td>사체·배설물의 질소 화합물 → 암모늄 이온</td><td>분해자</td></tr>
+<tr><td><span class="hp">탈질산화 작용</span></td><td>질산 이온 → 질소 기체</td><td>탈질산화세균</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 콩과식물과 뿌리혹세균</div>
+뿌리혹세균은 질소 화합물을 주고, 콩과식물은 서식지와 양분을 줍니다. 서로 이익을 얻는 관계입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+질소고정과 질산화 작용은 다릅니다. 질소고정은 <b>질소 기체를 암모늄 이온으로</b>, 질산화 작용은 <b>암모늄 이온을 질산 이온으로</b> 바꿉니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 10</div>
+<div class="quiz-q">어떤 지역의 토양에서 질산화세균만 모두 사라졌다. 바로 줄어드는 이온은?<br>① 암모늄 이온　② 질산 이온　③ 탄산수소 이온</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ②</strong><br><br>
+질산화세균은 암모늄 이온을 질산 이온으로 바꿉니다. 이 세균이 없어지면 이 전환이 일어나지 않아 질산 이온이 줄어듭니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 11</div>
+<div class="quiz-q">탄소가 비생물요소에서 생물요소로 들어오는 과정과, 화석연료에서 대기로 나가는 과정을 각각 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 광합성, 연소</strong><br><br>
+식물이 광합성으로 이산화 탄소를 유기물로 바꾸고, 화석연료는 연소하여 이산화 탄소로 돌아갑니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 에너지흐름 -->
+    <div class="acc-item" id="unit4-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Energy Flow</div>
+          <div class="acc-htitle">에너지흐름</div>
+          <div class="acc-hdesc">영양단계를 올라갈수록 전달되는 에너지양은 줄어든다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">☀️ 에너지흐름</div>
+생산자가 유기물에 저장한 에너지의 일부는 상위 영양단계로 이동하고, 일부는 호흡을 거쳐 생활 에너지로 쓰인 뒤 열에너지로 방출됩니다. 사체와 배설물의 에너지도 분해자가 쓴 뒤 열에너지로 방출됩니다.
+</div><div class="formula-box">
+<div class="formula-text">에너지효율(%) = <span class="fr"><span>현 영양단계가 보유한 에너지 총량</span><span>전 영양단계가 보유한 에너지 총량</span></span> × 100</div>
+<div class="formula-sub">한 영양단계에서 다음 영양단계로 이동한 에너지양의 비율</div>
+</div><div class="sec-title">생태피라미드</div><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="상위 영양단계로 갈수록 에너지양이 감소한다 (층의 너비는 실제 비율이 아님)"><polygon points="70,166 290,166 270,132 90,132" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><polygon points="94,128 266,128 246,94 114,94" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><polygon points="118,90 242,90 222,56 138,56" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/><polygon points="142,52 218,52 198,18 162,18" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="180" y="154" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">생산자</text><text x="180" y="116" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">1차 소비자</text><text x="180" y="78" fill="#92400e" text-anchor="middle" font-weight="700" font-size="12">2차 소비자</text><text x="180" y="40" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">3차</text><text x="304" y="154" fill="#1e293b" text-anchor="start" font-weight="700" font-size="13">280</text><text x="304" y="116" fill="#1e293b" text-anchor="start" font-weight="700" font-size="13">26.8</text><text x="304" y="78" fill="#1e293b" text-anchor="start" font-weight="700" font-size="13">1.2</text><text x="304" y="40" fill="#1e293b" text-anchor="start" font-weight="700" font-size="13">0.1</text><text x="180" y="188" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">에너지피라미드 (kcal/m²·d)</text></svg><figcaption>상위 영양단계로 갈수록 에너지양이 감소한다 (층의 너비는 실제 비율이 아님)</figcaption></figure><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+생산자의 에너지 총량이 1000, 1차 소비자가 100, 2차 소비자가 15라고 가정할 때 에너지효율은?<br><br>
+<strong>1단계:</strong> 1차 소비자: 100 ÷ 1000 × 100 = <b>10%</b><br>
+<strong>2단계:</strong> 2차 소비자: 15 ÷ 100 × 100 = <b>15%</b>
+</div><div class="table-wrap"><table>
+<thead><tr><th>상위 영양단계로 갈수록</th><th>경향</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">개체수 · 생물량 · 에너지양</span></td><td>일반적으로 감소</td></tr>
+<tr><td><span class="hp">에너지효율</span></td><td>증가하는 경향을 보이기도 함</td></tr>
+</tbody>
+</table></div><div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">생물량</span></td><td>일정 지역에 사는 모든 생물의 건조 중량</td></tr>
+<tr><td><span class="hp">고사량</span></td><td>낙엽으로 떨어지거나 말라 죽은 양</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+에너지효율을 구할 때는 생산자가 아니라 <b>바로 앞 영양단계</b>의 에너지양으로 나눕니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 12</div>
+<div class="quiz-q">에너지 총량이 생산자 2000, 1차 소비자 200, 2차 소비자 30, 3차 소비자 6이다. 3차 소비자의 에너지효율은 몇 %인가?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 20%</strong><br><br>
+바로 앞 단계는 2차 소비자이므로 6 ÷ 30 × 100 = 20%입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 04 생태계평형 -->
+    <div class="acc-item" id="unit4-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04 · Ecological Balance</div>
+          <div class="acc-htitle">생태계평형</div>
+          <div class="acc-hdesc">먹이 관계로 스스로 회복하는 안정된 상태</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">⚖️ 생태계평형</div>
+생태계 구성 요소의 상호작용이 균형을 이루어, 생물의 구성이나 개체수가 안정된 상태를 유지하는 현상입니다. 먹이그물을 따라 일어나는 물질 순환과 에너지흐름이 안정적일 때 유지됩니다.
+</div><div class="sec-title">평형이 회복되는 과정</div><p>1차 소비자가 일시적으로 늘어난 경우입니다.</p><div class="table-wrap"><table>
+<thead><tr><th>순서</th><th>생산자</th><th>1차 소비자</th><th>2차 소비자</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">① 변화 발생</span></td><td>그대로</td><td><span class="hr">증가</span></td><td>그대로</td></tr>
+<tr><td><span class="hp">② 먹이 관계의 영향</span></td><td><span class="hb">감소</span></td><td>많은 상태</td><td><span class="hr">증가</span></td></tr>
+<tr><td><span class="hp">③ 먹이 부족, 천적 증가</span></td><td>적은 상태</td><td><span class="hb">감소</span></td><td>많은 상태</td></tr>
+<tr><td><span class="hp">④ 회복</span></td><td><span class="hr">증가</span></td><td>안정</td><td><span class="hb">감소</span></td></tr>
+</tbody>
+</table></div><div class="sec-title">사례 · 카이바브고원의 사슴</div><p>사슴을 보호하려고 1906년부터 30년 동안 천적인 늑대의 사냥을 허가한 사례입니다.</p><div class="flow">
+<div class="flow-box">늑대 사냥</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">늑대 감소</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">사슴 급증</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">초원의 생산량 감소</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">사슴 급감</div>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+늑대의 수가 적게 유지되는데도 1920년대에 사슴이 급감했습니다. 이때 초원의 생산량도 줄어 있었습니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 13</div>
+<div class="quiz-q">안정된 생태계에서 2차 소비자가 갑자기 줄었다. 바로 이어서 나타날 1차 소비자와 생산자의 개체수 변화를 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 1차 소비자는 증가하고, 이어서 생산자는 감소한다</strong><br><br>
+천적이 줄어 1차 소비자가 늘어나고, 늘어난 1차 소비자가 생산자를 더 많이 먹습니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit4 -->
+
+<!-- ══════════ 중단원 5: 개체군과 군집의 상호작용 ══════════ -->
+<div id="unit5" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🌲</div>
+    <div>
+      <div class="ub-num">중단원 05</div>
+      <div class="ub-title">개체군과 군집의 상호작용</div>
+      <div class="ub-desc">같은 종끼리, 다른 종끼리 어떤 영향을 주고받을까요? 개체군과 군집의 특성, 상호작용, 천이를 알아봅니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 개체군의 특성 -->
+    <div class="acc-item" id="unit5-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Population</div>
+          <div class="acc-htitle">개체군의 특성</div>
+          <div class="acc-hdesc">밀도, 성장곡선, 생존곡선, 주기적 변동</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">개체군밀도</div><div class="formula-box">
+<div class="formula-text">개체군밀도 = <span class="fr"><span>개체군을 구성하는 개체의 수</span><span>개체군이 서식하는 공간의 면적</span></span></div>
+<div class="formula-sub">증가 요인: 출생, 이입 · 감소 요인: 사망, 이출</div>
+</div><p>밀도가 지나치게 높으면 환경저항(서식 공간·먹이 부족, 질병, 환경오염)이 커지고, 지나치게 낮으면 생식 기회가 줄어 개체군을 유지하기 어렵습니다.</p><div class="sec-title">개체군성장곡선</div><figure class="fig"><svg viewBox="0 0 360 182" role="img" aria-label="환경저항 때문에 실제 개체수는 환경수용력에 가까워진다"><path d="M42 147 C90 144 118 118 138 30 L318 30 L318 64 C220 65 195 69 170 88 C140 110 120 146 42 147 Z" stroke="#e8ebf2" stroke-width="1" fill="#e8ebf2" stroke-linejoin="round" stroke-linecap="round"/><line x1="40" y1="150" x2="322.0" y2="150.0" stroke="#64748b" stroke-width="1.5"/><polygon points="330,150 322.0,154.5 322.0,145.5" fill="#64748b"/><line x1="40" y1="150" x2="40.0" y2="36.0" stroke="#64748b" stroke-width="1.5"/><polygon points="40,28 44.5,36.0 35.5,36.0" fill="#64748b"/><text x="330" y="167" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="36" y="22" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">개체수</text><line x1="40" y1="62" x2="322" y2="62" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4"/><text x="46" y="56" fill="#5b21b6" text-anchor="start" font-weight="700" font-size="12">환경수용력</text><path d="M42 147 C90 144 118 118 138 30" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="130" y="24" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">이론적(J자형)</text><path d="M42 147 C120 146 140 110 170 88 C195 69 220 65 318 64" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="222" y="92" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">실제(S자형)</text><text x="228" y="50" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">환경저항</text></svg><figcaption>환경저항 때문에 실제 개체수는 환경수용력에 가까워진다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>곡선</th><th>조건</th><th>모양</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">이론적 성장곡선</span></td><td>환경저항이 없음</td><td>J자형 (기하급수적 증가)</td></tr>
+<tr><td><span class="hp">실제 성장곡선</span></td><td>환경저항이 있음</td><td>S자형 (환경수용력에 가까워짐)</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+개체군밀도가 증가할수록 종내경쟁이 심해지고, 노폐물이 쌓이고 질병이 생겨 사망률이 증가합니다. 환경저항이 커질수록 출생률은 <b>낮아지고</b> 사망률은 <b>높아집니다</b>.
+</div><div class="sec-title">개체군생존곡선</div><figure class="fig"><svg viewBox="0 0 360 182" role="img" aria-label="같은 시기에 태어난 개체 중 살아남은 수의 변화"><line x1="40" y1="150" x2="322.0" y2="150.0" stroke="#64748b" stroke-width="1.5"/><polygon points="330,150 322.0,154.5 322.0,145.5" fill="#64748b"/><line x1="40" y1="150" x2="40.0" y2="38.0" stroke="#64748b" stroke-width="1.5"/><polygon points="40,30 44.5,38.0 35.5,38.0" fill="#64748b"/><text x="330" y="167" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">상대 연령</text><text x="36" y="24" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">생존 개체수(상댓값)</text><text x="35" y="46" fill="#64748b" text-anchor="end" font-weight="400" font-size="11">1000</text><line x1="37" y1="42" x2="43" y2="42" stroke="#64748b" stroke-width="1.5"/><text x="35" y="81" fill="#64748b" text-anchor="end" font-weight="400" font-size="11">100</text><line x1="37" y1="77" x2="43" y2="77" stroke="#64748b" stroke-width="1.5"/><text x="35" y="116" fill="#64748b" text-anchor="end" font-weight="400" font-size="11">10</text><line x1="37" y1="112" x2="43" y2="112" stroke="#64748b" stroke-width="1.5"/><path d="M42 42 C150 42 240 43 268 54 C290 64 298 100 300 146" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 42 L300 146" stroke="#059669" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 42 C44 112 52 128 90 134 C160 142 240 145 300 146" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="230" y="36" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="13">Ⅰ형</text><text x="190" y="90" fill="#059669" text-anchor="middle" font-weight="700" font-size="13">Ⅱ형</text><text x="82" y="116" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">Ⅲ형</text></svg><figcaption>같은 시기에 태어난 개체 중 살아남은 수의 변화</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>유형</th><th>특징</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">Ⅰ형</span></td><td>자손 수가 적고 잘 돌봄. 초기 사망률이 낮고 후기에 급격히 높아짐</td><td>사람, 코끼리 등 대형 포유류</td></tr>
+<tr><td><span class="hp">Ⅱ형</span></td><td>각 연령대의 사망률이 일정</td><td>다람쥐, 히드라</td></tr>
+<tr><td><span class="hp">Ⅲ형</span></td><td>자손 수가 많지만 돌보지 않음. 초기 사망률이 매우 높음</td><td>굴, 대부분의 어류</td></tr>
+</tbody>
+</table></div><div class="sec-title">개체군의 주기적 변동</div><p>눈신토끼(피식자)가 늘면 스라소니(포식자)도 늘고, 스라소니가 늘면 눈신토끼가 줄어 다시 스라소니도 줄어듭니다. 계절 환경이나 먹이, 포식자의 변화로 개체군 크기는 주기적으로 변합니다.</p><div class="flow">
+<div class="flow-box">눈신토끼 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">스라소니 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">눈신토끼 감소</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">스라소니 감소</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 14</div>
+<div class="quiz-q">면적이 50 m²인 풀밭에 메뚜기 120마리가 산다. 한 달 동안 30마리가 태어나고 15마리가 이입했으며, 20마리가 죽고 5마리가 이출했다. 한 달 뒤 개체군밀도는?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 1 m²에 2.8마리</strong><br><br>
+개체수는 120 + 30 + 15 − 20 − 5 = 140마리이고, 140 ÷ 50 = 2.8입니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 15</div>
+<div class="quiz-q">어떤 물개 개체군의 먹이가 환경오염으로 크게 줄었다. 환경수용력과 개체수는 어떻게 변할 가능성이 가장 큰가?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 둘 다 감소한다</strong><br><br>
+먹이가 줄면 서식지가 받아들일 수 있는 개체수의 한계인 환경수용력이 낮아지고, 이에 따라 개체수도 줄어듭니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 개체군 안에서의 상호작용 -->
+    <div class="acc-item" id="unit5-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Intraspecific Interaction</div>
+          <div class="acc-htitle">개체군 안에서의 상호작용</div>
+          <div class="acc-hdesc">텃세, 순위제, 리더제, 사회생활, 가족생활</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">🐜 상호작용의 의미</div>
+같은 종의 개체들은 서식 공간과 먹이 등을 두고 경쟁합니다. 개체군 안의 상호작용은 이런 경쟁을 줄이고 안정된 무리 생활을 유지하게 합니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>상호작용</th><th>내용</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">텃세</span></td><td>자기 세력권에 들어온 다른 개체를 몰아냄</td><td>버들붕어 수컷</td></tr>
+<tr><td><span class="hp">순위제</span></td><td>서열에 따라 먹이 등을 차지하는 순서를 정함</td><td>닭</td></tr>
+<tr><td><span class="hp">리더제</span></td><td>한 리더가 무리를 이끎</td><td>기러기</td></tr>
+<tr><td><span class="hp">사회생활</span></td><td>역할을 나누고 협력함</td><td>개미</td></tr>
+<tr><td><span class="hp">가족생활</span></td><td>부모와 자손이 함께 생활함</td><td>사자</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+순위제는 <b>서열</b>에 따라 먹이를 먹는 순위를 정하는 것이고, 리더제는 <b>리더</b>의 지휘에 따라 무리가 움직이는 것입니다.
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+닭 네 마리의 쪼기 관계를 관찰했더니 A는 B, C, D를 모두 쪼고, C는 B와 D를 쪼고, D는 B만 쪼았다. 순위는?<br><br>
+<strong>1단계:</strong> 쫀 상대의 수를 셉니다. A는 3마리, C는 2마리, D는 1마리, B는 0마리입니다.<br>
+<strong>2단계:</strong> 많이 쫄수록 순위가 높으므로 <b>A → C → D → B</b>입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 16</div>
+<div class="quiz-q">다음은 어떤 상호작용인가?<br>(가) 여왕개미는 알을 낳고 일개미는 먹이를 나른다.<br>(나) 우두머리 기러기를 따라 무리가 이동한다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 사회생활, (나) 리더제</strong><br><br>
+(가)는 역할을 나누어 협력하는 것이고, (나)는 한 개체가 무리 전체를 이끄는 것입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 군집의 특성 -->
+    <div class="acc-item" id="unit5-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Community</div>
+          <div class="acc-htitle">군집의 특성</div>
+          <div class="acc-hdesc">생태분포, 층상구조, 우점종과 핵심종, 방형구법</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">군집의 생태분포</div><p>군집은 환경요인과 개체군의 구성에 따라 삼림, 초원, 사막, 수생 군집 등으로 구분합니다. 기온과 강수량 같은 환경요인에 따라 달라지는 식물군집의 분포를 <b>생태분포</b>라고 합니다.</p><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>원인</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">수평분포</span></td><td><b>위도</b>에 따른 기온과 강수량의 차이</td><td>열대우림, 활엽수림, 침엽수림, 툰드라</td></tr>
+<tr><td><span class="hp">수직분포</span></td><td><b>고도</b>에 따른 기온의 차이</td><td>한라산: 상록 활엽수림대 → 낙엽 활엽수림대 → 혼합림대 → 침엽수림대 → 관목림대</td></tr>
+</tbody>
+</table></div><div class="sec-title">삼림의 층상구조</div><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="아래층으로 갈수록 도달하는 빛이 약해진다"><line x1="16" y1="150" x2="250" y2="150" stroke="#92400e" stroke-width="2"/><rect x="53" y="44" width="6" height="106" rx="1" fill="#d6b48c" stroke="#92400e" stroke-width="1"/><ellipse cx="56" cy="44" rx="34" ry="21.08" fill="#bbf7d0" stroke="#059669" stroke-width="1.5"/><rect x="131" y="76" width="6" height="74" rx="1" fill="#d6b48c" stroke="#92400e" stroke-width="1"/><ellipse cx="134" cy="76" rx="24" ry="14.879999999999999" fill="#bbf7d0" stroke="#059669" stroke-width="1.5"/><rect x="189" y="106" width="6" height="44" rx="1" fill="#d6b48c" stroke="#92400e" stroke-width="1"/><ellipse cx="192" cy="106" rx="17" ry="10.54" fill="#bbf7d0" stroke="#059669" stroke-width="1.5"/><path d="M88 149 l-4 -13 M88 149 l4 -13" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 149 l-4 -13 M100 149 l4 -13" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M160 149 l-4 -13 M160 149 l4 -13" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M222 149 l-4 -13 M222 149 l4 -13" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M234 149 l-4 -13 M234 149 l4 -13" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="268" y="44" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">교목층</text><text x="268" y="76" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">아교목층</text><text x="268" y="108" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">관목층</text><text x="268" y="134" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">초본층</text><text x="268" y="153" fill="#92400e" text-anchor="start" font-weight="700" font-size="12">지표층</text><text x="268" y="178" fill="#92400e" text-anchor="start" font-weight="700" font-size="12">지중층</text><rect x="16" y="153" width="234" height="34" rx="2" fill="#f5e6d3" stroke="#d6b48c" stroke-width="1"/><text x="133" y="175" fill="#92400e" text-anchor="middle" font-weight="500" font-size="12">두더지 · 지렁이 · 균류 · 세균</text><line x1="344" y1="30" x2="344.0" y2="132.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="344,140 339.5,132.0 348.5,132.0" fill="#c2410c"/><text x="352" y="22" fill="#c2410c" text-anchor="end" font-weight="700" font-size="12">빛</text></svg><figcaption>아래층으로 갈수록 도달하는 빛이 약해진다</figcaption></figure><p>교목층~초본층은 광합성을 하는 <b>광합성층</b>입니다. 층상구조는 햇빛을 최대한 활용하게 하고, 여러 동물에게 서식지를 줍니다. 가장 크게 영향을 미치는 비생물요소는 <b>빛의 세기</b>입니다.</p><div class="sec-title">군집에서 종의 역할</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">우점종</span></td><td>중요도가 가장 높아 군집에서 가장 큰 비중을 차지하는 종</td><td>방형구법으로 중요도를 구해 찾음</td></tr>
+<tr><td><span class="hp">핵심종</span></td><td>사라지면 생태계 전반에 큰 영향을 주는 종</td><td>습지의 수달, 켈프 숲의 해달</td></tr>
+<tr><td><span class="hp">지표종</span></td><td>특정 환경 조건의 군집에서만 볼 수 있는 종</td><td>지의류(대기오염), 양서류(환경 파괴)</td></tr>
+<tr><td><span class="hp">희소종</span></td><td>개체수가 매우 적어 드물게 발견되는 종</td><td>다른 종에게 고유한 서식지를 주기도 함</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+핵심종이 꼭 개체수가 많은 종은 아닙니다. 해달은 수가 적지만, 사라지면 성게가 늘어 켈프 숲이 파괴됩니다.
+</div><div class="sec-title">방형구법으로 우점종 찾기</div><div class="table-wrap"><table>
+<thead><tr><th>값</th><th>구하는 방법</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">밀도</span></td><td>특정한 종의 개체수 ÷ 전체 방형구의 면적</td></tr>
+<tr><td><span class="hp">빈도</span></td><td>특정한 종이 출현한 방형구 수 ÷ 전체 방형구 수</td></tr>
+<tr><td><span class="hp">피도</span></td><td>특정한 종의 점유 면적 ÷ 전체 방형구의 면적</td></tr>
+<tr><td><span class="hp">상대밀도·상대빈도·상대피도</span></td><td>(그 종의 값 ÷ 모든 종의 값의 합) × 100</td></tr>
+</tbody>
+</table></div><div class="formula-box">
+<div class="formula-text">중요도 = 상대밀도 + 상대빈도 + 상대피도</div>
+<div class="formula-sub">중요도가 가장 높은 종이 우점종 · 모든 종의 중요도를 더하면 300</div>
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+어떤 풀밭을 조사한 결과이다. 우점종은?<br>개체수: A 10, B 6, C 4 · 출현한 방형구 수: A 4, B 3, C 3 · 점유 면적(cm²): A 20, B 15, C 15<br><br>
+<strong>1단계:</strong> 상대밀도(%): A 50, B 30, C 20<br>
+<strong>2단계:</strong> 상대빈도(%): A 40, B 30, C 30<br>
+<strong>3단계:</strong> 상대피도(%): A 40, B 30, C 30<br>
+<strong>4단계:</strong> 중요도: A 130, B 90, C 80이므로 우점종은 <b>A</b>입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 17</div>
+<div class="quiz-q">세 종 A~C만 사는 군집을 조사했다. A의 상대밀도는 45%, 상대빈도는 30%, 상대피도는 35%이고, B의 중요도는 100이다. C의 중요도와 우점종을 구하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: C의 중요도 90, 우점종 A</strong><br><br>
+A의 중요도는 45 + 30 + 35 = 110입니다. 세 종의 합은 300이므로 C는 300 − 110 − 100 = 90이고, 중요도가 가장 높은 A가 우점종입니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 18</div>
+<div class="quiz-q">한라산에서 고도가 높아질수록 다른 식물군집이 나타난다. 이 분포의 이름과 가장 큰 원인은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 수직분포, 고도에 따른 기온 차이</strong><br><br>
+한 지역에서도 고도에 따라 기온 차이가 있어 고도마다 서로 다른 군집이 나타납니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 04 군집 안에서의 상호작용 -->
+    <div class="acc-item" id="unit5-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04 · Interspecific Interaction</div>
+          <div class="acc-htitle">군집 안에서의 상호작용</div>
+          <div class="acc-hdesc">종간경쟁, 분서, 포식과 피식, 기생, 공생</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">종간경쟁과 분서</div><div class="concept-box">
+<div class="cb-title">⚔️ 종간경쟁</div>
+생태적 지위가 겹쳐 먹이나 서식지가 비슷한 개체군이 함께 살면 자원을 두고 경쟁합니다. 경쟁이 심해져 한 종이 사라지는 것을 <b>경쟁배타원리</b>라고 합니다.
+</div><figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="짚신벌레와 애기짚신벌레의 배양 실험"><line x1="24" y1="130" x2="156.0" y2="130.0" stroke="#64748b" stroke-width="1.5"/><polygon points="164,130 156.0,134.5 156.0,125.5" fill="#64748b"/><line x1="24" y1="130" x2="24.0" y2="46.0" stroke="#64748b" stroke-width="1.5"/><polygon points="24,38 28.5,46.0 19.5,46.0" fill="#64748b"/><text x="164" y="147" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="20" y="32" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">개체수</text><path d="M26 129 C44 126 52 108 60 90 C68 70 78 52 152 50" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 129 C40 120 46 104 52 92 C60 72 72 67 100 67 C125 67 140 68 152 69" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="94" y="164" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">따로 배양</text><line x1="206" y1="130" x2="338.0" y2="130.0" stroke="#64748b" stroke-width="1.5"/><polygon points="346,130 338.0,134.5 338.0,125.5" fill="#64748b"/><line x1="206" y1="130" x2="206.0" y2="46.0" stroke="#64748b" stroke-width="1.5"/><polygon points="206,38 210.5,46.0 201.5,46.0" fill="#64748b"/><text x="346" y="147" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="202" y="32" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">개체수</text><path d="M208 126 C246 122 262 80 286 64 C305 56 320 55 336 55" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M208 127 C228 118 240 100 254 100 C280 101 300 120 326 129" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="276" y="164" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">함께 배양</text><text x="152" y="42" fill="#1d4fb8" text-anchor="end" font-weight="500" font-size="12">애기짚신벌레</text><text x="152" y="86" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">짚신벌레</text><text x="338" y="47" fill="#1d4fb8" text-anchor="end" font-weight="500" font-size="12">애기짚신벌레</text><text x="345" y="108" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">짚신벌레</text></svg><figcaption>짚신벌레와 애기짚신벌레의 배양 실험</figcaption></figure><div class="concept-box">
+<div class="cb-title">🐦 분서(생태적 지위 분화)</div>
+종간경쟁을 피하려고 먹이, 서식 공간, 활동 시간 등을 달리하는 것입니다. 솔새 3종은 한 나무에서도 서로 다른 위치에 삽니다. 그 결과 생물다양성이 유지됩니다.
+</div><div class="sec-title">포식과 피식</div><p>서로 다른 종 사이의 먹고 먹히는 관계입니다. 포식자는 피식자의 <b>천적</b>이며, 일반적으로 피식자가 포식자보다 개체수가 많고 몸이 작습니다. (물수리와 연어, 무당벌레와 진딧물)</p><div class="blue-box">
+<div class="cb-title">🌱 붉은 여왕 가설</div>
+포식자는 더 잘 잡도록, 피식자는 더 잘 피하도록 함께 진화합니다. 보호색, 의태, 경고의 의미를 띤 과장된 색이나 무늬가 피식자의 적응입니다. 계속 적응하지 못하면 도태된다는 가설입니다.
+</div><div class="sec-title">기생과 공생</div><div class="table-wrap"><table>
+<thead><tr><th>상호작용</th><th>종 A</th><th>종 B</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">종간경쟁</span></td><td>손해</td><td>손해</td><td>짚신벌레와 애기짚신벌레</td></tr>
+<tr><td><span class="hp">포식과 피식</span></td><td>이익</td><td>손해</td><td>물수리와 연어</td></tr>
+<tr><td><span class="hp">기생</span></td><td>이익</td><td>손해</td><td>새삼과 다른 식물, 연가시와 숙주</td></tr>
+<tr><td><span class="hp">편리공생</span></td><td>이익</td><td>영향 없음</td><td>빨판상어와 거북</td></tr>
+<tr><td><span class="hp">상리공생</span></td><td>이익</td><td>이익</td><td>흰동가리와 말미잘</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+텃세와 분서를 헷갈리지 마세요. 텃세는 <b>같은 종</b>(개체군 안), 분서는 <b>다른 종</b>(군집 안) 사이에서 일어납니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 19</div>
+<div class="quiz-q">두 종을 따로 배양하면 둘 다 S자형으로 늘지만, 함께 배양하면 한 종만 살아남는다. 이 현상을 설명하는 원리와, 두 종의 생태적 지위에 대해 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 경쟁배타원리, 두 종의 생태적 지위가 많이 겹친다</strong><br><br>
+생태적 지위가 겹치면 같은 자원을 두고 경쟁하며, 자원을 더 효율적으로 이용하는 종만 살아남습니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 20</div>
+<div class="quiz-q">종 A와 B가 함께 살 때 A는 이익을 얻고 B는 이익도 손해도 없다. 상호작용의 이름과 예를 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 편리공생, 빨판상어와 거북</strong><br><br>
+빨판상어는 거북에 붙어 쉽게 이동하고 먹이와 보호를 얻지만, 거북은 이익도 손해도 없습니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 05 천이 -->
+    <div class="acc-item" id="unit5-5">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">05</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 05 · Succession</div>
+          <div class="acc-htitle">천이</div>
+          <div class="acc-hdesc">시간이 지나며 군집의 종 구성이 바뀌는 과정</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">🌱 천이</div>
+생물과 환경의 상호작용으로 군집의 종 구성이나 특성이 변해 가는 과정입니다. 마지막의 안정된 상태를 <b>극상</b>이라고 하며, 대부분의 온대 지역에서는 참나무류로 이루어진 음수림이 극상을 이룹니다.
+</div><div class="sec-title">천이의 과정</div><figure class="fig"><svg viewBox="0 0 360 250" role="img" aria-label="시작은 달라도 양수림, 혼합림을 거쳐 음수림에 이른다"><text x="10" y="18" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">1차 천이 (건성)</text><rect x="10" y="26" width="66" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/><text x="43.0" y="45.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">맨땅</text><line x1="77" y1="41" x2="81.0" y2="41.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="89,41 81.0,45.5 81.0,36.5" fill="#1d4fb8"/><rect x="91" y="26" width="66" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="124.0" y="45.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">지의류</text><line x1="158" y1="41" x2="162.0" y2="41.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="170,41 162.0,45.5 162.0,36.5" fill="#1d4fb8"/><text x="10" y="82" fill="#059669" text-anchor="start" font-weight="700" font-size="12">1차 천이 (습성)</text><rect x="10" y="90" width="66" height="30" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="43.0" y="109.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">빈영양호</text><line x1="77" y1="105" x2="81.0" y2="105.0" stroke="#059669" stroke-width="2"/><polygon points="89,105 81.0,109.5 81.0,100.5" fill="#059669"/><rect x="91" y="90" width="66" height="30" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="124.0" y="109.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">부영양호</text><line x1="158" y1="105" x2="162.0" y2="105.0" stroke="#059669" stroke-width="2"/><polygon points="170,105 162.0,109.5 162.0,100.5" fill="#059669"/><rect x="172" y="90" width="56" height="30" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="200.0" y="109.5" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">습원</text><line x1="188" y1="88" x2="188.0" y2="66.0" stroke="#059669" stroke-width="2"/><polygon points="188,58 192.5,66.0 183.5,66.0" fill="#059669"/><rect x="172" y="26" width="56" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="200.0" y="45.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">초원</text><text x="10" y="150" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">2차 천이</text><rect x="10" y="158" width="146" height="30" rx="6" fill="#fff4ed" stroke="#c2410c" stroke-width="1.5"/><text x="83.0" y="177.5" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">산불·산사태 뒤 황무지</text><path d="M158 173 L242 173 L242 74 L216 74" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="216" y1="74" x2="216.0" y2="66.0" stroke="#c2410c" stroke-width="2"/><polygon points="216,58 220.5,66.0 211.5,66.0" fill="#c2410c"/><line x1="229" y1="41" x2="249.0" y2="41.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="257,41 249.0,45.5 249.0,36.5" fill="#1d4fb8"/><rect x="259" y="26" width="72" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="295.0" y="45.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">관목림</text><line x1="295" y1="58" x2="295.0" y2="68.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="295,76 290.5,68.0 299.5,68.0" fill="#1d4fb8"/><rect x="259" y="80" width="72" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="295.0" y="99.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">양수림</text><line x1="295" y1="112" x2="295.0" y2="122.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="295,130 290.5,122.0 299.5,122.0" fill="#1d4fb8"/><rect x="259" y="134" width="72" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="295.0" y="153.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">혼합림</text><line x1="295" y1="166" x2="295.0" y2="176.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="295,184 290.5,176.0 299.5,176.0" fill="#1d4fb8"/><rect x="253" y="188" width="84" height="38" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="295.0" y="204.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">음수림</text><text x="295.0" y="219.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">(극상)</text><text x="295" y="243" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">빛이 줄어 음수가 유리</text></svg><figcaption>시작은 달라도 양수림, 혼합림을 거쳐 음수림에 이른다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>1차 천이</th><th>2차 천이</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">시작</span></td><td>용암 대지, 호수처럼 토양이 거의 없는 곳</td><td>산불, 산사태, 버려진 경작지처럼 토양이 남은 곳</td></tr>
+<tr><td><span class="hp">개척자</span></td><td>건성천이: 지의류</td><td>대부분 초본</td></tr>
+<tr><td><span class="hp">속도</span></td><td>느림</td><td>빠름 (토양 속에 종자와 뿌리가 남아 있음)</td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">☀️ 양수림에서 음수림으로</div>
+양수림이 우거지면 지표에 닿는 빛이 줄어듭니다. 소나무 같은 양수의 어린나무는 잘 자라지 못하고, 참나무처럼 약한 빛에서도 잘 자라는 음수의 어린나무가 자라 결국 음수림이 됩니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+산불이 난 뒤의 천이는 식물이 모두 타 버렸더라도 <b>2차 천이</b>입니다. 토양이 남아 있는지가 구분 기준입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 21</div>
+<div class="quiz-q">산불이 난 숲의 천이가 용암 대지의 천이보다 빠르게 진행되는 까닭을 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 토양이 이미 있고, 그 속에 종자나 뿌리가 남아 있기 때문</strong><br><br>
+용암 대지는 지의류가 토양을 만드는 과정부터 시작해야 하지만, 산불이 난 곳은 초본이나 관목부터 빠르게 자랄 수 있습니다.</div>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 22</div>
+<div class="quiz-q">다음을 건성천이의 순서대로 나열하시오.<br>양수림, 지의류, 혼합림, 초원, 음수림, 관목림</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 지의류 → 초원 → 관목림 → 양수림 → 혼합림 → 음수림</strong><br><br>
+토양이 만들어지면 초본, 관목이 차례로 자라고, 빛이 많이 필요한 양수에서 약한 빛에도 자라는 음수로 바뀝니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit5 -->
+
+</div><!-- /content-wrap -->
+
+<script>
+function showUnit(n, btn) {
+  ['unit1','unit2','unit3','unit4','unit5'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('visible');
+  });
+  const target = document.getElementById('unit'+n);
+  if (target) target.classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.parentElement.scrollLeft = btn.offsetLeft - 40;
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  const tabsTop = document.querySelector('.tabs-wrap').offsetTop;
+  window.scrollTo({top: tabsTop - 10, behavior:'smooth'});
+}
+
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) {
+    item.classList.add('open');
+    setTimeout(() => {
+      item.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }, 50);
+  }
+}
+
+function toggleQuiz(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.style.display === 'block';
+  ans.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '정답 확인 ▼' : '정답 닫기 ▲';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  }
+});
+
+// 주소로 중단원·소단원 바로 열기 — 통합과학과 같은 방식 (예: #unit2, #unit2-1)
+(function(){
+  const m = location.hash.match(/^#(?:s|unit)([1-5])(?:-([0-9]+))?$/);
+  const btn = m && document.querySelectorAll('.tab-btn')[m[1]-1];
+  if (!btn) return;
+  showUnit(+m[1], btn);
+  // 중단원만 고르면 첫 소단원을 펼친다
+  const item = document.getElementById('unit' + m[1] + '-' + (m[2] || 1));
+  if (!item) return;
+  const target = m[2] ? item : document.getElementById('unit' + m[1]);
+  toggleAcc(item.querySelector('.acc-header'));
+  setTimeout(function(){ target.scrollIntoView({block:'start'}); }, 400);
+})();
+</script>
+</body>
+</html>
