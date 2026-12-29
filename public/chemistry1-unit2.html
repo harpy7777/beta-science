@@ -1,166 +1,236 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><script src="/favicon.js"></script>
+<meta charset="UTF-8"><script src="/favicon.js"></script><script type="module" src="/auth-guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>인후쌤의 과학 수업 관리 시스템 · 물질의 구조와 성질 · Ⅱ</title>
+<title>인후쌤의 과학 수업 관리 시스템 · 화학 · Ⅱ. 물질의 구조와 성질</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --chem:        #2563eb;
-  --chem-dark:   #1e3a8a;
-  --chem-mid:    #3b82f6;
-  --chem-light:  #60a5fa;
-  --chem-tint:   #eff6ff;
-  --chem-tint2:  #dbeafe;
-  --chem-border: #bfdbfe;
-  --chem-border2:#93c5fd;
-  --text:#1d1d1f;--muted:#6e6e73;--dim:#aeaeb2;
-  --bg:#fafafa;--white:#fff;
-  --border-soft:#e0eaff;
+  --navy:        #163f94;
+  --royal:       #1d4fb8;
+  --blue-mid:    #3b82f6;
+  --blue-light:  #60a5fa;
+  --bg-tint:     #eff6ff;
+  --bg-tint2:    #dbeafe;
+  --border:      #bfdbfe;
+  --border-soft: #e0eaff;
+
+  --chem:        #1d4fb8;
+  --chem-dark:   #163f94;
+  --chem-mid:    #3b6fd6;
+  --chem-light:  #6b95e8;
+  --chem-tint:   #eef3fc;
+  --chem-tint2:  #dce7fa;
+  --chem-border: #bfd1f3;
+  --chem-border2:#7f9fdc;
+
+  --text: #1d1d1f; --muted: #6e6e73; --dim: #aeaeb2;
+  --bg: #f4f6fb; --white: #fff;
+
   --green:#059669;--green-bg:#ecfdf5;--green-border:#a7f3d0;
-  --blue2:#2563eb;--blue-bg:#eff6ff;--blue-border:#bfdbfe;
+  --blue2:#1d4fb8;--blue-bg:#eef3fc;--blue-border:#bfd1f3;
   --amber:#d97706;--amber-bg:#fffbeb;--amber-border:#fde68a;
   --red:#dc2626;--red-bg:#fef2f2;--red-border:#fecaca;
   --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-border:#ddd6fe;
+
+  --header-h: 52px;
+  --tabs-h:   46px;
 }
+
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%}
 
 /* ── Header ── */
-.header{background:#fff;border-bottom:1px solid var(--border-soft);padding:0 1rem;padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:500}
-.header-left{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;cursor:pointer;transition:opacity .15s}
+.header{
+  background:#fff;
+  border-bottom:1px solid var(--border-soft);
+  padding:0 max(1rem,env(safe-area-inset-left));
+  padding-right:max(1rem,env(safe-area-inset-right));
+  height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:500;
+}
+.header-left{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;cursor:pointer;transition:opacity .15s;min-width:0}
 .header-left:hover{opacity:.75}
-.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--chem-mid) 0%,var(--chem-dark) 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.brand-name{font-size:14px;font-weight:600;color:#1d1d1f;letter-spacing:-.3px}
-.header-badge{display:flex;align-items:center;gap:5px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:600;color:var(--chem-dark);white-space:nowrap}
-.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.back-btn{padding:7px 14px;min-height:36px;background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;font-family:inherit;font-size:12px;font-weight:600;color:var(--chem-dark);cursor:pointer;white-space:nowrap;transition:background .15s}
+.logo-mark{width:28px;height:28px;min-width:28px;background:linear-gradient(135deg,var(--chem-mid),var(--chem-dark));border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
+.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;flex-shrink:0}
+.back-btn{
+  padding:0 13px;height:34px;min-width:34px;
+  background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;
+  font-size:12px;font-weight:700;color:var(--chem-dark);white-space:nowrap;
+  transition:background .15s;display:flex;align-items:center;gap:4px;
+}
 .back-btn:hover{background:var(--chem-tint)}
-.back-btn:active{background:var(--chem-tint2)}
+.back-btn:active{background:var(--chem-tint2);transform:scale(.97)}
 
 /* ── Hero ── */
-.hero{background:linear-gradient(135deg,var(--chem-dark) 0%,var(--chem) 50%,var(--chem-mid) 100%);padding:2.8rem 1.5rem 2.2rem;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
-.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero{
+  background:linear-gradient(135deg,var(--chem-dark) 0%,var(--chem) 55%,var(--chem-mid) 100%);
+  padding:clamp(1.6rem,5vw,2.8rem) clamp(1rem,4vw,1.5rem) clamp(1.4rem,4vw,2.2rem);
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04)}
 .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;text-align:center}
-.breadcrumb{display:flex;align-items:center;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap;justify-content:center}
-.bc-item{font-size:12px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;text-decoration:none;transition:color .15s}
+.breadcrumb{display:flex;align-items:center;gap:5px;margin-bottom:1rem;flex-wrap:wrap;justify-content:center}
+.bc-item{font-size:11.5px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;text-decoration:none;transition:color .15s}
 .bc-item:hover{color:#fff}
-.bc-sep{font-size:12px;color:rgba(255,255,255,.4)}
-.bc-current{font-size:12px;color:#fff;font-weight:700}
-.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
-.hero-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
-.hero-desc{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.7;max-width:580px;margin:0 auto 1.8rem}
-.hero-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.hero-stat-card{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.9rem 1.4rem;text-align:center;backdrop-filter:blur(6px);min-width:80px;transition:background .2s}
+.bc-sep{font-size:11px;color:rgba(255,255,255,.4)}
+.bc-current{font-size:11.5px;color:#fff;font-weight:700}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.hero-title{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
+.hero-desc{font-size:clamp(12.5px,3vw,13.5px);color:rgba(255,255,255,.85);line-height:1.7;max-width:560px;margin:0 auto 1.5rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero-stat-card{
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:12px;padding:.75rem 1rem;text-align:center;backdrop-filter:blur(6px);
+  min-width:72px;flex:0 0 auto;transition:background .2s;
+}
 .hero-stat-card:hover{background:rgba(255,255,255,.25)}
-.hs-num{font-size:1.8rem;font-weight:900;color:#fff;line-height:1}
-.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:4px;font-weight:600;letter-spacing:.04em}
+.hs-num{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:11px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
 
 /* ── Tabs ── */
-.tabs-wrap{background:var(--white);border-bottom:2px solid var(--chem-border);position:sticky;top:54px;z-index:400}
-.tabs-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 max(.75rem,env(safe-area-inset-left));padding-right:max(.75rem,env(safe-area-inset-right))}  .tabs-inner::-webkit-scrollbar{display:none}
-.tab-btn{flex:1 1 auto;min-width:0;padding:0 16px;height:46px;min-height:44px;;font-size:13px;font-weight:700;color:var(--muted);border:none;background:none;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;margin-bottom:-2px;border-radius:8px 8px 0 0;flex-shrink:0}
+.tabs-wrap{
+  background:var(--white);
+  border-bottom:2px solid var(--chem-border);
+  position:sticky;
+  top:var(--header-h);
+  z-index:400;
+}
+.tabs-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:0 max(.75rem,env(safe-area-inset-left));
+  padding-right:max(.75rem,env(safe-area-inset-right));
+}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:1 1 auto;min-width:0;
+  padding:0 16px;height:var(--tabs-h);min-height:44px;
+  font-size:13px;font-weight:700;color:var(--muted);
+  border:none;background:none;cursor:pointer;font-family:inherit;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;transition:all .2s;margin-bottom:-2px;
+  border-radius:8px 8px 0 0;
+}
 .tab-btn:hover{color:var(--chem);background:var(--chem-tint)}
 .tab-btn.active{color:var(--chem);border-bottom-color:var(--chem)}
+.tab-btn:active{transform:scale(.97)}
 
 /* ── Content ── */
-.content-wrap{max-width:1100px;margin:0 auto;padding:1.8rem 1.5rem 5rem}
+.content-wrap{
+  max-width:1100px;margin:0 auto;
+  padding:1.4rem max(1rem,env(safe-area-inset-left)) max(5rem,calc(5rem + env(safe-area-inset-bottom)));
+  padding-right:max(1rem,env(safe-area-inset-right));
+}
 .unit-section{display:none}.unit-section.visible{display:block}
 
 /* ── Unit Banner ── */
-.unit-banner{border-radius:16px;padding:1.4rem 1.8rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:1.2rem}
+.unit-banner{border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1rem}
 .ub-blue{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border)}
-.ub-emoji{font-size:2.6rem;flex-shrink:0}
-.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
-.ub-title{font-size:1.25rem;font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
-.ub-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.ub-emoji{font-size:2.2rem;flex-shrink:0;line-height:1;margin-top:2px}
+.ub-num{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
+.ub-title{font-size:clamp(1.05rem,4vw,1.25rem);font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
+.ub-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* ── Accordion ── */
-.acc-list{display:flex;flex-direction:column;gap:12px}
-.acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(37,99,235,.1)}
-.acc-header{display:flex;align-items:center;gap:12px;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;transition:background .15s}
+.acc-list{display:flex;flex-direction:column;gap:10px}
+.acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:11px;padding:1rem 1.1rem;cursor:pointer;user-select:none;transition:background .15s;-webkit-user-select:none}
 .acc-header:hover{background:var(--chem-tint)}
-.acc-num{width:32px;height:32px;border-radius:10px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--chem-dark);flex-shrink:0;transition:background .2s,color .2s}
+.acc-header:active{background:var(--chem-tint2)}
+.acc-num{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--chem-dark)}
 .acc-item.open .acc-num{background:var(--chem);color:#fff}
 .acc-head-info{flex:1;min-width:0}
-.acc-subtitle{font-size:10px;font-weight:700;color:var(--chem-border2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;transition:color .2s}
+.acc-subtitle{font-size:11px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;overflow-wrap:anywhere}
 .acc-item.open .acc-subtitle{color:var(--chem)}
-.acc-htitle{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em}
-.acc-hdesc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
-.acc-chevron{font-size:16px;color:var(--dim);transition:transform .25s,color .2s;flex-shrink:0}
+.acc-htitle{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
+.acc-hdesc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acc-chevron{font-size:14px;color:var(--dim);transition:transform .25s;flex-shrink:0}
 .acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--chem)}
-.acc-body{display:none;padding:0 1.5rem 1.8rem;border-top:1px solid var(--chem-tint2)}
+.acc-body{display:none;padding:0 1.1rem 1.5rem;border-top:1px solid var(--chem-tint2)}
 .acc-item.open .acc-body{display:block}
 
 /* ── Section Title ── */
-.sec-title{font-size:12px;font-weight:800;color:var(--chem-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.4rem 0 .75rem;display:flex;align-items:center;gap:8px}
-.sec-title::before{content:'';width:4px;height:16px;background:var(--chem);border-radius:2px;display:block;flex-shrink:0}
+.sec-title{font-size:11.5px;font-weight:800;color:var(--chem-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.3rem 0 .65rem;display:flex;align-items:center;gap:7px}
+.sec-title::before{content:'';width:4px;height:14px;background:var(--chem);border-radius:2px;display:block;flex-shrink:0}
 
 /* ── Content Boxes ── */
-.concept-box{background:var(--chem-tint);border:1.5px solid var(--chem-border);border-left:4px solid var(--chem);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
-.concept-box .cb-title{font-weight:800;color:var(--chem-dark);font-size:14px;margin-bottom:.4rem}
-.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
-.green-box .cb-title{font-weight:800;color:#065f46;font-size:14px;margin-bottom:.4rem}
-.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
-.amber-box .cb-title{font-weight:800;color:#92400e;font-size:14px;margin-bottom:.4rem}
-.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
-.blue-box .cb-title{font-weight:800;color:#1e40af;font-size:14px;margin-bottom:.4rem}
-.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
-.red-box .cb-title{font-weight:800;color:#991b1b;font-size:14px;margin-bottom:.4rem}
-.purple-box{background:var(--purple-bg);border:1.5px solid var(--purple-border);border-left:4px solid var(--purple);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
-.purple-box .cb-title{font-weight:800;color:#5b21b6;font-size:14px;margin-bottom:.4rem}
+.concept-box,.green-box,.amber-box,.blue-box,.red-box,.purple-box{
+  border-radius:11px;padding:.9rem 1rem;margin:.55rem 0;line-height:1.75;font-size:13px;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+.concept-box{background:var(--chem-tint);border:1.5px solid var(--chem-border);border-left:4px solid var(--chem)}
+.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green)}
+.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber)}
+.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2)}
+.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red)}
+.purple-box{background:var(--purple-bg);border:1.5px solid var(--purple-border);border-left:4px solid var(--purple)}
+.cb-title{font-weight:800;font-size:13.5px;margin-bottom:.4rem}
+.concept-box .cb-title{color:var(--chem-dark)}
+.green-box .cb-title{color:#065f46}
+.amber-box .cb-title{color:#92400e}
+.blue-box .cb-title{color:#1e40af}
+.red-box .cb-title{color:#991b1b}
+.purple-box .cb-title{color:#5b21b6}
 
 /* ── Table ── */
-.table-wrap{overflow-x:auto;margin:.8rem 0;border-radius:12px;border:1.5px solid var(--chem-border);-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:400px}
-thead th{background:var(--chem-tint2);padding:10px 14px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chem-dark)}
-tbody td{padding:10px 14px;border-top:1px solid #e5e7eb;line-height:1.6;vertical-align:top}
-tbody tr:hover td{background:var(--chem-tint)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.75rem 0;border-radius:11px;border:1.5px solid var(--chem-border)}
+.table-wrap table{width:100%;min-width:420px;border-collapse:collapse;font-size:12.5px}
+.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
+.table-wrap tbody td{padding:9px 12px;border-top:1px solid #e5e7eb;line-height:1.55;word-break:keep-all}
+.table-wrap tbody tr:hover td{background:var(--chem-tint)}
+
+/* 원자 몰질량 테이블 — 열 많을 때 */
+.table-narrow{min-width:500px}
 
 /* ── Formula Box ── */
-.formula-box{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border);border-radius:14px;padding:1.2rem 1.4rem;margin:.8rem 0;text-align:center}
-.formula-text{font-size:1.3rem;font-weight:900;color:var(--chem-dark);letter-spacing:-.01em;font-style:italic}
-.formula-sub{font-size:12px;color:var(--muted);margin-top:6px}
+.formula-box{
+  background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));
+  border:2px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.2rem;margin:.75rem 0;text-align:center;
+  overflow:hidden;
+}
+.formula-text{
+  font-size:clamp(.95rem,3.5vw,1.3rem);font-weight:900;color:var(--chem-dark);
+  letter-spacing:-.01em;font-style:italic;
+  word-break:break-all;overflow-wrap:break-word;line-height:1.5;
+}
+.formula-sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5;word-break:keep-all}
 
 /* ── Flow ── */
-.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.8rem 0;font-size:13px}
-.flow-box{background:var(--white);border:1.5px solid var(--chem-border);border-radius:8px;padding:7px 12px;font-weight:700;color:var(--chem-dark);text-align:center;font-size:12px;line-height:1.4}
-.flow-arrow{color:var(--chem);font-size:18px;font-weight:900}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.75rem 0;font-size:13px}
+.flow-box{background:var(--white);border:1.5px solid var(--chem-border);border-radius:8px;padding:7px 11px;font-weight:700;color:var(--chem-dark);text-align:center;font-size:12px;line-height:1.4}
+.flow-arrow{color:var(--chem);font-size:16px;font-weight:900;flex-shrink:0}
+
+/* 모바일에서 flow 세로 정렬 */
+@media(max-width:480px){
+  .flow{flex-direction:column;align-items:stretch}
+  .flow-box{text-align:center}
+  .flow-arrow{text-align:center;transform:rotate(90deg);display:block;font-size:18px}
+}
 
 /* ── Point Cards ── */
-.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:.8rem 0}
-.point-card{background:var(--white);border:1.5px solid var(--chem-border);border-radius:12px;padding:1rem;text-align:center}
-.pc-icon{font-size:1.8rem;margin-bottom:6px}
-.pc-title{font-size:13px;font-weight:800;color:var(--chem);margin-bottom:4px}
-.pc-desc{font-size:12px;color:var(--muted);line-height:1.55}
-
-/* ── Molecule Structure Cards ── */
-.mol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:.8rem 0}
-.mol-card{background:var(--white);border:1.5px solid var(--chem-border);border-radius:14px;padding:1.1rem;text-align:center;transition:box-shadow .2s}
-.mol-card:hover{box-shadow:0 4px 16px rgba(37,99,235,.12)}
-.mol-name{font-size:13px;font-weight:800;color:var(--chem-dark);margin-bottom:4px}
-.mol-formula{font-size:11px;color:var(--muted);margin-bottom:8px}
-.mol-shape{font-size:11px;font-weight:700;background:var(--chem-tint2);color:var(--chem);border-radius:20px;padding:3px 10px;display:inline-block;margin-bottom:6px}
-.mol-angle{font-size:11px;color:var(--muted)}
-.mol-icon{font-size:2rem;margin-bottom:6px}
-
-/* ── Electronegativity Table ── */
-.en-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:.8rem 0;font-size:11px}
-.en-cell{background:var(--chem-tint2);border:1px solid var(--chem-border);border-radius:6px;padding:6px 4px;text-align:center}
-.en-cell .el{font-weight:800;color:var(--chem-dark);font-size:12px}
-.en-cell .val{color:var(--muted);font-size:10px;margin-top:2px}
-.en-cell.high{background:#dbeafe;border-color:#93c5fd}
-.en-cell.highest{background:#1e3a8a;border-color:#1e3a8a}
-.en-cell.highest .el,.en-cell.highest .val{color:#fff}
+.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:8px;margin:.75rem 0}
+.point-card{background:var(--white);border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem;text-align:center}
+.pc-icon{font-size:1.6rem;margin-bottom:5px}
+.pc-title{font-size:12.5px;font-weight:800;color:var(--chem);margin-bottom:3px}
+.pc-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
 
 /* ── Highlight ── */
 .hp{color:var(--chem-dark);font-weight:800}
@@ -171,65 +241,119 @@ tbody tr:hover td{background:var(--chem-tint)}
 .hv{color:var(--purple);font-weight:800}
 
 /* ── Quiz ── */
-.quiz-wrap{background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));border:1.5px solid var(--chem-border);border-radius:14px;padding:1.2rem 1.4rem;margin-top:1.6rem}
-.quiz-label{font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
-.quiz-q{font-size:14px;font-weight:700;color:var(--text);line-height:1.65;margin-bottom:.7rem}
-.quiz-toggle{background:var(--chem);color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+.quiz-wrap{
+  background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));
+  border:1.5px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.1rem;margin-top:1.4rem;
+}
+.quiz-label{font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.7;margin-bottom:.65rem;word-break:keep-all}
+.quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:.7rem}
+.choice{font-size:12.5px;color:var(--muted);padding:3px 0;line-height:1.55}
+.quiz-toggle{
+  background:var(--chem);color:#fff;border:none;border-radius:20px;
+  padding:9px 20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .15s, transform .1s;display:inline-block;
+  min-height:40px;
+}
 .quiz-toggle:hover{background:var(--chem-dark)}
-.quiz-ans{display:none;margin-top:.8rem;padding:.9rem 1rem;background:rgba(255,255,255,.8);border-radius:10px;font-size:13.5px;color:var(--text);line-height:1.75}
-p{line-height:1.75;font-size:13.5px;margin:.4rem 0}
+.quiz-toggle:active{transform:scale(.97)}
+.quiz-ans{display:none;margin-top:.75rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:9px;font-size:13px;color:var(--text);line-height:1.8;word-break:keep-all}
 
-/* ── Responsive ── */
+/* ── Body text ── */
+body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+
+/* 큰 화면 */
+@media(min-width:769px){
+  .acc-header{padding:1.2rem 1.5rem}
+  .acc-body{padding:0 1.5rem 1.8rem}
+  .acc-num{width:32px;height:32px;font-size:13px}
+  .acc-htitle{font-size:15px}
+  .tab-btn{padding:0 28px}
+}
+
+/* 중간 모바일 (≤768px) */
 @media(max-width:768px){
-  .hero{padding:2rem 1rem 1.8rem}
-  .hero-title{font-size:1.5rem}
-  .tabs-inner{justify-content:flex-start;gap:0;padding:0 .5rem}
-  .tab-btn{padding:11px 14px;font-size:12px}
-  .content-wrap{padding:1.2rem .9rem 4rem}
-  .unit-banner{flex-direction:column;gap:.8rem;padding:1.2rem;text-align:center}
-  .ub-emoji{font-size:2rem}
-  .ub-title{font-size:1.1rem}
-  .acc-header{padding:1rem}
-  .acc-body{padding:0 1rem 1.4rem}
-  .point-box{grid-template-columns:1fr 1fr}
-  .mol-grid{grid-template-columns:1fr 1fr}
-  .hero-stats{gap:8px}
-  .hero-stat-card{min-width:70px;padding:.8rem 1rem}
-  .hs-num{font-size:1.5rem}
-  .en-grid{grid-template-columns:repeat(4,1fr)}
-  table{min-width:320px}
+  .hero{padding:1.8rem 1rem 1.5rem}
+  .content-wrap{padding:1.1rem .85rem max(4.5rem,calc(4.5rem + env(safe-area-inset-bottom)))}
+  .unit-banner{flex-direction:row;gap:.9rem;padding:1rem 1.1rem}
+  .ub-emoji{font-size:1.9rem}
+  .hero-stats{gap:7px}
+  .header-badge{display:none} /* 좁은 화면에서 뱃지 숨김 */
 }
-@media(max-width:520px){
+
+/* 소형 모바일 (≤480px) */
+@media(max-width:480px){
+  :root{--header-h:50px;--tabs-h:44px}
   .brand-name{font-size:13px}
-  .header-badge{font-size:9px;padding:3px 8px}
-  .header-badge .dot-blue{display:none}
-  .point-box{grid-template-columns:1fr}
-  .mol-grid{grid-template-columns:1fr 1fr}
-  .formula-text{font-size:1.1rem}
-  .acc-htitle{font-size:13px}
-  .acc-hdesc{display:none}
-  .hero-desc{font-size:12.5px}
-  .en-grid{grid-template-columns:repeat(3,1fr)}
+  .back-btn span+span{display:none} /* "뒤로" 텍스트 숨기고 아이콘만 */
+  .back-btn{padding:0 10px;font-size:14px}
+  .unit-banner{padding:.9rem 1rem}
+  .ub-title{font-size:1rem}
+  .acc-header{padding:.9rem 1rem}
+  .acc-body{padding:0 .9rem 1.3rem}
+  .acc-htitle{font-size:13.5px}
+  .acc-hdesc{font-size:11px}
+  .quiz-q{font-size:13px}
+  .quiz-ans{font-size:12.5px}
+  .formula-text{font-size:.88rem}
+  .table-wrap table{font-size:12px}
+  .table-wrap thead th{font-size:11px;padding:8px 10px}
+  .table-wrap tbody td{padding:8px 10px}
+  .point-box{grid-template-columns:1fr 1fr}
+  .hero-desc{font-size:12px}
+  .breadcrumb{gap:4px}
+  .bc-item,.bc-current{font-size:11px}
 }
+
+/* 극소형 (≤360px) */
+@media(max-width:360px){
+  .point-box{grid-template-columns:1fr}
+  .hero-title{font-size:1.25rem}
+  .acc-htitle{font-size:13px}
+  .formula-text{font-size:.82rem}
+}
+
+/* ── 화학: 탭 5개(옆으로 밀기) · 그림 · 분수 · 수식 ── */
+.tabs-inner .tab-btn{flex:1 0 auto;min-width:max-content}
+.fig{background:#fff;border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem 1rem .75rem;margin:.75rem 0;text-align:center}
+.fig svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:inherit}
+.fig figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.55;word-break:keep-all}
+.m i{font-family:'Times New Roman',Times,serif;font-size:1.08em}
+.formula-text{word-break:keep-all;font-style:normal}
+.nw,.formula-text .m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;font-size:.92em;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
 .unit-section[id],.acc-item[id]{scroll-margin-top:130px}
 .header a.back-btn{text-decoration:none;white-space:nowrap}
+th{text-transform:none!important;letter-spacing:0!important}
+.ls{margin:.5rem 0;padding-left:1.1rem;font-size:13px;line-height:1.8;color:var(--text)}
+.ls li{margin:2px 0;word-break:keep-all}
+.eq{display:inline-block;max-width:100%}
+.ub-desc,.acc-desc{word-break:keep-all}
+sup{font-size:.72em;line-height:0;vertical-align:.45em}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}
+.formula-text sub{font-size:.68em}
 </style>
-<script>(function(){if(new URLSearchParams(location.search).get('student')!=='1')return;var here=location.pathname;function cross(a){var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#')return false;if(/^(javascript:|mailto:|tel:|sms:)/i.test(raw.trim()))return false;try{return new URL(a.href,location.href).pathname!==here;}catch(e){return false;}}function lock(){document.querySelectorAll('a[href]').forEach(function(a){if(!cross(a))return;a.removeAttribute('href');a.style.pointerEvents='none';a.style.cursor='default';a.setAttribute('aria-disabled','true');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock);else lock();document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&cross(a)){e.preventDefault();e.stopPropagation();}},true);})();</script></head>
+</head>
 <body>
 
 <!-- ── Header ── -->
 <header class="header">
   <a href="chemistry1.html" class="header-left">
     <div class="logo-mark">
-      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+      <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
         <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
-        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"
-          stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
     <span class="brand-name" style="font-size:clamp(11px,3vw,14px);line-height:1.15">인후쌤의 과학 수업 관리 시스템</span>
   </a>
-  <div style="display:flex;align-items:center;gap:8px;">
+  <div class="header-right">
     <div class="header-badge">2022개정 · 화학</div>
     <a href="chemistry1.html" class="back-btn">← 목록으로</a>
   </div>
@@ -241,15 +365,15 @@ p{line-height:1.75;font-size:13.5px;margin:.4rem 0}
     <div class="breadcrumb">
       <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
       <a href="chemistry1.html" class="bc-item">화학 핵심 정리</a><span class="bc-sep">›</span>
-      <span class="bc-current">⚛️ Ⅱ. 물질의 구조와 성질</span>
+      <span class="bc-current">🔗 Ⅱ. 물질의 구조와 성질</span>
     </div>
-    <div class="hero-eyebrow">⚛️ PART 02 · 물질의 구조와 성질 · UNIT 02</div>
-    <div class="hero-title">Ⅱ. 물질의 구조와 성질<br>완벽 상세 학습 가이드</div>
-    <div class="hero-desc">화학 결합의 전기적 성질, 전기음성도, 결합의 극성, 루이스 전자점식,<br>전자쌍 반발 이론, 분자 구조와 극성까지 완벽하게 학습합니다</div>
+    <div class="hero-eyebrow">📘 PART 02 · 물질의 구조와 성질 · UNIT 02</div>
+    <div class="hero-title">Ⅱ. 물질의 구조와 성질<br>소단원별 핵심정리</div>
+    <div class="hero-desc">화학 결합의 전기적 성질, 결합의 극성, 분자의 구조와 극성을<br>동아출판 교과서 순서대로 소단원별로 정리했습니다.</div>
     <div class="hero-stats">
-      <div class="hero-stat-card"><div class="hs-num">2</div><div class="hs-lbl">중단원</div></div>
-      <div class="hero-stat-card"><div class="hs-num">6</div><div class="hs-lbl">소단원</div></div>
-      <div class="hero-stat-card"><div class="hs-num">15</div><div class="hs-lbl">확인 문제</div></div>
+      <div class="hero-stat-card"><div class="hs-num">5</div><div class="hs-lbl">중단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">9</div><div class="hs-lbl">소단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">9</div><div class="hs-lbl">확인 문제</div></div>
       <div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div>
     </div>
   </div>
@@ -258,630 +382,509 @@ p{line-height:1.75;font-size:13.5px;margin:.4rem 0}
 <!-- ── Tabs ── -->
 <div class="tabs-wrap">
   <div class="tabs-inner">
-    <button class="tab-btn active" onclick="showUnit(1,this)">🔗 1단원 · 화학 결합과 결합의 극성</button>
-    <button class="tab-btn" onclick="showUnit(2,this)">🔷 2단원 · 분자의 구조와 성질</button>
+    <button class="tab-btn active" onclick="showUnit(1,this)">⚡ 1단원 · 화학 결합의 전기적 성질</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">🧲 2단원 · 전기음성도와 결합의 극성</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">✏️ 3단원 · 루이스 전자점식</button>
+    <button class="tab-btn" onclick="showUnit(4,this)">🔷 4단원 · 분자의 구조</button>
+    <button class="tab-btn" onclick="showUnit(5,this)">💧 5단원 · 분자의 극성</button>
   </div>
 </div>
 
 <div class="content-wrap">
 
-<!-- ══════════════════════════════════════
-     중단원 1: 화학 결합과 결합의 극성
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 1: 화학 결합의 전기적 성질 ══════════ -->
 <div id="unit1" class="unit-section visible">
   <div class="unit-banner ub-blue">
-    <div class="ub-emoji">🔗</div>
+    <div class="ub-emoji">⚡</div>
     <div>
       <div class="ub-num">중단원 01</div>
-      <div class="ub-title">화학 결합과 결합의 극성</div>
-      <div class="ub-desc">화학 결합의 전기적 성질을 이해하고, 전기음성도와 쌍극자 모멘트로 결합의 극성을 판단하는 방법을 학습합니다.</div>
+      <div class="ub-title">화학 결합의 전기적 성질</div>
+      <div class="ub-desc">염화 나트륨 용융액과 물의 전기 분해 결과로부터 화학 결합에 전자가 관여한다는 것을 알아봅니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01: 화학 결합의 전기적 성질 -->
+    <!-- 01 화학 결합의 전기적 성질 -->
     <div class="acc-item" id="unit1-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 01 · Electrical Nature</div>
+          <div class="acc-subtitle">소단원 01 · Electrical Nature of Chemical Bonds</div>
           <div class="acc-htitle">화학 결합의 전기적 성질</div>
-          <div class="acc-hdesc">공유 결합·이온 결합 모두 전자가 관여 · 물 전기분해 · 염화나트륨 전기분해</div>
+          <div class="acc-hdesc">이온 결합과 공유 결합에 모두 전자가 관여한다</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-        <div class="sec-title">화학 결합이란?</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 화학 결합 (Chemical Bond)</div>
-          세상에는 셀 수 없이 많은 물질이 존재하지만, 물질을 구성하는 원소는 <strong>90여 종</strong>에 불과합니다. 이 원소들이 결합을 형성해 다양한 물질을 만듭니다.<br><br>
-          • <span class="hp">비금속 원자끼리</span>: 전자쌍을 공유 → <strong>공유 결합</strong><br>
-          • <span class="hp">금속 + 비금속</span>: 금속 원자가 전자를 줌 → 이온화 → <strong>이온 결합</strong>
-        </div>
-
-        <div class="sec-title">물의 전기 분해 — 공유 결합의 전기적 성질</div>
-        <div class="concept-box">
-          <div class="cb-title">💧 2H₂O(l) → 2H₂(g) + O₂(g)</div>
-          물(H₂O)에 전류를 흘려 주면 각 전극에서 기포가 발생합니다.<br><br>
-          • <span class="hp">(+)극</span>: 산소(O₂) 기체 발생<br>
-          • <span class="hp">(−)극</span>: 수소(H₂) 기체 발생<br>
-          • 부피비: <strong>산소(O₂) : 수소(H₂) = 1 : 2</strong><br><br>
-          전기 에너지를 가하면 수소 원자와 산소 원자 사이의 결합이 끊어집니다. 이는 <span class="hp">화학 결합이 형성될 때 전자가 관여</span>하며 결합에 전기적 성질이 있기 때문입니다.
-        </div>
-
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 황산 나트륨(Na₂SO₄)을 넣는 이유</div>
-          순수한 증류수는 전기 전도성이 거의 없어 전기 분해가 잘 일어나지 않습니다. 황산 나트륨을 소량 녹이면 이온이 생겨 <span class="ha">전기 전도성이 증가</span>해 전기 분해가 원활하게 일어납니다.
-        </div>
-
-        <div class="sec-title">염화 나트륨 전기 분해 — 이온 결합의 전기적 성질</div>
-        <div class="blue-box">
-          <div class="cb-title">🧂 2NaCl(l) → 2Na(l) + Cl₂(g)</div>
-          이온 결합 물질인 염화 나트륨(NaCl):<br><br>
-          • <span class="hb">고체 상태</span>: 이온이 고정 → 전류 흐르지 않음<br>
-          • <span class="hb">액체 상태(용융액)</span>: 이온이 자유롭게 이동 → 전류 흐름 → 전기 분해 가능<br>
-          • (−)극: Na(나트륨) 생성 / (+)극: Cl₂(염소 기체) 생성<br><br>
-          이를 통해 이온 결합에도 <span class="hb">전자가 관여</span>함을 알 수 있습니다.
-        </div>
-
-        <div class="concept-box">
-          <div class="cb-title">📌 핵심 결론</div>
-          화학 결합이 형성될 때는 <span class="hp">전기적 성질을 띠는 전자가 관여</span>하며, 공유 결합과 이온 결합 모두 <strong>화학 결합에는 전기적 성질이 있습니다.</strong>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 1</div>
-          <div class="quiz-q">물의 전기 분해 실험에서 (+)극과 (−)극에서 발생하는 기체의 종류와 부피비를 각각 쓰시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            (+)극: <strong>산소(O₂)</strong><br>
-            (−)극: <strong>수소(H₂)</strong><br>
-            부피비: <strong>산소 : 수소 = 1 : 2</strong><br><br>
-            2H₂O → 2H₂ + O₂에서 H₂ : O₂ = 2 : 1이므로 (−)극의 수소가 (+)극의 산소보다 2배 더 발생합니다.
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 2</div>
-          <div class="quiz-q">물에 전류를 흘려 주었을 때 수소와 산소로 분해되는 까닭은 화학 결합이 형성될 때 ( )이/가 관여하기 때문이다. 괄호 안에 알맞은 말을 쓰시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 전자</strong></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 02: 전기음성도 -->
-    <div class="acc-item" id="unit1-2">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">02</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 02 · Electronegativity</div>
-          <div class="acc-htitle">전기음성도와 주기적 변화</div>
-          <div class="acc-hdesc">공유 전자쌍을 끌어당기는 정도 · 폴링 척도 · 같은 주기↑ 같은 족↓</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-        <div class="sec-title">전기음성도란?</div>
-        <div class="concept-box">
-          <div class="cb-title">⚡ 전기음성도 (Electronegativity)</div>
-          <span class="hp">전기음성도</span>: 공유 결합을 이루는 각 원자가 <strong>공유 전자쌍을 끌어당기는 정도</strong>를 상대적인 수치로 나타낸 것.<br><br>
-          <strong>폴링(Pauling) 척도</strong>: 공유 전자쌍을 끌어당기는 정도가 가장 큰 플루오린(F)의 전기음성도를 <strong>4.0</strong>으로 정하고 상대적 수치 사용.<br><br>
-          <strong>18족 원소</strong>는 다른 원자와 결합 형성이 어려워 전기음성도를 보통 다루지 않습니다.
-        </div>
-
-        <div class="sec-title">주요 원소의 전기음성도</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>원소</th><th>H</th><th>C</th><th>N</th><th>O</th><th>F</th><th>Na</th><th>Mg</th><th>P</th><th>S</th><th>Cl</th></tr></thead>
-          <tbody>
-            <tr><td><strong>전기음성도</strong></td><td>2.2</td><td>2.6</td><td>3.0</td><td>3.4</td><td class="hp">4.0</td><td>0.9</td><td>1.3</td><td>2.2</td><td>2.6</td><td>3.2</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">전기음성도의 주기적 경향성</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>경향</th><th>변화</th><th>이유</th><th>예시</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">같은 주기, 원자번호↑</span></td><td>전기음성도 <strong>증가</strong> ↑</td><td>핵전하 증가 → 공유전자 인력↑</td><td>Li(1.0) &lt; C(2.6) &lt; F(4.0)</td></tr>
-            <tr><td><span class="hp">같은 족, 원자번호↑</span></td><td>전기음성도 <strong>감소</strong> ↓</td><td>전자 껍질 증가 → 차폐 효과↑</td><td>F(4.0) &gt; Cl(3.2) &gt; Br(3.0)</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="blue-box">
-          <div class="cb-title">💡 기억법</div>
-          주기율표에서 <span class="hb">플루오린(F)에 가까워지는 방향</span>으로 갈수록 전기음성도가 대체로 증가합니다.<br>
-          → 오른쪽 위 방향(F 방향)으로 갈수록 전기음성도 증가!
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 3</div>
-          <div class="quiz-q">공유 결합을 이루는 각 원자가 공유 전자쌍을 끌어당기는 정도를 상대적인 수치로 나타낸 것을 ( )(이)라고 한다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 전기음성도</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 4</div>
-          <div class="quiz-q">같은 주기에서 원자 번호가 커질수록 전기음성도가 대체로 어떻게 변하는지 쓰시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 증가한다</strong><br><br>같은 주기에서 원자 번호가 커질수록 핵전하가 증가하여 공유 전자쌍을 끌어당기는 힘이 커지므로 전기음성도가 증가합니다.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 03: 결합의 극성 -->
-    <div class="acc-item" id="unit1-3">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">03</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 03 · Bond Polarity</div>
-          <div class="acc-htitle">결합의 극성과 쌍극자 모멘트</div>
-          <div class="acc-hdesc">무극성 공유 결합 vs 극성 공유 결합 · δ+, δ− 부분 전하 · 쌍극자 모멘트 화살표</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-        <div class="sec-title">무극성 공유 결합 vs 극성 공유 결합</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>구분</th><th>무극성 공유 결합</th><th>극성 공유 결합</th></tr></thead>
-          <tbody>
-            <tr><td><strong>정의</strong></td><td>같은 종류의 원자 사이 결합<br>→ 공유 전자쌍 치우침 없음</td><td>다른 종류의 원자 사이 결합<br>→ 공유 전자쌍이 한쪽으로 치우침</td></tr>
-            <tr><td><strong>부분 전하</strong></td><td>원자가 부분 전하 안 띰</td><td>전기음성도 큰 원자: δ−<br>전기음성도 작은 원자: δ+</td></tr>
-            <tr><td><strong>예시</strong></td><td>H₂, O₂, N₂, Cl₂, F₂</td><td>HCl, HF, H₂O, NH₃</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">극성의 크기와 전기음성도 차이</div>
-        <div class="concept-box">
-          <div class="cb-title">📊 전기음성도 차이 → 극성 크기</div>
-          화학 결합을 형성하는 두 원자의 <span class="hp">전기음성도 차이가 커질수록</span> 결합의 극성이 대체로 커집니다.<br><br>
-          H−F: 전기음성도 차이 = 4.0 − 2.2 = <strong>1.8</strong> (치우침 큼)<br>
-          H−Cl: 전기음성도 차이 = 3.2 − 2.2 = <strong>1.0</strong> (치우침 작음)<br><br>
-          따라서 <span class="hp">H−F 결합이 H−Cl 결합보다 극성이 더 큽니다.</span>
-        </div>
-
-        <div class="green-box">
-          <div class="cb-title">⬅ 결합과 이온 결합의 연속성</div>
-          전기음성도 차이 0 → <strong>무극성 공유 결합</strong><br>
-          전기음성도 차이 증가 → <strong>극성 공유 결합</strong><br>
-          전기음성도 차이 매우 큼 → 전자가 완전 이동 → <strong>이온 결합</strong><br><br>
-          무극성 공유 결합과 이온 결합은 <span class="hg">화학 결합의 양 끝</span>이며, 대부분의 결합은 그 사이에 위치합니다.
-        </div>
-
-        <div class="sec-title">쌍극자 모멘트 (Dipole Moment)</div>
-        <div class="concept-box">
-          <div class="cb-title">→ 쌍극자 모멘트</div>
-          <span class="hp">쌍극자</span>: 크기가 같고 부호가 반대인 두 전하가 일정한 거리를 두고 분리된 것.<br><br>
-          <span class="hp">쌍극자 모멘트</span>: 공유 결합에서 극성의 크기를 나타내는 척도.<br>
-          화살표로 나타낼 때 → <strong>전기음성도가 작은 원자에서 큰 원자 방향</strong>으로 표시 (+ → −)<br><br>
-          무극성 공유 결합: 쌍극자 모멘트 = 0<br>
-          극성 공유 결합: 쌍극자 모멘트 ≠ 0
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 5</div>
-          <div class="quiz-q">공유 결합은 결합하는 두 원자의 전기음성도의 차이에 따라 ( ) 공유 결합과 ( ) 공유 결합으로 나눌 수 있다. 괄호에 알맞은 말을 쓰시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 무극성, 극성</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 6</div>
-          <div class="quiz-q">다음 세 가지 결합을 무극성 공유 결합과 극성 공유 결합으로 구분하시오.<br><br>N−H &nbsp;&nbsp; N≡N &nbsp;&nbsp; C−F</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            <strong>무극성 공유 결합:</strong> N≡N (같은 종류의 원자 간 결합)<br>
-            <strong>극성 공유 결합:</strong> N−H, C−F (서로 다른 종류의 원자 간 결합)<br><br>
-            N−H: N(3.0) ≠ H(2.2) → 극성<br>
-            C−F: C(2.6) ≠ F(4.0) → 극성
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 7</div>
-          <div class="quiz-q">대체로 결합을 이루는 원자의 전기음성도 차이가 커질수록 결합의 쌍극자 모멘트가 ( 커지고, 작아지고 ) 결합의 극성이 ( 커진다, 작아진다 ).</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 커지고, 커진다</strong><br><br>전기음성도 차이가 클수록 공유 전자쌍의 치우침이 커지고 부분 전하의 크기가 증가하므로 쌍극자 모멘트와 결합의 극성이 대체로 커집니다.</div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">핵심 한 줄</div>
+이온 결합 물질인 염화 나트륨의 용융액과 공유 결합 물질인 물을 전기 분해하면 각각 성분 원소로 나누어집니다. 원자 사이에 <strong class="hp">화학 결합이 형성될 때 전자가 관여</strong>하기 때문입니다.
+</div><div class="sec-title">결합이 만들어질 때 전자가 하는 일</div><div class="table-wrap"><table>
+<thead><tr><th>결합</th><th>전자의 역할</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">이온 결합</span></td><td>나트륨은 전자를 잃어 <span class="nw">Na<sup>+</sup></span>, 염소는 전자를 얻어 <span class="nw">Cl<sup>−</sup></span>이 됨 → 두 이온이 <strong>정전기적 인력</strong>으로 결합</td><td>염화 나트륨 <span class="nw">NaCl</span></td></tr>
+<tr><td><span class="hp">공유 결합</span></td><td>두 원자가 <strong>전자쌍을 공유</strong>하여 결합</td><td>물 <span class="nw">H<sub>2</sub>O</span></td></tr>
+<tr><td><span class="hp">금속 결합</span></td><td>금속 양이온과 자유롭게 이동하는 전자(<strong>자유 전자</strong>) 사이의 정전기적 인력으로 결합</td><td>구리, 금, 은</td></tr>
+</tbody>
+</table></div><ul class="ls"><li>염화 나트륨의 생성: <span class="eq"><span class="nw">2Na</span>(s) + <span class="nw">Cl<sub>2</sub></span>(g) → <span class="nw">2NaCl</span>(s)</span></li><li>물의 생성: <span class="eq"><span class="nw">2H<sub>2</sub></span>(g) + <span class="nw">O<sub>2</sub></span>(g) → <span class="nw">2H<sub>2</sub>O</span>(l)</span></li><li>금속은 자유 전자가 있어 고체와 액체 상태에서 모두 전기 전도성이 있습니다.</li></ul><div class="sec-title">염화 나트륨 용융액의 전기 분해</div><p><strong class="hp">전기 분해</strong>는 화합물에 전기 에너지를 공급해 물질을 분해하는 과정입니다. (+)극에서는 전자를 잃는 반응, (−)극에서는 전자를 얻는 반응이 일어납니다. <strong>용융액</strong>은 고체를 녹는점 이상으로 가열해 얻은 액체입니다. 이온 결합 물질인 염화 나트륨은 액체 상태에서 전기 전도성이 있습니다.</p><figure class="fig"><svg viewBox="0 0 360 186" role="img" aria-label="염화 나트륨 용융액에 전류를 흘려 주면 각 전극에서 전자를 잃거나 얻는 반응이 일어난다"><rect x="104" y="58" width="152" height="94" rx="4" fill="#eef3fc" stroke="#64748b" stroke-width="1.5"/><rect x="140" y="34" width="10" height="88" rx="1" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><rect x="210" y="34" width="10" height="88" rx="1" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><path d="M145 34 V14 H172" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M215 34 V14 H184" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="172" y1="5" x2="172" y2="23" stroke="#1e293b" stroke-width="2"/><line x1="184" y1="9" x2="184" y2="19" stroke="#1e293b" stroke-width="4"/><line x1="130" y1="34" x2="130.0" y2="20.0" stroke="#c2410c" stroke-width="2"/><polygon points="130,12 134.5,20.0 125.5,20.0" fill="#c2410c"/><text x="116" y="27" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">e⁻</text><line x1="230" y1="12" x2="230.0" y2="26.0" stroke="#c2410c" stroke-width="2"/><polygon points="230,34 225.5,26.0 234.5,26.0" fill="#c2410c"/><text x="244" y="27" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">e⁻</text><circle cx="122" cy="88" r="13" fill="#059669" stroke="#1e293b" stroke-width="1"/><text x="122" y="92" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl⁻</text><circle cx="238" cy="88" r="13" fill="#fde68a" stroke="#1e293b" stroke-width="1"/><text x="238" y="92" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">Na⁺</text><text x="180" y="143" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">염화 나트륨 용융액</text><text x="145" y="171" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">(+)극</text><text x="215" y="171" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="13">(−)극</text><rect x="2" y="62" width="92" height="66" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="48.0" y="84.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">염화 이온</text><text x="48.0" y="99.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">전자를 잃음</text><text x="48.0" y="114.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">→ 염소 Cl₂</text><rect x="266" y="62" width="92" height="66" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="312.0" y="84.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">나트륨 이온</text><text x="312.0" y="99.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">전자를 얻음</text><text x="312.0" y="114.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">→ 나트륨 Na</text></svg><figcaption>염화 나트륨 용융액에 전류를 흘려 주면 각 전극에서 전자를 잃거나 얻는 반응이 일어난다</figcaption></figure><div class="sec-title">물의 전기 분해</div><figure class="fig"><svg viewBox="0 0 360 208" role="img" aria-label="물을 전기 분해하면 수소 기체와 산소 기체가 2 : 1의 부피비로 발생한다"><rect x="20" y="96" width="136" height="70" rx="4" fill="#eef3fc" stroke="#64748b" stroke-width="1.5"/><path d="M42 140 V36 A16 16 0 0 1 74 36 V140" stroke="#64748b" stroke-width="1.8" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/><rect x="43.5" y="50" width="29" height="90" rx="0" fill="#bfd4fb" stroke="none" stroke-width="0"/><path d="M100 140 V36 A16 16 0 0 1 132 36 V140" stroke="#64748b" stroke-width="1.8" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/><rect x="101.5" y="80" width="29" height="60" rx="0" fill="#bfd4fb" stroke="none" stroke-width="0"/><text x="58" y="14" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">(+)극</text><text x="116" y="14" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="13">(−)극</text><text x="88" y="158" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">물 + 황산 나트륨</text><line x1="74" y1="38" x2="180" y2="38" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="180" y1="38" x2="188.0" y2="38.0" stroke="#c2410c" stroke-width="1.5"/><polygon points="196,38 188.0,42.5 188.0,33.5" fill="#c2410c"/><line x1="132" y1="62" x2="180" y2="62" stroke="#1d4fb8" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="180" y1="62" x2="180" y2="100" stroke="#1d4fb8" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="180" y1="100" x2="188.0" y2="100.0" stroke="#1d4fb8" stroke-width="1.5"/><polygon points="196,100 188.0,104.5 188.0,95.5" fill="#1d4fb8"/><rect x="200" y="14" width="156" height="46" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="210" y="42" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">산소 1부피</text><circle cx="306" cy="37" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="306" y="41" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="326" cy="37" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="326" y="41" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><rect x="200" y="72" width="156" height="64" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="210" y="108" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">수소 2부피</text><circle cx="308" cy="90" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="308" y="94" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="324" cy="90" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="324" y="94" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="308" cy="118" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="308" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="324" cy="118" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="324" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="180" y="194" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">2H₂O(l) → 2H₂(g) + O₂(g)</text></svg><figcaption>물을 전기 분해하면 수소 기체와 산소 기체가 2 : 1의 부피비로 발생한다</figcaption></figure><div class="blue-box">
+<div class="cb-title">🧪 탐구: 물의 전기 분해</div>
+<ul class="ls"><li>순수한 물은 전기 전도성이 없습니다. 그래서 <strong>황산 나트륨</strong> 같은 전해질을 조금 녹입니다. 전해질은 물에 녹아 이온화하여 전기를 통하게 하는 물질입니다.</li><li>전극 주변에서 물이 전자를 잃거나 얻어 (+)극에서 산소, (−)극에서 수소가 발생합니다.</li><li>기체의 부피비는 (+)극 : (−)극 = <strong>1 : 2</strong>입니다.</li></ul>
+</div><div class="table-wrap"><table>
+<thead><tr><th>물질</th><th>결합</th><th>(+)극: 전자를 잃음</th><th>(−)극: 전자를 얻음</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">염화 나트륨 용융액</span></td><td>이온 결합</td><td>염소 <span class="nw">Cl<sub>2</sub></span></td><td>나트륨 <span class="nw">Na</span></td></tr>
+<tr><td><span class="hp">물(황산 나트륨을 녹임)</span></td><td>공유 결합</td><td>산소 <span class="nw">O<sub>2</sub></span></td><td>수소 <span class="nw">H<sub>2</sub></span></td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 물의 전기 분해와 녹색 수소</div>
+수소는 산소와 반응할 때 오염 물질이 발생하지 않습니다. 태양광이나 풍력으로 만든 전기 에너지로 <strong>물을 전기 분해</strong>하여 얻는 수소를 녹색 수소라고 합니다. 회색 수소는 주로 천연가스를 고온·고압의 수증기로 분해해 얻으며 이산화 탄소가 발생합니다. 청색 수소는 이때 나오는 이산화 탄소를 포집하여 저장합니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>물의 전기 분해에서 기체의 부피가 <strong>2배인 쪽이 수소</strong>이고, 수소가 나오는 곳은 (−)극입니다.</li><li>황산 나트륨은 전류가 흐르게 하려고 넣은 것입니다. 발생한 수소와 산소는 <strong>물이 분해</strong>되어 나온 것입니다.</li><li>라부아지에는 뜨겁게 달군 주철관에 물을 통과시켜 물을 분해했습니다. 공유 결합을 끊는 데 쓴 에너지가 열에너지라는 점이 전기 분해와 다릅니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">전기 분해에 대한 설명으로 옳은 것을 모두 고르시오.<br>ㄱ. 염화 나트륨 용융액에서 염화 이온은 (+)극으로 이동해 전자를 잃는다.<br>ㄴ. 황산 나트륨을 녹인 물에서 (+)극에 기체 15 mL가 모였다면 (−)극에는 30 mL가 모인다.<br>ㄷ. 두 물질이 모두 성분 원소로 분해되므로 두 물질의 화학 결합은 같은 종류이다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄱ, ㄴ</strong><br>
+(+)극의 산소와 (−)극의 수소는 부피비가 1 : 2이므로 15 mL의 2배인 30 mL가 모입니다. 염화 나트륨은 이온 결합, 물은 공유 결합이므로 ㄷ은 틀립니다. 공통점은 두 결합에 모두 전자가 관여한다는 것입니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit1 -->
 
-<!-- ══════════════════════════════════════
-     중단원 2: 분자의 구조와 성질
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 2: 전기음성도와 결합의 극성 ══════════ -->
 <div id="unit2" class="unit-section">
   <div class="unit-banner ub-blue">
-    <div class="ub-emoji">🔷</div>
+    <div class="ub-emoji">🧲</div>
     <div>
       <div class="ub-num">중단원 02</div>
-      <div class="ub-title">분자의 구조와 성질</div>
-      <div class="ub-desc">루이스 전자점식으로 분자를 표현하고, 전자쌍 반발 이론으로 분자 구조를 예측하며, 분자 구조에 따른 극성과 물질의 성질을 학습합니다.</div>
+      <div class="ub-title">전기음성도와 결합의 극성</div>
+      <div class="ub-desc">원자가 공유 전자쌍을 끌어당기는 정도를 비교하고, 이것으로 결합의 극성을 판단합니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01: 루이스 전자점식 -->
+    <!-- 01 전기음성도 -->
     <div class="acc-item" id="unit2-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 01 · Lewis Dot Structure</div>
-          <div class="acc-htitle">루이스 전자점식과 루이스 구조</div>
-          <div class="acc-hdesc">원자가 전자를 점으로 표시 · 공유 전자쌍·비공유 전자쌍 · 단일·이중·삼중 결합</div>
+          <div class="acc-subtitle">소단원 01 · Electronegativity</div>
+          <div class="acc-htitle">전기음성도</div>
+          <div class="acc-hdesc">공유 전자쌍을 끌어당기는 정도, 플루오린이 4.0으로 가장 크다</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-        <div class="sec-title">루이스 전자점식이란?</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 루이스 전자점식 (Lewis Electron Dot Structure)</div>
-          <span class="hp">루이스 전자점식</span>: 원자가 전자를 원소 기호 주위에 점으로 표시해 공유 결합을 나타내는 방법.<br><br>
-          <strong>그리는 규칙:</strong><br>
-          ① 원자가 전자를 나타내는 점을 원소 기호의 <span class="hp">상하좌우에 하나씩</span> 배치<br>
-          ② 원자가 전자가 5개 이상이면 다섯 번째부터 다시 상하좌우에 하나씩 그려 쌍을 이루게 함<br>
-          ③ 상하좌우에 점을 찍는 순서는 상관 없음
-        </div>
-
-        <div class="sec-title">공유 전자쌍과 비공유 전자쌍</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>용어</th><th>정의</th><th>루이스 구조 표시</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">공유 전자쌍</span></td><td>결합에 참여하는 전자쌍</td><td>결합선(—)으로 표시</td></tr>
-            <tr><td><span class="hp">비공유 전자쌍</span></td><td>결합에 참여하지 않는 전자쌍</td><td>점 2개(:..)로 표시하거나 생략</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">결합의 종류</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>결합 종류</th><th>공유 전자쌍 수</th><th>결합선 수</th><th>예시</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">단일 결합</span></td><td>1개</td><td>1개 (−)</td><td>H₂, HF, HCl, H₂O</td></tr>
-            <tr><td><span class="hp">이중 결합</span></td><td>2개</td><td>2개 (=)</td><td>O₂, CO₂, C₂H₄</td></tr>
-            <tr><td><span class="hp">삼중 결합</span></td><td>3개</td><td>3개 (≡)</td><td>N₂, HCN, C₂H₂</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">주요 분자의 루이스 구조 및 전자쌍 수</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>분자</th><th>공유 전자쌍</th><th>비공유 전자쌍</th><th>특징</th></tr></thead>
-          <tbody>
-            <tr><td><strong>HF</strong></td><td>1개</td><td>3개</td><td>단일 결합, F에 비공유 전자쌍 3개</td></tr>
-            <tr><td><strong>H₂O</strong></td><td>2개</td><td>2개</td><td>단일 결합 2개, O에 비공유 전자쌍 2개</td></tr>
-            <tr><td><strong>NH₃</strong></td><td>3개</td><td>1개</td><td>단일 결합 3개, N에 비공유 전자쌍 1개</td></tr>
-            <tr><td><strong>CH₄</strong></td><td>4개</td><td>0개</td><td>단일 결합 4개, 비공유 전자쌍 없음</td></tr>
-            <tr><td><strong>CO₂</strong></td><td>4개(이중×2)</td><td>4개</td><td>이중 결합 2개, O 각각 비공유 전자쌍 2개</td></tr>
-            <tr><td><strong>N₂</strong></td><td>3개(삼중)</td><td>2개</td><td>삼중 결합 1개, N 각각 비공유 전자쌍 1개</td></tr>
-            <tr><td><strong>O₂</strong></td><td>2개(이중)</td><td>4개</td><td>이중 결합 1개, O 각각 비공유 전자쌍 2개</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 옥텟 규칙 (Octet Rule)</div>
-          원자가 전자를 잃거나 얻거나 공유하면서 가장 바깥 전자 껍질의 전자 배치를 <span class="ha">18족 원소처럼(8개)</span> 만들려는 경향성.<br><br>
-          분자를 루이스 전자점식으로 나타낼 때 <strong>모든 원자가 옥텟 규칙을 만족</strong>하도록 전자쌍을 배치해야 합니다. (단, H는 2개)
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 8</div>
-          <div class="quiz-q">( )을/를 원소 기호 주위에 점으로 표시해 공유 결합을 나타내는 방법을 루이스 전자점식이라고 한다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 원자가 전자</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 9</div>
-          <div class="quiz-q">사염화 탄소(CCl₄)의 루이스 구조에서 분자 내 공유 전자쌍 수와 비공유 전자쌍 수를 각각 구하시오. (단, Cl의 원자가 전자 수는 7)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 공유 전자쌍 4개, 비공유 전자쌍 12개</strong><br><br>
-            C는 원자가 전자 4개 → Cl 4개와 각각 단일 결합<br>
-            공유 전자쌍: C−Cl 결합 4개<br>
-            비공유 전자쌍: Cl 각각 3쌍 × 4개 = <strong>12쌍</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">전기음성도란?</div>
+공유 결합으로 이루어진 분자에서 각 원자가 <strong class="hp">공유 전자쌍을 끌어당기는 정도</strong>를 상대적으로 나타낸 값입니다.
+</div><ul class="ls"><li>폴링은 공유 전자쌍을 가장 잘 끌어당기는 <strong>플루오린(F)을 4.0</strong>으로 정하고, 다른 원소의 값을 상대적으로 정했습니다.</li><li>전기음성도가 클수록 원자는 공유 전자쌍을 잘 끌어당깁니다.</li></ul><div class="sec-title">주기율표에서의 변화</div><figure class="fig"><svg viewBox="0 0 360 206" role="img" aria-label="폴링의 전기음성도(1~3주기 일부). 색이 진할수록 전기음성도가 크다"><text x="63.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">1족</text><text x="108.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">2족</text><text x="153.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">13족</text><text x="198.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">14족</text><text x="243.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">15족</text><text x="288.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">16족</text><text x="333.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">17족</text><text x="38" y="45" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">1주기</text><text x="38" y="87" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">2주기</text><text x="38" y="129" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">3주기</text><rect x="42" y="22" width="43" height="38" rx="4" fill="#98afe0" stroke="#9db4e0" stroke-width="1"/><text x="63.5" y="38" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">H</text><text x="63.5" y="54" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">2.2</text><rect x="42" y="64" width="43" height="38" rx="4" fill="#e9effb" stroke="#9db4e0" stroke-width="1"/><text x="63.5" y="80" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">Li</text><text x="63.5" y="96" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.0</text><rect x="87" y="64" width="43" height="38" rx="4" fill="#c0cfed" stroke="#9db4e0" stroke-width="1"/><text x="108.5" y="80" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">Be</text><text x="108.5" y="96" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.6</text><rect x="132" y="64" width="43" height="38" rx="4" fill="#a5bae4" stroke="#9db4e0" stroke-width="1"/><text x="153.5" y="80" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">B</text><text x="153.5" y="96" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">2.0</text><rect x="177" y="64" width="43" height="38" rx="4" fill="#7c9ad7" stroke="#9db4e0" stroke-width="1"/><text x="198.5" y="80" fill="#fff" text-anchor="middle" font-weight="700" font-size="14">C</text><text x="198.5" y="96" fill="#fff" text-anchor="middle" font-weight="500" font-size="12">2.6</text><rect x="222" y="64" width="43" height="38" rx="4" fill="#6184ce" stroke="#9db4e0" stroke-width="1"/><text x="243.5" y="80" fill="#fff" text-anchor="middle" font-weight="700" font-size="14">N</text><text x="243.5" y="96" fill="#fff" text-anchor="middle" font-weight="500" font-size="12">3.0</text><rect x="267" y="64" width="43" height="38" rx="4" fill="#466fc5" stroke="#9db4e0" stroke-width="1"/><text x="288.5" y="80" fill="#fff" text-anchor="middle" font-weight="700" font-size="14">O</text><text x="288.5" y="96" fill="#fff" text-anchor="middle" font-weight="500" font-size="12">3.4</text><rect x="312" y="64" width="43" height="38" rx="4" fill="#1d4fb8" stroke="#9db4e0" stroke-width="1"/><text x="333.5" y="80" fill="#fff" text-anchor="middle" font-weight="700" font-size="14">F</text><text x="333.5" y="96" fill="#fff" text-anchor="middle" font-weight="500" font-size="12">4.0</text><rect x="42" y="106" width="43" height="38" rx="4" fill="#f0f5fd" stroke="#9db4e0" stroke-width="1"/><text x="63.5" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">Na</text><text x="63.5" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">0.9</text><rect x="87" y="106" width="43" height="38" rx="4" fill="#d5dff4" stroke="#9db4e0" stroke-width="1"/><text x="108.5" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">Mg</text><text x="108.5" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.3</text><rect x="132" y="106" width="43" height="38" rx="4" fill="#c0cfed" stroke="#9db4e0" stroke-width="1"/><text x="153.5" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">Al</text><text x="153.5" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.6</text><rect x="177" y="106" width="43" height="38" rx="4" fill="#acbfe7" stroke="#9db4e0" stroke-width="1"/><text x="198.5" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">Si</text><text x="198.5" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.9</text><rect x="222" y="106" width="43" height="38" rx="4" fill="#98afe0" stroke="#9db4e0" stroke-width="1"/><text x="243.5" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">P</text><text x="243.5" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">2.2</text><rect x="267" y="106" width="43" height="38" rx="4" fill="#7c9ad7" stroke="#9db4e0" stroke-width="1"/><text x="288.5" y="122" fill="#fff" text-anchor="middle" font-weight="700" font-size="14">S</text><text x="288.5" y="138" fill="#fff" text-anchor="middle" font-weight="500" font-size="12">2.6</text><rect x="312" y="106" width="43" height="38" rx="4" fill="#537aca" stroke="#9db4e0" stroke-width="1"/><text x="333.5" y="122" fill="#fff" text-anchor="middle" font-weight="700" font-size="14">Cl</text><text x="333.5" y="138" fill="#fff" text-anchor="middle" font-weight="500" font-size="12">3.2</text><line x1="100" y1="48" x2="338.0" y2="48.0" stroke="#c2410c" stroke-width="2"/><polygon points="346,48 338.0,52.5 338.0,43.5" fill="#c2410c"/><text x="222" y="40" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">같은 주기: 원자 번호가 커질수록 대체로 증가</text><line x1="63.5" y1="150" x2="63.5" y2="182.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="63.5,190 59.0,182.0 68.0,182.0" fill="#1d4fb8"/><text x="76" y="176" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">같은 족: 원자 번호가 커질수록 대체로 감소</text></svg><figcaption>폴링의 전기음성도(1~3주기 일부). 색이 진할수록 전기음성도가 크다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>비교</th><th>원자 번호가 커질수록</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">같은 주기</span></td><td>대체로 <strong>증가</strong></td><td>C 2.6 &lt; N 3.0 &lt; O 3.4 &lt; F 4.0</td></tr>
+<tr><td><span class="hp">같은 족</span></td><td>대체로 <strong>감소</strong></td><td>F 4.0 &gt; Cl 3.2 &gt; Br 3.0 &gt; I 2.7</td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 210" role="img" aria-label="2주기와 3주기 원자의 전기음성도 변화(18족 제외)"><line x1="40" y1="168" x2="350" y2="168" stroke="#e2e8f0" stroke-width="1"/><text x="34" y="172" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0.0</text><line x1="40" y1="132" x2="350" y2="132" stroke="#e2e8f0" stroke-width="1"/><text x="34" y="136" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">1.0</text><line x1="40" y1="96" x2="350" y2="96" stroke="#e2e8f0" stroke-width="1"/><text x="34" y="100" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">2.0</text><line x1="40" y1="60" x2="350" y2="60" stroke="#e2e8f0" stroke-width="1"/><text x="34" y="64" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">3.0</text><line x1="40" y1="24" x2="350" y2="24" stroke="#e2e8f0" stroke-width="1"/><text x="34" y="28" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">4.0</text><line x1="40" y1="14" x2="40" y2="168" stroke="#64748b" stroke-width="1.5"/><line x1="40" y1="168" x2="350" y2="168" stroke="#64748b" stroke-width="1.5"/><text x="58" y="185" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">1족</text><text x="104" y="185" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">2족</text><text x="150" y="185" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">13족</text><text x="196" y="185" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">14족</text><text x="242" y="185" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">15족</text><text x="288" y="185" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">16족</text><text x="334" y="185" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">17족</text><path d="M58 132.0L104 110.4L150 96.0L196 74.4L242 60.0L288 45.6L334 24.0" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 135.6L104 121.2L150 110.4L196 99.6L242 88.8L288 74.4L334 52.8" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58" cy="132.0" r="3.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="55" y="123.0" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">Li</text><circle cx="104" cy="110.4" r="3.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="101" y="101.4" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">Be</text><circle cx="150" cy="96.0" r="3.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="147" y="87.0" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">B</text><circle cx="196" cy="74.4" r="3.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="193" y="65.4" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="242" cy="60.0" r="3.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="239" y="51.0" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="288" cy="45.6" r="3.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="285" y="36.6" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="334" cy="24.0" r="3.5" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="331" y="15.0" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">F</text><circle cx="58" cy="135.6" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="61" y="153.6" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">Na</text><circle cx="104" cy="121.2" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="107" y="139.2" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">Mg</text><circle cx="150" cy="110.4" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="153" y="128.4" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">Al</text><circle cx="196" cy="99.6" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="199" y="117.6" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">Si</text><circle cx="242" cy="88.8" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="245" y="106.8" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">P</text><circle cx="288" cy="74.4" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="291" y="92.4" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">S</text><circle cx="334" cy="52.8" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="337" y="70.8" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">Cl</text><line x1="208" y1="150" x2="226" y2="150" stroke="#1d4fb8" stroke-width="3"/><text x="231" y="154" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">2주기</text><line x1="280" y1="150" x2="298" y2="150" stroke="#c2410c" stroke-width="3"/><text x="303" y="154" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">3주기</text><text x="195" y="205" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">가로축: 족, 세로축: 전기음성도</text></svg><figcaption>2주기와 3주기 원자의 전기음성도 변화(18족 제외)</figcaption></figure><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>헬륨, 네온, 아르곤 같은 비활성 기체는 전기음성도 값이 <strong>없습니다.</strong> 가장 바깥 전자 껍질이 채워져 안정하므로 다른 원자와 결합을 잘 형성하지 않기 때문입니다. 그래서 주기성은 18족을 빼고 비교합니다.</li><li>전기음성도는 전자를 잃거나 얻는 정도가 아니라, <strong>공유 전자쌍</strong>을 끌어당기는 정도입니다.</li><li>원자 번호가 크다고 전기음성도가 큰 것은 아닙니다. 염소(17번, 3.2)는 플루오린(9번, 4.0)보다 작습니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">원자 A는 3주기 15족, B는 3주기 17족, C는 2주기 17족 원소이다. A~C의 전기음성도를 큰 순서대로 나열하시오. (단, A~C는 임의의 원소 기호이다.)</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: C &gt; B &gt; A</strong><br>
+같은 3주기에서는 원자 번호가 큰 B가 A보다 크고, 같은 17족에서는 원자 번호가 작은 C가 B보다 큽니다. A와 C는 주기와 족이 모두 다르지만 B를 사이에 두면 비교할 수 있습니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02: 전자쌍 반발 이론과 분자 구조 -->
+    <!-- 02 결합의 극성 -->
     <div class="acc-item" id="unit2-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 02 · VSEPR Theory</div>
-          <div class="acc-htitle">전자쌍 반발 이론과 분자 구조</div>
-          <div class="acc-hdesc">전자쌍들이 최대한 서로 멀리 배치 · 선형·평면삼각형·정사면체·삼각뿔·굽은형</div>
+          <div class="acc-subtitle">소단원 02 · Bond Polarity</div>
+          <div class="acc-htitle">결합의 극성</div>
+          <div class="acc-hdesc">무극성 공유 결합과 극성 공유 결합, 쌍극자 모멘트</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-        <div class="sec-title">전자쌍 반발 이론 (VSEPR Theory)</div>
-        <div class="concept-box">
-          <div class="cb-title">⚡ 전자쌍 반발 이론</div>
-          분자의 중심 원자의 전자쌍들은 서로 같은 전하를 띠므로 <span class="hp">정전기적 반발력</span>이 작용합니다. 전자쌍들은 <strong>반발력을 최소화하기 위해 가능한 한 서로 멀리 떨어져</strong> 배치됩니다.<br><br>
-          이를 근거로 분자 구조를 예측하는 이론을 <span class="hp">전자쌍 반발 이론</span>이라고 합니다.
-        </div>
-
-        <div class="sec-title">공유 전자쌍만 있을 때의 분자 구조</div>
-        <div class="mol-grid">
-          <div class="mol-card">
-            <div class="mol-icon">↔</div>
-            <div class="mol-name">선형 (Linear)</div>
-            <div class="mol-formula">공유 전자쌍 2개</div>
-            <div class="mol-shape">결합각 180°</div>
-            <div class="mol-angle">예: BeCl₂, CO₂, HCN</div>
-          </div>
-          <div class="mol-card">
-            <div class="mol-icon">△</div>
-            <div class="mol-name">평면 삼각형</div>
-            <div class="mol-formula">공유 전자쌍 3개</div>
-            <div class="mol-shape">결합각 120°</div>
-            <div class="mol-angle">예: BCl₃, BF₃</div>
-          </div>
-          <div class="mol-card">
-            <div class="mol-icon">⬡</div>
-            <div class="mol-name">정사면체</div>
-            <div class="mol-formula">공유 전자쌍 4개</div>
-            <div class="mol-shape">결합각 109.5°</div>
-            <div class="mol-angle">예: CH₄, CCl₄, SiH₄</div>
-          </div>
-        </div>
-
-        <div class="sec-title">비공유 전자쌍이 있을 때의 분자 구조</div>
-        <div class="concept-box">
-          <div class="cb-title">📌 비공유 전자쌍과 결합각</div>
-          중심 원자에 비공유 전자쌍이 있으면 분자 구조와 결합각이 달라집니다.<br><br>
-          <span class="hp">비공유 전자쌍과 공유 전자쌍 사이의 반발력</span> &gt; 공유 전자쌍 사이의 반발력<br><br>
-          → 비공유 전자쌍 수가 많을수록 <strong>결합각이 작아집니다.</strong>
-        </div>
-        <div class="mol-grid">
-          <div class="mol-card">
-            <div class="mol-icon">⬡</div>
-            <div class="mol-name">정사면체</div>
-            <div class="mol-formula">CH₄ (공유4, 비공유0)</div>
-            <div class="mol-shape">결합각 109.5°</div>
-            <div class="mol-angle">비공유 전자쌍 없음</div>
-          </div>
-          <div class="mol-card">
-            <div class="mol-icon">🔺</div>
-            <div class="mol-name">삼각뿔</div>
-            <div class="mol-formula">NH₃ (공유3, 비공유1)</div>
-            <div class="mol-shape">결합각 107°</div>
-            <div class="mol-angle">비공유 전자쌍 1개</div>
-          </div>
-          <div class="mol-card">
-            <div class="mol-icon">〜</div>
-            <div class="mol-name">굽은 형 (V자형)</div>
-            <div class="mol-formula">H₂O (공유2, 비공유2)</div>
-            <div class="mol-shape">결합각 104.5°</div>
-            <div class="mol-angle">비공유 전자쌍 2개</div>
-          </div>
-        </div>
-
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 결합각 비교: CH₄ &gt; NH₃ &gt; H₂O</div>
-          중심 원자의 전자쌍이 모두 4개로 같지만:<br>
-          CH₄(109.5°) &gt; NH₃(107°) &gt; H₂O(104.5°)<br><br>
-          비공유 전자쌍이 많을수록 공유 전자쌍을 더 세게 밀어내므로 <span class="ha">결합각이 감소</span>합니다.
-        </div>
-
-        <div class="sec-title">이중·삼중 결합의 취급</div>
-        <div class="blue-box">
-          <div class="cb-title">📌 다중 결합은 하나의 결합으로 취급</div>
-          전자쌍 반발 이론으로 분자 구조를 결정할 때 <span class="hb">이중 결합이나 삼중 결합은 하나의 결합으로 취급</span>합니다.<br><br>
-          예) CO₂: C와 O 사이 이중 결합 2개 → 공유 전자쌍 2개로 취급 → <strong>선형(180°)</strong>
-        </div>
-
-        <div class="sec-title">분자 구조 총정리</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>분자 구조</th><th>공유 전자쌍</th><th>비공유 전자쌍</th><th>결합각</th><th>예시</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">선형</span></td><td>2</td><td>0</td><td>180°</td><td>BeCl₂, CO₂, HCN, CS₂</td></tr>
-            <tr><td><span class="hp">평면 삼각형</span></td><td>3</td><td>0</td><td>120°</td><td>BCl₃, BF₃, SO₃</td></tr>
-            <tr><td><span class="hp">정사면체</span></td><td>4</td><td>0</td><td>109.5°</td><td>CH₄, CCl₄, SiH₄</td></tr>
-            <tr><td><span class="hp">삼각뿔</span></td><td>3</td><td>1</td><td>107°</td><td>NH₃, NF₃, NCl₃</td></tr>
-            <tr><td><span class="hp">굽은 형</span></td><td>2</td><td>2</td><td>104.5°</td><td>H₂O, H₂S, OF₂</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 10</div>
-          <div class="quiz-q">분자에서 중심 원자의 전자쌍은 ( )을/를 최소화하도록 배치된다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 반발력(정전기적 반발력)</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 11</div>
-          <div class="quiz-q">사염화 탄소(CCl₄)와 삼염화 질소(NCl₃) 중 결합각이 더 큰 분자를 쓰시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: CCl₄</strong><br><br>
-            CCl₄: 중심 원자(C)에 공유 전자쌍 4개, 비공유 전자쌍 0개 → 정사면체 → <strong>109.5°</strong><br>
-            NCl₃: 중심 원자(N)에 공유 전자쌍 3개, 비공유 전자쌍 1개 → 삼각뿔 → <strong>약 107°</strong><br><br>
-            비공유 전자쌍이 없는 CCl₄의 결합각이 더 큽니다.
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 03: 분자의 극성과 물질의 성질 -->
-    <div class="acc-item" id="unit2-3">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">03</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 03 · Molecular Polarity</div>
-          <div class="acc-htitle">분자 구조에 따른 물질의 성질</div>
-          <div class="acc-hdesc">극성 분자 vs 무극성 분자 · 쌍극자 모멘트 상쇄 · 전기장 배열 · 용해성</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-        <div class="sec-title">무극성 분자 vs 극성 분자</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>구분</th><th>무극성 분자</th><th>극성 분자</th></tr></thead>
-          <tbody>
-            <tr><td><strong>정의</strong></td><td>분자의 쌍극자 모멘트 = 0</td><td>분자의 쌍극자 모멘트 ≠ 0</td></tr>
-            <tr><td><strong>조건</strong></td><td>결합의 쌍극자 모멘트 벡터 합 = 0<br>(상쇄됨)</td><td>결합의 쌍극자 모멘트 벡터 합 ≠ 0<br>(상쇄 안 됨)</td></tr>
-            <tr><td><strong>예시</strong></td><td>H₂, O₂, N₂, CO₂, CH₄, BCl₃</td><td>HF, HCl, H₂O, NH₃, CH₃Cl</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">이원자 분자의 극성 판단</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 이원자 분자</div>
-          • 무극성 공유 결합으로 이루어진 분자 → <span class="hp">무극성 분자</span> (예: H₂, O₂, N₂)<br>
-          • 극성 공유 결합으로 이루어진 분자 → <span class="hp">극성 분자</span> (예: HF, HCl, HBr)
-        </div>
-
-        <div class="sec-title">다원자 분자의 극성 판단</div>
-        <div class="concept-box">
-          <div class="cb-title">📊 3개 이상 원자 분자: 결합의 극성 + 분자 구조 모두 고려!</div>
-          <strong>무극성 분자가 되는 조건:</strong> 극성 공유 결합으로 이루어져 있더라도 <span class="hp">분자 구조가 대칭</span>이면 쌍극자 모멘트가 상쇄 → 무극성 분자
-        </div>
-
-        <div class="table-wrap"><table>
-          <thead><tr><th>분자</th><th>결합의 극성</th><th>분자 구조</th><th>극성 판단</th><th>이유</th></tr></thead>
-          <tbody>
-            <tr><td><strong>CO₂</strong></td><td>극성 (C=O)</td><td>선형 (대칭)</td><td><span class="hb">무극성</span></td><td>쌍극자 모멘트 서로 상쇄</td></tr>
-            <tr><td><strong>H₂O</strong></td><td>극성 (O−H)</td><td>굽은 형 (비대칭)</td><td><span class="hr">극성</span></td><td>쌍극자 모멘트 상쇄 안 됨</td></tr>
-            <tr><td><strong>NH₃</strong></td><td>극성 (N−H)</td><td>삼각뿔 (비대칭)</td><td><span class="hr">극성</span></td><td>쌍극자 모멘트 상쇄 안 됨</td></tr>
-            <tr><td><strong>CH₄</strong></td><td>극성 (C−H)</td><td>정사면체 (대칭)</td><td><span class="hb">무극성</span></td><td>쌍극자 모멘트 모두 상쇄</td></tr>
-            <tr><td><strong>BCl₃</strong></td><td>극성 (B−Cl)</td><td>평면삼각형 (대칭)</td><td><span class="hb">무극성</span></td><td>쌍극자 모멘트 모두 상쇄</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="red-box">
-          <div class="cb-title">⚠️ 오개념 바로잡기</div>
-          <span class="hr">"극성 공유 결합이 있으면 무조건 극성 분자이다."</span> → <strong>틀린 말!</strong><br><br>
-          CO₂, CH₄, BCl₃처럼 극성 공유 결합으로 이루어져 있어도 <strong>분자 구조가 대칭이면 무극성 분자</strong>가 될 수 있습니다.
-        </div>
-
-        <div class="sec-title">극성 분자와 무극성 분자의 성질 비교</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>성질</th><th>극성 분자</th><th>무극성 분자</th></tr></thead>
-          <tbody>
-            <tr><td><strong>전기장 속 배열</strong></td><td>일정한 방향으로 배열<br>(부분 전하 때문)</td><td>무질서하게 배열<br>(전기장 영향 없음)</td></tr>
-            <tr><td><strong>대전체 반응</strong></td><td>대전체 종류 상관없이 끌림<br>(δ+ 또는 δ− 끌림)</td><td>잘 끌리지 않음</td></tr>
-            <tr><td><strong>용해성</strong></td><td>극성 용매에 잘 녹음</td><td>무극성 용매에 잘 녹음</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="point-box">
-          <div class="point-card">
-            <div class="pc-icon">🧲</div>
-            <div class="pc-title">전기장 배열</div>
-            <div class="pc-desc">극성 분자: 전기장 방향으로 일정하게 정렬됨. 무극성 분자: 방향성 없음</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">💧</div>
-            <div class="pc-title">물줄기 실험</div>
-            <div class="pc-desc">물(극성 분자): 음/양 대전체 모두에 끌림. 무극성 물질: 잘 끌리지 않음</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">🧪</div>
-            <div class="pc-title">용해성 (Like dissolves like)</div>
-            <div class="pc-desc">이온·극성 물질 → 극성 용매(물). 무극성 물질(아이오딘) → 무극성 용매(헥세인)</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">📡</div>
-            <div class="pc-title">전자레인지 원리</div>
-            <div class="pc-desc">마이크로파가 극성인 물 분자를 회전시켜 발열 → 음식물 가열</div>
-          </div>
-        </div>
-
-        <div class="green-box">
-          <div class="cb-title">🛢 기름과 물이 섞이지 않는 이유</div>
-          기름은 <span class="hg">무극성 물질</span>, 물은 <span class="hg">극성 물질</span>이므로 서로 섞이지 않습니다.<br><br>
-          <strong>비누(계면 활성제)</strong>는 극성 부분(머리)과 무극성 부분(꼬리)을 모두 가지고 있어 기름때와 물 사이를 연결해 세탁이 가능하게 합니다.
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 12</div>
-          <div class="quiz-q">분자 내에 극성 공유 결합을 갖는 분자는 모두 극성 분자이다. (○, ×)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: × (틀림)</strong><br><br>
-            극성 공유 결합으로 이루어진 분자라도 <strong>분자 구조가 대칭</strong>이면 결합의 쌍극자 모멘트가 상쇄되어 무극성 분자가 됩니다.<br>
-            예) CO₂(선형), CH₄(정사면체), BCl₃(평면삼각형): 모두 극성 결합이지만 무극성 분자
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 13</div>
-          <div class="quiz-q">다음 분자가 극성 분자인지 무극성 분자인지 쓰시오.<br>(1) HCN &nbsp;&nbsp; (2) CH₃Cl &nbsp;&nbsp; (3) BCl₃</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            (1) <strong>HCN</strong>: 선형이지만 양쪽에 다른 원자(H와 N) → 쌍극자 모멘트 상쇄 안 됨 → <span class="hr">극성 분자</span><br><br>
-            (2) <strong>CH₃Cl</strong>: 정사면체형이지만 한쪽에만 Cl → 비대칭 → <span class="hr">극성 분자</span><br><br>
-            (3) <strong>BCl₃</strong>: 평면 삼각형(대칭) → 쌍극자 모멘트 상쇄 → <span class="hb">무극성 분자</span>
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 14</div>
-          <div class="quiz-q">물에 잘 녹을 것으로 예상되는 물질을 있는 대로 고르시오.<br><br>에탄올(C₂H₅OH) &nbsp;&nbsp; 흑연(C) &nbsp;&nbsp; 산소(O₂) &nbsp;&nbsp; 염화 수소(HCl)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 에탄올(C₂H₅OH), 염화 수소(HCl)</strong><br><br>
-            물(H₂O)은 극성 용매이므로 <strong>극성 물질이나 이온 결합 물질</strong>이 잘 용해됩니다.<br><br>
-            에탄올(C₂H₅OH): OH기로 인해 극성 → 물에 잘 녹음<br>
-            HCl: 극성 분자 → 물에 잘 녹음<br>
-            흑연(C): 무극성 → 잘 안 녹음<br>
-            O₂: 무극성 분자 → 잘 안 녹음
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">🔥 심화 문제</div>
-          <div class="quiz-q">다음은 세 가지 분자의 분자식이다.<br><br>(가) HCN &nbsp;&nbsp; (나) BCl₃ &nbsp;&nbsp; (다) H₂S<br><br>이에 대한 설명으로 옳은 것은?<br>① 극성 분자는 세 가지이다.<br>② (가)~(다) 중에서 구조가 같은 분자가 존재한다.<br>③ 분자의 쌍극자 모멘트가 0인 분자는 한 가지이다.<br>④ 극성 공유 결합으로 이루어진 분자는 두 가지이다.<br>⑤ 모든 원자가 같은 평면에 위치하는 분자는 두 가지이다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: ③</strong><br><br>
-            (가) HCN: 선형, 극성 분자, 모든 원자 같은 직선에 위치<br>
-            (나) BCl₃: 평면 삼각형, <span class="hb">무극성 분자</span> (대칭), 모든 원자 같은 평면에 위치<br>
-            (다) H₂S: 굽은 형, 극성 분자<br><br>
-            ① 극성 분자: HCN, H₂S → 2가지 (틀림)<br>
-            ② 구조가 같은 분자: HCN(선형), BCl₃(평면삼각형), H₂S(굽은형) → 없음 (틀림)<br>
-            ③ 쌍극자 모멘트=0: BCl₃만 → <strong>1가지 (옳음)</strong><br>
-            ④ 극성 공유 결합: 세 가지 모두 다른 원자간 결합 → 3가지 (틀림)<br>
-            ⑤ 같은 평면: HCN(직선=평면), BCl₃(평면) → 2가지인데 H₂S는 굽은 형으로 모든 원자가 같은 평면에 있음 → 세 가지 모두 (틀림)
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">판단 기준</div>
+결합한 두 원자의 전기음성도를 비교합니다. <strong class="hp">공유 전자쌍이 한쪽으로 치우치면 극성 공유 결합</strong>, 치우치지 않으면 무극성 공유 결합입니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>무극성 공유 결합</th><th>극성 공유 결합</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">결합한 원자</span></td><td>종류가 같은 두 원자</td><td>종류가 다른 두 원자</td></tr>
+<tr><td><span class="hp">공유 전자쌍</span></td><td>균등하게 공유</td><td>전기음성도가 큰 원자 쪽으로 치우침</td></tr>
+<tr><td><span class="hp">부분적인 전하</span></td><td>없음</td><td>전기음성도가 큰 원자 δ<sup>−</sup>, 작은 원자 δ<sup>+</sup></td></tr>
+<tr><td><span class="hp">쌍극자 모멘트</span></td><td>0</td><td>0이 아님</td></tr>
+<tr><td><span class="hp">예</span></td><td><span class="nw">H<sub>2</sub></span>, <span class="nw">F<sub>2</sub></span>, <span class="nw">N<sub>2</sub></span>, <span class="nw">O<sub>2</sub></span></td><td>HCl, HF, HI, ClF</td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 178" role="img" aria-label="수소는 전자쌍을 균등하게 공유하고, 염화 수소는 전자쌍이 염소 쪽으로 치우친다"><defs><linearGradient id="ch2g"><stop offset="0" stop-color="#93b4f5"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fca5a5"/></linearGradient></defs><ellipse cx="84" cy="56" rx="62" ry="34" fill="#eef3fc" stroke="#9db4e0" stroke-width="1.5"/><circle cx="56" cy="56" r="13" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="56" y="60.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="112" cy="56" r="13" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="112" y="60.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="84.0" cy="53.0" r="1.9" fill="#c2410c"/><circle cx="84.0" cy="59.0" r="1.9" fill="#c2410c"/><path d="M192 56 C192 34 236 10 284 10 C322 10 346 30 346 56 C346 82 322 102 284 102 C236 102 192 78 192 56Z" stroke="#cbd5e1" stroke-width="1.3" fill="url(#ch2g)" stroke-linejoin="round" stroke-linecap="round"/><circle cx="216" cy="56" r="13" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="216" y="60.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="300" cy="58" r="21" fill="#059669" stroke="#334155" stroke-width="1"/><text x="300" y="62.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="262.0" cy="53.0" r="1.9" fill="#c2410c"/><circle cx="262.0" cy="59.0" r="1.9" fill="#c2410c"/><text x="208" y="24" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="15">δ⁺</text><text x="300" y="30" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="15">δ⁻</text><text x="84" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">수소 H₂</text><text x="270" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">염화 수소 HCl</text><line x1="226" y1="136" x2="304.0" y2="136.0" stroke="#c2410c" stroke-width="2"/><polygon points="312,136 304.0,140.5 304.0,131.5" fill="#c2410c"/><line x1="230.0" y1="140.5" x2="230.0" y2="131.5" stroke="#c2410c" stroke-width="2"/><text x="84" y="142" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">무극성 공유 결합</text><text x="84" y="160" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">쌍극자 모멘트 = 0</text><text x="270" y="157" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">극성 공유 결합</text><text x="270" y="173" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">쌍극자 모멘트 ≠ 0</text></svg><figcaption>수소는 전자쌍을 균등하게 공유하고, 염화 수소는 전자쌍이 염소 쪽으로 치우친다</figcaption></figure><div class="sec-title">쌍극자와 쌍극자 모멘트</div><p>크기가 같고 부호가 반대인 양전하와 음전하로 분리된 것을 <strong class="hp">쌍극자</strong>라고 합니다. 쌍극자 모멘트는 δ<sup>+</sup>를 띠는 원자에서 δ<sup>−</sup>를 띠는 원자 쪽으로 화살표를 그려 나타냅니다.</p><figure class="fig"><svg viewBox="0 0 360 146" role="img" aria-label="결합의 쌍극자 모멘트는 전기음성도가 큰 원자 쪽을 향한다"><line x1="60.0" y1="44.0" x2="18.0" y2="84.0" stroke="#94a3b8" stroke-width="5"/><line x1="60.0" y1="44.0" x2="102.0" y2="84.0" stroke="#94a3b8" stroke-width="5"/><circle cx="60" cy="44" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="60" y="48.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="18" cy="84" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="18" y="88.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="102" cy="84" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="102" y="88.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="26.7" y1="75.7" x2="43.3" y2="59.8" stroke="#c2410c" stroke-width="2"/><polygon points="49.1,54.3 46.4,63.1 40.2,56.6" fill="#c2410c"/><line x1="32.7" y1="76.2" x2="26.5" y2="69.7" stroke="#c2410c" stroke-width="2"/><line x1="93.3" y1="75.7" x2="76.7" y2="59.8" stroke="#c2410c" stroke-width="2"/><polygon points="70.9,54.3 79.8,56.6 73.6,63.1" fill="#c2410c"/><line x1="93.5" y1="69.7" x2="87.3" y2="76.2" stroke="#c2410c" stroke-width="2"/><text x="60" y="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="14">δ⁻</text><text x="16" y="66" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">δ⁺</text><text x="106" y="66" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">δ⁺</text><line x1="181.0" y1="60.0" x2="132.0" y2="60.0" stroke="#94a3b8" stroke-width="3"/><line x1="181.0" y1="52.0" x2="132.0" y2="52.0" stroke="#94a3b8" stroke-width="3"/><line x1="181.0" y1="52.0" x2="230.0" y2="52.0" stroke="#94a3b8" stroke-width="3"/><line x1="181.0" y1="60.0" x2="230.0" y2="60.0" stroke="#94a3b8" stroke-width="3"/><circle cx="181" cy="56" r="12" fill="#334155" stroke="#334155" stroke-width="1"/><text x="181" y="60.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="132" cy="56" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="132" y="60.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="230" cy="56" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="230" y="60.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><line x1="167.0" y1="56.0" x2="154.0" y2="56.0" stroke="#c2410c" stroke-width="2"/><polygon points="146.0,56.0 154.0,51.5 154.0,60.5" fill="#c2410c"/><line x1="163.0" y1="51.5" x2="163.0" y2="60.5" stroke="#c2410c" stroke-width="2"/><line x1="195.0" y1="56.0" x2="208.0" y2="56.0" stroke="#c2410c" stroke-width="2"/><polygon points="216.0,56.0 208.0,60.5 208.0,51.5" fill="#c2410c"/><line x1="199.0" y1="60.5" x2="199.0" y2="51.5" stroke="#c2410c" stroke-width="2"/><text x="181" y="36" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">δ⁺</text><text x="132" y="36" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="14">δ⁻</text><text x="230" y="36" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="14">δ⁻</text><line x1="304.0" y1="44.0" x2="262.0" y2="72.0" stroke="#94a3b8" stroke-width="5"/><line x1="304.0" y1="44.0" x2="346.0" y2="72.0" stroke="#94a3b8" stroke-width="5"/><line x1="304.0" y1="44.0" x2="304.0" y2="98.0" stroke="#94a3b8" stroke-width="5"/><circle cx="304" cy="44" r="13" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="304" y="48.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="262" cy="72" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="262" y="76.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="346" cy="72" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="346" y="76.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="304" cy="98" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="304" y="102.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="272.0" y1="65.3" x2="284.8" y2="56.7" stroke="#c2410c" stroke-width="2"/><polygon points="291.5,52.3 287.3,60.5 282.3,53.0" fill="#c2410c"/><line x1="277.8" y1="66.8" x2="272.8" y2="59.3" stroke="#c2410c" stroke-width="2"/><line x1="336.0" y1="65.3" x2="323.2" y2="56.7" stroke="#c2410c" stroke-width="2"/><polygon points="316.5,52.3 325.7,53.0 320.7,60.5" fill="#c2410c"/><line x1="335.2" y1="59.3" x2="330.2" y2="66.8" stroke="#c2410c" stroke-width="2"/><line x1="304.0" y1="86.0" x2="304.0" y2="67.0" stroke="#c2410c" stroke-width="2"/><polygon points="304.0,59.0 308.5,67.0 299.5,67.0" fill="#c2410c"/><line x1="308.5" y1="82.0" x2="299.5" y2="82.0" stroke="#c2410c" stroke-width="2"/><text x="304" y="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="14">δ⁻</text><text x="261" y="54" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">δ⁺</text><text x="348" y="54" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">δ⁺</text><text x="325" y="104" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">δ⁺</text><text x="60" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">물 H₂O</text><text x="181" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">이산화 탄소 CO₂</text><text x="304" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">암모니아 NH₃</text></svg><figcaption>결합의 쌍극자 모멘트는 전기음성도가 큰 원자 쪽을 향한다</figcaption></figure><div class="sec-title">전기음성도로 결합의 극성 판단하기</div><div class="table-wrap"><table>
+<thead><tr><th>분자</th><th>전기음성도</th><th>부분적인 전하</th><th>결합의 극성</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw">H<sub>2</sub></span></span></td><td>H 2.2, H 2.2</td><td>없음</td><td>무극성 공유 결합</td></tr>
+<tr><td><span class="hp">HF</span></td><td>H 2.2, F 4.0</td><td>H δ<sup>+</sup>, F δ<sup>−</sup></td><td>극성 공유 결합</td></tr>
+<tr><td><span class="hp">HBr</span></td><td>H 2.2, Br 3.0</td><td>H δ<sup>+</sup>, Br δ<sup>−</sup></td><td>극성 공유 결합</td></tr>
+</tbody>
+</table></div><ul class="ls"><li>전기음성도 차이가 <strong>매우 큰</strong> 원자들이 결합하면 전기음성도가 작은 원자에서 큰 원자로 전자가 이동하여 이온 결합을 형성합니다. <span class="nw">HCl</span>은 극성 공유 결합이지만 <span class="nw">NaCl</span>은 이온 결합입니다.</li></ul><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>화살표 머리는 δ<sup>−</sup>, 십자 표시가 있는 꼬리는 δ<sup>+</sup> 쪽입니다. 화살표는 <strong>전기음성도가 큰 원자</strong>를 향합니다.</li><li>같은 원자라도 상대에 따라 전하가 달라집니다. O 원자는 <span class="nw">H<sub>2</sub>O</span>에서 δ<sup>−</sup>를 띠지만, <span class="nw">OF<sub>2</sub></span>에서는 F보다 전기음성도가 작아 δ<sup>+</sup>를 띱니다.</li><li>δ<sup>+</sup>, δ<sup>−</sup>는 부분적인 전하입니다. 전자를 완전히 잃거나 얻은 이온의 +, −와 다릅니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">AB 분자에서 A는 부분적인 양전하(δ<sup>+</sup>)를 띠고, BC 분자에서 결합의 쌍극자 모멘트 화살표는 B에서 C 쪽을 향한다. A와 C가 공유 결합을 형성할 때 부분적인 음전하(δ<sup>−</sup>)를 띠는 원자는? (단, A~C는 임의의 원소 기호이다.)</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: C</strong><br>
+AB에서 A가 δ<sup>+</sup>이므로 전기음성도는 B &gt; A이고, 화살표가 C를 향하므로 C &gt; B입니다. 따라서 C &gt; B &gt; A이고, A와 C의 결합에서는 전기음성도가 큰 C가 δ<sup>−</sup>를 띱니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit2 -->
 
-</div><!-- /content-wrap -->
+<!-- ══════════ 중단원 3: 루이스 전자점식 ══════════ -->
+<div id="unit3" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">✏️</div>
+    <div>
+      <div class="ub-num">중단원 03</div>
+      <div class="ub-title">루이스 전자점식</div>
+      <div class="ub-desc">원자가 전자를 점으로 나타내어 원자와 분자의 결합을 간단하게 표현합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
 
-<script type="module">
-  import { initializeApp }               from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  const cfg = {
-    apiKey:"AIzaSyD5MQx_rXO_xRYelyKxK090TaKa3Gg2D3k",
-    authDomain:"beta-science.firebaseapp.com",
-    projectId:"beta-science",
-    storageBucket:"beta-science.firebasestorage.app",
-    messagingSenderId:"650652155367",
-    appId:"1:650652155367:web:41d2958e675cb4edd4d142"
-  };
-  const app  = initializeApp(cfg);
-  const auth = getAuth(app);
-  onAuthStateChanged(auth, user => {
-    if (!user && new URLSearchParams(location.search).get('student') !== '1') { location.replace('/login.html'); }
-  });
-</script>
+    <!-- 01 루이스 전자점식 -->
+    <div class="acc-item" id="unit3-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Lewis Dot Structure</div>
+          <div class="acc-htitle">루이스 전자점식</div>
+          <div class="acc-hdesc">원자가 전자를 점으로, 공유 전자쌍을 선으로</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">루이스 전자점식</div>
+원소 기호 주위에 <strong class="hp">원자가 전자</strong>를 점으로 표시하여 나타낸 식입니다. 화학 결합에 관여하는 가장 바깥 전자 껍질의 전자만 나타내므로 간단합니다.
+</div><div class="sec-title">원자를 나타내는 방법</div><ul class="ls"><li>① 원소 기호의 상하좌우에 원자가 전자를 점으로 <strong>1개씩</strong> 표시합니다.</li><li>② 원자가 전자가 5개 이상이면 <strong>다섯 번째 전자부터</strong> 점을 1개씩 더 표시해 쌍을 이루게 합니다.</li></ul><figure class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="2주기와 3주기 원자의 루이스 전자점식. 같은 족은 점의 수가 같다"><text x="63.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">1족</text><text x="63.5" y="144" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">1개</text><text x="108.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">2족</text><text x="108.5" y="144" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">2개</text><text x="153.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">13족</text><text x="153.5" y="144" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">3개</text><text x="198.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">14족</text><text x="198.5" y="144" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">4개</text><text x="243.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">15족</text><text x="243.5" y="144" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">5개</text><text x="288.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">16족</text><text x="288.5" y="144" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">6개</text><text x="333.5" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">17족</text><text x="333.5" y="144" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">7개</text><text x="38" y="49" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">2주기</text><text x="38" y="99" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">3주기</text><text x="38" y="137" fill="#c2410c" text-anchor="end" font-weight="700" font-size="12">원자가</text><text x="38" y="152" fill="#c2410c" text-anchor="end" font-weight="700" font-size="12">전자</text><rect x="42" y="22" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="63.5" y="50.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Li</text><circle cx="77.5" cy="45.0" r="1.9" fill="#163f94"/><rect x="87" y="22" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="108.5" y="50.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Be</text><circle cx="94.5" cy="45.0" r="1.9" fill="#163f94"/><circle cx="122.5" cy="45.0" r="1.9" fill="#163f94"/><rect x="132" y="22" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="153.5" y="50.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">B</text><circle cx="153.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="142.5" cy="45.0" r="1.9" fill="#163f94"/><circle cx="164.5" cy="45.0" r="1.9" fill="#163f94"/><rect x="177" y="22" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="198.5" y="50.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">C</text><circle cx="198.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="198.5" cy="57.0" r="1.9" fill="#163f94"/><circle cx="187.5" cy="45.0" r="1.9" fill="#163f94"/><circle cx="209.5" cy="45.0" r="1.9" fill="#163f94"/><rect x="222" y="22" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="243.5" y="50.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">N</text><circle cx="240.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="246.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="243.5" cy="57.0" r="1.9" fill="#163f94"/><circle cx="232.5" cy="45.0" r="1.9" fill="#163f94"/><circle cx="254.5" cy="45.0" r="1.9" fill="#163f94"/><rect x="267" y="22" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="288.5" y="50.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="285.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="291.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="288.5" cy="57.0" r="1.9" fill="#163f94"/><circle cx="277.5" cy="42.0" r="1.9" fill="#163f94"/><circle cx="277.5" cy="48.0" r="1.9" fill="#163f94"/><circle cx="299.5" cy="45.0" r="1.9" fill="#163f94"/><rect x="312" y="22" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="333.5" y="50.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">F</text><circle cx="330.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="336.5" cy="33.0" r="1.9" fill="#163f94"/><circle cx="330.5" cy="57.0" r="1.9" fill="#163f94"/><circle cx="336.5" cy="57.0" r="1.9" fill="#163f94"/><circle cx="322.5" cy="42.0" r="1.9" fill="#163f94"/><circle cx="322.5" cy="48.0" r="1.9" fill="#163f94"/><circle cx="344.5" cy="45.0" r="1.9" fill="#163f94"/><rect x="42" y="72" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="63.5" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Na</text><circle cx="77.5" cy="95.0" r="1.9" fill="#163f94"/><rect x="87" y="72" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="108.5" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Mg</text><circle cx="94.5" cy="95.0" r="1.9" fill="#163f94"/><circle cx="122.5" cy="95.0" r="1.9" fill="#163f94"/><rect x="132" y="72" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="153.5" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Al</text><circle cx="153.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="139.5" cy="95.0" r="1.9" fill="#163f94"/><circle cx="167.5" cy="95.0" r="1.9" fill="#163f94"/><rect x="177" y="72" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="198.5" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Si</text><circle cx="198.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="198.5" cy="107.0" r="1.9" fill="#163f94"/><circle cx="184.5" cy="95.0" r="1.9" fill="#163f94"/><circle cx="212.5" cy="95.0" r="1.9" fill="#163f94"/><rect x="222" y="72" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="243.5" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">P</text><circle cx="240.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="246.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="243.5" cy="107.0" r="1.9" fill="#163f94"/><circle cx="232.5" cy="95.0" r="1.9" fill="#163f94"/><circle cx="254.5" cy="95.0" r="1.9" fill="#163f94"/><rect x="267" y="72" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="288.5" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">S</text><circle cx="285.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="291.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="288.5" cy="107.0" r="1.9" fill="#163f94"/><circle cx="277.5" cy="92.0" r="1.9" fill="#163f94"/><circle cx="277.5" cy="98.0" r="1.9" fill="#163f94"/><circle cx="299.5" cy="95.0" r="1.9" fill="#163f94"/><rect x="312" y="72" width="43" height="46" rx="4" fill="#fff" stroke="#c7d5ee" stroke-width="1"/><text x="333.5" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Cl</text><circle cx="330.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="336.5" cy="83.0" r="1.9" fill="#163f94"/><circle cx="330.5" cy="107.0" r="1.9" fill="#163f94"/><circle cx="336.5" cy="107.0" r="1.9" fill="#163f94"/><circle cx="319.5" cy="92.0" r="1.9" fill="#163f94"/><circle cx="319.5" cy="98.0" r="1.9" fill="#163f94"/><circle cx="347.5" cy="95.0" r="1.9" fill="#163f94"/></svg><figcaption>2주기와 3주기 원자의 루이스 전자점식. 같은 족은 점의 수가 같다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>원자</th><th>원자가 전자</th><th>더 필요한 전자</th><th>루이스 구조의 선</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">탄소 C</span></td><td>4개</td><td>4개</td><td>4개</td></tr>
+<tr><td><span class="hp">질소 N</span></td><td>5개</td><td>3개</td><td>3개</td></tr>
+<tr><td><span class="hp">산소 O</span></td><td>6개</td><td>2개</td><td>2개</td></tr>
+<tr><td><span class="hp">플루오린 F</span></td><td>7개</td><td>1개</td><td>1개</td></tr>
+</tbody>
+</table></div><p><strong class="hp">옥텟 규칙</strong>은 원자들이 전자를 잃거나 얻어서 가장 바깥 전자 껍질에 전자가 8개인 비활성 기체의 전자 배치를 가지려는 경향입니다. 단, 수소와 리튬은 헬륨처럼 2개를 가지려고 합니다. 위 표에서 <strong>더 필요한 전자의 수</strong>가 루이스 구조에서 그리는 선의 수와 같습니다.</p><div class="sec-title">분자를 나타내는 방법</div><figure class="fig"><svg viewBox="0 0 360 124" role="img" aria-label="플루오린 원자 2개가 전자를 1개씩 내놓아 전자쌍 1개를 공유한다"><text x="38" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">F</text><circle cx="35.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="41.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="35.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="41.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="27.0" cy="47.0" r="1.9" fill="#163f94"/><circle cx="27.0" cy="53.0" r="1.9" fill="#163f94"/><circle cx="50.0" cy="50.0" r="2.2" fill="#c2410c"/><text x="74" y="56" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><text x="110" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">F</text><circle cx="107.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="113.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="107.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="113.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="121.0" cy="47.0" r="1.9" fill="#163f94"/><circle cx="121.0" cy="53.0" r="1.9" fill="#163f94"/><circle cx="98.0" cy="50.0" r="2.2" fill="#c2410c"/><line x1="142" y1="50" x2="178.0" y2="50.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="186,50 178.0,54.5 178.0,45.5" fill="#1d4fb8"/><rect x="238" y="38" width="16" height="24" rx="6" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/><text x="232" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">F</text><circle cx="229.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="235.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="229.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="235.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="221.0" cy="47.0" r="1.9" fill="#163f94"/><circle cx="221.0" cy="53.0" r="1.9" fill="#163f94"/><text x="260" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">F</text><circle cx="257.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="263.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="257.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="263.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="271.0" cy="47.0" r="1.9" fill="#163f94"/><circle cx="271.0" cy="53.0" r="1.9" fill="#163f94"/><circle cx="246.0" cy="47.0" r="1.9" fill="#c2410c"/><circle cx="246.0" cy="53.0" r="1.9" fill="#c2410c"/><line x1="246" y1="62" x2="246" y2="86" stroke="#c2410c" stroke-width="1.2"/><text x="246" y="100" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">공유 전자쌍 1개</text><line x1="274" y1="50" x2="290" y2="30" stroke="#163f94" stroke-width="1.2"/><text x="322" y="20" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">비공유</text><text x="322" y="36" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">전자쌍 6개</text><text x="74" y="100" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">원자가 전자 7개씩</text><text x="180" y="120" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">각 F 원자 둘레의 점: 8개(옥텟 규칙)</text></svg><figcaption>플루오린 원자 2개가 전자를 1개씩 내놓아 전자쌍 1개를 공유한다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>뜻</th><th>그리는 위치</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">공유 전자쌍</span></td><td>공유 결합에 참여하는 전자쌍</td><td>두 원자의 원소 기호 <strong>사이</strong></td></tr>
+<tr><td><span class="hp">비공유 전자쌍</span></td><td>공유 결합에 참여하지 않는 전자쌍</td><td>각 원소 기호 <strong>주위</strong></td></tr>
+</tbody>
+</table></div><div class="sec-title">단일 결합, 이중 결합, 삼중 결합</div><figure class="fig"><svg viewBox="0 0 360 226" role="img" aria-label="단일, 이중, 삼중 결합을 루이스 전자점식과 루이스 구조로 나타낸 것"><text x="70" y="16" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">단일 결합</text><text x="184" y="16" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">이중 결합</text><text x="300" y="16" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">삼중 결합</text><line x1="127" y1="8" x2="127" y2="214" stroke="#dbe4f3" stroke-width="1"/><line x1="242" y1="8" x2="242" y2="214" stroke="#dbe4f3" stroke-width="1"/><text x="70" y="71.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">C</text><text x="44" y="71.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="57.0" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="57.0" cy="69.0" r="1.9" fill="#c2410c"/><text x="96" y="71.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="83.0" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="83.0" cy="69.0" r="1.9" fill="#c2410c"/><text x="70" y="45.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="67.0" cy="53.0" r="1.9" fill="#c2410c"/><circle cx="73.0" cy="53.0" r="1.9" fill="#c2410c"/><text x="70" y="97.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="67.0" cy="79.0" r="1.9" fill="#c2410c"/><circle cx="73.0" cy="79.0" r="1.9" fill="#c2410c"/><text x="167" y="71.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="164.0" cy="54.0" r="1.9" fill="#163f94"/><circle cx="170.0" cy="54.0" r="1.9" fill="#163f94"/><circle cx="156.0" cy="63.0" r="1.9" fill="#163f94"/><circle cx="156.0" cy="69.0" r="1.9" fill="#163f94"/><text x="201" y="71.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="198.0" cy="54.0" r="1.9" fill="#163f94"/><circle cx="204.0" cy="54.0" r="1.9" fill="#163f94"/><circle cx="212.0" cy="63.0" r="1.9" fill="#163f94"/><circle cx="212.0" cy="69.0" r="1.9" fill="#163f94"/><circle cx="181.2" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="181.2" cy="69.0" r="1.9" fill="#c2410c"/><circle cx="186.8" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="186.8" cy="69.0" r="1.9" fill="#c2410c"/><text x="281" y="71.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">N</text><circle cx="270.0" cy="63.0" r="1.9" fill="#163f94"/><circle cx="270.0" cy="69.0" r="1.9" fill="#163f94"/><text x="319" y="71.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">N</text><circle cx="330.0" cy="63.0" r="1.9" fill="#163f94"/><circle cx="330.0" cy="69.0" r="1.9" fill="#163f94"/><circle cx="294.5" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="294.5" cy="69.0" r="1.9" fill="#c2410c"/><circle cx="300.0" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="300.0" cy="69.0" r="1.9" fill="#c2410c"/><circle cx="305.5" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="305.5" cy="69.0" r="1.9" fill="#c2410c"/><rect x="110" y="102" width="148" height="20" rx="6" fill="#fff" stroke="none" stroke-width="1.5"/><text x="184" y="117" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">↓ 공유 전자쌍을 선으로</text><text x="70" y="167.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">C</text><text x="40" y="167.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><line x1="59.2" y1="162.0" x2="50.8" y2="162.0" stroke="#c2410c" stroke-width="2"/><text x="100" y="167.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><line x1="80.8" y1="162.0" x2="89.2" y2="162.0" stroke="#c2410c" stroke-width="2"/><text x="70" y="137.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><line x1="70.0" y1="151.2" x2="70.0" y2="142.8" stroke="#c2410c" stroke-width="2"/><text x="70" y="197.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><line x1="70.0" y1="172.8" x2="70.0" y2="181.2" stroke="#c2410c" stroke-width="2"/><text x="167" y="167.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="164.0" cy="150.0" r="1.9" fill="#163f94"/><circle cx="170.0" cy="150.0" r="1.9" fill="#163f94"/><circle cx="156.0" cy="159.0" r="1.9" fill="#163f94"/><circle cx="156.0" cy="165.0" r="1.9" fill="#163f94"/><text x="201" y="167.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="198.0" cy="150.0" r="1.9" fill="#163f94"/><circle cx="204.0" cy="150.0" r="1.9" fill="#163f94"/><circle cx="212.0" cy="159.0" r="1.9" fill="#163f94"/><circle cx="212.0" cy="165.0" r="1.9" fill="#163f94"/><line x1="177" y1="159.75" x2="191" y2="159.75" stroke="#c2410c" stroke-width="2"/><line x1="177" y1="164.25" x2="191" y2="164.25" stroke="#c2410c" stroke-width="2"/><text x="281" y="167.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">N</text><circle cx="270.0" cy="159.0" r="1.9" fill="#163f94"/><circle cx="270.0" cy="165.0" r="1.9" fill="#163f94"/><text x="319" y="167.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">N</text><circle cx="330.0" cy="159.0" r="1.9" fill="#163f94"/><circle cx="330.0" cy="165.0" r="1.9" fill="#163f94"/><line x1="292" y1="157.5" x2="308" y2="157.5" stroke="#c2410c" stroke-width="2"/><line x1="292" y1="162.0" x2="308" y2="162.0" stroke="#c2410c" stroke-width="2"/><line x1="292" y1="166.5" x2="308" y2="166.5" stroke="#c2410c" stroke-width="2"/><text x="70" y="219" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">메테인 CH₄</text><text x="184" y="219" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">산소 O₂</text><text x="300" y="219" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">질소 N₂</text></svg><figcaption>단일, 이중, 삼중 결합을 루이스 전자점식과 루이스 구조로 나타낸 것</figcaption></figure><ul class="ls"><li>두 원자 사이의 공유 전자쌍이 1개면 <strong>단일 결합</strong>, 2개면 <strong>이중 결합</strong>, 3개면 <strong>삼중 결합</strong>입니다. 이중 결합과 삼중 결합을 통틀어 다중 결합이라고 합니다.</li><li>공유 전자쌍을 선(—)으로 나타낸 것을 <strong class="hp">루이스 구조</strong>라고 합니다. 단일 결합은 선 1개, 이중 결합은 2개, 삼중 결합은 3개로 그립니다.</li><li>질소가 다른 물질과 잘 반응하지 않는 까닭은 질소 원자 사이의 결합이 삼중 결합으로 강해서 잘 끊어지지 않기 때문입니다.</li></ul><div class="table-wrap"><table>
+<thead><tr><th>분자</th><th>공유 전자쌍</th><th>비공유 전자쌍</th><th>결합</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw">CH<sub>4</sub></span></span></td><td>4개</td><td>0개</td><td>단일 결합 4개</td></tr>
+<tr><td><span class="hp"><span class="nw">NH<sub>3</sub></span></span></td><td>3개</td><td>1개</td><td>단일 결합 3개</td></tr>
+<tr><td><span class="hp"><span class="nw">H<sub>2</sub>O</span></span></td><td>2개</td><td>2개</td><td>단일 결합 2개</td></tr>
+<tr><td><span class="hp">HCl</span></td><td>1개</td><td>3개</td><td>단일 결합 1개</td></tr>
+<tr><td><span class="hp"><span class="nw">O<sub>2</sub></span></span></td><td>2개</td><td>4개</td><td>이중 결합 1개</td></tr>
+<tr><td><span class="hp"><span class="nw">CO<sub>2</sub></span></span></td><td>4개</td><td>4개</td><td>이중 결합 2개</td></tr>
+<tr><td><span class="hp"><span class="nw">N<sub>2</sub></span></span></td><td>3개</td><td>2개</td><td>삼중 결합 1개</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+사이안화 수소(HCN)의 공유 전자쌍과 비공유 전자쌍은 각각 몇 개일까요?<br><br>
+<strong>1단계:</strong> 더 필요한 전자는 H 1개, C 4개, N 3개입니다. 공유 결합을 가장 많이 할 수 있는 C가 중심 원자입니다.<br>
+<strong>2단계:</strong> H와 C는 전자쌍 1개를 공유하고, C와 N은 전자쌍 3개를 공유합니다. → <strong>H—C≡N</strong><br>
+<strong>3단계:</strong> 공유 전자쌍은 1 + 3 = <strong>4개</strong>입니다.<br>
+<strong>4단계:</strong> N의 원자가 전자 5개 중 3개를 결합에 썼으므로 2개가 남습니다. 비공유 전자쌍은 <strong>1개</strong>입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>점으로 표시하는 것은 원자의 모든 전자가 아니라 <strong>원자가 전자</strong>입니다. 플루오린은 전자가 9개지만 점은 7개입니다.</li><li>이중 결합은 공유 전자쌍이 <strong>2개</strong>(전자 4개)입니다. 전자쌍의 수와 전자의 수를 섞어 세지 마세요.</li><li>비공유 전자쌍은 중심 원자뿐 아니라 바깥 원자에도 있습니다. <span class="nw">CO<sub>2</sub></span>에서 비공유 전자쌍 4개는 모두 O 원자에 있습니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">다음 분자 중 공유 전자쌍 수와 비공유 전자쌍 수가 같은 것을 모두 고르시오.<br><span class="nw">NH<sub>3</sub></span>, <span class="nw">H<sub>2</sub>O</span>, <span class="nw">N<sub>2</sub></span>, <span class="nw">CO<sub>2</sub></span></div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: <span class="nw">H<sub>2</sub>O</span>, <span class="nw">CO<sub>2</sub></span></strong><br>
+(공유, 비공유) 전자쌍 수는 <span class="nw">NH<sub>3</sub></span> (3, 1), <span class="nw">H<sub>2</sub>O</span> (2, 2), <span class="nw">N<sub>2</sub></span> (3, 2), <span class="nw">CO<sub>2</sub></span> (4, 4)입니다. <span class="nw">CO<sub>2</sub></span>는 O 원자 2개에 비공유 전자쌍이 2개씩 있습니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit3 -->
+
+<!-- ══════════ 중단원 4: 분자의 구조 ══════════ -->
+<div id="unit4" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🔷</div>
+    <div>
+      <div class="ub-num">중단원 04</div>
+      <div class="ub-title">분자의 구조</div>
+      <div class="ub-desc">전자쌍이 서로 밀어낸다는 이론으로 분자의 모양과 결합각을 예측합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 전자쌍 반발 이론 -->
+    <div class="acc-item" id="unit4-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Electron Pair Repulsion</div>
+          <div class="acc-htitle">전자쌍 반발 이론</div>
+          <div class="acc-hdesc">전자쌍은 가능한 한 멀리 떨어지려고 한다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">전자쌍 반발 이론</div>
+중심 원자 주위의 공유 전자쌍과 비공유 전자쌍은 모두 <strong class="hp">같은 전하</strong>를 띠므로 서로 반발하여 가능한 한 멀리 떨어져 있으려고 합니다.
+</div><p>루이스 전자점식으로는 중심 원자 주위 전자쌍의 종류와 수만 알 수 있습니다. 전자쌍 반발 이론을 쓰면 전자쌍의 배치를 알 수 있고, 이를 바탕으로 <strong>분자의 삼차원 구조</strong>를 예측할 수 있습니다.</p><figure class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="공유 전자쌍의 수에 따라 반발이 최소가 되는 배치가 달라진다"><circle cx="60" cy="72" r="46" fill="#eef3fc" stroke="#9db4e0" stroke-width="1"/><line x1="60" y1="72" x2="14" y2="72" stroke="#64748b" stroke-width="2"/><circle cx="14.0" cy="67.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="14.0" cy="77.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><line x1="60" y1="72" x2="106" y2="72" stroke="#64748b" stroke-width="2"/><circle cx="106.0" cy="77.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="106.0" cy="67.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="60.0" cy="72.0" r="3.5" fill="#1e293b"/><path d="M76.0 72.0 A16 16 0 0 0 44.0 72.0" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="50" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">180°</text><circle cx="180" cy="72" r="46" fill="#eef3fc" stroke="#9db4e0" stroke-width="1"/><line x1="180" y1="72" x2="180" y2="26" stroke="#64748b" stroke-width="2"/><circle cx="185.0" cy="26.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="175.0" cy="26.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><line x1="180" y1="72" x2="140" y2="95" stroke="#64748b" stroke-width="2"/><circle cx="137.5" cy="90.7" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="142.5" cy="99.3" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><line x1="180" y1="72" x2="220" y2="95" stroke="#64748b" stroke-width="2"/><circle cx="217.5" cy="99.3" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="222.5" cy="90.7" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="180.0" cy="72.0" r="3.5" fill="#1e293b"/><path d="M193.9 80.0 A16 16 0 0 0 180.0 56.0" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="204" y="56" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">120°</text><circle cx="300" cy="72" r="46" fill="#eef3fc" stroke="#9db4e0" stroke-width="1"/><line x1="300" y1="72" x2="300" y2="26" stroke="#64748b" stroke-width="2"/><circle cx="305.0" cy="26.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="295.0" cy="26.0" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><line x1="300" y1="72" x2="255" y2="80" stroke="#64748b" stroke-width="2"/><circle cx="254.1" cy="75.1" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="255.9" cy="84.9" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><line x1="300" y1="72" x2="344" y2="86" stroke="#64748b" stroke-width="2"/><circle cx="342.5" cy="90.8" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="345.5" cy="81.2" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><line x1="300" y1="72" x2="286" y2="115" stroke="#64748b" stroke-width="2"/><circle cx="281.2" cy="113.5" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="290.8" cy="116.5" r="4.5" fill="#c2410c" stroke="#1e293b" stroke-width="0.8"/><circle cx="300.0" cy="72.0" r="3.5" fill="#1e293b"/><path d="M315.3 76.7 A16 16 0 0 0 300.0 56.0" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="323" y="51" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">109.5°</text><text x="60" y="138" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">공유 전자쌍 2개</text><text x="60" y="155" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">서로 반대 방향</text><text x="180" y="138" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">공유 전자쌍 3개</text><text x="180" y="155" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">정삼각형 꼭짓점</text><text x="300" y="138" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">공유 전자쌍 4개</text><text x="300" y="155" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">정사면체 꼭짓점</text></svg><figcaption>공유 전자쌍의 수에 따라 반발이 최소가 되는 배치가 달라진다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>공유 전자쌍 수</th><th>전자쌍의 배치</th><th>전자쌍이 이루는 각</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">2개</span></td><td>서로 반대 방향</td><td>180°</td></tr>
+<tr><td><span class="hp">3개</span></td><td>정삼각형의 꼭짓점 방향</td><td>120°</td></tr>
+<tr><td><span class="hp">4개</span></td><td>정사면체의 꼭짓점 방향</td><td>109.5°</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🧪 탐구: 반발을 최소화하는 공간 배치</div>
+은박 포장지로 만든 고리 2개, 3개, 4개를 각각 연결하고 정전기를 발생시킨 막대를 가까이 대면, 고리들이 서로 <strong>멀리 떨어져</strong> 배열됩니다. 고리는 중심 원자 주위의 전자쌍에 해당합니다.
+</div><div class="sec-title">구조를 예측하는 순서</div><div class="flow">
+<div class="flow-box">루이스 전자점식 그리기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">중심 원자 주위 전자쌍 세기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">반발이 최소인 배치 찾기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">분자의 구조 예측</div>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>공유 전자쌍 4개가 한 평면에서 90°로 배치될 것 같지만 그렇지 않습니다. <strong>입체로 109.5°</strong>를 이룰 때 전자쌍이 더 멀리 떨어져 반발이 최소가 됩니다.</li><li>구조를 정할 때는 분자 전체가 아니라 <strong>중심 원자 주위</strong>의 전자쌍만 셉니다. 바깥 원자의 비공유 전자쌍은 세지 않습니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">전자쌍 반발 이론에 대한 설명으로 옳은 것을 모두 고르시오.<br>ㄱ. 공유 전자쌍 4개는 90°를 이루며 한 평면에 있을 때 반발이 최소이다.<br>ㄴ. 중심 원자 주위의 공유 전자쌍이 2개에서 3개로 늘면 전자쌍이 이루는 각은 작아진다.<br>ㄷ. 비공유 전자쌍은 결합에 참여하지 않으므로 다른 전자쌍과 반발하지 않는다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ</strong><br>
+4개일 때는 109.5°를 이루어야 반발이 최소입니다. 2개일 때 180°, 3개일 때 120°이므로 ㄴ은 옳습니다. 비공유 전자쌍도 같은 전하를 띠므로 다른 전자쌍과 반발합니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 공유 전자쌍만 있는 분자의 구조 -->
+    <div class="acc-item" id="unit4-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Molecules without Lone Pairs</div>
+          <div class="acc-htitle">공유 전자쌍만 있는 분자의 구조</div>
+          <div class="acc-hdesc">선형 180°, 평면 삼각형 120°, 정사면체 109.5°</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">결합각</div>
+분자에서 중심 원자의 원자핵과 이웃한 두 원자의 원자핵을 연결한 <strong class="hp">선이 이루는 각</strong>입니다.
+</div><figure class="fig"><svg viewBox="0 0 360 246" role="img" aria-label="중심 원자에 공유 전자쌍만 있는 분자의 루이스 전자점식과 구조"><line x1="120" y1="8" x2="120" y2="238" stroke="#dbe4f3" stroke-width="1"/><line x1="240" y1="8" x2="240" y2="238" stroke="#dbe4f3" stroke-width="1"/><text x="28" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Cl</text><circle cx="25.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="31.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="25.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="31.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="14.0" cy="47.0" r="1.9" fill="#163f94"/><circle cx="14.0" cy="53.0" r="1.9" fill="#163f94"/><text x="60" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Be</text><text x="92" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Cl</text><circle cx="89.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="95.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="89.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="95.0" cy="62.0" r="1.9" fill="#163f94"/><circle cx="106.0" cy="47.0" r="1.9" fill="#163f94"/><circle cx="106.0" cy="53.0" r="1.9" fill="#163f94"/><circle cx="44.5" cy="47.0" r="1.9" fill="#c2410c"/><circle cx="44.5" cy="53.0" r="1.9" fill="#c2410c"/><circle cx="75.5" cy="47.0" r="1.9" fill="#c2410c"/><circle cx="75.5" cy="53.0" r="1.9" fill="#c2410c"/><text x="150" y="59.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Cl</text><circle cx="147.0" cy="42.0" r="1.9" fill="#163f94"/><circle cx="153.0" cy="42.0" r="1.9" fill="#163f94"/><circle cx="147.0" cy="66.0" r="1.9" fill="#163f94"/><circle cx="153.0" cy="66.0" r="1.9" fill="#163f94"/><circle cx="136.0" cy="51.0" r="1.9" fill="#163f94"/><circle cx="136.0" cy="57.0" r="1.9" fill="#163f94"/><text x="180" y="59.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">B</text><text x="210" y="59.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Cl</text><circle cx="207.0" cy="42.0" r="1.9" fill="#163f94"/><circle cx="213.0" cy="42.0" r="1.9" fill="#163f94"/><circle cx="207.0" cy="66.0" r="1.9" fill="#163f94"/><circle cx="213.0" cy="66.0" r="1.9" fill="#163f94"/><circle cx="224.0" cy="51.0" r="1.9" fill="#163f94"/><circle cx="224.0" cy="57.0" r="1.9" fill="#163f94"/><circle cx="166.0" cy="51.0" r="1.9" fill="#c2410c"/><circle cx="166.0" cy="57.0" r="1.9" fill="#c2410c"/><circle cx="194.0" cy="51.0" r="1.9" fill="#c2410c"/><circle cx="194.0" cy="57.0" r="1.9" fill="#c2410c"/><text x="180" y="29.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">Cl</text><circle cx="177.0" cy="12.0" r="1.9" fill="#163f94"/><circle cx="183.0" cy="12.0" r="1.9" fill="#163f94"/><circle cx="166.0" cy="21.0" r="1.9" fill="#163f94"/><circle cx="166.0" cy="27.0" r="1.9" fill="#163f94"/><circle cx="194.0" cy="21.0" r="1.9" fill="#163f94"/><circle cx="194.0" cy="27.0" r="1.9" fill="#163f94"/><circle cx="177.0" cy="39.0" r="1.9" fill="#c2410c"/><circle cx="183.0" cy="39.0" r="1.9" fill="#c2410c"/><text x="300" y="53.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">C</text><text x="274" y="53.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="287.0" cy="45.0" r="1.9" fill="#c2410c"/><circle cx="287.0" cy="51.0" r="1.9" fill="#c2410c"/><text x="326" y="53.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="313.0" cy="45.0" r="1.9" fill="#c2410c"/><circle cx="313.0" cy="51.0" r="1.9" fill="#c2410c"/><text x="300" y="27.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="297.0" cy="35.0" r="1.9" fill="#c2410c"/><circle cx="303.0" cy="35.0" r="1.9" fill="#c2410c"/><text x="300" y="79.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="297.0" cy="61.0" r="1.9" fill="#c2410c"/><circle cx="303.0" cy="61.0" r="1.9" fill="#c2410c"/><line x1="60.0" y1="152.0" x2="18.0" y2="152.0" stroke="#94a3b8" stroke-width="5"/><line x1="60.0" y1="152.0" x2="102.0" y2="152.0" stroke="#94a3b8" stroke-width="5"/><circle cx="60" cy="152" r="13" fill="#cbd5e1" stroke="#334155" stroke-width="1"/><text x="60" y="156.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">Be</text><circle cx="18" cy="152" r="13" fill="#059669" stroke="#334155" stroke-width="1"/><text x="18" y="156.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="102" cy="152" r="13" fill="#059669" stroke="#334155" stroke-width="1"/><text x="102" y="156.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><path d="M81.0 152.0 A21 21 0 0 0 39.0 152.0" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="124" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">180°</text><line x1="180.0" y1="150.0" x2="180.0" y2="108.0" stroke="#94a3b8" stroke-width="5"/><line x1="180.0" y1="150.0" x2="144.0" y2="171.0" stroke="#94a3b8" stroke-width="5"/><line x1="180.0" y1="150.0" x2="216.0" y2="171.0" stroke="#94a3b8" stroke-width="5"/><circle cx="180" cy="150" r="13" fill="#e3b98c" stroke="#334155" stroke-width="1"/><text x="180" y="154.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">B</text><circle cx="180" cy="108" r="13" fill="#059669" stroke="#334155" stroke-width="1"/><text x="180" y="112.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="144" cy="171" r="13" fill="#059669" stroke="#334155" stroke-width="1"/><text x="144" y="175.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="216" cy="171" r="13" fill="#059669" stroke="#334155" stroke-width="1"/><text x="216" y="175.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><path d="M197.3 160.0 A20 20 0 0 0 180.0 130.0" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="212" y="138" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">120°</text><line x1="300.0" y1="148.0" x2="300.0" y2="106.0" stroke="#94a3b8" stroke-width="5"/><line x1="300.0" y1="148.0" x2="260.0" y2="158.0" stroke="#94a3b8" stroke-width="5"/><line x1="300.0" y1="148.0" x2="340.0" y2="162.0" stroke="#94a3b8" stroke-width="5"/><line x1="300.0" y1="148.0" x2="290.0" y2="188.0" stroke="#94a3b8" stroke-width="5"/><circle cx="300" cy="148" r="13" fill="#334155" stroke="#334155" stroke-width="1"/><text x="300" y="152.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="300" cy="106" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="300" y="110.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="260" cy="158" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="260" y="162.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="340" cy="162" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="340" y="166.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="290" cy="188" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="290" y="192.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><path d="M318.9 154.5 A20 20 0 0 0 300.0 128.0" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="337" y="130" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">109.5°</text><text x="60" y="220" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">BeCl₂</text><text x="180" y="220" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">BCl₃</text><text x="300" y="220" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">CH₄</text><text x="60" y="238" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">선형</text><text x="180" y="238" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">평면 삼각형</text><text x="300" y="238" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">정사면체</text></svg><figcaption>중심 원자에 공유 전자쌍만 있는 분자의 루이스 전자점식과 구조</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>분자</th><th>공유 전자쌍</th><th>구조</th><th>결합각</th><th>모든 원자가 한 평면</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">염화 베릴륨 <span class="nw">BeCl<sub>2</sub></span></span></td><td>2개</td><td>선형</td><td>180°</td><td>예</td></tr>
+<tr><td><span class="hp">삼염화 붕소 <span class="nw">BCl<sub>3</sub></span></span></td><td>3개</td><td>평면 삼각형</td><td>120°</td><td>예</td></tr>
+<tr><td><span class="hp">메테인 <span class="nw">CH<sub>4</sub></span></span></td><td>4개</td><td>정사면체</td><td>109.5°</td><td>아니요</td></tr>
+</tbody>
+</table></div><div class="sec-title">다중 결합이 있을 때</div><p>다중 결합은 <strong class="hp">하나의 결합으로 취급</strong>하여 분자의 구조를 정합니다.</p><figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="다중 결합은 하나의 결합으로 보고 구조를 정한다"><line x1="180" y1="8" x2="180" y2="162" stroke="#dbe4f3" stroke-width="1"/><text x="56" y="39.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="53.0" cy="22.0" r="1.9" fill="#163f94"/><circle cx="59.0" cy="22.0" r="1.9" fill="#163f94"/><circle cx="53.0" cy="46.0" r="1.9" fill="#163f94"/><circle cx="59.0" cy="46.0" r="1.9" fill="#163f94"/><text x="90" y="39.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">C</text><text x="124" y="39.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="121.0" cy="22.0" r="1.9" fill="#163f94"/><circle cx="127.0" cy="22.0" r="1.9" fill="#163f94"/><circle cx="121.0" cy="46.0" r="1.9" fill="#163f94"/><circle cx="127.0" cy="46.0" r="1.9" fill="#163f94"/><circle cx="70.2" cy="31.0" r="1.9" fill="#c2410c"/><circle cx="70.2" cy="37.0" r="1.9" fill="#c2410c"/><circle cx="75.8" cy="31.0" r="1.9" fill="#c2410c"/><circle cx="75.8" cy="37.0" r="1.9" fill="#c2410c"/><circle cx="104.2" cy="31.0" r="1.9" fill="#c2410c"/><circle cx="104.2" cy="37.0" r="1.9" fill="#c2410c"/><circle cx="109.8" cy="31.0" r="1.9" fill="#c2410c"/><circle cx="109.8" cy="37.0" r="1.9" fill="#c2410c"/><line x1="90.0" y1="98.0" x2="42.0" y2="98.0" stroke="#94a3b8" stroke-width="3"/><line x1="90.0" y1="90.0" x2="42.0" y2="90.0" stroke="#94a3b8" stroke-width="3"/><line x1="90.0" y1="90.0" x2="138.0" y2="90.0" stroke="#94a3b8" stroke-width="3"/><line x1="90.0" y1="98.0" x2="138.0" y2="98.0" stroke="#94a3b8" stroke-width="3"/><circle cx="90" cy="94" r="13" fill="#334155" stroke="#334155" stroke-width="1"/><text x="90" y="98.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="42" cy="94" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="42" y="98.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="138" cy="94" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="138" y="98.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><path d="M111.0 94.0 A21 21 0 0 0 69.0 94.0" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="90" y="68" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">180°</text><line x1="270.0" y1="84.0" x2="232.0" y2="108.0" stroke="#94a3b8" stroke-width="5"/><line x1="270.0" y1="84.0" x2="308.0" y2="108.0" stroke="#94a3b8" stroke-width="5"/><circle cx="270" cy="84" r="13" fill="#334155" stroke="#334155" stroke-width="1"/><text x="270" y="88.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="232" cy="108" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="232" y="112.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="308" cy="108" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="308" y="112.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="266.0" y1="71.0" x2="266.0" y2="46.0" stroke="#94a3b8" stroke-width="3"/><line x1="274.0" y1="71.0" x2="274.0" y2="46.0" stroke="#94a3b8" stroke-width="3"/><circle cx="270" cy="36" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="270" y="40.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="90" y="140" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">이산화 탄소 CO₂</text><text x="270" y="140" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">폼알데하이드 HCHO</text><text x="90" y="160" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">선형</text><text x="270" y="160" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">평면 삼각형</text></svg><figcaption>다중 결합은 하나의 결합으로 보고 구조를 정한다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>분자</th><th>공유 전자쌍</th><th>결합의 수로 보면</th><th>구조</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">이산화 탄소 <span class="nw">CO<sub>2</sub></span></span></td><td>4개</td><td>이중 결합 2개 → 2방향</td><td>선형</td></tr>
+<tr><td><span class="hp">폼알데하이드 HCHO</span></td><td>4개</td><td>이중 결합 1개 + 단일 결합 2개 → 3방향</td><td>평면 삼각형</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+에틸렌(<span class="nw">C<sub>2</sub>H<sub>4</sub></span>)에서 C 원자를 중심으로 한 구조와 결합각을 구해 봅시다.<br><br>
+<strong>1단계:</strong> C 원자 1개는 다른 C 원자와 이중 결합 1개, H 원자와 단일 결합 2개를 이룹니다.<br>
+<strong>2단계:</strong> 이중 결합을 하나로 보면 C 원자 주위의 결합은 <strong>3방향</strong>입니다.<br>
+<strong>3단계:</strong> 따라서 C 원자를 중심으로 <strong>평면 삼각형</strong> 구조이고, 결합각은 약 <strong>120°</strong>입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>공유 전자쌍이 4개라고 모두 정사면체는 아닙니다. <span class="nw">CH<sub>4</sub></span>, HCHO, <span class="nw">CO<sub>2</sub></span>는 모두 4개지만 정사면체, 평면 삼각형, 선형으로 다릅니다. <strong>다중 결합</strong>이 있는지 먼저 확인하세요.</li><li>삼중 결합도 하나로 봅니다. 아세틸렌(<span class="nw">C<sub>2</sub>H<sub>2</sub></span>)은 C 원자를 중심으로 선형이고 결합각은 180°입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">다음 중 분자를 구성하는 모든 원자가 같은 평면에 존재하는 것을 모두 고르시오.<br>HCN, <span class="nw">BCl<sub>3</sub></span>, <span class="nw">CF<sub>4</sub></span>, HCHO</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: HCN, <span class="nw">BCl<sub>3</sub></span>, HCHO</strong><br>
+HCN은 단일 결합과 삼중 결합이 있어 2방향이므로 선형, <span class="nw">BCl<sub>3</sub></span>와 HCHO는 평면 삼각형입니다. <span class="nw">CF<sub>4</sub></span>는 단일 결합 4개로 정사면체이므로 한 평면에 있지 않습니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 비공유 전자쌍이 있는 분자의 구조 -->
+    <div class="acc-item" id="unit4-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Molecules with Lone Pairs</div>
+          <div class="acc-htitle">비공유 전자쌍이 있는 분자의 구조</div>
+          <div class="acc-hdesc">삼각뿔 107°, 굽은 형 104.5°</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">핵심 두 가지</div>
+<ul class="ls"><li>전자쌍 4개는 <strong>사면체의 꼭짓점 방향</strong>으로 배치되지만, 비공유 전자쌍에는 원자가 결합하지 않으므로 분자의 구조는 달라집니다.</li><li>비공유 전자쌍은 공유 전자쌍보다 차지하는 공간이 커서 반발력도 큽니다. 그래서 <strong class="hp">결합각이 작아집니다.</strong></li></ul>
+</div><figure class="fig"><svg viewBox="0 0 360 226" role="img" aria-label="중심 원자에 비공유 전자쌍이 있는 분자의 구조"><line x1="180" y1="8" x2="180" y2="218" stroke="#dbe4f3" stroke-width="1"/><text x="26" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><text x="52" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">N</text><circle cx="49.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="55.0" cy="38.0" r="1.9" fill="#163f94"/><text x="78" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><text x="52" y="81.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="39.0" cy="47.0" r="1.9" fill="#c2410c"/><circle cx="39.0" cy="53.0" r="1.9" fill="#c2410c"/><circle cx="65.0" cy="47.0" r="1.9" fill="#c2410c"/><circle cx="65.0" cy="53.0" r="1.9" fill="#c2410c"/><circle cx="49.0" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="55.0" cy="63.0" r="1.9" fill="#c2410c"/><path d="M104 130 C121.0 112.4 121.0 86.0 104 86 C87.0 86.0 87.0 112.4 104 130Z" stroke="#b45309" stroke-width="1.3" fill="#fde8c8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="101.0" cy="97.0" r="1.9" fill="#163f94"/><circle cx="107.0" cy="97.0" r="1.9" fill="#163f94"/><line x1="104.0" y1="130.0" x2="64.0" y2="142.0" stroke="#94a3b8" stroke-width="5"/><line x1="104.0" y1="130.0" x2="146.0" y2="144.0" stroke="#94a3b8" stroke-width="5"/><line x1="104.0" y1="130.0" x2="96.0" y2="170.0" stroke="#94a3b8" stroke-width="5"/><circle cx="104" cy="130" r="13" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="104" y="134.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="64" cy="142" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="64" y="146.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="146" cy="144" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="146" y="148.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="96" cy="170" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="96" y="174.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><path d="M99.4 153.6 A24 24 0 0 0 126.8 137.4" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="136" y="170" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">107°</text><text x="130" y="78" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">비공유</text><text x="130" y="93" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">전자쌍</text><text x="212" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">O</text><circle cx="209.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="215.0" cy="38.0" r="1.9" fill="#163f94"/><circle cx="201.0" cy="47.0" r="1.9" fill="#163f94"/><circle cx="201.0" cy="53.0" r="1.9" fill="#163f94"/><text x="238" y="55.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><text x="212" y="81.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="16">H</text><circle cx="225.0" cy="47.0" r="1.9" fill="#c2410c"/><circle cx="225.0" cy="53.0" r="1.9" fill="#c2410c"/><circle cx="209.0" cy="63.0" r="1.9" fill="#c2410c"/><circle cx="215.0" cy="63.0" r="1.9" fill="#c2410c"/><path d="M276 130 C293.0 112.4 293.0 86.0 276 86 C259.0 86.0 259.0 112.4 276 130Z" stroke="#b45309" stroke-width="1.3" fill="#fde8c8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="273.0" cy="97.0" r="1.9" fill="#163f94"/><circle cx="279.0" cy="97.0" r="1.9" fill="#163f94"/><path d="M276 130 C257.5 115.6 233.5 119.2 236 136 C238.5 152.8 262.5 149.2 276 130Z" stroke="#b45309" stroke-width="1.3" fill="#fde8c8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="246.4" cy="137.5" r="1.9" fill="#163f94"/><circle cx="245.6" cy="131.5" r="1.9" fill="#163f94"/><line x1="276.0" y1="130.0" x2="318.0" y2="144.0" stroke="#94a3b8" stroke-width="5"/><line x1="276.0" y1="130.0" x2="268.0" y2="170.0" stroke="#94a3b8" stroke-width="5"/><circle cx="276" cy="130" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="276" y="134.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="318" cy="144" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="318" y="148.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="268" cy="170" r="11" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="268" y="174.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><path d="M271.4 153.6 A24 24 0 0 0 298.8 137.4" stroke="#1d4fb8" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="311" y="170" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">104.5°</text><text x="302" y="78" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">비공유</text><text x="302" y="93" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">전자쌍</text><text x="90" y="200" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">암모니아 NH₃</text><text x="270" y="200" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">물 H₂O</text><text x="90" y="219" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">삼각뿔</text><text x="270" y="219" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">굽은 형</text></svg><figcaption>중심 원자에 비공유 전자쌍이 있는 분자의 구조</figcaption></figure><figure class="fig"><svg viewBox="0 0 360 112" role="img" aria-label="전자쌍 사이의 반발력 크기 비교. 비공유 전자쌍이 많이 관여할수록 크다"><rect x="4" y="8" width="92" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="50" y="26.5" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">비공유 전자쌍</text><line x1="50" y1="49" x2="50.0" y2="46.0" stroke="#64748b" stroke-width="1.5"/><polygon points="50,38 54.5,46.0 45.5,46.0" fill="#64748b"/><line x1="50" y1="47" x2="50.0" y2="50.0" stroke="#64748b" stroke-width="1.5"/><polygon points="50,58 45.5,50.0 54.5,50.0" fill="#64748b"/><rect x="4" y="60" width="92" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="50" y="78.5" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">비공유 전자쌍</text><rect x="134" y="8" width="92" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="180" y="26.5" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">비공유 전자쌍</text><line x1="180" y1="49" x2="180.0" y2="46.0" stroke="#64748b" stroke-width="1.5"/><polygon points="180,38 184.5,46.0 175.5,46.0" fill="#64748b"/><line x1="180" y1="47" x2="180.0" y2="50.0" stroke="#64748b" stroke-width="1.5"/><polygon points="180,58 175.5,50.0 184.5,50.0" fill="#64748b"/><rect x="134" y="60" width="92" height="28" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180" y="78.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">공유 전자쌍</text><rect x="264" y="8" width="92" height="28" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="310" y="26.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">공유 전자쌍</text><line x1="310" y1="49" x2="310.0" y2="46.0" stroke="#64748b" stroke-width="1.5"/><polygon points="310,38 314.5,46.0 305.5,46.0" fill="#64748b"/><line x1="310" y1="47" x2="310.0" y2="50.0" stroke="#64748b" stroke-width="1.5"/><polygon points="310,58 305.5,50.0 314.5,50.0" fill="#64748b"/><rect x="264" y="60" width="92" height="28" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="310" y="78.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">공유 전자쌍</text><text x="115" y="54" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="20">&gt;</text><text x="245" y="54" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="20">&gt;</text><text x="50" y="106" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">가장 큼</text><text x="310" y="106" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">가장 작음</text></svg><figcaption>전자쌍 사이의 반발력 크기 비교. 비공유 전자쌍이 많이 관여할수록 크다</figcaption></figure><div class="sec-title">전자쌍이 모두 4개인 세 분자 비교</div><div class="table-wrap"><table>
+<thead><tr><th>분자</th><th>공유 전자쌍</th><th>비공유 전자쌍</th><th>구조</th><th>결합각</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">메테인 <span class="nw">CH<sub>4</sub></span></span></td><td>4개</td><td>0개</td><td>정사면체</td><td>109.5°</td></tr>
+<tr><td><span class="hp">암모니아 <span class="nw">NH<sub>3</sub></span></span></td><td>3개</td><td>1개</td><td>삼각뿔</td><td>107°</td></tr>
+<tr><td><span class="hp">물 <span class="nw">H<sub>2</sub>O</span></span></td><td>2개</td><td>2개</td><td>굽은 형</td><td>104.5°</td></tr>
+</tbody>
+</table></div><ul class="ls"><li><strong><span class="nw">NH<sub>3</sub></span></strong>: 공유 전자쌍과 비공유 전자쌍 사이의 반발력이 공유 전자쌍 사이의 반발력보다 커서 109.5°보다 작습니다.</li><li><strong><span class="nw">H<sub>2</sub>O</span></strong>: 비공유 전자쌍 사이의 반발력이 공유 전자쌍과 비공유 전자쌍 사이의 반발력보다 커서 107°보다 작습니다.</li></ul><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+플루오린화 산소(<span class="nw">OF<sub>2</sub></span>)의 구조를 예측해 봅시다.<br><br>
+<strong>1단계:</strong> O의 원자가 전자는 6개입니다. F 원자 2개와 전자쌍을 1개씩 공유합니다.<br>
+<strong>2단계:</strong> O 원자 주위에는 공유 전자쌍 2개와 비공유 전자쌍 2개, 모두 4개의 전자쌍이 있습니다.<br>
+<strong>3단계:</strong> <span class="nw">H<sub>2</sub>O</span>과 전자쌍의 종류와 수가 같으므로 <strong>굽은 형</strong>입니다. 결합각은 약 103°로 109.5°보다 작습니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>공유 전자쌍 수가 같아도 구조가 다를 수 있습니다. <span class="nw">BCl<sub>3</sub></span>와 <span class="nw">NCl<sub>3</sub></span>는 모두 공유 전자쌍이 3개지만, N에는 <strong>비공유 전자쌍</strong>이 1개 있어 평면 삼각형이 아니라 삼각뿔입니다.</li><li>굽은 형인 <span class="nw">H<sub>2</sub>O</span>은 원자가 3개이므로 모든 원자가 같은 평면에 있습니다. 삼각뿔인 <span class="nw">NH<sub>3</sub></span>는 그렇지 않습니다.</li><li>전자쌍의 배치(사면체)와 <strong>분자의 구조</strong>(삼각뿔, 굽은 형)를 구분하세요. 분자의 구조는 원자의 위치로 정합니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q"><span class="nw">BCl<sub>3</sub></span>, <span class="nw">NH<sub>3</sub></span>, <span class="nw">H<sub>2</sub>O</span>에 대한 설명으로 옳은 것을 모두 고르시오.<br>ㄱ. <span class="nw">BCl<sub>3</sub></span>와 <span class="nw">NH<sub>3</sub></span>는 중심 원자 주위의 공유 전자쌍 수가 같으므로 구조가 같다.<br>ㄴ. 결합각은 <span class="nw">BCl<sub>3</sub></span> &gt; <span class="nw">NH<sub>3</sub></span> &gt; <span class="nw">H<sub>2</sub>O</span>이다.<br>ㄷ. <span class="nw">H<sub>2</sub>O</span>에서는 비공유 전자쌍 사이의 반발력이 공유 전자쌍 사이의 반발력보다 크다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ, ㄷ</strong><br>
+공유 전자쌍은 모두 3개지만 <span class="nw">NH<sub>3</sub></span>에는 비공유 전자쌍이 1개 있어 <span class="nw">BCl<sub>3</sub></span>는 평면 삼각형, <span class="nw">NH<sub>3</sub></span>는 삼각뿔입니다. 결합각은 120°, 107°, 104.5°입니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit4 -->
+
+<!-- ══════════ 중단원 5: 분자의 극성 ══════════ -->
+<div id="unit5" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">💧</div>
+    <div>
+      <div class="ub-num">중단원 05</div>
+      <div class="ub-title">분자의 극성</div>
+      <div class="ub-desc">결합의 극성과 분자의 구조로 분자의 극성을 판단하고, 극성에 따른 성질을 알아봅니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+
+    <!-- 01 분자의 극성 -->
+    <div class="acc-item" id="unit5-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Molecular Polarity</div>
+          <div class="acc-htitle">분자의 극성</div>
+          <div class="acc-hdesc">결합의 쌍극자 모멘트가 상쇄되는지 확인하기</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">무극성 분자와 극성 분자</div>
+<ul class="ls"><li><strong class="hp">무극성 분자</strong>: 전자가 고르게 분포하여 부분적인 전하를 띠지 않는 분자. 분자의 쌍극자 모멘트 = 0</li><li><strong class="hp">극성 분자</strong>: 전자가 한쪽으로 치우쳐 부분적인 양전하와 음전하를 띠는 분자. 분자의 쌍극자 모멘트 ≠ 0</li></ul>
+</div><div class="sec-title">원자가 2개인 분자</div><p>결합의 극성이 그대로 분자의 극성이 됩니다. <span class="nw">H<sub>2</sub></span>, <span class="nw">O<sub>2</sub></span>는 무극성 분자이고 HF, HCl는 극성 분자입니다.</p><div class="sec-title">원자가 3개 이상인 분자</div><p>결합의 극성뿐 아니라 <strong class="hp">분자의 구조</strong>도 함께 봅니다. 돌을 양쪽에서 같은 힘으로 당기면 돌이 움직이지 않는 것처럼, 결합의 쌍극자 모멘트가 상쇄되면 무극성 분자입니다.</p><figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="결합의 쌍극자 모멘트가 서로 상쇄되어 분자의 쌍극자 모멘트가 0이 된다"><line x1="60.0" y1="76.0" x2="14.0" y2="76.0" stroke="#94a3b8" stroke-width="3"/><line x1="60.0" y1="68.0" x2="14.0" y2="68.0" stroke="#94a3b8" stroke-width="3"/><line x1="60.0" y1="68.0" x2="106.0" y2="68.0" stroke="#94a3b8" stroke-width="3"/><line x1="60.0" y1="76.0" x2="106.0" y2="76.0" stroke="#94a3b8" stroke-width="3"/><circle cx="60" cy="72" r="11" fill="#334155" stroke="#334155" stroke-width="1"/><text x="60" y="76.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="14" cy="72" r="11" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="14" y="76.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="106" cy="72" r="11" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="106" y="76.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><line x1="47.0" y1="72.0" x2="35.0" y2="72.0" stroke="#c2410c" stroke-width="2"/><polygon points="27.0,72.0 35.0,67.5 35.0,76.5" fill="#c2410c"/><line x1="43.0" y1="67.5" x2="43.0" y2="76.5" stroke="#c2410c" stroke-width="2"/><line x1="73.0" y1="72.0" x2="85.0" y2="72.0" stroke="#c2410c" stroke-width="2"/><polygon points="93.0,72.0 85.0,76.5 85.0,67.5" fill="#c2410c"/><line x1="77.0" y1="76.5" x2="77.0" y2="67.5" stroke="#c2410c" stroke-width="2"/><line x1="180.0" y1="72.0" x2="180.0" y2="24.0" stroke="#94a3b8" stroke-width="5"/><line x1="180.0" y1="72.0" x2="138.0" y2="96.0" stroke="#94a3b8" stroke-width="5"/><line x1="180.0" y1="72.0" x2="222.0" y2="96.0" stroke="#94a3b8" stroke-width="5"/><circle cx="180" cy="72" r="11" fill="#e3b98c" stroke="#334155" stroke-width="1"/><text x="180" y="76.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">B</text><circle cx="180" cy="24" r="12" fill="#059669" stroke="#334155" stroke-width="1"/><text x="180" y="28.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="138" cy="96" r="12" fill="#059669" stroke="#334155" stroke-width="1"/><text x="138" y="100.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="222" cy="96" r="12" fill="#059669" stroke="#334155" stroke-width="1"/><text x="222" y="100.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><line x1="180.0" y1="59.0" x2="180.0" y2="46.0" stroke="#c2410c" stroke-width="2"/><polygon points="180.0,38.0 184.5,46.0 175.5,46.0" fill="#c2410c"/><line x1="184.5" y1="55.0" x2="175.5" y2="55.0" stroke="#c2410c" stroke-width="2"/><line x1="168.7" y1="78.4" x2="157.1" y2="85.1" stroke="#c2410c" stroke-width="2"/><polygon points="150.2,89.1 154.9,81.2 159.4,89.0" fill="#c2410c"/><line x1="163.0" y1="76.5" x2="167.5" y2="84.3" stroke="#c2410c" stroke-width="2"/><line x1="191.3" y1="78.4" x2="202.9" y2="85.1" stroke="#c2410c" stroke-width="2"/><polygon points="209.8,89.1 200.6,89.0 205.1,81.2" fill="#c2410c"/><line x1="192.5" y1="84.3" x2="197.0" y2="76.5" stroke="#c2410c" stroke-width="2"/><line x1="300.0" y1="68.0" x2="300.0" y2="22.0" stroke="#94a3b8" stroke-width="5"/><line x1="300.0" y1="68.0" x2="256.0" y2="76.0" stroke="#94a3b8" stroke-width="5"/><line x1="300.0" y1="68.0" x2="344.0" y2="84.0" stroke="#94a3b8" stroke-width="5"/><line x1="300.0" y1="68.0" x2="286.0" y2="110.0" stroke="#94a3b8" stroke-width="5"/><circle cx="300" cy="68" r="11" fill="#334155" stroke="#334155" stroke-width="1"/><text x="300" y="72.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="300" cy="22" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="300" y="26.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="256" cy="76" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="256" y="80.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="344" cy="84" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="344" y="88.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="286" cy="110" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="286" y="114.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="300.0" y1="34.0" x2="300.0" y2="47.0" stroke="#c2410c" stroke-width="2"/><polygon points="300.0,55.0 295.5,47.0 304.5,47.0" fill="#c2410c"/><line x1="295.5" y1="38.0" x2="304.5" y2="38.0" stroke="#c2410c" stroke-width="2"/><line x1="267.8" y1="73.9" x2="279.3" y2="71.8" stroke="#c2410c" stroke-width="2"/><polygon points="287.2,70.3 280.2,76.2 278.5,67.3" fill="#c2410c"/><line x1="272.6" y1="77.6" x2="270.9" y2="68.7" stroke="#c2410c" stroke-width="2"/><line x1="332.7" y1="79.9" x2="319.7" y2="75.1" stroke="#c2410c" stroke-width="2"/><polygon points="312.2,72.4 321.3,70.9 318.2,79.4" fill="#c2410c"/><line x1="330.5" y1="74.3" x2="327.4" y2="82.8" stroke="#c2410c" stroke-width="2"/><line x1="289.8" y1="98.6" x2="293.4" y2="87.9" stroke="#c2410c" stroke-width="2"/><polygon points="295.9,80.3 297.6,89.3 289.1,86.5" fill="#c2410c"/><line x1="295.3" y1="96.2" x2="286.8" y2="93.4" stroke="#c2410c" stroke-width="2"/><text x="60" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">CO₂</text><text x="180" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">BCl₃</text><text x="300" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">CH₄</text><text x="60" y="153" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">선형</text><text x="180" y="153" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">평면 삼각형</text><text x="300" y="153" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">정사면체</text><text x="60" y="168" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">합 = 0</text><text x="180" y="168" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">합 = 0</text><text x="300" y="168" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">합 = 0</text></svg><figcaption>결합의 쌍극자 모멘트가 서로 상쇄되어 분자의 쌍극자 모멘트가 0이 된다</figcaption></figure><figure class="fig"><svg viewBox="0 0 360 186" role="img" aria-label="결합의 쌍극자 모멘트가 상쇄되지 않아 분자의 쌍극자 모멘트가 0이 아니다"><line x1="56.0" y1="66.0" x2="16.0" y2="96.0" stroke="#94a3b8" stroke-width="5"/><line x1="56.0" y1="66.0" x2="96.0" y2="96.0" stroke="#94a3b8" stroke-width="5"/><circle cx="56" cy="66" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="56" y="70.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="16" cy="96" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="16" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="96" cy="96" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="96" y="100.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="25.6" y1="88.8" x2="38.4" y2="79.2" stroke="#c2410c" stroke-width="2"/><polygon points="44.8,74.4 41.1,82.8 35.7,75.6" fill="#c2410c"/><line x1="31.5" y1="90.0" x2="26.1" y2="82.8" stroke="#c2410c" stroke-width="2"/><line x1="86.4" y1="88.8" x2="73.6" y2="79.2" stroke="#c2410c" stroke-width="2"/><polygon points="67.2,74.4 76.3,75.6 70.9,82.8" fill="#c2410c"/><line x1="85.9" y1="82.8" x2="80.5" y2="90.0" stroke="#c2410c" stroke-width="2"/><line x1="56" y1="112" x2="56.0" y2="92.0" stroke="#7c3aed" stroke-width="4"/><polygon points="56,84 60.5,92.0 51.5,92.0" fill="#7c3aed"/><line x1="60.5" y1="108.0" x2="51.5" y2="108.0" stroke="#7c3aed" stroke-width="4"/><line x1="176.0" y1="58.0" x2="132.0" y2="74.0" stroke="#94a3b8" stroke-width="5"/><line x1="176.0" y1="58.0" x2="220.0" y2="74.0" stroke="#94a3b8" stroke-width="5"/><line x1="176.0" y1="58.0" x2="164.0" y2="102.0" stroke="#94a3b8" stroke-width="5"/><circle cx="176" cy="58" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="176" y="62.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="132" cy="74" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="132" y="78.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="220" cy="74" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="220" y="78.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="164" cy="102" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="164" y="106.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="143.3" y1="69.9" x2="155.3" y2="65.5" stroke="#c2410c" stroke-width="2"/><polygon points="162.8,62.8 156.8,69.8 153.7,61.3" fill="#c2410c"/><line x1="148.6" y1="72.8" x2="145.5" y2="64.3" stroke="#c2410c" stroke-width="2"/><line x1="208.7" y1="69.9" x2="196.7" y2="65.5" stroke="#c2410c" stroke-width="2"/><polygon points="189.2,62.8 198.3,61.3 195.2,69.8" fill="#c2410c"/><line x1="206.5" y1="64.3" x2="203.4" y2="72.8" stroke="#c2410c" stroke-width="2"/><line x1="167.2" y1="90.4" x2="170.2" y2="79.2" stroke="#c2410c" stroke-width="2"/><polygon points="172.3,71.5 174.6,80.4 165.9,78.1" fill="#c2410c"/><line x1="172.6" y1="87.7" x2="163.9" y2="85.4" stroke="#c2410c" stroke-width="2"/><line x1="196" y1="116" x2="196.0" y2="92.0" stroke="#7c3aed" stroke-width="4"/><polygon points="196,84 200.5,92.0 191.5,92.0" fill="#7c3aed"/><line x1="200.5" y1="112.0" x2="191.5" y2="112.0" stroke="#7c3aed" stroke-width="4"/><line x1="296.0" y1="72.0" x2="296.0" y2="24.0" stroke="#94a3b8" stroke-width="5"/><line x1="296.0" y1="72.0" x2="252.0" y2="82.0" stroke="#94a3b8" stroke-width="5"/><line x1="296.0" y1="72.0" x2="338.0" y2="88.0" stroke="#94a3b8" stroke-width="5"/><line x1="296.0" y1="72.0" x2="282.0" y2="114.0" stroke="#94a3b8" stroke-width="5"/><circle cx="296" cy="72" r="11" fill="#334155" stroke="#334155" stroke-width="1"/><text x="296" y="76.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="296" cy="24" r="10" fill="#059669" stroke="#334155" stroke-width="1"/><text x="296" y="28.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="252" cy="82" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="252" y="86.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="338" cy="88" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="338" y="92.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="282" cy="114" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="282" y="118.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="296.0" y1="59.0" x2="296.0" y2="44.0" stroke="#c2410c" stroke-width="2"/><polygon points="296.0,36.0 300.5,44.0 291.5,44.0" fill="#c2410c"/><line x1="300.5" y1="55.0" x2="291.5" y2="55.0" stroke="#c2410c" stroke-width="2"/><line x1="263.7" y1="79.3" x2="275.5" y2="76.7" stroke="#c2410c" stroke-width="2"/><polygon points="283.3,74.9 276.5,81.0 274.5,72.3" fill="#c2410c"/><line x1="268.6" y1="82.8" x2="266.6" y2="74.0" stroke="#c2410c" stroke-width="2"/><line x1="326.8" y1="83.7" x2="315.6" y2="79.4" stroke="#c2410c" stroke-width="2"/><polygon points="308.1,76.6 317.2,75.2 314.0,83.6" fill="#c2410c"/><line x1="324.7" y1="78.1" x2="321.5" y2="86.5" stroke="#c2410c" stroke-width="2"/><line x1="285.8" y1="102.6" x2="289.4" y2="91.9" stroke="#c2410c" stroke-width="2"/><polygon points="291.9,84.3 293.6,93.3 285.1,90.5" fill="#c2410c"/><line x1="291.3" y1="100.2" x2="282.8" y2="97.4" stroke="#c2410c" stroke-width="2"/><line x1="344" y1="72" x2="344.0" y2="32.0" stroke="#7c3aed" stroke-width="4"/><polygon points="344,24 348.5,32.0 339.5,32.0" fill="#7c3aed"/><line x1="348.5" y1="68.0" x2="339.5" y2="68.0" stroke="#7c3aed" stroke-width="4"/><text x="56" y="146" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">H₂O</text><text x="176" y="146" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">NH₃</text><text x="296" y="146" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">CH₃Cl</text><text x="56" y="163" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">굽은 형</text><text x="176" y="163" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">삼각뿔</text><text x="296" y="163" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">사면체</text><text x="56" y="180" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">합 ≠ 0</text><text x="176" y="180" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">합 ≠ 0</text><text x="296" y="180" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">합 ≠ 0</text></svg><figcaption>결합의 쌍극자 모멘트가 상쇄되지 않아 분자의 쌍극자 모멘트가 0이 아니다</figcaption></figure><p>주황색 화살표는 결합의 쌍극자 모멘트, 보라색 화살표는 이것을 합한 <strong>분자의 쌍극자 모멘트</strong>입니다.</p><div class="table-wrap"><table>
+<thead><tr><th>분자</th><th>구조</th><th>결합의 쌍극자 모멘트</th><th>분자의 극성</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw">CO<sub>2</sub></span></span></td><td>선형</td><td>상쇄됨</td><td>무극성</td></tr>
+<tr><td><span class="hp"><span class="nw">BCl<sub>3</sub></span></span></td><td>평면 삼각형</td><td>상쇄됨</td><td>무극성</td></tr>
+<tr><td><span class="hp"><span class="nw">CH<sub>4</sub></span>, <span class="nw">CCl<sub>4</sub></span></span></td><td>정사면체</td><td>상쇄됨</td><td>무극성</td></tr>
+<tr><td><span class="hp"><span class="nw">H<sub>2</sub>O</span>, <span class="nw">H<sub>2</sub>S</span></span></td><td>굽은 형</td><td>상쇄되지 않음</td><td>극성</td></tr>
+<tr><td><span class="hp"><span class="nw">NH<sub>3</sub></span></span></td><td>삼각뿔</td><td>상쇄되지 않음</td><td>극성</td></tr>
+<tr><td><span class="hp"><span class="nw">CH<sub>3</sub>Cl</span>, <span class="nw">CH<sub>2</sub>Cl<sub>2</sub></span></span></td><td>사면체</td><td>상쇄되지 않음</td><td>극성</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+<span class="nw">CO<sub>2</sub></span>와 HCN은 모두 선형입니다. 두 분자의 극성을 비교해 봅시다.<br><br>
+<strong>1단계:</strong> <span class="nw">CO<sub>2</sub></span>: C 원자 양쪽에 같은 O 원자가 있어 크기가 같은 쌍극자 모멘트가 반대 방향을 향합니다. → 상쇄되어 <strong>무극성 분자</strong><br>
+<strong>2단계:</strong> HCN: C 원자 양쪽에 결합한 원자가 H와 N로 서로 다릅니다. → 상쇄되지 않아 <strong>극성 분자</strong>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>극성 공유 결합이 있다고 모두 극성 분자는 아닙니다. <span class="nw">CO<sub>2</sub></span>의 C와 O 사이는 <strong>극성 공유 결합</strong>이지만 분자는 <strong>무극성</strong>입니다.</li><li>중심 원자에 결합한 원자의 종류가 다르면 쌍극자 모멘트가 상쇄되지 않습니다. <span class="nw">CH<sub>4</sub></span>은 정사면체로 무극성이지만, H 1개가 Cl로 바뀐 <span class="nw">CH<sub>3</sub>Cl</span>은 정사면체가 아닌 사면체로 극성입니다.</li><li>"결합의 쌍극자 모멘트"와 "분자의 쌍극자 모멘트"를 구분해서 읽으세요.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q">다음 중 극성 공유 결합이 있지만 무극성 분자인 것을 모두 고르시오.<br><span class="nw">Cl<sub>2</sub></span>, <span class="nw">CO<sub>2</sub></span>, HCN, <span class="nw">CCl<sub>4</sub></span>, <span class="nw">NH<sub>3</sub></span></div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: <span class="nw">CO<sub>2</sub></span>, <span class="nw">CCl<sub>4</sub></span></strong><br>
+<span class="nw">CO<sub>2</sub></span>는 선형, <span class="nw">CCl<sub>4</sub></span>는 정사면체로 결합의 쌍극자 모멘트가 상쇄됩니다. <span class="nw">Cl<sub>2</sub></span>는 무극성 분자지만 결합도 무극성 공유 결합이고, HCN과 <span class="nw">NH<sub>3</sub></span>는 극성 분자입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 극성 분자와 무극성 분자의 성질 -->
+    <div class="acc-item" id="unit5-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Properties of Polar & Nonpolar Molecules</div>
+          <div class="acc-htitle">극성 분자와 무극성 분자의 성질</div>
+          <div class="acc-hdesc">대전체, 전기장, 용해성으로 구분하기</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">극성에 따라 성질이 달라집니다</div>
+극성 분자는 분자 안에 δ<sup>+</sup>를 띠는 부분과 δ<sup>−</sup>를 띠는 부분이 있어 <strong class="hp">전하를 띤 물체나 전기장의 영향</strong>을 받습니다. 물질이 어떤 용매에 잘 녹는지도 극성에 따라 달라집니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>성질</th><th>극성 분자</th><th>무극성 분자</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">분자의 쌍극자 모멘트</span></td><td>0이 아님</td><td>0</td></tr>
+<tr><td><span class="hp">기체에 전기장을 걸어 줄 때</span></td><td>일정한 방향으로 배열</td><td>일정한 방향으로 배열되지 않음</td></tr>
+<tr><td><span class="hp">잘 녹는 용매</span></td><td>극성 용매(물)</td><td>무극성 용매(헥세인)</td></tr>
+<tr><td><span class="hp">예</span></td><td><span class="nw">H<sub>2</sub>O</span>, <span class="nw">NH<sub>3</sub></span>, HF, HCl</td><td><span class="nw">I<sub>2</sub></span>, <span class="nw">Br<sub>2</sub></span>, <span class="nw">CO<sub>2</sub></span>, 헥세인(<span class="nw">C<sub>6</sub>H<sub>14</sub></span>)</td></tr>
+</tbody>
+</table></div><div class="sec-title">물줄기에 대전체를 가까이 대면</div><figure class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="대전체의 전하와 관계없이 물줄기는 대전체 쪽으로 끌려온다"><line x1="180" y1="6" x2="180" y2="198" stroke="#dbe4f3" stroke-width="1"/><rect x="40" y="4" width="12" height="26" rx="1" fill="#dbe7fd" stroke="#64748b" stroke-width="1.2"/><polygon points="40,30 52,30 48,46 44,46" fill="#dbe7fd" stroke="#64748b" stroke-width="1.2"/><path d="M46 46 C46 90 58 130 88 164" stroke="#60a5fa" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-14 134 92)"><rect x="94" y="84" width="78" height="15" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/></g><text x="104" y="80" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="16">+</text><text x="126" y="74" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="16">+</text><text x="148" y="69" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="16">+</text><line x1="51" y1="104" x2="57" y2="98" stroke="#64748b" stroke-width="1"/><circle cx="34" cy="122" r="28" fill="#fff" stroke="#9db4e0" stroke-width="1.5"/><circle cx="38" cy="122" r="12" fill="#dc2626" stroke="#1e293b" stroke-width="1"/><text x="38" y="126" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="25" cy="108" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><text x="25" y="112" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="25" cy="136" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><text x="25" y="140" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><rect x="226" y="4" width="12" height="26" rx="1" fill="#dbe7fd" stroke="#64748b" stroke-width="1.2"/><polygon points="226,30 238,30 234,46 230,46" fill="#dbe7fd" stroke="#64748b" stroke-width="1.2"/><path d="M232 46 C232 90 244 130 274 164" stroke="#60a5fa" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-14 320 92)"><rect x="280" y="84" width="78" height="15" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/></g><text x="290" y="80" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="16">−</text><text x="312" y="74" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="16">−</text><text x="334" y="69" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="16">−</text><line x1="237" y1="104" x2="243" y2="98" stroke="#64748b" stroke-width="1"/><circle cx="220" cy="122" r="28" fill="#fff" stroke="#9db4e0" stroke-width="1.5"/><circle cx="216" cy="122" r="12" fill="#dc2626" stroke="#1e293b" stroke-width="1"/><text x="216" y="126" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="229" cy="108" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><text x="229" y="112" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="229" cy="136" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><text x="229" y="140" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="90" y="182" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">(+)대전체</text><text x="90" y="199" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">O 원자(δ⁻) 쪽이 끌려옴</text><text x="272" y="182" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="13">(−)대전체</text><text x="272" y="199" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">H 원자(δ⁺) 쪽이 끌려옴</text></svg><figcaption>대전체의 전하와 관계없이 물줄기는 대전체 쪽으로 끌려온다</figcaption></figure><p>물 분자의 δ<sup>−</sup>를 띠는 부분은 (+)대전체 쪽으로, δ<sup>+</sup>를 띠는 부분은 (−)대전체 쪽으로 끌려옵니다. 그래서 <strong>어느 대전체를 대도</strong> 물줄기는 대전체 쪽으로 휩니다.</p><div class="blue-box">
+<div class="cb-title">🧪 탐구: 물의 극성 확인하기</div>
+플라스틱 막대와 유리 막대를 명주 헝겊에 문지르면 플라스틱 막대는 (−)전하, 유리 막대는 (+)전하를 띱니다. 두 막대를 차례로 물줄기에 가까이 대면 두 경우 모두 물줄기가 <strong>막대 쪽으로 끌려옵니다.</strong>
+</div><div class="sec-title">전기장 안에서의 배열</div><figure class="fig"><svg viewBox="0 0 360 174" role="img" aria-label="전기장 안에서 극성 분자는 일정한 방향으로 배열되고, 무극성 분자는 그렇지 않다"><rect x="22" y="6" width="132" height="126" rx="0" fill="#ecfdf5" stroke="none" stroke-width="0"/><rect x="8" y="6" width="14" height="126" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/><rect x="154" y="6" width="14" height="126" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/><text x="15" y="28" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="161" y="28" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><text x="15" y="60" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="161" y="60" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><text x="15" y="92" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="161" y="92" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><text x="15" y="124" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="161" y="124" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><rect x="206" y="6" width="132" height="126" rx="0" fill="#fff7ed" stroke="none" stroke-width="0"/><rect x="192" y="6" width="14" height="126" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/><rect x="338" y="6" width="14" height="126" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/><text x="199" y="28" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="345" y="28" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><text x="199" y="60" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="345" y="60" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><text x="199" y="92" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="345" y="92" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><text x="199" y="124" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">−</text><text x="345" y="124" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">+</text><circle cx="39" cy="30" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="59" cy="30" r="12" fill="#059669" stroke="#1e293b" stroke-width="1"/><text x="39" y="34" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="59" y="34" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="107" cy="36" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="127" cy="36" r="12" fill="#059669" stroke="#1e293b" stroke-width="1"/><text x="107" y="40" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="127" y="40" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="71" cy="66" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="91" cy="66" r="12" fill="#059669" stroke="#1e293b" stroke-width="1"/><text x="71" y="70" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="91" y="70" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="41" cy="98" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="61" cy="98" r="12" fill="#059669" stroke="#1e293b" stroke-width="1"/><text x="41" y="102" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="61" y="102" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="109" cy="104" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="129" cy="104" r="12" fill="#059669" stroke="#1e293b" stroke-width="1"/><text x="109" y="108" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="129" y="108" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><circle cx="230.8" cy="23.1" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="233.2" cy="36.9" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="293.9" cy="30.5" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="306.1" cy="37.5" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="255.7" cy="69.0" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="268.3" cy="63.0" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="308.5" cy="77.9" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="315.5" cy="90.1" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="221.1" cy="100.8" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="234.9" cy="103.2" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="284.5" cy="106.6" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="275.5" cy="117.4" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><text x="88" y="150" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">극성 분자 HCl</text><text x="272" y="150" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">무극성 분자 H₂</text><text x="88" y="168" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">H(δ⁺)는 (−)극 쪽으로</text><text x="272" y="168" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">방향이 제각각</text></svg><figcaption>전기장 안에서 극성 분자는 일정한 방향으로 배열되고, 무극성 분자는 그렇지 않다</figcaption></figure><div class="sec-title">극성과 용해성</div><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="물과 헥세인이 든 눈금실린더에 두 물질을 차례로 넣었을 때"><rect x="42" y="20" width="40" height="130" rx="3" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="43" y="54" width="38" height="46" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/><rect x="43" y="100" width="38" height="49" rx="0" fill="#e8f1fe" stroke="none" stroke-width="0"/><line x1="42" y1="100" x2="82" y2="100" stroke="#64748b" stroke-width="1.2"/><rect x="32" y="150" width="60" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/><rect x="172" y="20" width="40" height="130" rx="3" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="173" y="54" width="38" height="46" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/><rect x="173" y="100" width="38" height="49" rx="0" fill="#5cc8d0" stroke="none" stroke-width="0"/><line x1="172" y1="100" x2="212" y2="100" stroke="#64748b" stroke-width="1.2"/><rect x="162" y="150" width="60" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/><rect x="298" y="20" width="40" height="130" rx="3" fill="#fff" stroke="#64748b" stroke-width="1.5"/><rect x="299" y="54" width="38" height="46" rx="0" fill="#8b3a8f" stroke="none" stroke-width="0"/><rect x="299" y="100" width="38" height="49" rx="0" fill="#5cc8d0" stroke="none" stroke-width="0"/><line x1="298" y1="100" x2="338" y2="100" stroke="#64748b" stroke-width="1.2"/><rect x="288" y="150" width="60" height="8" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/><text x="38" y="81" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">헥세인</text><text x="38" y="129" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">물</text><line x1="98" y1="110" x2="148.0" y2="110.0" stroke="#c2410c" stroke-width="2"/><polygon points="156,110 148.0,114.5 148.0,105.5" fill="#c2410c"/><text x="127" y="70" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">황산</text><text x="127" y="85" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">구리(Ⅱ)</text><text x="127" y="100" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">오수화물</text><line x1="226" y1="110" x2="276.0" y2="110.0" stroke="#c2410c" stroke-width="2"/><polygon points="284,110 276.0,114.5 276.0,105.5" fill="#c2410c"/><text x="255" y="100" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">아이오딘</text><text x="62" y="178" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">두 층으로 나뉨</text><text x="192" y="178" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">물 층이 푸른색</text><text x="318" y="178" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">헥세인 층이</text><text x="318" y="193" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">보라색</text></svg><figcaption>물과 헥세인이 든 눈금실린더에 두 물질을 차례로 넣었을 때</figcaption></figure><ul class="ls"><li>물(극성)과 헥세인(무극성)은 서로 섞이지 않아 두 층으로 나누어집니다.</li><li>이온 결합 물질인 황산 구리(Ⅱ) 오수화물(<span class="nw">CuSO<sub>4</sub>·5H<sub>2</sub>O</span>)은 물에 녹아 푸른색을 띱니다.</li><li>무극성 분자인 아이오딘(<span class="nw">I<sub>2</sub></span>)은 헥세인에 녹아 보라색을 띱니다.</li></ul><div class="formula-box">
+<div class="formula-text">극성은 극성에, 무극성은 무극성에 잘 녹는다</div>
+<div class="formula-sub">이온 결합 물질은 극성 용매에 잘 녹습니다</div>
+</div><div class="sec-title">생활 속 사례</div><div class="table-wrap"><table>
+<thead><tr><th>사례</th><th>극성으로 설명하기</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">바이타민</span></td><td>수용성인 B, C는 대부분 소변으로 배출되므로 꾸준히 복용. 지용성인 A, D, E, K는 몸에 축적되므로 과다 복용 주의</td></tr>
+<tr><td><span class="hp">드라이클리닝</span></td><td>무극성인 유기 용매가 성질이 비슷한 기름때를 잘 녹임</td></tr>
+<tr><td><span class="hp">매운 음식과 우유</span></td><td>매운맛을 내는 캡사이신은 무극성. 물보다 우유의 지방 성분에 잘 녹음</td></tr>
+<tr><td><span class="hp">비누</span></td><td>극성 부분과 무극성 부분을 모두 가져 기름때를 물로 씻어 낼 수 있음</td></tr>
+<tr><td><span class="hp">마요네즈</span></td><td>달걀노른자의 레시틴이 극성 부분과 무극성 부분을 모두 가져 식용유와 식초가 잘 섞이게 함</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>물줄기는 (+)대전체에는 끌려오고 (−)대전체에는 밀려나는 것이 <strong>아닙니다.</strong> 물 분자의 방향이 바뀌어 두 경우 모두 끌려옵니다.</li><li>전기장에서 δ<sup>+</sup>를 띠는 부분은 <strong>(−)극</strong> 쪽, δ<sup>−</sup>를 띠는 부분은 <strong>(+)극</strong> 쪽을 향합니다.</li><li>황산 구리(Ⅱ) 오수화물은 극성 분자가 아니라 <strong>이온 결합 물질</strong>입니다. 그래도 극성 용매인 물에 잘 녹습니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 9</div>
+<div class="quiz-q">극성에 따른 성질에 대한 설명으로 옳은 것을 모두 고르시오.<br>ㄱ. 기체 상태의 <span class="nw">CO<sub>2</sub></span>에 전기장을 걸어 주면 O 원자가 (+)극 쪽을 향하여 배열된다.<br>ㄴ. 물줄기에 (−)대전체를 가까이 대면 H 원자 쪽이 대전체로 끌려온다.<br>ㄷ. 물과 헥세인이 든 시험관에 브로민(<span class="nw">Br<sub>2</sub></span>)을 넣고 저으면 브로민은 헥세인 층에 잘 녹는다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ, ㄷ</strong><br>
+<span class="nw">CO<sub>2</sub></span>에는 극성 공유 결합이 있지만 분자는 무극성이므로 전기장에서 일정한 방향으로 배열되지 않습니다. 물의 H 원자는 δ<sup>+</sup>를 띠어 (−)대전체로 끌려오고, 무극성 분자인 <span class="nw">Br<sub>2</sub></span>은 무극성 용매인 헥세인에 잘 녹습니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit5 -->
+
+</div><!-- /content-wrap -->
 
 <script>
 function showUnit(n, btn) {
-  ['unit1','unit2'].forEach(id => {
+  ['unit1','unit2','unit3','unit4','unit5'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('visible');
   });
@@ -889,6 +892,7 @@ function showUnit(n, btn) {
   if (target) target.classList.add('visible');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  btn.parentElement.scrollLeft = btn.offsetLeft - 40;
   document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
   const tabsTop = document.querySelector('.tabs-wrap').offsetTop;
   window.scrollTo({top: tabsTop - 10, behavior:'smooth'});
@@ -901,12 +905,7 @@ function toggleAcc(header) {
   if (!isOpen) {
     item.classList.add('open');
     setTimeout(() => {
-      const rect = item.getBoundingClientRect();
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const headerH = 54 + document.querySelector('.tabs-wrap').offsetHeight;
-      if (rect.top < headerH + 10) {
-        window.scrollTo({top: scrollTop + rect.top - headerH - 10, behavior:'smooth'});
-      }
+      item.scrollIntoView({behavior:'smooth', block:'nearest'});
     }, 50);
   }
 }
@@ -926,7 +925,7 @@ document.addEventListener('keydown', e => {
 
 // 주소로 중단원·소단원 바로 열기 — 통합과학과 같은 방식 (예: #unit2, #unit2-1)
 (function(){
-  const m = location.hash.match(/^#(?:s|unit)([1-6])(?:-([0-9]+))?$/);
+  const m = location.hash.match(/^#(?:s|unit)([1-5])(?:-([0-9]+))?$/);
   const btn = m && document.querySelectorAll('.tab-btn')[m[1]-1];
   if (!btn) return;
   showUnit(+m[1], btn);

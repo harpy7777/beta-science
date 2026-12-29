@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><script src="/favicon.js"></script>
+<meta charset="UTF-8"><script src="/favicon.js"></script><script type="module" src="/auth-guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>인후쌤의 과학 수업 관리 시스템 · 화학의 언어 · Ⅰ. 생활 속 화학과 물질의 양</title>
+<title>인후쌤의 과학 수업 관리 시스템 · 화학 · Ⅰ. 화학의 언어</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy:        #1e3a8a;
-  --royal:       #2563eb;
+  --navy:        #163f94;
+  --royal:       #1d4fb8;
   --blue-mid:    #3b82f6;
   --blue-light:  #60a5fa;
   --bg-tint:     #eff6ff;
@@ -18,20 +19,20 @@
   --border:      #bfdbfe;
   --border-soft: #e0eaff;
 
-  --chem:        #2563eb;
-  --chem-dark:   #1e3a8a;
-  --chem-mid:    #3b82f6;
-  --chem-light:  #60a5fa;
-  --chem-tint:   #eff6ff;
-  --chem-tint2:  #dbeafe;
-  --chem-border: #bfdbfe;
-  --chem-border2:#93c5fd;
+  --chem:        #1d4fb8;
+  --chem-dark:   #163f94;
+  --chem-mid:    #3b6fd6;
+  --chem-light:  #6b95e8;
+  --chem-tint:   #eef3fc;
+  --chem-tint2:  #dce7fa;
+  --chem-border: #bfd1f3;
+  --chem-border2:#7f9fdc;
 
   --text: #1d1d1f; --muted: #6e6e73; --dim: #aeaeb2;
   --bg: #f4f6fb; --white: #fff;
 
   --green:#059669;--green-bg:#ecfdf5;--green-border:#a7f3d0;
-  --blue2:#2563eb;--blue-bg:#eff6ff;--blue-border:#bfdbfe;
+  --blue2:#1d4fb8;--blue-bg:#eef3fc;--blue-border:#bfd1f3;
   --amber:#d97706;--amber-bg:#fffbeb;--amber-border:#fde68a;
   --red:#dc2626;--red-bg:#fef2f2;--red-border:#fecaca;
   --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-border:#ddd6fe;
@@ -62,9 +63,8 @@ img{max-width:100%}
 .logo-mark{width:28px;height:28px;min-width:28px;background:linear-gradient(135deg,var(--chem-mid),var(--chem-dark));border-radius:8px;display:flex;align-items:center;justify-content:center}
 .brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
-.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
+.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;flex-shrink:0}
 .back-btn{
   padding:0 13px;height:34px;min-width:34px;
   background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;
@@ -99,7 +99,7 @@ img{max-width:100%}
 }
 .hero-stat-card:hover{background:rgba(255,255,255,.25)}
 .hs-num{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;color:#fff;line-height:1}
-.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
+.hs-lbl{font-size:11px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
 
 /* ── Tabs ── */
 .tabs-wrap{
@@ -143,21 +143,21 @@ img{max-width:100%}
 .unit-banner{border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1rem}
 .ub-blue{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border)}
 .ub-emoji{font-size:2.2rem;flex-shrink:0;line-height:1;margin-top:2px}
-.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
+.ub-num{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
 .ub-title{font-size:clamp(1.05rem,4vw,1.25rem);font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
 .ub-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* ── Accordion ── */
 .acc-list{display:flex;flex-direction:column;gap:10px}
 .acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(37,99,235,.1)}
+.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
 .acc-header{display:flex;align-items:center;gap:11px;padding:1rem 1.1rem;cursor:pointer;user-select:none;transition:background .15s;-webkit-user-select:none}
 .acc-header:hover{background:var(--chem-tint)}
 .acc-header:active{background:var(--chem-tint2)}
 .acc-num{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--chem-dark)}
 .acc-item.open .acc-num{background:var(--chem);color:#fff}
 .acc-head-info{flex:1;min-width:0}
-.acc-subtitle{font-size:10px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-subtitle{font-size:11px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;overflow-wrap:anywhere}
 .acc-item.open .acc-subtitle{color:var(--chem)}
 .acc-htitle{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
 .acc-hdesc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -192,7 +192,7 @@ img{max-width:100%}
 /* ── Table ── */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.75rem 0;border-radius:11px;border:1.5px solid var(--chem-border)}
 .table-wrap table{width:100%;min-width:420px;border-collapse:collapse;font-size:12.5px}
-.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
+.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
 .table-wrap tbody td{padding:9px 12px;border-top:1px solid #e5e7eb;line-height:1.55;word-break:keep-all}
 .table-wrap tbody tr:hover td{background:var(--chem-tint)}
 
@@ -290,7 +290,7 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
 @media(max-width:480px){
   :root{--header-h:50px;--tabs-h:44px}
   .brand-name{font-size:13px}
-  .back-btn span{display:none} /* "뒤로" 텍스트 숨기고 아이콘만 */
+  .back-btn span+span{display:none} /* "뒤로" 텍스트 숨기고 아이콘만 */
   .back-btn{padding:0 10px;font-size:14px}
   .unit-banner{padding:.9rem 1rem}
   .ub-title{font-size:1rem}
@@ -302,7 +302,7 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
   .quiz-ans{font-size:12.5px}
   .formula-text{font-size:.88rem}
   .table-wrap table{font-size:12px}
-  .table-wrap thead th{font-size:10px;padding:8px 10px}
+  .table-wrap thead th{font-size:11px;padding:8px 10px}
   .table-wrap tbody td{padding:8px 10px}
   .point-box{grid-template-columns:1fr 1fr}
   .hero-desc{font-size:12px}
@@ -317,10 +317,29 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
   .acc-htitle{font-size:13px}
   .formula-text{font-size:.82rem}
 }
+
+/* ── 화학: 탭 3개(옆으로 밀기) · 그림 · 분수 · 수식 ── */
+.tabs-inner .tab-btn{flex:1 0 auto;min-width:max-content}
+.fig{background:#fff;border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem 1rem .75rem;margin:.75rem 0;text-align:center}
+.fig svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:inherit}
+.fig figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.55;word-break:keep-all}
+.m i{font-family:'Times New Roman',Times,serif;font-size:1.08em}
+.formula-text{word-break:keep-all;font-style:normal}
+.nw,.formula-text .m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;font-size:.92em;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
 .unit-section[id],.acc-item[id]{scroll-margin-top:130px}
 .header a.back-btn{text-decoration:none;white-space:nowrap}
+th{text-transform:none!important;letter-spacing:0!important}
+.ls{margin:.5rem 0;padding-left:1.1rem;font-size:13px;line-height:1.8;color:var(--text)}
+.ls li{margin:2px 0;word-break:keep-all}
+.eq{display:inline-block;max-width:100%}
+.ub-desc,.acc-desc{word-break:keep-all}
+sup{font-size:.72em;line-height:0;vertical-align:.45em}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}
+.formula-text sub{font-size:.68em}
 </style>
-<script>(function(){if(new URLSearchParams(location.search).get('student')!=='1')return;var here=location.pathname;function cross(a){var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#')return false;if(/^(javascript:|mailto:|tel:|sms:)/i.test(raw.trim()))return false;try{return new URL(a.href,location.href).pathname!==here;}catch(e){return false;}}function lock(){document.querySelectorAll('a[href]').forEach(function(a){if(!cross(a))return;a.removeAttribute('href');a.style.pointerEvents='none';a.style.cursor='default';a.setAttribute('aria-disabled','true');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock);else lock();document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&cross(a)){e.preventDefault();e.stopPropagation();}},true);})();</script></head>
+</head>
 <body>
 
 <!-- ── Header ── -->
@@ -346,15 +365,15 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
     <div class="breadcrumb">
       <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
       <a href="chemistry1.html" class="bc-item">화학 핵심 정리</a><span class="bc-sep">›</span>
-      <span class="bc-current">🔤 Ⅰ. 화학의 언어</span>
+      <span class="bc-current">⚗️ Ⅰ. 화학의 언어</span>
     </div>
     <div class="hero-eyebrow">📘 PART 01 · 화학의 언어 · UNIT 01</div>
-    <div class="hero-title">Ⅰ. 화학의 언어<br>완벽 상세 학습 가이드</div>
-    <div class="hero-desc">생활 속 화학, 몰과 물질의 양, 화학 반응식의 의미와 양적 관계까지<br>교과서 기반 핵심 개념을 완벽하게 학습합니다</div>
+    <div class="hero-title">Ⅰ. 화학의 언어<br>소단원별 핵심정리</div>
+    <div class="hero-desc">화학의 유용성, 몰, 화학 반응식과 양적 관계를<br>동아출판 교과서 순서대로 소단원별로 정리했습니다.</div>
     <div class="hero-stats">
-      <div class="hero-stat-card"><div class="hs-num">2</div><div class="hs-lbl">중단원</div></div>
-      <div class="hero-stat-card"><div class="hs-num">6</div><div class="hs-lbl">소단원</div></div>
-      <div class="hero-stat-card"><div class="hs-num">13</div><div class="hs-lbl">확인 문제</div></div>
+      <div class="hero-stat-card"><div class="hs-num">3</div><div class="hs-lbl">중단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">9</div><div class="hs-lbl">소단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">9</div><div class="hs-lbl">확인 문제</div></div>
       <div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div>
     </div>
   </div>
@@ -363,505 +382,444 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
 <!-- ── Tabs ── -->
 <div class="tabs-wrap">
   <div class="tabs-inner">
-    <button class="tab-btn active" onclick="showUnit(1,this)">🧪 1단원 · 생활 속 화학과 물질의 양</button>
-    <button class="tab-btn" onclick="showUnit(2,this)">⚗️ 2단원 · 화학 반응식</button>
+    <button class="tab-btn active" onclick="showUnit(1,this)">🧪 1단원 · 화학의 유용성</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">⚖️ 2단원 · 몰</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">🔥 3단원 · 화학 반응식과 양적 관계</button>
   </div>
 </div>
 
 <div class="content-wrap">
 
-<!-- ══════════════════════════════════════
-     중단원 1: 생활 속 화학과 물질의 양
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 1: 화학의 유용성 ══════════ -->
 <div id="unit1" class="unit-section visible">
   <div class="unit-banner ub-blue">
     <div class="ub-emoji">🧪</div>
     <div>
       <div class="ub-num">중단원 01</div>
-      <div class="ub-title">생활 속 화학과 물질의 양</div>
-      <div class="ub-desc">화학이 현대 과학·기술·사회에 미친 영향을 알고, 몰(mol)을 이용해 물질의 양을 표현하는 방법을 학습합니다.</div>
+      <div class="ub-title">화학의 유용성</div>
+      <div class="ub-desc">화학이 식량, 옷, 질병 문제를 어떻게 해결했는지, 현대 과학·기술·사회의 발전에 어떻게 쓰이는지 알아봅니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01 -->
+    <!-- 01 화학과 인류의 문제 해결 -->
     <div class="acc-item" id="unit1-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 01 · Chemistry &amp; Society</div>
-          <div class="acc-htitle">화학과 현대 과학·기술·사회</div>
-          <div class="acc-hdesc">암모니아 합성·합성 섬유·철의 제련·의약품 개발로 인류 문명 발전에 기여</div>
+          <div class="acc-subtitle">소단원 01 · Chemistry for Humanity</div>
+          <div class="acc-htitle">화학과 인류의 문제 해결</div>
+          <div class="acc-hdesc">암모니아 합성과 식량, 합성 섬유와 옷, 합성 의약품과 질병</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-        <div class="sec-title">화학과 우리 사회의 발전</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 화학 (Chemistry)이란?</div>
-          <span class="hp">화학</span>: 물질의 성질과 변화를 연구하고, 우리 생활에 필요한 물질을 만들거나 물질의 새로운 특성을 발견하여 <strong>유용한 기술로 활용하는 학문</strong>.<br><br>
-          화학은 합성 섬유·화학 전지·합성 의약품 등 다양한 형태로 현대 생활에 깊이 관여합니다.
-        </div>
-
-        <div class="sec-title">인류 문명 발전에 기여한 화학</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>분야</th><th>화학적 성과</th><th>의의</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">암모니아 합성</span></td><td>공기 중 질소를 이용한 합성법 개발 (20세기 초)</td><td>질소 비료 대량 생산 → 식량 생산량 획기적 증가</td></tr>
-            <tr><td><span class="hp">합성 섬유 개발</span></td><td>나일론 등 합성 섬유 대량 생산</td><td>천연 섬유 한계 극복, 기능성 섬유 개발</td></tr>
-            <tr><td><span class="hp">철의 제련</span></td><td>철광석 제련·가공 기술 발달 (18세기 이후)</td><td>철도·교량·선박·고층 건물 건설 가능</td></tr>
-            <tr><td><span class="hp">의약품 개발</span></td><td>페니실린 발견 후 분자 구조 변형·대량 생산</td><td>감염병 치료, 백신 개발 → 인류 수명 증가</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">지속가능한 미래를 만드는 화학</div>
-        <div class="blue-box">
-          <div class="cb-title">🌱 기후 위기와 화학의 역할</div>
-          화석 연료의 과도한 사용 → 온실 가스 배출 증가 → 급격한 기후 변화<br><br>
-          <strong>화학의 대응:</strong><br>
-          • <span class="hb">태양 전지</span>: 에너지 효율이 높은 소재 개발<br>
-          • <span class="hb">탄소 포집·활용·저장(CCUS)</span>: CO₂를 포집해 유용한 물질 전환 또는 지하 저장<br>
-          • 화학 반응을 활용한 대체 에너지 기술 개발
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 1</div>
-          <div class="quiz-q">화학이 인류 문명의 발전에 기여한 사례로 <strong>옳지 않은</strong> 것은?<br>① 다양한 기능을 갖춘 합성 섬유로 옷을 만들게 되었다.<br>② 의약품·백신의 발달로 질병을 치료하고 예방할 수 있게 되었다.<br>③ 기후 위기를 극복하기 위해 화석 연료의 사용량을 늘리는 방법을 개발했다.<br>④ 암모니아 합성법으로 질소 비료를 대량 생산해 식량 생산량을 늘렸다.<br>⑤ 철광석 제련 기술이 발달하여 철도, 대형 교량이 만들어졌다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: ③</strong><br><br>
-            화학은 <strong>화석 연료의 사용을 줄이고</strong> 대체 에너지 개발에 기여합니다. 탄소 포집·활용·저장(CCUS) 기술, 태양 전지 소재 개발 등이 화학의 역할입니다.
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">화학이란?</div>
+물질의 <strong class="hp">성질, 구조, 변화</strong> 등을 연구하는 학문입니다. 우리가 사는 집, 입는 옷, 먹는 음식이 모두 화학과 관련되어 있습니다.
+</div><div class="sec-title">화학이 해결한 세 가지 문제</div><div class="table-wrap"><table>
+<thead><tr><th>문제</th><th>화학 이전</th><th>화학의 해결</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">식량</span></td><td>동물의 분뇨와 퇴비만 질소 비료로 써서 식량 생산을 늘리는 데 한계가 있었음</td><td>하버가 <strong>공기 중의 질소를 수소와 반응</strong>시켜 암모니아를 대량 합성 → 질소 비료 대량 생산</td></tr>
+<tr><td><span class="hp">의류</span></td><td>천연 섬유는 대량 생산이 어렵고 쉽게 닳음</td><td>질기고 잘 구겨지지 않으며 대량 생산이 가능한 <strong>합성 섬유</strong> 개발</td></tr>
+<tr><td><span class="hp">질병</span></td><td>살리실산은 진통 효과가 있지만 떫은맛과 위장 장애가 있었음</td><td>호프만이 <strong>아세틸 살리실산(아스피린)</strong> 합성 → 부작용을 줄임</td></tr>
+</tbody>
+</table></div><div class="sec-title">식량 문제가 풀린 순서</div><div class="flow">
+<div class="flow-box">공기 중 질소 + 수소</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">암모니아 대량 합성</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">질소 비료 대량 생산</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">식량 생산량 증가</div>
+</div><div class="sec-title">천연 섬유와 합성 섬유</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>천연 섬유</th><th>합성 섬유</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">예</span></td><td>면, 마, 실크(비단)</td><td>나일론, 폴리에스터</td></tr>
+<tr><td><span class="hp">대량 생산</span></td><td>어려움</td><td>가능</td></tr>
+<tr><td><span class="hp">성질</span></td><td>촉감과 흡습성이 좋지만 쉽게 닳음</td><td>질기고 잘 구겨지지 않음</td></tr>
+</tbody>
+</table></div><ul class="ls"><li><strong>나일론</strong>: 캐러더스가 개발한 <strong class="hp">최초의 합성 섬유</strong>. 탄력성이 좋고 튼튼해 의류, 텐트, 낚싯줄, 밧줄, 칫솔에 이용</li><li><strong>폴리에스터</strong>: 오늘날 가장 널리 쓰이는 합성 섬유. 색이 잘 변하지 않고 세탁이 쉬움</li><li><strong>고어텍스</strong>: 눈과 비바람은 막고 땀은 배출 / <strong>발열 섬유</strong>: 스스로 열을 냄</li></ul><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+살리실산은 버드나무 껍질에 들어 있는 성분이고, 아세틸 살리실산(아스피린)은 합성해서 만든 <strong>최초의 합성 의약품</strong>입니다. 이름이 비슷하니 구분하세요.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">다음 중 옳은 것을 모두 고르시오.<br>ㄱ. 하버의 암모니아 합성에는 공기 중의 질소가 이용된다.<br>ㄴ. 폴리에스터는 최초의 합성 섬유이다.<br>ㄷ. 아세틸 살리실산은 살리실산의 부작용을 줄인 의약품이다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄱ, ㄷ</strong><br>
+최초의 합성 섬유는 나일론입니다. 폴리에스터는 오늘날 가장 널리 사용되는 합성 섬유입니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02 -->
+    <!-- 02 화학과 현대 과학·기술·사회의 발전 -->
     <div class="acc-item" id="unit1-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 02 · Mole &amp; Avogadro's Number</div>
-          <div class="acc-htitle">몰(mol)과 아보가드로수</div>
-          <div class="acc-hdesc">1 mol = 입자 6.02×10²³ 개 · 묶음 단위로 아주 작은 입자의 수를 표현</div>
+          <div class="acc-subtitle">소단원 02 · Chemistry in Modern Society</div>
+          <div class="acc-htitle">화학과 현대 과학·기술·사회의 발전</div>
+          <div class="acc-hdesc">화석 연료와 플라스틱, 반도체, 화학 전지, 신소재</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-        <div class="sec-title">몰(mol)이란?</div>
-        <div class="concept-box">
-          <div class="cb-title">🔢 몰 (Mole)</div>
-          원자나 분자처럼 물질을 이루는 입자는 매우 작고 가벼워 셀 수 없을 만큼 많습니다. 따라서 <strong>묶음 단위</strong>가 필요합니다.<br><br>
-          <span class="hp">몰(mol)</span>: 물질의 양을 나타내는 단위. <strong>1 몰(mol)은 입자 6.02×10²³ 개</strong>를 의미합니다.<br><br>
-          이 수를 <span class="hp">아보가드로수(Avogadro's number)</span>라고 합니다.
-        </div>
-        <div class="formula-box">
-          <div class="formula-text">1 mol = 6.02 × 10²³ 개</div>
-          <div class="formula-sub">아보가드로수 (Avogadro's Number) — 모든 물질에 동일하게 적용</div>
-        </div>
-
-        <div class="amber-box">
-          <div class="cb-title">💡 생활 속 묶음 단위 비유</div>
-          달걀 30개 = <span class="ha">1판</span>, 연필 12자루 = <span class="ha">1다스</span><br>
-          원자·분자 6.02×10²³ 개 = <span class="ha">1몰</span><br><br>
-          일상의 묶음 단위와 마찬가지로, 몰 단위를 사용하면 극히 작은 입자의 수를 편리하게 다룰 수 있습니다.
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 2</div>
-          <div class="quiz-q">이산화 탄소(CO₂) 1몰에 포함된 산소(O) 원자 수를 구하시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 1.204 × 10²⁴ 개</strong><br><br>
-            CO₂ 1분자에 O 원자가 <strong>2개</strong> 포함되어 있습니다.<br>
-            CO₂ 1 mol = 6.02×10²³ 개의 분자<br>
-            O 원자 수 = 6.02×10²³ × 2 = <strong>1.204 × 10²⁴ 개</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 03 -->
-    <div class="acc-item" id="unit1-3">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">03</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 03 · Molar Mass</div>
-          <div class="acc-htitle">몰질량 — 물질 1 mol의 질량</div>
-          <div class="acc-hdesc">몰질량(g/mol) = 구성 원자의 원자량 합 · 질량↔몰수↔입자수 상호 변환</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-        <div class="sec-title">몰질량 (Molar Mass)</div>
-        <div class="concept-box">
-          <div class="cb-title">⚖️ 몰질량이란?</div>
-          <span class="hp">몰질량</span>: 물질 1 몰의 질량. 단위는 <strong>g/mol</strong>.<br><br>
-          분자의 몰질량 = 분자를 구성하는 원자의 몰질량(원자량)을 모두 합한 값.
-        </div>
-
-        <div class="sec-title">주요 원자의 몰질량</div>
-        <div class="table-wrap"><table class="table-narrow">
-          <thead><tr><th>원자</th><th>H</th><th>C</th><th>N</th><th>O</th><th>Na</th><th>Mg</th><th>S</th><th>Cl</th></tr></thead>
-          <tbody>
-            <tr><td><strong>몰질량 (g/mol)</strong></td><td>1</td><td>12</td><td>14</td><td>16</td><td>23</td><td>24.3</td><td>32</td><td>35.5</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">분자 및 화합물 몰질량 계산 예시</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>물질</th><th>화학식</th><th>계산</th><th>몰질량(g/mol)</th></tr></thead>
-          <tbody>
-            <tr><td>물</td><td>H₂O</td><td>2×1 + 16</td><td><span class="hp">18</span></td></tr>
-            <tr><td>이산화 탄소</td><td>CO₂</td><td>12 + 2×16</td><td><span class="hp">44</span></td></tr>
-            <tr><td>염화 나트륨</td><td>NaCl</td><td>23 + 35.5</td><td><span class="hp">58.5</span></td></tr>
-            <tr><td>포도당</td><td>C₆H₁₂O₆</td><td>6×12 + 12×1 + 6×16</td><td><span class="hp">180</span></td></tr>
-            <tr><td>에탄올</td><td>C₂H₅OH</td><td>2×12 + 6×1 + 16</td><td><span class="hp">46</span></td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">몰, 질량, 입자 수의 상호 변환</div>
-        <div class="formula-box">
-          <div class="formula-text">몰(mol) = 질량(g) / 몰질량(g/mol) = 입자 수 / 6.02×10²³</div>
-          <div class="formula-sub">질량 ÷ 몰질량 = 몰 / 몰 × 몰질량 = 질량 / 몰 × 6.02×10²³ = 입자 수</div>
-        </div>
-
-        <div class="green-box">
-          <div class="cb-title">📐 풀이 예시 — 에탄올(C₂H₅OH) 23 g의 분자 수</div>
-          <strong>1단계:</strong> 몰질량 = 2×12 + 6×1 + 16 = <strong>46 g/mol</strong><br>
-          <strong>2단계:</strong> 양(mol) = 23 g ÷ 46 g/mol = <strong>0.5 mol</strong><br>
-          <strong>3단계:</strong> 분자 수 = 0.5 mol × 6.02×10²³ 개/mol = <strong>3.01×10²³ 개</strong>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 3</div>
-          <div class="quiz-q">물질 1 몰의 질량인 ( )을/를 이용하면 물질의 질량으로부터 양(mol)을 구할 수 있다. 괄호에 알맞은 말을 쓰시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 몰질량</strong><br><br>
-            몰질량(g/mol)은 물질 1 몰의 질량입니다. 질량(g) ÷ 몰질량(g/mol) = 양(mol)으로 계산합니다.
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 4</div>
-          <div class="quiz-q">메테인(CH₄) 0.5 몰에 들어 있는 수소(H) 원자의 질량은 몇 g인가? (단, H의 몰질량은 1 g/mol)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 2 g</strong><br><br>
-            CH₄ 1분자에 H 원자 4개 포함<br>
-            CH₄ 0.5 mol에 H 원자 = 0.5 × 4 = <strong>2 mol</strong><br>
-            H 원자 질량 = 2 mol × 1 g/mol = <strong>2 g</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 04 -->
-    <div class="acc-item" id="unit1-4">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">04</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 04 · Mole &amp; Gas Volume</div>
-          <div class="acc-htitle">몰과 기체의 부피</div>
-          <div class="acc-hdesc">0℃, 1기압에서 기체 1 mol = 22.4 L (기체 종류 무관) · 아보가드로 법칙</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-        <div class="sec-title">아보가드로 법칙과 기체의 부피</div>
-        <div class="concept-box">
-          <div class="cb-title">📦 기체 1 mol의 부피</div>
-          <span class="hp">아보가드로 법칙</span>: 같은 온도와 압력에서 기체의 종류와 관계없이 <strong>같은 부피 속에 포함된 기체 분자 수는 같다</strong>.<br><br>
-          따라서 <strong>0℃, 1기압</strong>에서 기체 <strong>1 mol의 부피는 모두 22.4 L</strong>입니다.
-        </div>
-        <div class="formula-box">
-          <div class="formula-text">0℃, 1기압 : 기체 1 mol = 22.4 L</div>
-          <div class="formula-sub">He 1 mol = O₂ 1 mol = CO₂ 1 mol = 22.4 L (모든 기체 동일)</div>
-        </div>
-
-        <div class="sec-title">몰, 질량, 입자 수, 기체 부피 통합 관계식</div>
-        <div class="formula-box">
-          <div class="formula-text">몰(mol) = 입자 수 / (6.02×10²³) = 질량(g) / 몰질량(g/mol) = 기체 부피(L) / 22.4 L/mol</div>
-          <div class="formula-sub">0℃, 1기압 조건에서 성립</div>
-        </div>
-
-        <div class="point-box">
-          <div class="point-card"><div class="pc-icon">🎈</div><div class="pc-title">헬륨(He) 1 mol</div><div class="pc-desc">22.4 L / 6.02×10²³ 개 / 4 g</div></div>
-          <div class="point-card"><div class="pc-icon">🌬️</div><div class="pc-title">산소(O₂) 1 mol</div><div class="pc-desc">22.4 L / 6.02×10²³ 개 / 32 g</div></div>
-          <div class="point-card"><div class="pc-icon">🌫️</div><div class="pc-title">이산화탄소(CO₂) 1 mol</div><div class="pc-desc">22.4 L / 6.02×10²³ 개 / 44 g</div></div>
-          <div class="point-card"><div class="pc-icon">💨</div><div class="pc-title">질소(N₂) 1 mol</div><div class="pc-desc">22.4 L / 6.02×10²³ 개 / 28 g</div></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 5</div>
-          <div class="quiz-q">0℃, 1기압에서 기체 1 몰의 부피는 ( ) L이다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 22.4</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 6</div>
-          <div class="quiz-q">0℃, 1기압에서 이산화 탄소(CO₂) 기체 11.2 L의 질량은 몇 g인가? (CO₂의 몰질량 = 44 g/mol)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 22 g</strong><br><br>
-            CO₂ 11.2 L의 양(mol) = 11.2 ÷ 22.4 = <strong>0.5 mol</strong><br>
-            질량 = 0.5 mol × 44 g/mol = <strong>22 g</strong>
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 7</div>
-          <div class="quiz-q">0℃, 1기압에서 다음 기체의 양(mol)을 구하시오.<br>(1) 메테인(CH₄) 22.4 L &nbsp; (2) 수소(H₂) 2.24 L &nbsp; (3) 질소(N₂) 5.6 L</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            (1) 22.4 ÷ 22.4 = <strong>1 mol</strong><br>
-            (2) 2.24 ÷ 22.4 = <strong>0.1 mol</strong><br>
-            (3) 5.6 ÷ 22.4 = <strong>0.25 mol</strong>
-          </div>
-        </div>
+<div class="sec-title">현대 사회를 받치는 화학</div><div class="table-wrap"><table>
+<thead><tr><th>분야</th><th>화학과의 관계</th><th>이용</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">화석 연료</span></td><td>석탄, 원유, 천연가스. 연소할 때 많은 열에너지가 발생</td><td>가정용 연료, 자동차 연료, 우주선 연료</td></tr>
+<tr><td><span class="hp">플라스틱</span></td><td>원유에서 정제한 <strong>나프타</strong>를 원료로 만듦. 원하는 모양으로 만들기 쉽고 가벼움</td><td>가구, 용기, 포장재, 장난감</td></tr>
+<tr><td><span class="hp">반도체</span></td><td>규소, 저마늄 등이 원료. 만드는 공정에 다양한 화학 반응 이용</td><td>휴대폰, 노트북, 전기 자동차, 인공지능 로봇</td></tr>
+<tr><td><span class="hp">화학 전지</span></td><td>자발적인 화학 반응으로 <strong>화학 에너지를 전기 에너지로</strong> 바꿈</td><td>소형 전자 기기, 전기 자동차(리튬 이온 전지)</td></tr>
+<tr><td><span class="hp">신소재</span></td><td>신소재 개발에도 화학이 중요하게 활용됨</td><td>터치스크린, 인공관절, 인공장기</td></tr>
+</tbody>
+</table></div><div class="sec-title">화석 연료의 두 얼굴</div><div class="flow">
+<div class="flow-box">화석 연료 이용</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">이산화 탄소 배출 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">기후변화의 원인</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">수소 연료 전지 같은 대체 에너지원 개발</div>
+</div><ul class="ls"><li>화석 연료 덕분에 생활은 편안하고 풍요로워졌지만, 이산화 탄소 배출량이 늘어 기후변화의 원인이 되기도 합니다.</li><li>이 문제를 해결하는 대체 에너지원 개발에도 화학이 기여합니다.</li></ul><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+플라스틱은 원유를 그대로 굳힌 것이 아닙니다. 원유를 분별 증류할 때 35 ℃~220 ℃에서 얻는 <strong>나프타</strong>가 원료입니다.
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">다음 설명에 해당하는 것을 각각 쓰시오.<br>(가) 전기적 성질이 도체와 부도체의 중간 정도인 물질<br>(나) 자발적인 화학 반응으로 화학 에너지를 전기 에너지로 바꾸는 장치</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 반도체 (나) 화학 전지</strong><br>
+반도체는 전자 기기에, 화학 전지는 소형 전자 기기와 전기 자동차에 쓰입니다. 리튬 이온 전지는 화학 전지의 대표적인 예입니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit1 -->
 
-<!-- ══════════════════════════════════════
-     중단원 2: 화학 반응식
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 2: 몰 ══════════ -->
 <div id="unit2" class="unit-section">
   <div class="unit-banner ub-blue">
-    <div class="ub-emoji">⚗️</div>
+    <div class="ub-emoji">⚖️</div>
     <div>
       <div class="ub-num">중단원 02</div>
-      <div class="ub-title">화학 반응식</div>
-      <div class="ub-desc">화학 반응식의 작성법과 의미를 이해하고, 반응물과 생성물의 양적 관계(몰비·질량비·부피비)를 계산하는 방법을 학습합니다.</div>
+      <div class="ub-title">몰</div>
+      <div class="ub-desc">아주 작은 입자를 묶어 세는 단위인 몰을 배우고, 입자 수, 질량, 기체의 부피를 몰로 바꾸는 방법을 익힙니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01 -->
+    <!-- 01 몰과 아보가드로수 -->
     <div class="acc-item" id="unit2-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 01 · Chemical Equation</div>
-          <div class="acc-htitle">화학 반응식의 의미와 작성법</div>
-          <div class="acc-hdesc">반응물 → 생성물 · 계수 맞추기 · 계수비 = 몰비 = 분자수비 = 기체 부피비</div>
+          <div class="acc-subtitle">소단원 01 · Mole & Avogadro's Number</div>
+          <div class="acc-htitle">몰과 아보가드로수</div>
+          <div class="acc-hdesc">입자 1몰 = 6.02×10²³개, 분자 속 원자의 양</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-        <div class="sec-title">화학 반응과 화학 반응식</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 화학 반응식 (Chemical Equation)</div>
-          <span class="hp">화학 반응</span>: 물질 사이에 상호작용이 일어나 성질이 다른 새로운 물질이 생성되는 현상. 반응 전후에 <strong>원자의 종류와 개수는 변하지 않는다</strong>.<br><br>
-          <span class="hp">화학 반응식</span>: 화학 반응에 참여하는 반응물과 생성물의 화학식을 이용하여 화학 반응을 나타낸 것.
-        </div>
-
-        <div class="sec-title">화학 반응식 작성 순서</div>
-        <div class="flow">
-          <div class="flow-box">① 반응물·생성물<br>화학식 쓰기</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">② '→' 기준<br>반응물(왼쪽) / 생성물(오른쪽)</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">③ 원자 종류·개수 같도록<br>계수 맞추기</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">④ 상태 기호<br>(s)(l)(g)(aq) 표기</div>
-        </div>
-
-        <div class="sec-title">작성 예시 — 수소 + 산소 → 물</div>
-        <div class="green-box">
-          <div class="cb-title">✅ 단계별 작성</div>
-          <strong>1단계:</strong> H₂ + O₂ → H₂O (계수 미확정)<br>
-          <strong>2단계:</strong> O 원자 맞추기: H₂ + O₂ → 2H₂O<br>
-          <strong>3단계:</strong> H 원자 맞추기: 2H₂ + O₂ → 2H₂O<br>
-          <strong>4단계:</strong> 상태 기호 추가: <span class="hb">2H₂(g) + O₂(g) → 2H₂O(l)</span>
-        </div>
-
-        <div class="blue-box">
-          <div class="cb-title">📝 상태 기호 정리</div>
-          고체(s) / 액체(l) / 기체(g) / 수용액(aq)<br><br>
-          계수는 가장 간단한 정수로 나타내고, 계수가 1이면 생략합니다.
-        </div>
-
-        <div class="sec-title">화학 반응식이 나타내는 정보</div>
-        <div class="concept-box">
-          <div class="cb-title">📊 암모니아 생성 반응: N₂(g) + 3H₂(g) → 2NH₃(g)</div>
-          <div class="table-wrap" style="margin-top:.6rem;"><table>
-            <thead><tr><th>정보</th><th>N₂</th><th>H₂</th><th>NH₃</th></tr></thead>
-            <tbody>
-              <tr><td><strong>계수(몰비·분자수비)</strong></td><td>1</td><td>3</td><td>2</td></tr>
-              <tr><td><strong>기체 부피비</strong> (0℃, 1기압)</td><td>22.4 L</td><td>67.2 L</td><td>44.8 L</td></tr>
-              <tr><td><strong>질량비</strong></td><td>28 g</td><td>6 g</td><td>34 g</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 주의: 몰비 ≠ 질량비</div>
-          화학 반응식의 계수비 = <span class="ha">몰비</span> = <span class="ha">분자수비</span> = <span class="ha">기체 부피비</span>(온도·압력 일정)<br>
-          그러나 <span class="hr">질량비</span>는 몰비에 각 물질의 몰질량을 곱해야 구할 수 있습니다.
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 8</div>
-          <div class="quiz-q">일산화 탄소(CO) 기체와 산소(O₂) 기체가 반응해 이산화 탄소(CO₂) 기체를 생성하는 반응을 상태 기호 포함 화학 반응식으로 나타내시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 2CO(g) + O₂(g) → 2CO₂(g)</strong><br><br>
-            반응 전후 원자 수 확인:<br>
-            C: 2개 = 2개 ✓ &nbsp; O: 2+2=4개 = 4개 ✓
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 9</div>
-          <div class="quiz-q">화학 반응 전후에 ( )의 종류와 개수는 변하지 않는다. 괄호에 알맞은 말을 쓰시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 원자</strong></div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">몰(mol)이란?</div>
+원자, 분자, 이온처럼 아주 작은 입자의 수를 나타내는 <strong class="hp">묶음 단위</strong>입니다. 달걀 30개를 한 판으로 세는 것과 같습니다.
+</div><div class="formula-box">
+<div class="formula-text">1몰 = 6.02×10<sup>23</sup>개</div>
+<div class="formula-sub">6.02×10<sup>23</sup>을 아보가드로수라고 합니다</div>
+</div><figure class="fig"><svg viewBox="0 0 360 128" role="img" aria-label="입자의 종류가 달라도 1몰에 들어 있는 입자 수는 같다"><rect x="8" y="10" width="164" height="34" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="90.0" y="31.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">물 1몰</text><circle cx="21" cy="83" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="21" y="87" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="47" cy="83" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="47" y="87" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="34" cy="71" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="34" y="75" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="77" cy="83" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="77" y="87" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="103" cy="83" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="103" y="87" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="90" cy="71" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="90" y="75" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="133" cy="83" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="133" y="87" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="159" cy="83" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="159" y="87" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="146" cy="71" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="146" y="75" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="90" y="118" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">물 분자 6.02×10²³개</text><rect x="188" y="10" width="164" height="34" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="270.0" y="31.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">흑연 1몰</text><circle cx="228" cy="68" r="10" fill="#334155" stroke="#1e293b" stroke-width="1"/><text x="228" y="72" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="254" cy="80" r="10" fill="#334155" stroke="#1e293b" stroke-width="1"/><text x="254" y="84" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="280" cy="68" r="10" fill="#334155" stroke="#1e293b" stroke-width="1"/><text x="280" y="72" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="306" cy="80" r="10" fill="#334155" stroke="#1e293b" stroke-width="1"/><text x="306" y="84" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><text x="270" y="118" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">탄소 원자 6.02×10²³개</text></svg><figcaption>입자의 종류가 달라도 1몰에 들어 있는 입자 수는 같다</figcaption></figure><div class="formula-box">
+<div class="formula-text">입자 수 = 물질의 양(mol) × 6.02×10<sup>23</sup></div>
+<div class="formula-sub">물질의 양(mol) = 입자 수 ÷ 아보가드로수</div>
+</div><div class="sec-title">분자 속 원자는 몇 몰일까?</div><p>분자 1개에 들어 있는 원자 수를 곱하면 됩니다. 물 분자 1몰에는 수소 원자 2몰과 산소 원자 1몰, 모두 <strong>3몰의 원자</strong>가 들어 있습니다.</p><figure class="fig"><svg viewBox="0 0 360 112" role="img" aria-label="물 분자 1몰은 수소 원자 2몰과 산소 원자 1몰로 이루어져 있다"><circle cx="33" cy="49" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="33" y="53" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="59" cy="49" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="59" y="53" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="46" cy="37" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="46" y="41" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="46" y="84" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">물 분자</text><text x="46" y="102" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">1몰</text><line x1="82" y1="40" x2="112.0" y2="40.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="120,40 112.0,44.5 112.0,35.5" fill="#1d4fb8"/><circle cx="152" cy="40" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="152" y="44" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="180" cy="40" r="10" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="180" y="44" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="166" y="84" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">수소 원자</text><text x="166" y="102" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">2몰</text><text x="224" y="46" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><circle cx="284" cy="40" r="13" fill="#dc2626" stroke="#1e293b" stroke-width="1"/><text x="284" y="44" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="284" y="84" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">산소 원자</text><text x="284" y="102" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">1몰</text></svg><figcaption>물 분자 1몰은 수소 원자 2몰과 산소 원자 1몰로 이루어져 있다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>물질 1몰</th><th>들어 있는 원자</th><th>원자의 총 양</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw">O<sub>2</sub></span></span></td><td>산소 2몰</td><td>2몰</td></tr>
+<tr><td><span class="hp"><span class="nw">H<sub>2</sub>O</span></span></td><td>수소 2몰, 산소 1몰</td><td>3몰</td></tr>
+<tr><td><span class="hp"><span class="nw">NH<sub>3</sub></span></span></td><td>질소 1몰, 수소 3몰</td><td>4몰</td></tr>
+<tr><td><span class="hp"><span class="nw">CH<sub>4</sub></span></span></td><td>탄소 1몰, 수소 4몰</td><td>5몰</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+"산소 1몰"이라고만 하면 산소 원자인지 산소 분자인지 알 수 없습니다. 산소 분자 1몰에는 산소 원자가 2몰 들어 있습니다.
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+암모니아(<span class="nw">NH<sub>3</sub></span>) 분자 0.5몰에 들어 있는 수소 원자는 몇 개일까요?<br><br>
+<strong>1단계:</strong> 암모니아 분자 1개에 수소 원자가 3개 있습니다.<br>
+<strong>2단계:</strong> 수소 원자의 양 = 0.5몰 × 3 = <strong>1.5몰</strong><br>
+<strong>3단계:</strong> 수소 원자 수 = 1.5 × 6.02×10<sup>23</sup> = <strong>9.03×10<sup>23</sup>개</strong>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">이산화 탄소(<span class="nw">CO<sub>2</sub></span>) 분자 3.01×10<sup>23</sup>개에 들어 있는 원자의 총 양(mol)은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 1.5몰</strong><br>
+<span class="nw">CO<sub>2</sub></span> 분자는 3.01×10<sup>23</sup> ÷ 6.02×10<sup>23</sup> = 0.5몰입니다. 분자 1개에 원자가 3개이므로 0.5 × 3 = 1.5몰입니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02 -->
+    <!-- 02 원자량, 분자량, 화학식량 -->
     <div class="acc-item" id="unit2-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 02 · Stoichiometry</div>
-          <div class="acc-htitle">화학 반응의 양적 관계</div>
-          <div class="acc-hdesc">계수비→몰비→질량비·부피비 계산 · 한계 반응물 개념 · 생성물 최대량 계산</div>
+          <div class="acc-subtitle">소단원 02 · Atomic, Molecular & Formula Mass</div>
+          <div class="acc-htitle">원자량, 분자량, 화학식량</div>
+          <div class="acc-hdesc">탄소 원자를 기준으로 정한 상대적 질량</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-        <div class="sec-title">화학 반응식을 이용한 양적 관계 계산</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 양적 관계 계산 흐름</div>
-          화학 반응에서 <strong>필요한 물질의 양</strong>을 계산할 때는 화학 반응식의 계수비를 이용합니다.
-        </div>
+<div class="concept-box">
+<div class="cb-title">왜 상대적 질량을 쓸까?</div>
+수소 원자 1개의 질량은 1.67×10<sup>−24</sup> g으로 매우 작아 그대로 쓰기 불편합니다. 그래서 특정 원자를 기준으로 비교한 <strong class="hp">상대적인 질량</strong>을 사용합니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">원자량</span></td><td>질량수가 12인 탄소 원자의 질량을 <strong>12</strong>로 정하고 비교한 원자의 상대적 질량</td><td>수소 1, 탄소 12, 질소 14, 산소 16</td></tr>
+<tr><td><span class="hp">분자량</span></td><td>분자를 이루는 원자들의 원자량을 모두 더한 값</td><td><span class="nw">H<sub>2</sub>O</span>: 1×2 + 16 = 18</td></tr>
+<tr><td><span class="hp">화학식량</span></td><td>화학식을 이루는 원자들의 원자량을 모두 더한 값</td><td><span class="nw">NaCl</span>: 23 + 35.5 = 58.5</td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 136" role="img" aria-label="양쪽 질량이 같을 때 원자의 개수비로 원자량을 구한다"><line x1="21" y1="58" x2="151" y2="58" stroke="#64748b" stroke-width="4"/><polygon points="86,60 72,88 100,88" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><circle cx="44" cy="50" r="8" fill="#334155" stroke="#1e293b" stroke-width="1"/><circle cx="114" cy="50" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="125" cy="50" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="136" cy="50" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="147" cy="50" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="114" cy="38" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="125" cy="38" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="136" cy="38" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="147" cy="38" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="114" cy="26" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="125" cy="26" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="136" cy="26" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><circle cx="147" cy="26" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1"/><text x="86" y="108" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">탄소 1개 = 수소 12개</text><text x="86" y="126" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">수소의 원자량 = 1</text><line x1="209" y1="58" x2="339" y2="58" stroke="#64748b" stroke-width="4"/><polygon points="274,60 260,88 288,88" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><circle cx="219" cy="50" r="8" fill="#334155" stroke="#1e293b" stroke-width="1"/><circle cx="230" cy="50" r="8" fill="#334155" stroke="#1e293b" stroke-width="1"/><circle cx="241" cy="50" r="8" fill="#334155" stroke="#1e293b" stroke-width="1"/><circle cx="252" cy="50" r="8" fill="#334155" stroke="#1e293b" stroke-width="1"/><circle cx="302" cy="50" r="8" fill="#dc2626" stroke="#1e293b" stroke-width="1"/><circle cx="313" cy="50" r="8" fill="#dc2626" stroke="#1e293b" stroke-width="1"/><circle cx="324" cy="50" r="8" fill="#dc2626" stroke="#1e293b" stroke-width="1"/><text x="274" y="108" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">탄소 4개 = 산소 3개</text><text x="274" y="126" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">산소의 원자량 = 16</text></svg><figcaption>양쪽 질량이 같을 때 원자의 개수비로 원자량을 구한다</figcaption></figure><ul class="ls"><li>원자량은 상대적인 값이므로 <strong>단위를 붙이지 않습니다.</strong></li><li>철, 칼륨, 염화 나트륨처럼 분자로 존재하지 않는 물질은 화학식량을 사용합니다.</li><li>넓은 뜻의 화학식량은 원자량과 분자량도 포함합니다.</li></ul><div class="sec-title">원자의 표시</div><p>질량수 = 양성자수 + 중성자수. 원소 기호의 왼쪽 위에 질량수, 왼쪽 아래에 원자 번호(양성자수)를 씁니다. 원자 번호는 생략할 수 있습니다.</p><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+질량이 같을 때 원자 1개의 질량비는 개수비의 <strong>반대</strong>입니다. X 원자 2개와 Y 원자 1개의 질량이 같으면 원자량은 Y가 X의 2배입니다.
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+탄산 칼슘(<span class="nw">CaCO<sub>3</sub></span>)의 화학식량을 구해 봅시다. (원자량: C 12, O 16, Ca 40)<br><br>
+<strong>1단계:</strong> 원자의 수를 셉니다: Ca 1개, C 1개, O 3개<br>
+<strong>2단계:</strong> 원자량을 더합니다: 40 + 12 + 16×3 = <strong>100</strong>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">X 원자 3개의 질량은 Y 원자 1개의 질량과 같고, Y의 원자량은 12이다. X의 원자량은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 4</strong><br>
+X 3개의 질량이 Y 1개와 같으므로 X의 원자량은 12 ÷ 3 = 4입니다.</div>
+</div>
+      </div>
+    </div>
 
-        <div class="flow">
-          <div class="flow-box">화학 반응식의<br>계수비</div>
-          <div class="flow-arrow">=</div>
-          <div class="flow-box">반응물·생성물의<br>몰비</div>
-          <div class="flow-arrow">=</div>
-          <div class="flow-box">기체 물질의<br>부피비</div>
-          <div class="flow-arrow">×몰질량↕÷몰질량</div>
-          <div class="flow-box">반응물·생성물의<br>질량비</div>
+    <!-- 03 몰과 질량 -->
+    <div class="acc-item" id="unit2-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Mole & Mass</div>
+          <div class="acc-htitle">몰과 질량</div>
+          <div class="acc-hdesc">몰질량 = 화학식량에 g을 붙인 값</div>
         </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">몰질량</div>
+물질 1몰의 질량입니다. 화학식량에 그램(g) 단위를 붙인 값과 같고, 단위는 <strong class="hp">g/mol</strong>입니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>물질</th><th>화학식량</th><th>1몰의 질량</th><th>몰질량</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">탄소 <span class="nw">C</span></span></td><td>12</td><td>12 g</td><td>12 g/mol</td></tr>
+<tr><td><span class="hp">물 <span class="nw">H<sub>2</sub>O</span></span></td><td>18</td><td>18 g</td><td>18 g/mol</td></tr>
+<tr><td><span class="hp">염화 나트륨 <span class="nw">NaCl</span></span></td><td>58.5</td><td>58.5 g</td><td>58.5 g/mol</td></tr>
+</tbody>
+</table></div><div class="formula-box">
+<div class="formula-text">물질의 양(mol) = <span class="fr"><span>물질의 질량(g)</span><span>몰질량(g/mol)</span></span></div>
+<div class="formula-sub">질량(g) = 물질의 양(mol) × 몰질량(g/mol)</div>
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+산소(<span class="nw">O<sub>2</sub></span>) 기체 8 g에 들어 있는 산소 원자의 양(mol)을 구해 봅시다. (O의 원자량 16)<br><br>
+<strong>1단계:</strong> <span class="nw">O<sub>2</sub></span>의 몰질량 = 16×2 = 32 g/mol<br>
+<strong>2단계:</strong> <span class="nw">O<sub>2</sub></span> 분자의 양 = 8 ÷ 32 = <strong>0.25몰</strong><br>
+<strong>3단계:</strong> 산소 원자의 양 = 0.25 × 2 = <strong>0.5몰</strong>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>H로 표시되는 수소 원자 1몰의 질량은 1 g이고, <span class="nw">H<sub>2</sub></span>로 표시되는 수소 분자 1몰의 질량은 2 g입니다. 화학식을 먼저 확인하세요.</li><li>질량이 같아도 몰질량이 다르면 입자 수가 다릅니다. 같은 질량이라면 <strong>몰질량이 작은 물질</strong>의 양(mol)이 더 큽니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">물(<span class="nw">H<sub>2</sub>O</span>) 9 g과 이산화 탄소(<span class="nw">CO<sub>2</sub></span>) 11 g 중 분자 수가 더 많은 것은? (원자량: H 1, C 12, O 16)</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 물(<span class="nw">H<sub>2</sub>O</span>)</strong><br>
+물은 9 ÷ 18 = 0.5몰, 이산화 탄소는 11 ÷ 44 = 0.25몰이므로 물의 분자 수가 2배입니다.</div>
+</div>
+      </div>
+    </div>
 
-        <div class="sec-title">물 분해 반응 양적 관계 예시</div>
-        <div class="green-box">
-          <div class="cb-title">🧮 2H₂O(l) → 2H₂(g) + O₂(g) — 수소 2 kg 얻기 위한 물의 질량</div>
-          <strong>계수비:</strong> H₂O : H₂ = 2 : 2 = 1 : 1<br>
-          <strong>질량비:</strong> H₂O : H₂ = 18 : 2<br>
-          <strong>계산:</strong> H₂O : H₂ = 18 : 2 = x : 2000(g)<br>
-          ∴ x = <strong>18,000 g = 18 kg</strong>
+    <!-- 04 몰과 기체의 부피 -->
+    <div class="acc-item" id="unit2-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04 · Mole & Gas Volume</div>
+          <div class="acc-htitle">몰과 기체의 부피</div>
+          <div class="acc-hdesc">아보가드로 법칙, 0 ℃ 1기압에서 기체 1몰 = 22.4 L</div>
         </div>
-
-        <div class="sec-title">한계 반응물과 생성물 최대량</div>
-        <div class="blue-box">
-          <div class="cb-title">📌 한계 반응물 (Limiting Reactant)</div>
-          반응물 중 하나가 모두 소모되면 반응이 더 이상 진행되지 않습니다. 이렇게 <strong>반응을 제한하는 반응물</strong>을 한계 반응물이라고 합니다.<br><br>
-          화학 반응식으로 <strong>주어진 반응물로부터 최대로 생성되는 생성물의 양</strong>을 계산할 수 있습니다.
-        </div>
-
-        <div class="sec-title">계산 예시 — Mg과 HCl 반응</div>
-        <div class="green-box">
-          <div class="cb-title">🧮 Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)<br>HCl 0.2 mol, Mg 1.2 g 반응 시 H₂(g) 부피 (0℃, 1기압)</div>
-          <strong>1단계 — 각 반응물의 양 계산:</strong><br>
-          • Mg: 1.2 g ÷ 24 g/mol = <strong>0.05 mol</strong><br>
-          • HCl: <strong>0.2 mol</strong><br><br>
-          <strong>2단계 — 몰비 확인 (Mg : HCl = 1 : 2):</strong><br>
-          • Mg 0.05 mol 반응에 필요한 HCl = 0.1 mol<br>
-          • HCl 0.2 mol 중 0.1 mol만 반응 → <span class="hb">Mg이 한계 반응물</span><br><br>
-          <strong>3단계 — H₂ 생성량 (Mg : H₂ = 1 : 1):</strong><br>
-          • H₂ = 0.05 mol<br>
-          • 부피 = 0.05 mol × 22.4 L/mol = <strong>1.12 L</strong>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 10</div>
-          <div class="quiz-q">다음은 물 분해 반응의 화학 반응식이다.<br><br>2H₂O(l) → 2H₂(g) + O₂(g)<br><br>이 반응의 양적 관계에 대한 설명으로 옳은 것만을 보기에서 있는 대로 고르시오. (H = 1 g/mol, O = 16 g/mol)<br><br>ㄱ. 생성물의 몰비는 H₂ : O₂ = 2 : 1이다.<br>ㄴ. H₂O(l) 1 L가 분해되면 H₂(g) 1 L가 생성된다.<br>ㄷ. H₂O(l) 18 g이 분해되면 O₂(g) 8 g이 생성된다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: ㄱ</strong><br><br>
-            <strong>ㄱ. 옳음</strong> — 계수비 H₂ : O₂ = 2 : 1이므로 몰비도 2 : 1<br><br>
-            <strong>ㄴ. 틀림</strong> — 부피비는 기체에만 적용. H₂O는 액체(l)이므로 기체 부피비 적용 불가<br><br>
-            <strong>ㄷ. 틀림</strong> — H₂O 18 g = 1 mol → O₂ 0.5 mol → O₂ 질량 = 0.5 × 32 = <strong>16 g</strong> (8 g이 아님)
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 11</div>
-          <div class="quiz-q">질소(N₂)와 충분한 양의 수소(H₂)를 반응시켜 암모니아(NH₃) 10 몰을 생성하는 데 필요한 N₂의 질량은 몇 g인가? (N₂의 몰질량 = 28 g/mol)<br><br>N₂(g) + 3H₂(g) → 2NH₃(g)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 140 g</strong><br><br>
-            계수비 N₂ : NH₃ = 1 : 2<br>
-            NH₃ 10 mol 생성에 필요한 N₂ = 10 ÷ 2 = <strong>5 mol</strong><br>
-            N₂ 질량 = 5 mol × 28 g/mol = <strong>140 g</strong>
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 12</div>
-          <div class="quiz-q">CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + CO₂(g) + H₂O(l)<br><br>0℃, 1기압에서 탄산 칼슘 1 g이 충분한 양의 염산과 완전히 반응할 때 생성되는 이산화 탄소 기체의 부피(L)를 구하시오. (CaCO₃의 몰질량 = 100 g/mol)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 0.224 L</strong><br><br>
-            CaCO₃ = 1 g ÷ 100 g/mol = <strong>0.01 mol</strong><br>
-            계수비 CaCO₃ : CO₂ = 1 : 1 → CO₂ = 0.01 mol<br>
-            CO₂ 부피 = 0.01 mol × 22.4 L/mol = <strong>0.224 L</strong>
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">🚀 심화 문제 — 에어백 계산</div>
-          <div class="quiz-q">자동차 에어백은 아자이드화 나트륨(NaN₃) 고체가 분해되면서 발생하는 질소 기체에 의해 팽창한다.<br><br>2NaN₃(s) → 2Na(s) + 3N₂(g)<br><br>에어백을 75 L 부피로 부풀리기 위해 필요한 NaN₃의 질량을 구하시오. (N = 14 g/mol, Na = 23 g/mol, 기체 1 mol의 부피 = 25 L)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 130 g</strong><br><br>
-            필요한 N₂의 양 = 75 L ÷ 25 L/mol = <strong>3 mol</strong><br>
-            계수비 NaN₃ : N₂ = 2 : 3<br>
-            필요한 NaN₃ = 3 × (2/3) = <strong>2 mol</strong><br>
-            NaN₃ 몰질량 = 23 + 3×14 = <strong>65 g/mol</strong><br>
-            NaN₃ 질량 = 2 mol × 65 g/mol = <strong>130 g</strong>
-          </div>
-        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">아보가드로 법칙</div>
+온도와 압력이 같을 때 모든 기체는 <strong class="hp">같은 부피 속에 같은 수의 분자</strong>가 들어 있습니다.
+</div><figure class="fig"><svg viewBox="0 0 360 146" role="img" aria-label="0 ℃, 1기압에서는 기체의 종류와 관계없이 1몰의 부피가 22.4 L이다"><ellipse cx="60" cy="46" rx="48" ry="42" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="60" y="108" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">22.4 L</text><text x="60" y="124" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">분자 6.02×10²³개</text><text x="60" y="141" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">수소 2 g</text><ellipse cx="180" cy="46" rx="48" ry="42" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180" y="108" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">22.4 L</text><text x="180" y="124" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">분자 6.02×10²³개</text><text x="180" y="141" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">질소 28 g</text><ellipse cx="300" cy="46" rx="48" ry="42" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="300" y="108" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">22.4 L</text><text x="300" y="124" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">분자 6.02×10²³개</text><text x="300" y="141" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">이산화 탄소 44 g</text><circle cx="38" cy="32" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="38" y="36" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="54" cy="32" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="54" y="36" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="68" cy="54" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="68" y="58" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="84" cy="54" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="84" y="58" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="152" cy="34" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="152" y="38" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="172" cy="34" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="172" y="38" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="186" cy="60" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="186" y="64" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="206" cy="60" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="206" y="64" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="281" cy="30" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="281" y="34" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="319" cy="30" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="319" y="34" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="300" cy="30" r="11" fill="#334155" stroke="#334155" stroke-width="1"/><text x="300" y="34" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><circle cx="281" cy="60" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="281" y="64" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="319" cy="60" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="319" y="64" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="300" cy="60" r="11" fill="#334155" stroke="#334155" stroke-width="1"/><text x="300" y="64" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text></svg><figcaption>0 ℃, 1기압에서는 기체의 종류와 관계없이 1몰의 부피가 22.4 L이다</figcaption></figure><div class="formula-box">
+<div class="formula-text">기체 1몰의 부피 = 22.4 L</div>
+<div class="formula-sub">0 ℃, 1기압일 때의 값</div>
+</div><div class="formula-box">
+<div class="formula-text">기체의 양(mol) = <span class="fr"><span>기체의 부피(L)</span><span>기체 1몰의 부피(L/mol)</span></span></div>
+<div class="formula-sub">부피(L) = 기체의 양(mol) × 기체 1몰의 부피(L/mol)</div>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>22.4 L는 <strong>0 ℃, 1기압</strong>에서만 쓸 수 있습니다. 20 ℃, 1기압에서는 기체 1몰의 부피가 24 L입니다. 문제에 주어진 조건을 꼭 확인하세요.</li><li>기체에만 쓸 수 있습니다. 물(액체)이나 염화 나트륨(고체)의 양은 부피가 아니라 질량으로 구합니다.</li></ul>
+</div><div class="sec-title">몰로 한 번에 정리</div><figure class="fig"><svg viewBox="0 0 360 188" role="img" aria-label="몰을 가운데에 두면 입자 수, 질량, 부피를 서로 바꿀 수 있다"><rect x="120" y="70" width="120" height="48" rx="10" fill="#1d4fb8" stroke="#163f94" stroke-width="1.5"/><text x="180" y="100" fill="#fff" text-anchor="middle" font-weight="700" font-size="14">물질의 양(mol)</text><rect x="6" y="8" width="104" height="40" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="58.0" y="32.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">입자 수(개)</text><rect x="250" y="8" width="104" height="40" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="302.0" y="32.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">질량(g)</text><rect x="118" y="146" width="124" height="36" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="168.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">기체의 부피(L)</text><line x1="122" y1="72" x2="98.5" y2="54.7" stroke="#1d4fb8" stroke-width="2"/><polygon points="92,50 101.1,51.1 95.8,58.4" fill="#1d4fb8"/><text x="8" y="68" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">× 6.02×10²³</text><line x1="238" y1="72" x2="261.5" y2="54.7" stroke="#1d4fb8" stroke-width="2"/><polygon points="268,50 264.2,58.4 258.9,51.1" fill="#1d4fb8"/><text x="352" y="68" fill="#163f94" text-anchor="end" font-weight="700" font-size="12">× 몰질량</text><line x1="180" y1="120" x2="180.0" y2="136.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="180,144 175.5,136.0 184.5,136.0" fill="#1d4fb8"/><text x="190" y="136" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">× 기체 1몰의 부피</text></svg><figcaption>몰을 가운데에 두면 입자 수, 질량, 부피를 서로 바꿀 수 있다</figcaption></figure><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+20 ℃, 1기압에서 메테인(<span class="nw">CH<sub>4</sub></span>) 기체 4 g의 부피를 구해 봅시다. (분자량 16, 이 조건에서 기체 1몰의 부피는 24 L)<br><br>
+<strong>1단계:</strong> 메테인의 양 = 4 ÷ 16 = <strong>0.25몰</strong><br>
+<strong>2단계:</strong> 부피 = 0.25 × 24 = <strong>6 L</strong>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">같은 온도와 압력에서 수소(<span class="nw">H<sub>2</sub></span>) 기체 2 L와 암모니아(<span class="nw">NH<sub>3</sub></span>) 기체 1 L가 있다. 두 기체의 전체 원자 수를 비교하면?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 서로 같다</strong><br>
+같은 온도와 압력에서 부피비는 분자 수의 비와 같으므로 분자 수는 2 : 1입니다. 원자 수는 <span class="nw">H<sub>2</sub></span>가 2×2 = 4, <span class="nw">NH<sub>3</sub></span>가 1×4 = 4로 같습니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit2 -->
 
-</div><!-- /content-wrap -->
+<!-- ══════════ 중단원 3: 화학 반응식과 양적 관계 ══════════ -->
+<div id="unit3" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🔥</div>
+    <div>
+      <div class="ub-num">중단원 03</div>
+      <div class="ub-title">화학 반응식과 양적 관계</div>
+      <div class="ub-desc">화학 반응을 식으로 나타내고, 계수비를 이용해 반응한 물질과 생긴 물질의 양을 계산합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
 
-<script type="module">
-  import { initializeApp }               from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  const cfg = {
-    apiKey:"AIzaSyD5MQx_rXO_xRYelyKxK090TaKa3Gg2D3k",
-    authDomain:"beta-science.firebaseapp.com",
-    projectId:"beta-science",
-    storageBucket:"beta-science.firebasestorage.app",
-    messagingSenderId:"650652155367",
-    appId:"1:650652155367:web:41d2958e675cb4edd4d142"
-  };
-  const app  = initializeApp(cfg);
-  const auth = getAuth(app);
-  onAuthStateChanged(auth, user => {
-    if (!user && new URLSearchParams(location.search).get('student') !== '1') { location.replace('/login.html'); }
-  });
-</script>
+    <!-- 01 화학 반응식 -->
+    <div class="acc-item" id="unit3-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Chemical Equation</div>
+          <div class="acc-htitle">화학 반응식</div>
+          <div class="acc-hdesc">화학식으로 쓰고, 원자의 수가 같도록 계수 맞추기</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">화학 반응식</div>
+화학 반응을 <strong class="hp">화학식과 숫자, 기호</strong>로 나타낸 식입니다. 반응이 일어나면 원자 사이의 결합이 끊어지고 새로운 결합이 만들어집니다.
+</div><div class="sec-title">만드는 순서</div><div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>할 일</th><th>예: 물의 생성</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">1단계</span></td><td>반응물은 왼쪽, 생성물은 오른쪽에 화학식으로 쓰고 → 와 + 로 연결</td><td><span class="eq"><span class="nw">H<sub>2</sub></span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">H<sub>2</sub>O</span></span></td></tr>
+<tr><td><span class="hp">2단계</span></td><td>반응 전후 원자의 종류와 수가 같도록 계수를 맞춤. 가장 간단한 정수로 쓰고 1은 생략</td><td><span class="eq"><span class="nw">2H<sub>2</sub></span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">2H<sub>2</sub>O</span></span></td></tr>
+<tr><td><span class="hp">상태 표시</span></td><td>필요하면 화학식 뒤에 상태를 붙임</td><td><span class="eq"><span class="nw">2H<sub>2</sub></span>(g) + <span class="nw">O<sub>2</sub></span>(g) → <span class="nw">2H<sub>2</sub>O</span>(l)</span></td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 104" role="img" aria-label="반응 전후에 원자의 종류와 수가 같다"><circle cx="26" cy="30" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="26" y="34" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="42" cy="30" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="42" y="34" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="26" cy="60" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="26" y="64" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="42" cy="60" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="42" y="64" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="74" y="50" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><circle cx="104" cy="46" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="104" y="50" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="124" cy="46" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="124" y="50" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><line x1="146" y1="46" x2="178.0" y2="46.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="186,46 178.0,50.5 178.0,41.5" fill="#1d4fb8"/><circle cx="211" cy="51" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="211" y="55" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="237" cy="51" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="237" y="55" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="224" cy="39" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="224" y="43" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="271" cy="51" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="271" y="55" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="297" cy="51" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="297" y="55" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="284" cy="39" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="284" y="43" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="74" y="92" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">수소 원자 4개, 산소 원자 2개</text><text x="254" y="92" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">수소 원자 4개, 산소 원자 2개</text><text x="166" y="92" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="16">=</text></svg><figcaption>반응 전후에 원자의 종류와 수가 같다</figcaption></figure><p>상태 기호: 고체 <strong>s</strong>, 액체 <strong>l</strong>, 기체 <strong>g</strong>, 수용액 <strong>aq</strong></p><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+화학 반응에서 원자는 새로 생기거나 사라지지 않습니다. 그래서 반응 전후 원자의 종류와 수가 같도록 <strong>화학식 앞에 계수를 붙입니다.</strong>
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+메탄올(<span class="nw">CH<sub>3</sub>OH</span>)의 연소 반응식을 완성해 봅시다. <span class="eq">a<span class="nw">CH<sub>3</sub>OH</span> + b<span class="nw">O<sub>2</sub></span> → c<span class="nw">CO<sub>2</sub></span> + d<span class="nw">H<sub>2</sub>O</span></span><br><br>
+<strong>1단계:</strong> 원자 수로 식을 세웁니다. C: a = c / H: 4a = 2d / O: a + 2b = 2c + d<br>
+<strong>2단계:</strong> a = 1로 두면 c = 1, d = 2, b = 1.5입니다.<br>
+<strong>3단계:</strong> 모두 2배 하여 정수로 만듭니다. <strong><span class="eq"><span class="nw">2CH<sub>3</sub>OH</span> + <span class="nw">3O<sub>2</sub></span> → <span class="nw">2CO<sub>2</sub></span> + <span class="nw">4H<sub>2</sub>O</span></span></strong>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q">에테인(<span class="nw">C<sub>2</sub>H<sub>6</sub></span>)의 연소 반응식 <span class="eq">2<span class="nw">C<sub>2</sub>H<sub>6</sub></span> + a<span class="nw">O<sub>2</sub></span> → b<span class="nw">CO<sub>2</sub></span> + c<span class="nw">H<sub>2</sub>O</span></span>에서 a + b + c는?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 17</strong><br>
+C 원자가 4개이므로 b = 4, H 원자가 12개이므로 c = 6입니다. 오른쪽의 O 원자는 4×2 + 6 = 14개이므로 a = 7이고, 합은 17입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 화학 반응식에서 알 수 있는 정보 -->
+    <div class="acc-item" id="unit3-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Information from Equations</div>
+          <div class="acc-htitle">화학 반응식에서 알 수 있는 정보</div>
+          <div class="acc-hdesc">계수비 = 몰비 = 부피비(기체일 때)</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="formula-box">
+<div class="formula-text">계수비 = 몰비 = 부피비(기체일 때)</div>
+<div class="formula-sub">부피비는 온도와 압력이 일정한 기체에만 적용됩니다</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th><span class="nw">CH<sub>4</sub></span>의 연소</th><th><span class="nw">CH<sub>4</sub></span>(g)</th><th><span class="nw">2O<sub>2</sub></span>(g)</th><th><span class="nw">CO<sub>2</sub></span>(g)</th><th><span class="nw">2H<sub>2</sub>O</span>(l)</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">계수</span></td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td><span class="hp">물질의 양(mol)</span></td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td><span class="hp">부피(0 ℃, 1기압)</span></td><td>22.4 L</td><td>44.8 L</td><td>22.4 L</td><td>기체가 아님</td></tr>
+<tr><td><span class="hp">질량</span></td><td>16 g</td><td>64 g</td><td>44 g</td><td>36 g</td></tr>
+</tbody>
+</table></div><ul class="ls"><li>반응물의 질량 합: 16 + 64 = <strong>80 g</strong></li><li>생성물의 질량 합: 44 + 36 = <strong>80 g</strong> → 반응 전후 질량의 합이 같습니다.</li></ul><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>계수비와 <strong>질량비는 같지 않습니다.</strong> 물질마다 몰질량이 다르기 때문입니다. 위 반응에서 메테인과 산소의 계수비는 1 : 2지만 질량비는 1 : 4입니다.</li><li>부피비를 쓸 때는 상태를 확인하세요. 위 반응에서 물은 액체(l)이므로 기체의 부피비에 넣지 않습니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">3H<sub>2</sub></span>(g) → <span class="nw">2NH<sub>3</sub></span>(g)</span> 반응에서, 같은 온도와 압력에서 수소 6 L가 모두 반응할 때 생성되는 암모니아의 부피는?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 4 L</strong><br>
+기체의 부피비는 계수비와 같으므로 수소 : 암모니아 = 3 : 2입니다. 6 L × 2 ÷ 3 = 4 L입니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 화학 반응에서의 양적 관계 -->
+    <div class="acc-item" id="unit3-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Stoichiometry</div>
+          <div class="acc-htitle">화학 반응에서의 양적 관계</div>
+          <div class="acc-hdesc">질량과 부피 계산, 먼저 소모되는 반응물 찾기</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">계산의 핵심</div>
+주어진 양을 <strong class="hp">먼저 몰로 바꾸고</strong>, 계수비로 다른 물질의 몰을 구한 다음, 원하는 단위로 바꿉니다.
+</div><figure class="fig"><svg viewBox="0 0 360 96" role="img" aria-label="질량이 주어지면 몰로 바꾼 뒤 계수비를 쓴다"><rect x="2" y="20" width="76" height="46" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="40.0" y="40.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">A의 질량</text><text x="40.0" y="55.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">(g)</text><line x1="80" y1="43" x2="94.0" y2="43.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="102,43 94.0,47.5 94.0,38.5" fill="#1d4fb8"/><rect x="104" y="20" width="66" height="46" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="137.0" y="40.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">A의 양</text><text x="137.0" y="55.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">(mol)</text><line x1="172" y1="43" x2="188.0" y2="43.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="196,43 188.0,47.5 188.0,38.5" fill="#c2410c"/><rect x="198" y="20" width="66" height="46" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="231.0" y="40.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">B의 양</text><text x="231.0" y="55.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">(mol)</text><line x1="266" y1="43" x2="280.0" y2="43.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="288,43 280.0,47.5 280.0,38.5" fill="#1d4fb8"/><rect x="290" y="20" width="68" height="46" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="324.0" y="40.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">B의 질량</text><text x="324.0" y="55.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">(g)</text><text x="91" y="86" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">÷ 몰질량</text><text x="184" y="86" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">계수비</text><text x="277" y="86" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">× 몰질량</text><text x="184" y="13" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">핵심 단계</text></svg><figcaption>질량이 주어지면 몰로 바꾼 뒤 계수비를 쓴다</figcaption></figure><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+마그네슘 6 g이 모두 연소할 때 생기는 산화 마그네슘의 질량은? <span class="eq"><span class="nw">2Mg</span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">2MgO</span></span> (원자량: Mg 24, O 16)<br><br>
+<strong>1단계:</strong> Mg의 양 = 6 ÷ 24 = <strong>0.25몰</strong><br>
+<strong>2단계:</strong> 계수비 Mg : MgO = 1 : 1 → MgO <strong>0.25몰</strong><br>
+<strong>3단계:</strong> MgO의 몰질량은 40 g/mol → 0.25 × 40 = <strong>10 g</strong>
+</div><div class="sec-title">질량에서 기체의 부피로</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+나트륨 2.3 g을 물에 넣어 모두 반응시킬 때 생기는 수소의 부피는? <span class="eq"><span class="nw">2Na</span> + <span class="nw">2H<sub>2</sub>O</span> → <span class="nw">2NaOH</span> + <span class="nw">H<sub>2</sub></span></span> (Na의 원자량 23, 20 ℃, 1기압에서 기체 1몰의 부피 24 L)<br><br>
+<strong>1단계:</strong> Na의 양 = 2.3 ÷ 23 = <strong>0.1몰</strong><br>
+<strong>2단계:</strong> 계수비 Na : <span class="nw">H<sub>2</sub></span> = 2 : 1 → <span class="nw">H<sub>2</sub></span> <strong>0.05몰</strong><br>
+<strong>3단계:</strong> 부피 = 0.05 × 24 = <strong>1.2 L</strong>
+</div><div class="sec-title">반응물이 남는 경우</div><p>반응물이 두 가지 이상일 때 한 가지가 모두 소모되면 반응이 멈춥니다. 이때 <strong class="hp">모두 소모된 반응물</strong>을 한계 반응물이라고 하고, 다른 반응물은 남습니다.</p><figure class="fig"><svg viewBox="0 0 360 166" role="img" aria-label="질소 3몰과 수소 6몰: 수소가 먼저 모두 소모된다"><text x="130" y="16" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">반응 전</text><text x="212" y="16" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">반응</text><text x="300" y="16" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">반응 후</text><text x="8" y="44" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="13">N₂ 질소</text><rect x="102" y="26" width="56" height="28" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="130" y="45" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">3몰</text><text x="212" y="45" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">−2몰</text><line x1="238" y1="40" x2="258.0" y2="40.0" stroke="#64748b" stroke-width="1.5"/><polygon points="266,40 258.0,44.5 258.0,35.5" fill="#64748b"/><rect x="272" y="26" width="56" height="28" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="300" y="45" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">1몰</text><text x="8" y="84" fill="#c2410c" text-anchor="start" font-weight="700" font-size="13">H₂ 수소</text><rect x="102" y="66" width="56" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="130" y="85" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">6몰</text><text x="212" y="85" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">−6몰</text><line x1="238" y1="80" x2="258.0" y2="80.0" stroke="#64748b" stroke-width="1.5"/><polygon points="266,80 258.0,84.5 258.0,75.5" fill="#64748b"/><rect x="272" y="66" width="56" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="300" y="85" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">0몰</text><text x="8" y="124" fill="#059669" text-anchor="start" font-weight="700" font-size="13">NH₃ 암모니아</text><rect x="102" y="106" width="56" height="28" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="130" y="125" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">0몰</text><text x="212" y="125" fill="#059669" text-anchor="middle" font-weight="700" font-size="13">+4몰</text><line x1="238" y1="120" x2="258.0" y2="120.0" stroke="#64748b" stroke-width="1.5"/><polygon points="266,120 258.0,124.5 258.0,115.5" fill="#64748b"/><rect x="272" y="106" width="56" height="28" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="300" y="125" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">4몰</text><text x="180" y="158" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">반응한 양의 비 = 2 : 6 : 4 = 1 : 3 : 2 (계수비)</text></svg><figcaption>질소 3몰과 수소 6몰: 수소가 먼저 모두 소모된다</figcaption></figure><ul class="ls"><li>각 반응물의 양을 <strong>계수로 나누어</strong> 작은 쪽이 먼저 소모됩니다. 질소 3÷1 = 3, 수소 6÷3 = 2 → 수소가 먼저 소모됩니다.</li><li>생성물의 양은 먼저 소모된 물질의 양으로 계산합니다.</li></ul><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>양(mol)이 적은 쪽이 항상 먼저 소모되는 것은 아닙니다. 위 그림에서 질소가 3몰로 더 적지만, 먼저 소모되는 것은 수소입니다.</li><li>실험에서는 <span class="eq"><span class="nw">CaCO<sub>3</sub></span>(s) + <span class="nw">2HCl</span>(aq) → <span class="nw">CaCl<sub>2</sub></span>(aq) + <span class="nw">H<sub>2</sub>O</span>(l) + <span class="nw">CO<sub>2</sub></span>(g)</span>처럼 기체가 빠져나가면 전체 질량이 줄어듭니다. 줄어든 질량이 생성된 이산화 탄소의 질량입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 9</div>
+<div class="quiz-q">수소 5몰과 산소 2몰을 넣고 <span class="eq"><span class="nw">2H<sub>2</sub></span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">2H<sub>2</sub>O</span></span> 반응을 한 가지가 모두 소모될 때까지 일으켰다. 생성된 물의 양과 남은 물질의 양은?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 물 4몰, 남은 수소 1몰</strong><br>
+5÷2 = 2.5, 2÷1 = 2이므로 산소가 먼저 소모됩니다. 산소 2몰과 수소 4몰이 반응해 물 4몰이 생기고, 수소 1몰이 남습니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit3 -->
+
+</div><!-- /content-wrap -->
 
 <script>
 function showUnit(n, btn) {
-  ['unit1','unit2'].forEach(id => {
+  ['unit1','unit2','unit3'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('visible');
   });
@@ -869,6 +827,7 @@ function showUnit(n, btn) {
   if (target) target.classList.add('visible');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  btn.parentElement.scrollLeft = btn.offsetLeft - 40;
   document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
   const tabsTop = document.querySelector('.tabs-wrap').offsetTop;
   window.scrollTo({top: tabsTop - 10, behavior:'smooth'});
@@ -901,7 +860,7 @@ document.addEventListener('keydown', e => {
 
 // 주소로 중단원·소단원 바로 열기 — 통합과학과 같은 방식 (예: #unit2, #unit2-1)
 (function(){
-  const m = location.hash.match(/^#(?:s|unit)([1-6])(?:-([0-9]+))?$/);
+  const m = location.hash.match(/^#(?:s|unit)([1-3])(?:-([0-9]+))?$/);
   const btn = m && document.querySelectorAll('.tab-btn')[m[1]-1];
   if (!btn) return;
   showUnit(+m[1], btn);

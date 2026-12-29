@@ -1,279 +1,361 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><script src="/favicon.js"></script>
+<meta charset="UTF-8"><script src="/favicon.js"></script><script type="module" src="/auth-guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>인후쌤의 과학 수업 관리 시스템 · 화학 반응의 세계 Ⅰ · 산 염기 평형</title>
+<title>인후쌤의 과학 수업 관리 시스템 · 화학 반응의 세계 · Ⅰ. 산 염기 평형</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* ── 파트2 블루 테마 (화학 반응의 세계) ── */
-  --chem:        #2563eb;
-  --chem-dark:   #1e3a8a;
-  --chem-mid:    #3b82f6;
-  --chem-light:  #60a5fa;
-  --chem-tint:   #eff6ff;
-  --chem-tint2:  #dbeafe;
-  --chem-border: #bfdbfe;
-  --chem-border2:#93c5fd;
+  --navy:        #163f94;
+  --royal:       #1d4fb8;
+  --blue-mid:    #3b82f6;
+  --blue-light:  #60a5fa;
+  --bg-tint:     #eff6ff;
+  --bg-tint2:    #dbeafe;
+  --border:      #bfdbfe;
   --border-soft: #e0eaff;
-  --text:#1d1d1f; --muted:#6e6e73; --dim:#aeaeb2;
-  --bg:#fafafa; --white:#fff;
-  /* 보조 컬러 */
-  --green:#059669; --green-bg:#ecfdf5; --green-border:#a7f3d0;
-  --amber:#d97706; --amber-bg:#fffbeb; --amber-border:#fde68a;
-  --red:#dc2626;   --red-bg:#fef2f2;   --red-border:#fecaca;
-  --teal:#0d9488;  --teal-bg:#f0fdfa;  --teal-border:#99f6e4;
+
+  --chem:        #1d4fb8;
+  --chem-dark:   #163f94;
+  --chem-mid:    #3b6fd6;
+  --chem-light:  #6b95e8;
+  --chem-tint:   #eef3fc;
+  --chem-tint2:  #dce7fa;
+  --chem-border: #bfd1f3;
+  --chem-border2:#7f9fdc;
+
+  --text: #1d1d1f; --muted: #6e6e73; --dim: #aeaeb2;
+  --bg: #f4f6fb; --white: #fff;
+
+  --green:#059669;--green-bg:#ecfdf5;--green-border:#a7f3d0;
+  --blue2:#1d4fb8;--blue-bg:#eef3fc;--blue-border:#bfd1f3;
+  --amber:#d97706;--amber-bg:#fffbeb;--amber-border:#fde68a;
+  --red:#dc2626;--red-bg:#fef2f2;--red-border:#fecaca;
   --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-border:#ddd6fe;
-  --indigo:#4f46e5;--indigo-bg:#eef2ff;--indigo-border:#c7d2fe;
+
+  --header-h: 52px;
+  --tabs-h:   46px;
 }
+
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',
-              'Helvetica Neue',Arial,sans-serif;
-  background:var(--bg);color:var(--text);min-height:100vh;
-  -webkit-font-smoothing:antialiased;
-}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%}
 
 /* ── Header ── */
 .header{
-  background:#ffffff;border-bottom:1px solid var(--border-soft);
-  padding:0 1rem;
-  padding-left:max(1rem,env(safe-area-inset-left));
+  background:#fff;
+  border-bottom:1px solid var(--border-soft);
+  padding:0 max(1rem,env(safe-area-inset-left));
   padding-right:max(1rem,env(safe-area-inset-right));
-  height:54px;display:flex;align-items:center;justify-content:space-between;
+  height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;
   position:sticky;top:0;z-index:500;
 }
-.header-left{
-  display:flex;align-items:center;gap:9px;
-  text-decoration:none;color:inherit;cursor:pointer;transition:opacity .15s;
-}
+.header-left{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;cursor:pointer;transition:opacity .15s;min-width:0}
 .header-left:hover{opacity:.75}
-.logo-mark{
-  width:30px;height:30px;
-  background:linear-gradient(135deg,#10b981 0%,#064e3b 100%);
-  border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.brand-name{font-size:14px;font-weight:600;color:#1d1d1f;letter-spacing:-.3px}
-.header-badge{
-  display:flex;align-items:center;gap:5px;
-  background:#f0fdf4;border:1px solid #bbf7d0;
-  border-radius:20px;padding:4px 10px;
-  font-size:10px;font-weight:600;color:#16a34a;white-space:nowrap;
-}
-.dot-green{width:5px;height:5px;background:#22c55e;border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.logo-mark{width:28px;height:28px;min-width:28px;background:linear-gradient(135deg,var(--chem-mid),var(--chem-dark));border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
+.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;flex-shrink:0}
 .back-btn{
-  padding:7px 14px;min-height:36px;background:transparent;
-  border:1.5px solid var(--chem-border);border-radius:20px;
-  font-family:inherit;font-size:12px;font-weight:600;
-  color:var(--chem-dark);cursor:pointer;white-space:nowrap;transition:background .15s;
+  padding:0 13px;height:34px;min-width:34px;
+  background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;
+  font-size:12px;font-weight:700;color:var(--chem-dark);white-space:nowrap;
+  transition:background .15s;display:flex;align-items:center;gap:4px;
 }
 .back-btn:hover{background:var(--chem-tint)}
-.back-btn:active{background:var(--chem-tint2)}
+.back-btn:active{background:var(--chem-tint2);transform:scale(.97)}
 
 /* ── Hero ── */
 .hero{
-  background:linear-gradient(135deg,#0c2461 0%,#1e40af 45%,#0891b2 100%);
-  padding:2.8rem 1.5rem 2.2rem;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--chem-dark) 0%,var(--chem) 55%,var(--chem-mid) 100%);
+  padding:clamp(1.6rem,5vw,2.8rem) clamp(1rem,4vw,1.5rem) clamp(1.4rem,4vw,2.2rem);
+  position:relative;overflow:hidden;
 }
-.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06);}
-.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04);}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04)}
 .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;text-align:center}
-.breadcrumb{display:flex;align-items:center;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap;justify-content:center;}
-.bc-item{font-size:12px;color:rgba(255,255,255,.65);font-weight:500;text-decoration:none;transition:color .15s}
+.breadcrumb{display:flex;align-items:center;gap:5px;margin-bottom:1rem;flex-wrap:wrap;justify-content:center}
+.bc-item{font-size:11.5px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;text-decoration:none;transition:color .15s}
 .bc-item:hover{color:#fff}
-.bc-sep{font-size:12px;color:rgba(255,255,255,.4)}
-.bc-current{font-size:12px;color:#fff;font-weight:700}
-.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
-.hero-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem;}
-.hero-desc{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.7;max-width:620px;margin:0 auto 1.8rem;}
-.hero-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.hero-stat-card{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.9rem 1.4rem;text-align:center;backdrop-filter:blur(6px);min-width:80px;transition:background .2s;}
+.bc-sep{font-size:11px;color:rgba(255,255,255,.4)}
+.bc-current{font-size:11.5px;color:#fff;font-weight:700}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.hero-title{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
+.hero-desc{font-size:clamp(12.5px,3vw,13.5px);color:rgba(255,255,255,.85);line-height:1.7;max-width:560px;margin:0 auto 1.5rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero-stat-card{
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:12px;padding:.75rem 1rem;text-align:center;backdrop-filter:blur(6px);
+  min-width:72px;flex:0 0 auto;transition:background .2s;
+}
 .hero-stat-card:hover{background:rgba(255,255,255,.25)}
-.hs-num{font-size:1.8rem;font-weight:900;color:#fff;line-height:1}
-.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:4px;font-weight:600;letter-spacing:.04em}
+.hs-num{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:11px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
 
 /* ── Tabs ── */
-.tabs-wrap{background:var(--white);border-bottom:2px solid var(--chem-border);position:sticky;top:54px;z-index:400;}
-.tabs-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;overflow-x:auto;justify-content:center;gap:6px;}
-.tab-btn{padding:13px 20px;font-size:12.5px;font-weight:700;color:var(--muted);border:none;background:none;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;margin-bottom:-2px;border-radius:8px 8px 0 0;}
+.tabs-wrap{
+  background:var(--white);
+  border-bottom:2px solid var(--chem-border);
+  position:sticky;
+  top:var(--header-h);
+  z-index:400;
+}
+.tabs-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:0 max(.75rem,env(safe-area-inset-left));
+  padding-right:max(.75rem,env(safe-area-inset-right));
+}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:1 1 auto;min-width:0;
+  padding:0 16px;height:var(--tabs-h);min-height:44px;
+  font-size:13px;font-weight:700;color:var(--muted);
+  border:none;background:none;cursor:pointer;font-family:inherit;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;transition:all .2s;margin-bottom:-2px;
+  border-radius:8px 8px 0 0;
+}
 .tab-btn:hover{color:var(--chem);background:var(--chem-tint)}
 .tab-btn.active{color:var(--chem);border-bottom-color:var(--chem)}
+.tab-btn:active{transform:scale(.97)}
 
 /* ── Content ── */
-.content-wrap{max-width:1100px;margin:0 auto;padding:1.8rem 1.5rem 5rem}
+.content-wrap{
+  max-width:1100px;margin:0 auto;
+  padding:1.4rem max(1rem,env(safe-area-inset-left)) max(5rem,calc(5rem + env(safe-area-inset-bottom)));
+  padding-right:max(1rem,env(safe-area-inset-right));
+}
 .unit-section{display:none}.unit-section.visible{display:block}
 
 /* ── Unit Banner ── */
-.unit-banner{border-radius:16px;padding:1.4rem 1.8rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:1.2rem;}
-.ub-blue{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border);}
-.ub-teal{background:linear-gradient(135deg,var(--teal-bg),#ccfbf1);border:2px solid var(--teal-border);}
-.ub-green{background:linear-gradient(135deg,var(--green-bg),#dcfce7);border:2px solid var(--green-border);}
-.ub-purple{background:linear-gradient(135deg,var(--purple-bg),#ede9fe);border:2px solid var(--purple-border);}
-.ub-indigo{background:linear-gradient(135deg,var(--indigo-bg),#e0e7ff);border:2px solid var(--indigo-border);}
-.ub-emoji{font-size:2.6rem;flex-shrink:0}
-.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
-.ub-num-t{color:var(--teal)}
-.ub-num-g{color:var(--green)}
-.ub-num-p{color:var(--purple)}
-.ub-num-i{color:var(--indigo)}
-.ub-title{font-size:1.25rem;font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
-.ub-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.unit-banner{border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1rem}
+.ub-blue{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border)}
+.ub-emoji{font-size:2.2rem;flex-shrink:0;line-height:1;margin-top:2px}
+.ub-num{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
+.ub-title{font-size:clamp(1.05rem,4vw,1.25rem);font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
+.ub-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* ── Accordion ── */
-.acc-list{display:flex;flex-direction:column;gap:12px}
-.acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:16px;overflow:hidden;transition:border-color .2s;}
-.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(37,99,235,.1)}
-.acc-header{display:flex;align-items:center;gap:12px;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;transition:background .15s;}
+.acc-list{display:flex;flex-direction:column;gap:10px}
+.acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:11px;padding:1rem 1.1rem;cursor:pointer;user-select:none;transition:background .15s;-webkit-user-select:none}
 .acc-header:hover{background:var(--chem-tint)}
-.acc-num{width:32px;height:32px;border-radius:10px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--chem-dark);flex-shrink:0;}
+.acc-header:active{background:var(--chem-tint2)}
+.acc-num{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--chem-dark)}
 .acc-item.open .acc-num{background:var(--chem);color:#fff}
-.acc-head-info{flex:1}
-.acc-subtitle{font-size:10px;font-weight:700;color:var(--chem-border2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
+.acc-head-info{flex:1;min-width:0}
+.acc-subtitle{font-size:11px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;overflow-wrap:anywhere}
 .acc-item.open .acc-subtitle{color:var(--chem)}
-.acc-htitle{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em}
-.acc-hdesc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
-.acc-chevron{font-size:16px;color:var(--dim);transition:transform .25s;flex-shrink:0}
+.acc-htitle{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
+.acc-hdesc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acc-chevron{font-size:14px;color:var(--dim);transition:transform .25s;flex-shrink:0}
 .acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--chem)}
-.acc-body{display:none;padding:0 1.5rem 1.8rem;border-top:1px solid var(--chem-tint2)}
+.acc-body{display:none;padding:0 1.1rem 1.5rem;border-top:1px solid var(--chem-tint2)}
 .acc-item.open .acc-body{display:block}
 
 /* ── Section Title ── */
-.sec-title{font-size:12px;font-weight:800;color:var(--chem-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.4rem 0 .75rem;display:flex;align-items:center;gap:8px;}
-.sec-title::before{content:'';width:4px;height:16px;background:var(--chem);border-radius:2px;display:block;flex-shrink:0;}
+.sec-title{font-size:11.5px;font-weight:800;color:var(--chem-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.3rem 0 .65rem;display:flex;align-items:center;gap:7px}
+.sec-title::before{content:'';width:4px;height:14px;background:var(--chem);border-radius:2px;display:block;flex-shrink:0}
 
 /* ── Content Boxes ── */
-.concept-box{background:var(--chem-tint);border:1.5px solid var(--chem-border);border-left:4px solid var(--chem);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.concept-box .cb-title{font-weight:800;color:var(--chem-dark);font-size:14px;margin-bottom:.4rem}
-.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.green-box .cb-title{font-weight:800;color:#065f46;font-size:14px;margin-bottom:.4rem}
-.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.amber-box .cb-title{font-weight:800;color:#92400e;font-size:14px;margin-bottom:.4rem}
-.blue-box{background:var(--chem-tint);border:1.5px solid var(--chem-border);border-left:4px solid var(--chem);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.blue-box .cb-title{font-weight:800;color:var(--chem-dark);font-size:14px;margin-bottom:.4rem}
-.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.red-box .cb-title{font-weight:800;color:#991b1b;font-size:14px;margin-bottom:.4rem}
-.teal-box{background:var(--teal-bg);border:1.5px solid var(--teal-border);border-left:4px solid var(--teal);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.teal-box .cb-title{font-weight:800;color:#134e4a;font-size:14px;margin-bottom:.4rem}
-.purple-box{background:var(--purple-bg);border:1.5px solid var(--purple-border);border-left:4px solid var(--purple);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.purple-box .cb-title{font-weight:800;color:#4c1d95;font-size:14px;margin-bottom:.4rem}
-.indigo-box{background:var(--indigo-bg);border:1.5px solid var(--indigo-border);border-left:4px solid var(--indigo);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px;}
-.indigo-box .cb-title{font-weight:800;color:#312e81;font-size:14px;margin-bottom:.4rem}
-
-/* ── Formula ── */
-.formula-box{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border);border-radius:14px;padding:1.2rem 1.4rem;margin:.8rem 0;text-align:center;}
-.formula-text{font-size:1.3rem;font-weight:900;color:var(--chem-dark);letter-spacing:-.01em;}
-.formula-sub{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
-.formula-box-red{background:linear-gradient(135deg,var(--red-bg),#fee2e2);border:2px solid var(--red-border);border-radius:14px;padding:1.2rem 1.4rem;margin:.8rem 0;text-align:center;}
-.formula-box-red .formula-text{color:#991b1b}
+.concept-box,.green-box,.amber-box,.blue-box,.red-box,.purple-box{
+  border-radius:11px;padding:.9rem 1rem;margin:.55rem 0;line-height:1.75;font-size:13px;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+.concept-box{background:var(--chem-tint);border:1.5px solid var(--chem-border);border-left:4px solid var(--chem)}
+.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green)}
+.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber)}
+.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2)}
+.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red)}
+.purple-box{background:var(--purple-bg);border:1.5px solid var(--purple-border);border-left:4px solid var(--purple)}
+.cb-title{font-weight:800;font-size:13.5px;margin-bottom:.4rem}
+.concept-box .cb-title{color:var(--chem-dark)}
+.green-box .cb-title{color:#065f46}
+.amber-box .cb-title{color:#92400e}
+.blue-box .cb-title{color:#1e40af}
+.red-box .cb-title{color:#991b1b}
+.purple-box .cb-title{color:#5b21b6}
 
 /* ── Table ── */
-.table-wrap{overflow-x:auto;margin:.8rem 0;border-radius:12px;border:1.5px solid var(--chem-border)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{background:var(--chem-tint2);padding:10px 14px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chem-dark);}
-tbody td{padding:10px 14px;border-top:1px solid #e5e7eb;line-height:1.6}
-tbody tr:hover td{background:var(--chem-tint)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.75rem 0;border-radius:11px;border:1.5px solid var(--chem-border)}
+.table-wrap table{width:100%;min-width:420px;border-collapse:collapse;font-size:12.5px}
+.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
+.table-wrap tbody td{padding:9px 12px;border-top:1px solid #e5e7eb;line-height:1.55;word-break:keep-all}
+.table-wrap tbody tr:hover td{background:var(--chem-tint)}
 
-/* ── Point Cards ── */
-.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:.8rem 0}
-.point-card{background:var(--white);border:1.5px solid var(--chem-border);border-radius:12px;padding:1rem;text-align:center}
-.pc-icon{font-size:1.8rem;margin-bottom:6px}
-.pc-title{font-size:13px;font-weight:800;color:var(--chem);margin-bottom:4px}
-.pc-desc{font-size:12px;color:var(--muted);line-height:1.55}
+/* 원자 몰질량 테이블 — 열 많을 때 */
+.table-narrow{min-width:500px}
+
+/* ── Formula Box ── */
+.formula-box{
+  background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));
+  border:2px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.2rem;margin:.75rem 0;text-align:center;
+  overflow:hidden;
+}
+.formula-text{
+  font-size:clamp(.95rem,3.5vw,1.3rem);font-weight:900;color:var(--chem-dark);
+  letter-spacing:-.01em;font-style:italic;
+  word-break:break-all;overflow-wrap:break-word;line-height:1.5;
+}
+.formula-sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5;word-break:keep-all}
 
 /* ── Flow ── */
-.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.8rem 0;font-size:13px}
-.flow-box{background:var(--white);border:1.5px solid var(--chem-border);border-radius:8px;padding:7px 12px;font-weight:700;color:var(--chem-dark);text-align:center;font-size:12px;line-height:1.4;}
-.flow-arrow{color:var(--chem);font-size:18px;font-weight:900}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.75rem 0;font-size:13px}
+.flow-box{background:var(--white);border:1.5px solid var(--chem-border);border-radius:8px;padding:7px 11px;font-weight:700;color:var(--chem-dark);text-align:center;font-size:12px;line-height:1.4}
+.flow-arrow{color:var(--chem);font-size:16px;font-weight:900;flex-shrink:0}
 
-/* ── 짝산짝염기 표 ── */
-.conjugate-table{width:100%;border-radius:12px;overflow:hidden;border:1.5px solid var(--chem-border);margin:.8rem 0}
-.ct-head{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr 1fr;background:var(--chem-tint2);padding:8px 12px;font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.06em;text-transform:uppercase;gap:6px;}
-.ct-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr 1fr;padding:9px 12px;gap:6px;border-top:1px solid #e5e7eb;font-size:12.5px;line-height:1.5;align-items:center;}
-.ct-row:hover{background:var(--chem-tint)}
+/* 모바일에서 flow 세로 정렬 */
+@media(max-width:480px){
+  .flow{flex-direction:column;align-items:stretch}
+  .flow-box{text-align:center}
+  .flow-arrow{text-align:center;transform:rotate(90deg);display:block;font-size:18px}
+}
+
+/* ── Point Cards ── */
+.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:8px;margin:.75rem 0}
+.point-card{background:var(--white);border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem;text-align:center}
+.pc-icon{font-size:1.6rem;margin-bottom:5px}
+.pc-title{font-size:12.5px;font-weight:800;color:var(--chem);margin-bottom:3px}
+.pc-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
 
 /* ── Highlight ── */
 .hp{color:var(--chem-dark);font-weight:800}
-.hb{color:var(--chem);font-weight:800}
-.ha{color:var(--amber);font-weight:800}
-.hr{color:var(--red);font-weight:800}
-.ht{color:var(--teal);font-weight:800}
 .hg{color:var(--green);font-weight:800}
-.hpu{color:var(--purple);font-weight:800}
-.hi{color:var(--indigo);font-weight:800}
+.ha{color:var(--amber);font-weight:800}
+.hb{color:var(--blue2);font-weight:800}
+.hr{color:var(--red);font-weight:800}
+.hv{color:var(--purple);font-weight:800}
 
 /* ── Quiz ── */
-.quiz-wrap{background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));border:1.5px solid var(--chem-border);border-radius:14px;padding:1.2rem 1.4rem;margin-top:1.6rem;}
-.quiz-label{font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
-.quiz-q{font-size:14px;font-weight:700;color:var(--text);line-height:1.65;margin-bottom:.7rem}
-.quiz-toggle{background:var(--chem);color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s;}
+.quiz-wrap{
+  background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));
+  border:1.5px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.1rem;margin-top:1.4rem;
+}
+.quiz-label{font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.7;margin-bottom:.65rem;word-break:keep-all}
+.quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:.7rem}
+.choice{font-size:12.5px;color:var(--muted);padding:3px 0;line-height:1.55}
+.quiz-toggle{
+  background:var(--chem);color:#fff;border:none;border-radius:20px;
+  padding:9px 20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .15s, transform .1s;display:inline-block;
+  min-height:40px;
+}
 .quiz-toggle:hover{background:var(--chem-dark)}
-.quiz-ans{display:none;margin-top:.8rem;padding:.9rem 1rem;background:rgba(255,255,255,.8);border-radius:10px;font-size:13.5px;color:var(--text);line-height:1.75;}
-body p{line-height:1.75;font-size:13.5px;margin:.4rem 0}
+.quiz-toggle:active{transform:scale(.97)}
+.quiz-ans{display:none;margin-top:.75rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:9px;font-size:13px;color:var(--text);line-height:1.8;word-break:keep-all}
 
-/* ── 이온화 세기 비교 표 ── */
-.strength-bar{display:flex;height:8px;border-radius:4px;margin:8px 0;overflow:hidden}
-.sb-strong{background:var(--red);flex:1}
-.sb-mid{background:var(--amber);flex:1}
-.sb-weak{background:var(--chem);flex:1}
-.sb-very-weak{background:#bfdbfe;flex:1}
+/* ── Body text ── */
+body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
 
-/* ── 완충 작용 박스 ── */
-.buffer-box{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:14px;padding:1.2rem 1.4rem;margin:.8rem 0;}
-.buffer-inner{display:flex;align-items:center;gap:12px;margin:.6rem 0;padding:.7rem 1rem;background:#fff;border-radius:10px;border:1px solid #e0f2fe;}
-.buffer-icon{font-size:1.4rem;flex-shrink:0}
-.buffer-text{font-size:13px;line-height:1.6;color:var(--text)}
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
 
-/* ── 반응형 ── */
+/* 큰 화면 */
+@media(min-width:769px){
+  .acc-header{padding:1.2rem 1.5rem}
+  .acc-body{padding:0 1.5rem 1.8rem}
+  .acc-num{width:32px;height:32px;font-size:13px}
+  .acc-htitle{font-size:15px}
+  .tab-btn{padding:0 28px}
+}
+
+/* 중간 모바일 (≤768px) */
 @media(max-width:768px){
-  .hero{padding:2rem 1rem 1.8rem}
-  .hero-title{font-size:1.5rem}
-  .tabs-inner{justify-content:flex-start;gap:0}
-  .tab-btn{padding:10px 10px;font-size:11.5px}
-  .content-wrap{padding:1.2rem .9rem 4rem}
-  .unit-banner{flex-direction:column;gap:.8rem;padding:1.2rem}
-  .acc-header{padding:1rem}
-  .acc-body{padding:0 1rem 1.4rem}
-  .point-box{grid-template-columns:1fr 1fr}
-  .hero-stats{gap:8px}
-  .hero-stat-card{min-width:70px;padding:.8rem 1rem}
-  .hs-num{font-size:1.5rem}
-  .formula-text{font-size:1.05rem}
-  .ct-head,.ct-row{grid-template-columns:1fr 1fr;font-size:11.5px;}
-  .conjugate-table .ct-head > *:nth-child(3),
-  .conjugate-table .ct-row > *:nth-child(3){display:none}
+  .hero{padding:1.8rem 1rem 1.5rem}
+  .content-wrap{padding:1.1rem .85rem max(4.5rem,calc(4.5rem + env(safe-area-inset-bottom)))}
+  .unit-banner{flex-direction:row;gap:.9rem;padding:1rem 1.1rem}
+  .ub-emoji{font-size:1.9rem}
+  .hero-stats{gap:7px}
+  .header-badge{display:none} /* 좁은 화면에서 뱃지 숨김 */
 }
-@media(max-width:520px){
+
+/* 소형 모바일 (≤480px) */
+@media(max-width:480px){
+  :root{--header-h:50px;--tabs-h:44px}
   .brand-name{font-size:13px}
-  .header-badge{font-size:9px;padding:3px 8px}
-  .header-badge .dot-green{display:none}
-  .point-box{grid-template-columns:1fr}
-  .tab-btn{padding:9px 8px;font-size:11px}
+  .back-btn span+span{display:none} /* "뒤로" 텍스트 숨기고 아이콘만 */
+  .back-btn{padding:0 10px;font-size:14px}
+  .unit-banner{padding:.9rem 1rem}
+  .ub-title{font-size:1rem}
+  .acc-header{padding:.9rem 1rem}
+  .acc-body{padding:0 .9rem 1.3rem}
+  .acc-htitle{font-size:13.5px}
+  .acc-hdesc{font-size:11px}
+  .quiz-q{font-size:13px}
+  .quiz-ans{font-size:12.5px}
+  .formula-text{font-size:.88rem}
+  .table-wrap table{font-size:12px}
+  .table-wrap thead th{font-size:11px;padding:8px 10px}
+  .table-wrap tbody td{padding:8px 10px}
+  .point-box{grid-template-columns:1fr 1fr}
+  .hero-desc{font-size:12px}
+  .breadcrumb{gap:4px}
+  .bc-item,.bc-current{font-size:11px}
 }
+
+/* 극소형 (≤360px) */
+@media(max-width:360px){
+  .point-box{grid-template-columns:1fr}
+  .hero-title{font-size:1.25rem}
+  .acc-htitle{font-size:13px}
+  .formula-text{font-size:.82rem}
+}
+
+/* ── 화학 반응의 세계: 탭 5개(옆으로 밀기) · 그림 · 분수 · 수식 ── */
+.tabs-inner .tab-btn{flex:1 0 auto;min-width:max-content}
+.fig{background:#fff;border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem 1rem .75rem;margin:.75rem 0;text-align:center}
+.fig svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:inherit}
+.fig figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.55;word-break:keep-all}
+.m i{font-family:'Times New Roman',Times,serif;font-size:1.08em}
+.formula-text{word-break:keep-all;font-style:normal}
+.nw,.formula-text .m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;font-size:.92em;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.unit-section[id],.acc-item[id]{scroll-margin-top:130px}
+.header a.back-btn{text-decoration:none;white-space:nowrap}
+th{text-transform:none!important;letter-spacing:0!important}
+.ls{margin:.5rem 0;padding-left:1.1rem;font-size:13px;line-height:1.8;color:var(--text)}
+.ls li{margin:2px 0;word-break:keep-all}
+.eq{display:inline-block;max-width:100%}
+.ub-desc,.acc-desc{word-break:keep-all}
+sup{font-size:.72em;line-height:0;vertical-align:.45em}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}
+.formula-text sub{font-size:.68em}
 </style>
-<script>(function(){if(new URLSearchParams(location.search).get('student')!=='1')return;var here=location.pathname;function cross(a){var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#')return false;if(/^(javascript:|mailto:|tel:|sms:)/i.test(raw.trim()))return false;try{return new URL(a.href,location.href).pathname!==here;}catch(e){return false;}}function lock(){document.querySelectorAll('a[href]').forEach(function(a){if(!cross(a))return;a.removeAttribute('href');a.style.pointerEvents='none';a.style.cursor='default';a.setAttribute('aria-disabled','true');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock);else lock();document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&cross(a)){e.preventDefault();e.stopPropagation();}},true);})();</script></head>
+</head>
 <body>
 
 <!-- ── Header ── -->
 <header class="header">
-  <a href="index.html" class="header-left">
+  <a href="chemistry2.html" class="header-left">
     <div class="logo-mark">
-      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+      <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
         <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
-        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"
-          stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
     <span class="brand-name" style="font-size:clamp(11px,3vw,14px);line-height:1.15">인후쌤의 과학 수업 관리 시스템</span>
   </a>
-  <div style="display:flex;align-items:center;gap:8px;">
-    <div class="header-badge"><span class="dot-green"></span>ONLINE</div>
-    <button class="back-btn" onclick="history.back()">← 뒤로</button>
+  <div class="header-right">
+    <div class="header-badge">2022개정 · 화학 반응의 세계</div>
+    <a href="chemistry2.html" class="back-btn">← 목록으로</a>
   </div>
 </header>
 
@@ -282,17 +364,16 @@ body p{line-height:1.75;font-size:13.5px;margin:.4rem 0}
   <div class="hero-inner">
     <div class="breadcrumb">
       <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
-      <a href="science-inquiry-performance.html" class="bc-item">탐구활동 보고서</a><span class="bc-sep">›</span>
-      <a href="chemistry1-summary.html" class="bc-item">화학 1 핵심 정리</a><span class="bc-sep">›</span>
-      <span class="bc-current">🧪 Ⅰ. 산 염기 평형</span>
+      <a href="chemistry2.html" class="bc-item">화학 반응의 세계 핵심 정리</a><span class="bc-sep">›</span>
+      <span class="bc-current">⚖️ Ⅰ. 산 염기 평형</span>
     </div>
-    <div class="hero-eyebrow">⚡ PART 02 · 화학 반응의 세계 · UNIT 01</div>
-    <div class="hero-title">Ⅰ. 산 염기 평형<br>완벽 상세 학습 가이드</div>
-    <div class="hero-desc">브뢴스테드·라우리 산 염기 정의, 이온화 상수와 산 염기의 세기,<br>중화 적정 곡선, 염의 가수 분해, 완충 작용까지 동아출판 교과서 기반으로 완벽하게 학습합니다</div>
+    <div class="hero-eyebrow">📘 PART 01 · 산 염기 평형 · UNIT 01</div>
+    <div class="hero-title">Ⅰ. 산 염기 평형<br>소단원별 핵심정리</div>
+    <div class="hero-desc">산 염기의 정의, 이온화 상수, 중화 적정 곡선, 염의 가수 분해, 완충 작용을<br>동아출판 교과서 순서대로 소단원별로 정리했습니다.</div>
     <div class="hero-stats">
-      <div class="hero-stat-card"><div class="hs-num">5</div><div class="hs-lbl">소단원</div></div>
-      <div class="hero-stat-card"><div class="hs-num">18+</div><div class="hs-lbl">핵심 개념</div></div>
-      <div class="hero-stat-card"><div class="hs-num">15</div><div class="hs-lbl">확인 문제</div></div>
+      <div class="hero-stat-card"><div class="hs-num">5</div><div class="hs-lbl">중단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">10</div><div class="hs-lbl">소단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">10</div><div class="hs-lbl">확인 문제</div></div>
       <div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div>
     </div>
   </div>
@@ -301,989 +382,604 @@ body p{line-height:1.75;font-size:13.5px;margin:.4rem 0}
 <!-- ── Tabs ── -->
 <div class="tabs-wrap">
   <div class="tabs-inner">
-    <button class="tab-btn active" onclick="showUnit(1,this)">🔵 소단원1 · 브뢴스테드·라우리 산 염기</button>
-    <button class="tab-btn" onclick="showUnit(2,this)">📊 소단원2 · 이온화 상수와 산 염기의 세기</button>
-    <button class="tab-btn" onclick="showUnit(3,this)">📈 소단원3 · 중화 적정 곡선</button>
-    <button class="tab-btn" onclick="showUnit(4,this)">⚗️ 소단원4 · 염의 가수 분해</button>
-    <button class="tab-btn" onclick="showUnit(5,this)">🛡️ 소단원5 · 완충 작용</button>
+    <button class="tab-btn active" onclick="showUnit(1,this)">🤝 1단원 · 브뢴스테드·라우리 산 염기</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">💪 2단원 · 이온화 상수와 산 염기의 세기</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">📈 3단원 · 중화 적정 곡선</button>
+    <button class="tab-btn" onclick="showUnit(4,this)">🧂 4단원 · 염의 가수 분해</button>
+    <button class="tab-btn" onclick="showUnit(5,this)">🛡️ 5단원 · 완충 작용</button>
   </div>
 </div>
 
 <div class="content-wrap">
 
-<!-- ══════════════════════════════════════════════
-     소단원 1: 브뢴스테드·라우리 산 염기
-══════════════════════════════════════════════ -->
+<!-- ══════════ 중단원 1: 브뢴스테드·라우리 산 염기 ══════════ -->
 <div id="unit1" class="unit-section visible">
   <div class="unit-banner ub-blue">
-    <div class="ub-emoji">🔵</div>
+    <div class="ub-emoji">🤝</div>
     <div>
-      <div class="ub-num">소단원 01 · Brønsted–Lowry Acid &amp; Base</div>
+      <div class="ub-num">중단원 01</div>
       <div class="ub-title">브뢴스테드·라우리 산 염기</div>
-      <div class="ub-desc">아레니우스 산 염기의 한계와 브뢴스테드·라우리의 새로운 정의, 짝산·짝염기 관계, 양쪽성 물질, 이온화 평형을 학습합니다.</div>
+      <div class="ub-desc">양성자(H⁺)를 주고받는 것으로 산과 염기를 정의하고, 이온화 평형에서 짝산·짝염기를 찾습니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01: 아레니우스 vs 브뢴스테드·라우리 -->
-    <div class="acc-item">
+    <!-- 01 브뢴스테드·라우리 산 염기 -->
+    <div class="acc-item" id="unit1-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Acid–Base Definitions · 산 염기 정의의 발전</div>
-          <div class="acc-htitle">아레니우스 정의의 한계와 브뢴스테드·라우리 정의</div>
-          <div class="acc-hdesc">H⁺ 주는 물질 = 산 · H⁺ 받는 물질 = 염기 · 수용액 이외에도 적용 가능</div>
+          <div class="acc-subtitle">소단원 01 · Brønsted–Lowry Acid & Base</div>
+          <div class="acc-htitle">브뢴스테드·라우리 산 염기</div>
+          <div class="acc-hdesc">양성자를 주면 산, 받으면 염기</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">아레니우스 산 염기 정의와 한계</div>
-        <div class="concept-box">
-          <div class="cb-title">🏺 아레니우스 정의 (1887년)</div>
-          <span class="hp">산</span>: 물에 녹아 <strong>수소 이온(H⁺)</strong>을 내놓는 물질 (예: HCl, HNO₃, H₂SO₄)<br>
-          <span class="hp">염기</span>: 물에 녹아 <strong>수산화 이온(OH⁻)</strong>을 내놓는 물질 (예: NaOH, KOH)
-        </div>
-        <div class="red-box">
-          <div class="cb-title">⚠️ 아레니우스 정의의 한계 2가지</div>
-          <strong>한계 1 — 수용액에서만 적용:</strong> 비수용액 반응에는 적용 불가<br>
-          &nbsp;&nbsp;예) HCl(g) + NH₃(g) → NH₄Cl(s) 반응은 아레니우스로 설명 불가<br><br>
-          <strong>한계 2 — NH₃의 염기성 설명 불가:</strong> NH₃는 OH⁻를 갖지 않지만 수용액에서 염기성을 나타냄<br>
-          &nbsp;&nbsp;→ H₂O과 반응하여 OH⁻를 생성하기 때문<br><br>
-          <strong>한계 3 — H⁺ 단독 존재 불가:</strong> 실제로 H⁺은 H₂O와 결합한 <span class="hr">하이드로늄 이온(H₃O⁺)</span>으로 존재
-        </div>
-
-        <div class="sec-title">브뢴스테드·라우리 산 염기 정의 (1923년)</div>
-        <div class="concept-box">
-          <div class="cb-title">🌟 브뢴스테드·라우리 정의</div>
-          <span class="hp">산 (Acid)</span>: 다른 물질에게 <strong>양성자(H⁺)를 주는</strong> 물질<br>
-          <span class="hp">염기 (Base)</span>: 다른 물질로부터 <strong>양성자(H⁺)를 받는</strong> 물질<br><br>
-          → 수용액 이외의 반응에도 적용 가능<br>
-          → NH₃의 염기성도 설명 가능
-        </div>
-
-        <div class="sec-title">반응별 브뢴스테드·라우리 산 염기 적용</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>반응물 1</th><th>역할</th><th>반응물 2</th><th>역할</th><th>생성물 예시</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><span class="hr">HCl</span></td>
-              <td>산 (H⁺ 줌)</td>
-              <td><span class="hb">H₂O</span></td>
-              <td>염기 (H⁺ 받음)</td>
-              <td>H₃O⁺ + Cl⁻</td>
-            </tr>
-            <tr>
-              <td><span class="hb">NH₃</span></td>
-              <td>염기 (H⁺ 받음)</td>
-              <td><span class="hr">H₂O</span></td>
-              <td>산 (H⁺ 줌)</td>
-              <td>NH₄⁺ + OH⁻</td>
-            </tr>
-            <tr>
-              <td><span class="hr">CH₃COOH</span></td>
-              <td>산 (H⁺ 줌)</td>
-              <td><span class="hb">H₂O</span></td>
-              <td>염기 (H⁺ 받음)</td>
-              <td>CH₃COO⁻ + H₃O⁺</td>
-            </tr>
-          </tbody>
-        </table></div>
-
-        <div class="amber-box">
-          <div class="cb-title">💡 H₂O의 양쪽성 물질</div>
-          물(H₂O)은 HCl과 반응할 때는 <span class="hb">염기</span>로, NH₃와 반응할 때는 <span class="ha">산</span>으로 작용합니다.<br>
-          이처럼 조건에 따라 <strong>산과 염기 모두로 작용</strong>할 수 있는 물질을 <span class="ha">양쪽성 물질</span>이라고 합니다.<br><br>
-          물 외에도 <strong>HCO₃⁻(탄산수소 이온)</strong>도 양쪽성 물질입니다.
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 1</div>
-          <div class="quiz-q">다음 반응에서 브뢴스테드·라우리 산과 염기로 작용한 물질을 각각 찾아보자.<br>
-          (가) CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺<br>
-          (나) CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            (가) <span class="hr">산: CH₃COOH</span> (H⁺ 줌), <span class="hb">염기: H₂O</span> (H⁺ 받음)<br>
-            → CH₃COOH는 H⁺를 H₂O에게 주어 H₃O⁺ 생성<br><br>
-            (나) <span class="hb">염기: CH₃NH₂</span> (H⁺ 받음), <span class="hr">산: H₂O</span> (H⁺ 줌)<br>
-            → CH₃NH₂는 H₂O로부터 H⁺를 받아 CH₃NH₃⁺ 생성. H₂O는 산으로 작용
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">브뢴스테드·라우리 산 염기 정의</div>
+다른 물질에게 양성자(<span class="nw x">H<sup>+</sup></span>)를 <strong class="hp">주는 물질이 산</strong>, 다른 물질로부터 양성자(<span class="nw x">H<sup>+</sup></span>)를 <strong class="hp">받는 물질이 염기</strong>입니다. 수소 원자는 양성자와 전자로 이루어져 있으므로 수소 이온은 양성자와 같습니다.
+</div><div class="sec-title" style="text-transform:none"><span>정의가 넓어진 과정</span></div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>산</th><th>염기</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">아레니우스</span></td><td>물에 녹아 <span class="nw x">H<sup>+</sup></span>을 내놓는 물질</td><td>물에 녹아 <span class="nw x">OH<sup>−</sup></span>을 내놓는 물질</td><td>수용액에서 일어나는 반응에만 적용</td></tr>
+<tr><td><span class="hp">브뢴스테드·라우리</span></td><td><span class="nw x">H<sup>+</sup></span>를 주는 물질</td><td><span class="nw x">H<sup>+</sup></span>를 받는 물질</td><td>기체의 반응에도 적용</td></tr>
+</tbody>
+</table></div><ul class="ls"><li>아레니우스 정의의 한계 1: 암모니아(<span class="nw x">NH<sub>3</sub></span>)처럼 <span class="nw x">OH<sup>−</sup></span>을 갖지 않는 물질이 수용액에서 염기성을 나타내는 것을 설명할 수 없습니다.</li><li>아레니우스 정의의 한계 2: <span class="nw x">H<sup>+</sup></span>은 수용액에서 홀로 존재하지 않고 물과 결합한 <strong>하이드로늄 이온(<span class="nw x">H<sub>3</sub>O<sup>+</sup></span>)</strong>으로 존재합니다.</li></ul><div class="sec-title" style="text-transform:none"><span>물과의 반응에 적용하기</span></div><figure class="fig"><svg viewBox="0 0 360 128" role="img" aria-label="염화 수소와 물의 반응: 염화 수소가 산, 물이 염기이다"><circle cx="57" cy="60" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="57" y="64" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="37" cy="60" r="15" fill="#059669" stroke="#334155" stroke-width="1"/><text x="37" y="64" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><text x="80" y="66" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><circle cx="103" cy="69" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="103" y="73" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="129" cy="69" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="129" y="73" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="116" cy="57" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="116" y="61" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><path d="M60 42 Q84.0 14 105 37" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polygon points="108,45 99,39 108,33" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="84.0" y="16" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">H⁺</text><line x1="148" y1="60" x2="176.0" y2="60.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="184,60 176.0,64.5 176.0,55.5" fill="#1d4fb8"/><path d="M210 32 H204 V88 H210 M250 32 H256 V88 H250" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="264" y="37" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">+</text><circle cx="215" cy="62" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="215" y="66" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="245" cy="62" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="245" y="66" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="230" cy="55" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="230" y="59" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="230" cy="73" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="230" y="77" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="282" y="66" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><circle cx="320" cy="60" r="15" fill="#059669" stroke="#334155" stroke-width="1"/><text x="320" y="64" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">Cl</text><text x="40" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">HCl</text><text x="40" y="124" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">산</text><text x="116" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">H₂O</text><text x="116" y="124" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">염기</text><text x="230" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">H₃O⁺</text><text x="320" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">Cl⁻</text></svg><figcaption>염화 수소와 물의 반응: 염화 수소가 산, 물이 염기이다</figcaption></figure><figure class="fig"><svg viewBox="0 0 360 128" role="img" aria-label="암모니아와 물의 반응: 물이 산, 암모니아가 염기이다"><circle cx="25" cy="69" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="25" y="73" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="51" cy="69" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="51" y="73" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="38" cy="57" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="38" y="61" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="77" y="66" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><circle cx="102" cy="66" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="102" y="70" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="130" cy="66" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="130" y="70" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="116" cy="55" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="116" y="59" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="116" cy="73" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="116" y="77" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><path d="M56 46 Q81.0 14 103 41" stroke="#c2410c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polygon points="106,49 97,43 106,37" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="81.0" y="16" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">H⁺</text><line x1="148" y1="60" x2="176.0" y2="60.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="184,60 176.0,64.5 176.0,55.5" fill="#1d4fb8"/><path d="M210 32 H204 V90 H210 M250 32 H256 V90 H250" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="264" y="37" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">+</text><circle cx="218" cy="50" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="218" y="54" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="242" cy="50" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="242" y="54" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="218" cy="73" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="218" y="77" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="242" cy="73" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="242" y="77" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="230" cy="61" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="230" y="65" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><text x="278" y="66" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><path d="M298 38 H292 V84 H298 M336 38 H342 V84 H336" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="350" y="43" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">−</text><circle cx="305" cy="61" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="305" y="65" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="323" cy="61" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="323" y="65" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="38" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">H₂O</text><text x="38" y="124" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">산</text><text x="116" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">NH₃</text><text x="116" y="124" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">염기</text><text x="230" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">NH₄⁺</text><text x="318" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">OH⁻</text></svg><figcaption>암모니아와 물의 반응: 물이 산, 암모니아가 염기이다</figcaption></figure><ul class="ls"><li><span class="nw x">HCl</span>는 <span class="nw x">H<sub>2</sub>O</span>에게 <span class="nw x">H<sup>+</sup></span>을 줍니다. → <span class="nw x">HCl</span>가 산, <span class="nw x">H<sub>2</sub>O</span>이 염기</li><li><span class="nw x">NH<sub>3</sub></span>는 <span class="nw x">H<sub>2</sub>O</span>로부터 <span class="nw x">H<sup>+</sup></span>을 받습니다. → <span class="nw x">NH<sub>3</sub></span>가 염기, <span class="nw x">H<sub>2</sub>O</span>이 산</li></ul><div class="concept-box">
+<div class="cb-title">양쪽성 물질</div>
+<span class="nw x">H<sub>2</sub>O</span>처럼 조건에 따라 <strong class="hp">산으로도, 염기로도</strong> 작용할 수 있는 물질입니다. 탄산수소 이온(<span class="nw x">HCO<sub>3</sub><sup>−</sup></span>)도 양쪽성 물질입니다.
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+다음 반응에서 산과 염기로 작용한 물질을 찾아봅시다. <span class="eq"><span class="nw x">CH<sub>3</sub>NH<sub>2</sub></span> + <span class="nw x">H<sub>2</sub>O</span> → <span class="nw x">CH<sub>3</sub>NH<sub>3</sub><sup>+</sup></span> + <span class="nw x">OH<sup>−</sup></span></span><br><br>
+<strong>1단계:</strong> <span class="nw x">CH<sub>3</sub>NH<sub>2</sub></span>이 <span class="nw x">CH<sub>3</sub>NH<sub>3</sub><sup>+</sup></span>이 되었습니다. H가 1개 늘고 +전하가 생겼으므로 <span class="nw x">H<sup>+</sup></span>을 <strong>받았습니다.</strong><br>
+<strong>2단계:</strong> <span class="nw x">H<sub>2</sub>O</span>이 <span class="nw x">OH<sup>−</sup></span>이 되었습니다. H가 1개 줄었으므로 <span class="nw x">H<sup>+</sup></span>을 <strong>주었습니다.</strong><br>
+<strong>3단계:</strong> 산은 <strong><span class="nw x">H<sub>2</sub>O</span></strong>, 염기는 <strong><span class="nw x">CH<sub>3</sub>NH<sub>2</sub></span></strong>입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>물은 항상 중성 물질로만 작용하는 것이 아닙니다. 상대가 <span class="nw x">HCl</span>일 때는 염기, <span class="nw x">NH<sub>3</sub></span>일 때는 산으로 작용합니다. 이름을 외우지 말고 <strong><span class="nw x">H<sup>+</sup></span>의 이동 방향</strong>을 보세요.</li><li>브뢴스테드·라우리 염기는 <span class="nw x">OH<sup>−</sup></span>을 내놓는 물질이 아니라 <strong><span class="nw x">H<sup>+</sup></span>를 받는 물질</strong>입니다.</li><li>수용액이 아니어도 됩니다. <span class="eq"><span class="nw x">NH<sub>3</sub>(g)</span> + <span class="nw x">HCl(g)</span> → <span class="nw x">NH<sub>4</sub>Cl(s)</span></span> 반응에서 <span class="nw x">NH<sub>3</sub></span>는 염기, <span class="nw x">HCl</span>는 산입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">다음 두 반응에 대한 설명으로 옳은 것을 모두 고르시오.<br>(가) <span class="eq"><span class="nw x">HCO<sub>3</sub><sup>−</sup></span> + <span class="nw x">H<sub>2</sub>O</span> → <span class="nw x">H<sub>2</sub>CO<sub>3</sub></span> + <span class="nw x">OH<sup>−</sup></span></span><br>(나) <span class="eq"><span class="nw x">HCO<sub>3</sub><sup>−</sup></span> + <span class="nw x">NH<sub>3</sub></span> → <span class="nw x">CO<sub>3</sub><sup>2−</sup></span> + <span class="nw x">NH<sub>4</sub><sup>+</sup></span></span><br>ㄱ. (가)에서 <span class="nw x">H<sub>2</sub>O</span>은 산으로 작용한다.<br>ㄴ. (나)에서 <span class="nw x">NH<sub>3</sub></span>는 <span class="nw x">H<sup>+</sup></span>를 준다.<br>ㄷ. <span class="nw x">HCO<sub>3</sub><sup>−</sup></span>은 양쪽성 물질이다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄱ, ㄷ</strong><br>
+(가)에서 <span class="nw x">H<sub>2</sub>O</span>은 <span class="nw x">H<sup>+</sup></span>를 주고 <span class="nw x">OH<sup>−</sup></span>이 되므로 산입니다. (나)에서 <span class="nw x">NH<sub>3</sub></span>는 <span class="nw x">H<sup>+</sup></span>를 받아 <span class="nw x">NH<sub>4</sub><sup>+</sup></span>이 되므로 염기입니다. <span class="nw x">HCO<sub>3</sub><sup>−</sup></span>은 (가)에서 염기, (나)에서 산으로 작용하므로 양쪽성 물질입니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02: 짝산·짝염기 -->
-    <div class="acc-item">
+    <!-- 02 산 염기의 이온화 평형 -->
+    <div class="acc-item" id="unit1-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Conjugate Acid–Base Pairs · 짝산짝염기</div>
-          <div class="acc-htitle">짝산·짝염기 쌍</div>
-          <div class="acc-hdesc">산 → 짝염기 (H⁺ 잃음) · 염기 → 짝산 (H⁺ 얻음) · H⁺ 하나 차이</div>
+          <div class="acc-subtitle">소단원 02 · Ionization Equilibrium</div>
+          <div class="acc-htitle">산 염기의 이온화 평형</div>
+          <div class="acc-hdesc">이온화 평형과 짝산·짝염기 쌍</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">짝산·짝염기 개념</div>
-        <div class="concept-box">
-          <div class="cb-title">🔗 짝산·짝염기 (Conjugate Acid–Base Pair)</div>
-          H⁺의 이동으로 <strong>산과 염기로 되는 한 쌍의 물질</strong>을 짝산·짝염기 쌍이라고 합니다.<br><br>
-          • <span class="hp">짝산</span>: 염기가 H⁺를 받아 생성된 물질 (염기 + H⁺)<br>
-          • <span class="hp">짝염기</span>: 산이 H⁺를 잃어 생성된 물질 (산 − H⁺)<br><br>
-          → 짝산과 짝염기는 <strong>H⁺ 1개 차이</strong>
-        </div>
-
-        <div class="sec-title">HF 수용액 이온화 평형의 짝산·짝염기</div>
-        <div class="blue-box">
-          <div class="cb-title">📊 HF(aq) + H₂O(l) ⇌ F⁻(aq) + H₃O⁺(aq)</div>
-          <strong>짝산·짝염기 쌍 ①:</strong> <span class="hr">HF</span> (산) ↔ <span class="hb">F⁻</span> (짝염기) — HF가 H⁺를 잃으면 F⁻<br>
-          <strong>짝산·짝염기 쌍 ②:</strong> <span class="hb">H₂O</span> (염기) ↔ <span class="hr">H₃O⁺</span> (짝산) — H₂O가 H⁺를 얻으면 H₃O⁺<br><br>
-          <strong>정반응:</strong> HF(산) + H₂O(염기) → F⁻ + H₃O⁺<br>
-          <strong>역반응:</strong> F⁻(염기) + H₃O⁺(산) → HF + H₂O
-        </div>
-
-        <div class="sec-title">NH₃ 수용액 이온화 평형의 짝산·짝염기</div>
-        <div class="teal-box">
-          <div class="cb-title">📊 NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)</div>
-          <strong>짝산·짝염기 쌍 ①:</strong> <span class="ht">NH₃</span> (염기) ↔ <span class="hr">NH₄⁺</span> (짝산) — NH₃가 H⁺를 얻으면 NH₄⁺<br>
-          <strong>짝산·짝염기 쌍 ②:</strong> <span class="hr">H₂O</span> (산) ↔ <span class="ht">OH⁻</span> (짝염기) — H₂O가 H⁺를 잃으면 OH⁻
-        </div>
-
-        <div class="sec-title">양쪽성 물질 HCO₃⁻</div>
-        <div class="purple-box">
-          <div class="cb-title">⚖️ HCO₃⁻ — 산으로도, 염기로도 작용</div>
-          반응 (가): HCO₃⁻(aq) + H₂O(l) ⇌ H₂CO₃(aq) + OH⁻(aq)<br>
-          &nbsp;&nbsp;→ HCO₃⁻가 H₂O로부터 H⁺를 받음 → <span class="hpu">HCO₃⁻는 염기로 작용</span><br><br>
-          반응 (나): HCO₃⁻(aq) + NH₃(aq) ⇌ CO₃²⁻(aq) + NH₄⁺(aq)<br>
-          &nbsp;&nbsp;→ HCO₃⁻가 NH₃에게 H⁺를 줌 → <span class="hpu">HCO₃⁻는 산으로 작용</span><br><br>
-          ∴ HCO₃⁻ = 양쪽성 물질
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 2</div>
-          <div class="quiz-q">다음 이온화 평형에서 짝산·짝염기 쌍을 모두 찾아보자.<br>
-          HCN(aq) + H₂O(l) ⇌ CN⁻(aq) + H₃O⁺(aq)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            <strong>짝산·짝염기 쌍 ①:</strong> <span class="hr">HCN</span>(산) — <span class="hb">CN⁻</span>(짝염기)<br>
-            &nbsp;&nbsp;HCN이 H⁺를 잃으면 CN⁻<br><br>
-            <strong>짝산·짝염기 쌍 ②:</strong> <span class="hb">H₂O</span>(염기) — <span class="hr">H₃O⁺</span>(짝산)<br>
-            &nbsp;&nbsp;H₂O가 H⁺를 얻으면 H₃O⁺<br><br>
-            ∴ 짝산·짝염기 쌍: (HCN, CN⁻), (H₃O⁺, H₂O)
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 3</div>
-          <div class="quiz-q">물(H₂O)의 자동 이온화 반응에서 짝산·짝염기 쌍을 찾고, 빈칸을 채워 보자.<br>
-          H₂O + H₂O ⇌ H₃O⁺ + OH⁻<br>
-          "H₂O는 H₃O⁺의 (        )이고, H₂O는 OH⁻의 (        )이다."</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: H₂O는 H₃O⁺의 (짝염기)이고, H₂O는 OH⁻의 (짝산)이다.</strong><br><br>
-            자동 이온화 반응에서:<br>
-            • 산으로 작용한 H₂O: H⁺를 주어 OH⁻ 생성 → H₂O는 OH⁻의 <strong>짝산</strong><br>
-            • 염기로 작용한 H₂O: H⁺를 받아 H₃O⁺ 생성 → H₂O는 H₃O⁺의 <strong>짝염기</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">이온화 평형</div>
+수용액에서 산이나 염기의 이온화 반응이 <strong class="hp">가역적으로 일어나 동적 평형에 도달한 상태</strong>입니다. 화학 평형의 일종이므로 양쪽 화살표(⇌)로 나타냅니다.
+</div><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw x">HF(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">F<sup>−</sup>(aq)</span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup>(aq)</span></span></div>
+<div class="formula-sub">정반응과 역반응이 함께 일어나 평형을 이룹니다</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th>반응</th><th><span class="nw x">H<sup>+</sup></span>을 내놓는 산</th><th><span class="nw x">H<sup>+</sup></span>을 받는 염기</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">정반응 (→)</span></td><td><span class="nw x">HF</span></td><td><span class="nw x">H<sub>2</sub>O</span></td></tr>
+<tr><td><span class="hp">역반응 (←)</span></td><td><span class="nw x">H<sub>3</sub>O<sup>+</sup></span></td><td><span class="nw x">F<sup>−</sup></span></td></tr>
+</tbody>
+</table></div><div class="concept-box">
+<div class="cb-title">짝산·짝염기 쌍</div>
+<span class="nw x">H<sup>+</sup></span>의 이동으로 산과 염기가 되는 <strong class="hp">한 쌍의 물질</strong>입니다. 짝산에서 <span class="nw x">H<sup>+</sup></span> 1개가 빠지면 짝염기가 됩니다.
+</div><figure class="fig"><svg viewBox="0 0 360 180" role="img" aria-label="HF 수용액의 이온화 평형에서 짝산·짝염기 관계"><path d="M120 42 V28 H308 V42" stroke="#1d4fb8" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="214.0" y="20" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">짝산·짝염기 쌍</text><circle cx="54" cy="78" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="54" y="82" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="35" cy="78" r="13" fill="#7c3aed" stroke="#334155" stroke-width="1"/><text x="35" y="82" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">F</text><text x="80" y="84" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><circle cx="107" cy="87" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="107" y="91" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="133" cy="87" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="133" y="91" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="120" cy="75" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="120" y="79" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><line x1="154" y1="73" x2="184.0" y2="73.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="192,73 184.0,77.5 184.0,68.5" fill="#1d4fb8"/><line x1="192" y1="84" x2="162.0" y2="84.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="154,84 162.0,79.5 162.0,88.5" fill="#1d4fb8"/><circle cx="222" cy="78" r="14" fill="#7c3aed" stroke="#334155" stroke-width="1"/><text x="222" y="82" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">F⁻</text><text x="256" y="84" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><path d="M288 50 H282 V106 H288 M328 50 H334 V106 H328" stroke="#64748b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="342" y="55" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">+</text><circle cx="293" cy="80" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="293" y="84" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="323" cy="80" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="323" y="84" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="308" cy="73" r="13" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="308" y="77" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="308" cy="91" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="308" y="95" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="38" y="126" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">HF</text><text x="38" y="143" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">짝산</text><text x="120" y="126" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">H₂O</text><text x="120" y="143" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">짝염기</text><text x="222" y="126" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">F⁻</text><text x="222" y="143" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">짝염기</text><text x="308" y="126" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">H₃O⁺</text><text x="308" y="143" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">짝산</text><path d="M38 149 V160 H222 V149" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="130.0" y="175" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">짝산·짝염기 쌍</text></svg><figcaption>HF 수용액의 이온화 평형에서 짝산·짝염기 관계</figcaption></figure><figure class="fig"><svg viewBox="0 0 360 132" role="img" aria-label="암모니아와 물의 반응에서 짝산·짝염기 관계"><path d="M42 40 V28 H226 V40" stroke="#1d4fb8" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="134.0" y="20" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">짝산·짝염기 쌍</text><rect x="6" y="42" width="72" height="44" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="42" y="61" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">NH₃</text><text x="42" y="78" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">짝염기</text><rect x="98" y="42" width="72" height="44" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="134" y="61" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">H₂O</text><text x="134" y="78" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">짝산</text><rect x="190" y="42" width="72" height="44" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="226" y="61" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">NH₄⁺</text><text x="226" y="78" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">짝산</text><rect x="282" y="42" width="72" height="44" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="318" y="61" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14">OH⁻</text><text x="318" y="78" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">짝염기</text><text x="88" y="70" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><text x="180" y="69" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="16">⇌</text><text x="272" y="70" fill="#64748b" text-anchor="middle" font-weight="700" font-size="18">+</text><path d="M134 88 V102 H318 V88" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="226.0" y="119" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">짝산·짝염기 쌍</text></svg><figcaption>암모니아와 물의 반응에서 짝산·짝염기 관계</figcaption></figure><div class="sec-title" style="text-transform:none"><span>짝산과 짝염기 찾기</span></div><div class="table-wrap"><table>
+<thead><tr><th>짝산</th><th>짝염기</th><th>찾은 반응</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw x">HF</span></span></td><td><span class="nw x">F<sup>−</sup></span></td><td>HF의 이온화</td></tr>
+<tr><td><span class="hp"><span class="nw x">NH<sub>4</sub><sup>+</sup></span></span></td><td><span class="nw x">NH<sub>3</sub></span></td><td><span class="nw x">NH<sub>3</sub></span>의 이온화</td></tr>
+<tr><td><span class="hp"><span class="nw x">HCN</span></span></td><td><span class="nw x">CN<sup>−</sup></span></td><td>HCN의 이온화</td></tr>
+<tr><td><span class="hp"><span class="nw x">H<sub>3</sub>O<sup>+</sup></span></span></td><td><span class="nw x">H<sub>2</sub>O</span></td><td>물이 염기로 작용할 때</td></tr>
+<tr><td><span class="hp"><span class="nw x">H<sub>2</sub>O</span></span></td><td><span class="nw x">OH<sup>−</sup></span></td><td>물이 산으로 작용할 때</td></tr>
+</tbody>
+</table></div><p>물의 자동 이온화 <span class="eq"><span class="nw x">H<sub>2</sub>O(l)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">H<sub>3</sub>O<sup>+</sup>(aq)</span> + <span class="nw x">OH<sup>−</sup>(aq)</span></span>에서는 물 분자끼리 <span class="nw x">H<sup>+</sup></span>을 주고받습니다. <span class="nw x">H<sub>2</sub>O</span>은 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>의 <strong>짝염기</strong>이면서 <span class="nw x">OH<sup>−</sup></span>의 <strong>짝산</strong>입니다.</p><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>짝산·짝염기는 화살표의 <strong>양쪽에 하나씩</strong> 있습니다. 같은 쪽에 있는 <span class="nw x">HF</span>와 <span class="nw x">H<sub>2</sub>O</span>은 짝이 아닙니다. HF의 짝염기는 <span class="nw x">F<sup>−</sup></span>입니다.</li><li>짝을 이루는 두 물질은 <span class="nw x">H<sup>+</sup></span> <strong>1개</strong>만 차이 납니다. <span class="nw x">H<sub>2</sub>CO<sub>3</sub></span>과 <span class="nw x">CO<sub>3</sub><sup>2−</sup></span>은 <span class="nw x">H<sup>+</sup></span> 2개 차이이므로 짝산·짝염기 쌍이 아닙니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">다음 두 이온화 평형에 대한 설명으로 옳은 것을 모두 고르시오.<br>(가) <span class="eq"><span class="nw x">HCO<sub>3</sub><sup>−</sup></span> + <span class="nw x">H<sub>2</sub>O</span> ⇌ <span class="nw x">CO<sub>3</sub><sup>2−</sup></span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup></span></span><br>(나) <span class="eq"><span class="nw x">NH<sub>3</sub></span> + <span class="nw x">H<sub>2</sub>O</span> ⇌ <span class="nw x">NH<sub>4</sub><sup>+</sup></span> + <span class="nw x">OH<sup>−</sup></span></span><br>ㄱ. (가)에서 <span class="nw x">HCO<sub>3</sub><sup>−</sup></span>의 짝염기는 <span class="nw x">H<sub>2</sub>O</span>이다.<br>ㄴ. (나)의 역반응에서 <span class="nw x">NH<sub>4</sub><sup>+</sup></span>은 산으로 작용한다.<br>ㄷ. <span class="nw x">H<sub>2</sub>O</span>의 짝산은 (가)에, 짝염기는 (나)에 있다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ, ㄷ</strong><br>
+<span class="nw x">HCO<sub>3</sub><sup>−</sup></span>의 짝염기는 <span class="nw x">H<sup>+</sup></span> 1개를 내놓은 <span class="nw x">CO<sub>3</sub><sup>2−</sup></span>입니다. (나)의 역반응에서 <span class="nw x">NH<sub>4</sub><sup>+</sup></span>은 <span class="nw x">OH<sup>−</sup></span>에게 <span class="nw x">H<sup>+</sup></span>을 주므로 산입니다. <span class="nw x">H<sub>2</sub>O</span>의 짝산은 (가)의 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>, 짝염기는 (나)의 <span class="nw x">OH<sup>−</sup></span>입니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit1 -->
 
-<!-- ══════════════════════════════════════
-     소단원 2: 이온화 상수와 산 염기의 세기
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 2: 이온화 상수와 산 염기의 세기 ══════════ -->
 <div id="unit2" class="unit-section">
-  <div class="unit-banner ub-teal">
-    <div class="ub-emoji">📊</div>
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">💪</div>
     <div>
-      <div class="ub-num ub-num-t">소단원 02 · Ionization Constants Ka &amp; Kb</div>
+      <div class="ub-num">중단원 02</div>
       <div class="ub-title">이온화 상수와 산 염기의 세기</div>
-      <div class="ub-desc">강산·약산·강염기·약염기의 이온화 정도 차이, 이온화 상수(Ka, Kb)의 정의와 의미, 이온화 상수를 이용한 약산·약염기 수용액의 pH 계산법을 학습합니다.</div>
+      <div class="ub-desc">이온화 상수로 산과 염기의 세기를 비교하고, 약산과 약염기 수용액의 pH를 구합니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01: 강산 약산 구분 -->
-    <div class="acc-item">
+    <!-- 01 이온화 상수와 산 염기의 세기 -->
+    <div class="acc-item" id="unit2-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Strong &amp; Weak Acids/Bases · 강산 약산 구분</div>
-          <div class="acc-htitle">산과 염기의 세기 — 강산·약산·강염기·약염기</div>
-          <div class="acc-hdesc">이온화 정도에 따른 구분 · 강산은 거의 완전 이온화 · 약산은 일부만 이온화</div>
+          <div class="acc-subtitle">소단원 01 · Ionization Constant</div>
+          <div class="acc-htitle">이온화 상수와 산 염기의 세기</div>
+          <div class="acc-hdesc">K<sub>a</sub>가 클수록 강한 산, K<sub>b</sub>가 클수록 강한 염기</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">이온화 정도에 따른 분류</div>
-        <div class="concept-box">
-          <div class="cb-title">💪 강산 vs 약산</div>
-          <span class="hp">강산 (Strong Acid)</span>: 수용액에서 <strong>대부분 이온화</strong>하는 산 → H₃O⁺ 농도 높음<br>
-          &nbsp;&nbsp;예) HCl(염산), H₂SO₄(황산), HNO₃(질산), HBr, HI<br><br>
-          <span class="hp">약산 (Weak Acid)</span>: 수용액에서 <strong>일부만 이온화</strong>하는 산 → H₃O⁺ 농도 낮음<br>
-          &nbsp;&nbsp;예) CH₃COOH(아세트산), HF(플루오린화 수소), HCN(사이안화 수소), H₂CO₃(탄산)
-        </div>
-        <div class="concept-box">
-          <div class="cb-title">💪 강염기 vs 약염기</div>
-          <span class="hp">강염기 (Strong Base)</span>: 수용액에서 <strong>대부분 이온화</strong>하는 염기<br>
-          &nbsp;&nbsp;예) NaOH(수산화 나트륨), KOH, Ca(OH)₂(수산화 칼슘)<br><br>
-          <span class="hp">약염기 (Weak Base)</span>: 수용액에서 <strong>일부만 이온화</strong>하는 염기<br>
-          &nbsp;&nbsp;예) NH₃(암모니아), CH₃NH₂(메틸아민)
-        </div>
-
-        <div class="sec-title">이온화 정도 비교 (농도가 같은 경우)</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>구분</th><th>이온화 정도</th><th>H₃O⁺ 또는 OH⁻ 농도</th><th>pH 비교 (산의 경우)</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><span class="hr">강산</span></td>
-              <td>거의 100% 이온화</td>
-              <td>매우 높음</td>
-              <td>pH 낮음 (산성 강함)</td>
-            </tr>
-            <tr>
-              <td><span class="hb">약산</span></td>
-              <td>일부만 이온화 (Ka 크기에 의존)</td>
-              <td>낮음</td>
-              <td>pH 높음 (산성 약함)</td>
-            </tr>
-          </tbody>
-        </table></div>
-
-        <div class="amber-box">
-          <div class="cb-title">🧪 실험으로 확인 — 0.1 M HCl vs 0.1 M CH₃COOH</div>
-          농도가 같은 염산과 아세트산 수용액에 pH 시험지를 넣어보면:<br>
-          • HCl(aq): pH ≈ 1 (거의 모두 이온화)<br>
-          • CH₃COOH(aq): pH ≈ 3 (일부만 이온화)<br><br>
-          → <strong>pH가 다른 이유</strong>: H₃O⁺ 생성량이 다르기 때문
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 4</div>
-          <div class="quiz-q">25℃에서 농도가 같은 2가지 산 HX, HY 수용액의 pH가 HX > HY이다. 산 HX와 HY의 이온화 상수(Ka)의 크기를 비교해 보자.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: Ka(HX) &lt; Ka(HY)</strong><br><br>
-            pH가 클수록 산성이 약함 → HX의 산성이 더 약함 → HX의 이온화 정도 더 작음<br>
-            → HX의 H₃O⁺ 농도 더 낮음<br><br>
-            Ka가 클수록 이온화 정도가 크고 산이 강하므로:<br>
-            <strong>Ka(HX) &lt; Ka(HY)</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">강산과 약산</div>
+농도가 같아도 산의 종류에 따라 <strong class="hp">이온화하는 정도</strong>가 달라 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>의 농도가 다릅니다. 대부분 이온화하면 강산, 일부만 이온화하면 약산입니다. 염기도 마찬가지입니다.
+</div><figure class="fig"><svg viewBox="0 0 360 168" role="img" aria-label="농도가 같아도 강산은 대부분, 약산은 일부만 이온화한다"><rect x="4" y="4" width="172" height="24" rx="6" fill="#163f94" stroke="#163f94" stroke-width="1.5"/><text x="90" y="20.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="13">강산(HA)</text><text x="22" y="46" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">초기</text><text x="124" y="46" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">최종</text><rect x="9" y="64" width="26" height="56" rx="2" fill="#eef3fc" stroke="#163f94" stroke-width="1.5"/><text x="22" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">HA</text><line x1="42" y1="92" x2="58.0" y2="92.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="66,92 58.0,96.5 58.0,87.5" fill="#1d4fb8"/><rect x="72" y="116" width="26" height="4" rx="2" fill="#eef3fc" stroke="#163f94" stroke-width="1.5"/><text x="85" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">HA</text><rect x="108" y="68" width="26" height="52" rx="2" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="121" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H₃O⁺</text><rect x="144" y="68" width="26" height="52" rx="2" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1.5"/><text x="157" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">A⁻</text><line x1="6" y1="120" x2="174" y2="120" stroke="#64748b" stroke-width="1.5"/><text x="90" y="158" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">거의 모두 이온 상태</text><rect x="184" y="4" width="172" height="24" rx="6" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="270" y="20.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="13">약산(HB)</text><text x="202" y="46" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">초기</text><text x="304" y="46" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">최종</text><rect x="189" y="64" width="26" height="56" rx="2" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="202" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">HB</text><line x1="222" y1="92" x2="238.0" y2="92.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="246,92 238.0,96.5 238.0,87.5" fill="#1d4fb8"/><rect x="252" y="68" width="26" height="52" rx="2" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="265" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">HB</text><rect x="288" y="113" width="26" height="7" rx="2" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><text x="301" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H₃O⁺</text><rect x="324" y="113" width="26" height="7" rx="2" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1.5"/><text x="337" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">B⁻</text><line x1="186" y1="120" x2="354" y2="120" stroke="#64748b" stroke-width="1.5"/><text x="270" y="158" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">거의 HB 상태, 일부만 이온</text></svg><figcaption>농도가 같아도 강산은 대부분, 약산은 일부만 이온화한다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>이온화</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">강산</span></td><td>대부분</td><td>염산(<span class="nw x">HCl</span>), 황산(<span class="nw x">H<sub>2</sub>SO<sub>4</sub></span>)</td></tr>
+<tr><td><span class="hp">약산</span></td><td>일부만</td><td>아세트산(<span class="nw x">CH<sub>3</sub>COOH</span>), 탄산(<span class="nw x">H<sub>2</sub>CO<sub>3</sub></span>)</td></tr>
+<tr><td><span class="hp">강염기</span></td><td>대부분</td><td>수산화 나트륨(<span class="nw x">NaOH</span>), 수산화 칼슘(<span class="nw x">Ca(OH)<sub>2</sub></span>)</td></tr>
+<tr><td><span class="hp">약염기</span></td><td>일부만</td><td>암모니아(<span class="nw x">NH<sub>3</sub></span>), 메틸아민(<span class="nw x">CH<sub>3</sub>NH<sub>2</sub></span>)</td></tr>
+</tbody>
+</table></div><div class="sec-title" style="text-transform:none"><span>산의 이온화 상수(<span class="nw x"><i>K</i><sub>a</sub></span>)</span></div><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw x">HA(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">A<sup>−</sup>(aq)</span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup>(aq)</span></span><br><span class="nw x"><i>K</i><sub>a</sub></span> = <span class="fr"><span><span class="nw x">[A<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>]</span></span><span><span class="nw x">[HA]</span></span></span></div>
+<div class="formula-sub">물의 농도는 일정하므로 식에 쓰지 않습니다</div>
+</div><div class="sec-title" style="text-transform:none"><span>염기의 이온화 상수(<span class="nw x"><i>K</i><sub>b</sub></span>)</span></div><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw x">B(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">BH<sup>+</sup>(aq)</span> + <span class="nw x">OH<sup>−</sup>(aq)</span></span><br><span class="nw x"><i>K</i><sub>b</sub></span> = <span class="fr"><span><span class="nw x">[BH<sup>+</sup>][OH<sup>−</sup>]</span></span><span><span class="nw x">[B]</span></span></span></div>
+<div class="formula-sub">a는 산(acid), b는 염기(base)를 뜻합니다</div>
+</div><ul class="ls"><li>농도가 같을 때 <span class="nw x"><i>K</i><sub>a</sub></span>가 클수록 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>의 농도가 커지므로 <strong>산의 세기가 강합니다.</strong></li><li><span class="nw x"><i>K</i><sub>b</sub></span>가 클수록 <strong>염기의 세기가 강합니다.</strong></li><li><span class="nw x"><i>K</i><sub>a</sub></span>와 <span class="nw x"><i>K</i><sub>b</sub></span>는 평형 상수의 일종이므로 <strong>온도가 일정하면 농도와 관계없이 일정</strong>합니다.</li></ul><div class="table-wrap"><table>
+<thead><tr><th>산</th><th><span class="nw x"><i>K</i><sub>a</sub></span> (25 ℃)</th><th>염기</th><th><span class="nw x"><i>K</i><sub>b</sub></span> (25 ℃)</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw x">HCl</span></span></td><td>약 <span class="nw x">10<sup>7</sup></span></td><td><span class="nw x">NaOH</span></td><td>약 <span class="nw x">10<sup>20</sup></span></td></tr>
+<tr><td><span class="hp"><span class="nw x">H<sub>3</sub>O<sup>+</sup></span></span></td><td>1</td><td><span class="nw x">OH<sup>−</sup></span></td><td>1</td></tr>
+<tr><td><span class="hp"><span class="nw x">CH<sub>3</sub>COOH</span></span></td><td><span class="nw x">1.8×10<sup>−5</sup></span></td><td><span class="nw x">NH<sub>3</sub></span></td><td><span class="nw x">1.8×10<sup>−5</sup></span></td></tr>
+<tr><td><span class="hp"><span class="nw x">HCN</span></span></td><td><span class="nw x">6.2×10<sup>−10</sup></span></td><td><span class="nw x">C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub></span></td><td><span class="nw x">7.4×10<sup>−10</sup></span></td></tr>
+<tr><td><span class="hp"><span class="nw x">H<sub>2</sub>O</span></span></td><td><span class="nw x">1.0×10<sup>−14</sup></span></td><td><span class="nw x">H<sub>2</sub>O</span></td><td><span class="nw x">1.0×10<sup>−14</sup></span></td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+25 ℃에서 0.9 M HA(aq)의 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> = <span class="nw x">3×10<sup>−3</sup></span> M일 때 HA의 <span class="nw x"><i>K</i><sub>a</sub></span>를 구해 봅시다.<br><br>
+<strong>1단계:</strong> HA가 이온화하면 <span class="nw x">A<sup>−</sup></span>과 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>이 같은 양 생기므로 <span class="nw x">[A<sup>−</sup>]</span> = <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> = <span class="nw x">3×10<sup>−3</sup></span> M입니다.<br>
+<strong>2단계:</strong> <span class="nw x">[HA]</span> = 0.9 − 0.003 ≈ 0.9 M입니다.<br>
+<strong>3단계:</strong> <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="fr"><span><span class="nw x">(3×10<sup>−3</sup>)<sup>2</sup></span></span><span>0.9</span></span> = <strong><span class="nw x">1×10<sup>−5</sup></span></strong>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li><span class="nw x"><i>K</i><sub>a</sub></span>를 비교할 때는 <strong>지수부터</strong> 봅니다. <span class="nw x">6.2×10<sup>−10</sup></span>은 <span class="nw x">1.8×10<sup>−5</sup></span>보다 훨씬 작으므로 HCN는 아세트산보다 약한 산입니다.</li><li>산의 세기는 <strong>이온화하는 정도</strong>이고, 농도는 녹아 있는 양입니다. 약산의 농도를 크게 해도 <span class="nw x"><i>K</i><sub>a</sub></span>는 변하지 않습니다.</li><li>농도가 같은 두 산 수용액에서는 <strong>pH가 작은 쪽</strong>이 <span class="nw x"><i>K</i><sub>a</sub></span>가 큰 강한 산입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">25 ℃에서 세 산의 <span class="nw x"><i>K</i><sub>a</sub></span>가 HX는 <span class="nw x">4×10<sup>−7</sup></span>, HY는 <span class="nw x">2×10<sup>−4</sup></span>이고, 농도가 같은 세 산 수용액 중 pH는 HZ(aq)이 가장 작다. 산의 세기가 강한 것부터 순서대로 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: HZ, HY, HX</strong><br>
+농도가 같을 때 pH가 작을수록 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span>가 크고 <span class="nw x"><i>K</i><sub>a</sub></span>가 큽니다. 따라서 pH가 가장 작은 HZ가 가장 강한 산입니다. HX와 HY는 앞의 숫자 4와 2가 아니라 지수를 먼저 비교해야 하므로 HY가 더 강합니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02: 이온화 상수 Ka, Kb -->
-    <div class="acc-item">
+    <!-- 02 약산과 약염기 수용액의 pH -->
+    <div class="acc-item" id="unit2-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Ka &amp; Kb · 이온화 상수 정의</div>
-          <div class="acc-htitle">산의 이온화 상수 Ka와 염기의 이온화 상수 Kb</div>
-          <div class="acc-hdesc">Ka = [A⁻][H₃O⁺]/[HA] · Kb = [BH⁺][OH⁻]/[B] · 온도 일정하면 농도 무관</div>
+          <div class="acc-subtitle">소단원 02 · Weak Acids & Bases</div>
+          <div class="acc-htitle">약산과 약염기 수용액의 pH</div>
+          <div class="acc-hdesc">평형 농도를 세우고 이온화 상수식에 대입하기</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">산의 이온화 상수 Ka</div>
-        <div class="concept-box">
-          <div class="cb-title">🔢 Ka (Acid Ionization Constant)</div>
-          산 HA의 이온화 평형: HA(aq) + H₂O(l) ⇌ A⁻(aq) + H₃O⁺(aq)<br><br>
-          평형 상수 K = [A⁻][H₃O⁺] / [HA][H₂O]<br>
-          수용액에서 물의 농도는 일정 → <strong>K × [H₂O] = Ka</strong>
-        </div>
-        <div class="formula-box">
-          <div class="formula-text">Ka = [A⁻][H₃O⁺] / [HA]</div>
-          <div class="formula-sub">Ka 클수록 이온화 많이 됨 = 강산 &nbsp;&nbsp; Ka 작을수록 이온화 적게 됨 = 약산</div>
-        </div>
-
-        <div class="sec-title">염기의 이온화 상수 Kb</div>
-        <div class="concept-box">
-          <div class="cb-title">🔢 Kb (Base Ionization Constant)</div>
-          염기 B의 이온화 평형: B(aq) + H₂O(l) ⇌ BH⁺(aq) + OH⁻(aq)
-        </div>
-        <div class="formula-box">
-          <div class="formula-text">Kb = [BH⁺][OH⁻] / [B]</div>
-          <div class="formula-sub">Kb 클수록 강염기 &nbsp;&nbsp; Kb 작을수록 약염기</div>
-        </div>
-
-        <div class="sec-title">주요 이온화 상수 값 (25℃)</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>산 (Acid)</th><th>Ka</th><th>염기 (Base)</th><th>Kb</th></tr></thead>
-          <tbody>
-            <tr><td>HCl (염산)</td><td>~10⁷ (강산)</td><td>NaOH</td><td>~10²⁰ (강염기)</td></tr>
-            <tr><td>CH₃COOH (아세트산)</td><td>1.8 × 10⁻⁵</td><td>NH₃ (암모니아)</td><td>1.8 × 10⁻⁵</td></tr>
-            <tr><td>HF (플루오린화 수소)</td><td>6.8 × 10⁻⁴</td><td>CH₃NH₂ (메틸아민)</td><td>4.6 × 10⁻⁴</td></tr>
-            <tr><td>HCN (사이안화 수소)</td><td>6.2 × 10⁻¹⁰</td><td>C₆H₅NH₂ (아닐린)</td><td>7.4 × 10⁻¹⁰</td></tr>
-            <tr><td>H₂O</td><td>1.0 × 10⁻¹⁴</td><td>H₂O</td><td>1.0 × 10⁻¹⁴</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="green-box">
-          <div class="cb-title">✅ 이온화 상수의 특징</div>
-          ① Ka, Kb는 온도가 일정하면 <strong>농도에 관계없이 일정</strong>한 값<br>
-          ② 같은 온도에서 농도가 달라도 Ka, Kb는 변하지 않음<br>
-          ③ Ka × Kb = Kw (물의 이온화 상수) → 짝산·짝염기 관계에서 성립<br>
-          ④ 온도가 높아지면 Ka, Kb 값 변화 가능
-        </div>
-      </div>
-    </div>
-
-    <!-- 03: 약산 약염기 pH 계산 -->
-    <div class="acc-item">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">03</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">pH Calculation · 약산·약염기 pH 계산</div>
-          <div class="acc-htitle">이온화 상수를 이용한 pH 계산</div>
-          <div class="acc-hdesc">평형표 작성 → x≪C 근사 → [H₃O⁺] 또는 [OH⁻] 계산 → pH 산출</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-
-        <div class="sec-title">약산 수용액 pH 계산 순서</div>
-        <div class="blue-box">
-          <div class="cb-title">📋 3단계 계산법</div>
-          <strong>1단계:</strong> 이온화 평형식 + 평형 농도표 작성 (ICE Table)<br>
-          &nbsp;&nbsp;처음 농도(I) / 농도 변화(C) / 평형 농도(E)<br><br>
-          <strong>2단계:</strong> Ka식에 평형 농도 대입 → x 계산<br>
-          &nbsp;&nbsp;약산이므로 x≪C → (C − x) ≈ C 근사 적용 가능<br><br>
-          <strong>3단계:</strong> pH = −log[H₃O⁺] 계산
-        </div>
-
-        <div class="sec-title">예제 — 1.0 M CH₃COOH 수용액의 pH (25℃, Ka = 1.8 × 10⁻⁵)</div>
-        <div class="teal-box">
-          <div class="cb-title">🧮 계산 과정</div>
-          <strong>1단계:</strong> CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺<br>
-          &nbsp;&nbsp;처음: 1.0 / 0 / 0 (M)<br>
-          &nbsp;&nbsp;변화: −x / +x / +x<br>
-          &nbsp;&nbsp;평형: (1.0−x) / x / x<br><br>
-          <strong>2단계:</strong> Ka = x² / (1.0 − x) = 1.8 × 10⁻⁵<br>
-          &nbsp;&nbsp;x≪1.0이므로 → x² / 1.0 = 1.8 × 10⁻⁵<br>
-          &nbsp;&nbsp;x = √(1.8 × 10⁻⁵) = 4.2 × 10⁻³<br>
-          &nbsp;&nbsp;[H₃O⁺] = 4.2 × 10⁻³ M<br><br>
-          <strong>3단계:</strong> pH = −log(4.2 × 10⁻³) = 3 − log4.2 ≈ 3 − 0.6 = <span class="ht">2.4</span>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 5</div>
-          <div class="quiz-q">25℃에서 0.1 M HA(aq)의 pH를 구해 보자. (단, 25℃에서 HA의 이온화 상수 Ka = 1 × 10⁻⁵)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: pH = 3</strong><br><br>
-            HA + H₂O ⇌ A⁻ + H₃O⁺ 에서<br>
-            Ka = x² / (0.1 − x) ≈ x² / 0.1 = 1 × 10⁻⁵<br>
-            x² = 1 × 10⁻⁶, x = 1 × 10⁻³<br>
-            [H₃O⁺] = 1 × 10⁻³ M<br>
-            <strong>pH = −log(10⁻³) = 3</strong>
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 6</div>
-          <div class="quiz-q">25℃에서 0.01 M NH₃(aq)의 pH를 구해 보자. (단, 25℃에서 NH₃의 이온화 상수 Kb = 1.8 × 10⁻⁵)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: pH ≈ 10.6</strong><br><br>
-            NH₃ + H₂O ⇌ NH₄⁺ + OH⁻<br>
-            처음: 0.01 / 0 / 0 → 평형: (0.01−x) / x / x<br>
-            Kb = x² / (0.01 − x) ≈ x² / 0.01 = 1.8 × 10⁻⁵<br>
-            x² = 1.8 × 10⁻⁷, x = 4.2 × 10⁻⁴<br>
-            [OH⁻] = 4.2 × 10⁻⁴ M<br>
-            pOH = −log(4.2 × 10⁻⁴) = 4 − log4.2 ≈ 3.4<br>
-            <strong>pH = 14 − pOH = 14 − 3.4 = 10.6</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">강산과 약산은 구하는 방법이 다르다</div>
+강산과 강염기는 <strong class="hp">모두 이온화한다고 가정</strong>합니다. 0.1 M HCl(aq)은 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> = 0.1 M이므로 pH = 1.0입니다. 약산과 약염기는 일부만 이온화하므로 <strong class="hp">이온화 상수</strong>를 이용합니다.
+</div><div class="flow">
+<div class="flow-box">평형 농도를 x로 나타내기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">이온화 상수식에 대입</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">x 구하기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">pH 구하기</div>
+</div><div class="sec-title" style="text-transform:none"><span>약산 수용액의 pH</span></div><p>25 ℃에서 1.0 M 아세트산 수용액의 pH를 구해 봅시다. 25 ℃에서 <span class="nw x">CH<sub>3</sub>COOH</span>의 <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="nw x">1.8×10<sup>−5</sup></span>입니다.</p><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw x">CH<sub>3</sub>COOH(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span></span><br><span class="eq">⇌ <span class="nw x">CH<sub>3</sub>COO<sup>−</sup>(aq)</span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup>(aq)</span></span></div>
+<div class="formula-sub">이온화한 농도를 x라고 둡니다</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th>농도(M)</th><th><span class="nw x">CH<sub>3</sub>COOH</span></th><th><span class="nw x">CH<sub>3</sub>COO<sup>−</sup></span></th><th><span class="nw x">H<sub>3</sub>O<sup>+</sup></span></th></tr></thead>
+<tbody>
+<tr><td><span class="hp">처음</span></td><td>1.0</td><td>0</td><td>0</td></tr>
+<tr><td><span class="hp">변화</span></td><td>−<i>x</i></td><td>+<i>x</i></td><td>+<i>x</i></td></tr>
+<tr><td><span class="hp">평형</span></td><td>1.0 − <i>x</i></td><td><i>x</i></td><td><i>x</i></td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+평형 농도를 <span class="nw x"><i>K</i><sub>a</sub></span> 식에 대입합니다.<br><br>
+<strong>1단계:</strong> <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="fr"><span><i>x</i><sup>2</sup></span><span>1.0 − <i>x</i></span></span> = <span class="nw x">1.8×10<sup>−5</sup></span><br>
+<strong>2단계:</strong> <i>x</i>는 1.0보다 매우 작으므로 1.0 − <i>x</i> ≈ 1.0으로 둡니다. <i>x</i><sup>2</sup> = <span class="nw x">1.8×10<sup>−5</sup></span>, <i>x</i> = <span class="nw x">4.2×10<sup>−3</sup></span> → <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> = <strong><span class="nw x">4.2×10<sup>−3</sup></span> M</strong><br>
+<strong>3단계:</strong> pH = −log(<span class="nw x">4.2×10<sup>−3</sup></span>) = 3 − log 4.2 ≈ 3 − 0.6 = <strong>2.4</strong>
+</div><div class="sec-title" style="text-transform:none"><span>약염기 수용액의 pH</span></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+25 ℃에서 0.1 M 약염기 B(aq)의 pH를 구해 봅시다. (B의 <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x">1×10<sup>−7</sup></span>)<br><br>
+<strong>1단계:</strong> 평형 농도는 [B] = 0.1 − <i>x</i>, <span class="nw x">[BH<sup>+</sup>]</span> = <span class="nw x">[OH<sup>−</sup>]</span> = <i>x</i>입니다.<br>
+<strong>2단계:</strong> <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="fr"><span><i>x</i><sup>2</sup></span><span>0.1 − <i>x</i></span></span> ≈ <span class="fr"><span><i>x</i><sup>2</sup></span><span>0.1</span></span> = <span class="nw x">1×10<sup>−7</sup></span> → <i>x</i> = <span class="nw x">[OH<sup>−</sup>]</span> = <strong><span class="nw x">1×10<sup>−4</sup></span> M</strong><br>
+<strong>3단계:</strong> pOH = 4.0이므로 pH = 14.0 − 4.0 = <strong>10.0</strong>
+</div><figure class="fig"><svg viewBox="0 0 360 142" role="img" aria-label="농도가 0.1 M로 같은 수용액의 pH 이론값(25 ℃)"><rect x="20.0" y="62" width="160.0" height="16" rx="0" fill="#fed7aa" stroke="#fed7aa" stroke-width="0"/><rect x="180.0" y="62" width="160.0" height="16" rx="0" fill="#93c5fd" stroke="#93c5fd" stroke-width="0"/><line x1="180.0" y1="56" x2="180.0" y2="84" stroke="#1e293b" stroke-width="1.5"/><text x="180.0" y="100" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">7 (중성)</text><circle cx="42.9" cy="70" r="5" fill="#fff" stroke="#c2410c" stroke-width="2.5"/><line x1="42.9" y1="64" x2="42.9" y2="46" stroke="#c2410c" stroke-width="1.5"/><text x="42.9" y="22" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">HCl</text><text x="42.9" y="39" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">pH 1.0</text><circle cx="85.6" cy="70" r="5" fill="#fff" stroke="#c2410c" stroke-width="2.5"/><line x1="85.6" y1="76" x2="85.6" y2="94" stroke="#c2410c" stroke-width="1.5"/><text x="85.6" y="110" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><text x="85.6" y="127" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">pH 2.9</text><circle cx="274.4" cy="70" r="5" fill="#fff" stroke="#1d4fb8" stroke-width="2.5"/><line x1="274.4" y1="76" x2="274.4" y2="94" stroke="#1d4fb8" stroke-width="1.5"/><text x="274.4" y="110" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">NH₃</text><text x="274.4" y="127" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">pH 11.1</text><circle cx="317.1" cy="70" r="5" fill="#fff" stroke="#1d4fb8" stroke-width="2.5"/><line x1="317.1" y1="64" x2="317.1" y2="46" stroke="#1d4fb8" stroke-width="1.5"/><text x="317.1" y="22" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">NaOH</text><text x="317.1" y="39" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">pH 13.0</text></svg><figcaption>농도가 0.1 M로 같은 수용액의 pH 이론값(25 ℃)</figcaption></figure><div class="blue-box">
+<div class="cb-title">🧪 탐구: 농도가 같은 산과 염기 수용액의 pH</div>
+<ul class="ls"><li>농도가 0.1 M로 같아도 강산이 약산보다 pH가 작고, 강염기가 약염기보다 pH가 큽니다.</li><li>온도가 일정하면 이온화 상수가 일정합니다. 그래서 농도를 알면 pH를 직접 재지 않아도 이온화 상수를 이용하여 구할 수 있습니다.</li></ul>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>약염기에서 <span class="nw x"><i>K</i><sub>b</sub></span>로 구한 <i>x</i>는 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span>가 아니라 <strong><span class="nw x">[OH<sup>−</sup>]</span></strong>입니다. pOH를 구한 뒤 14에서 빼야 pH가 됩니다(25 ℃).</li><li>약산의 농도가 커지면 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span>는 커지지만 <strong>이온화되는 정도는 작아집니다.</strong> 평형에서 [HA]가 10배가 되면 <span class="nw x">[A<sup>−</sup>]</span>는 √10배만 되기 때문입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">25 ℃에서 0.01 M HA(aq)의 pH는 4.0이다. 같은 온도에서 1 M HA(aq)의 pH는?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 3.0</strong><br>
+0.01 M에서 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> = <span class="nw x">1×10<sup>−4</sup></span> M이므로 <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="nw x">(1×10<sup>−4</sup>)<sup>2</sup></span> ÷ 0.01 = <span class="nw x">1×10<sup>−6</sup></span>입니다. 1 M에서는 <i>x</i><sup>2</sup> = <span class="nw x">1×10<sup>−6</sup></span>이므로 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> = <span class="nw x">1×10<sup>−3</sup></span> M, pH = 3.0입니다. 농도는 100배지만 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span>는 10배입니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit2 -->
 
-<!-- ══════════════════════════════════════
-     소단원 3: 중화 적정 곡선
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 3: 중화 적정 곡선 ══════════ -->
 <div id="unit3" class="unit-section">
-  <div class="unit-banner ub-green">
+  <div class="unit-banner ub-blue">
     <div class="ub-emoji">📈</div>
     <div>
-      <div class="ub-num ub-num-g">소단원 03 · Neutralization Titration Curve</div>
+      <div class="ub-num">중단원 03</div>
       <div class="ub-title">중화 적정 곡선</div>
-      <div class="ub-desc">중화 적정의 원리, 강산·약산을 강염기로 적정할 때의 pH 곡선 차이, 중화점에서의 액성, 적절한 지시약 선택법을 학습합니다.</div>
+      <div class="ub-desc">중화 적정과 지시약을 정리하고, 강산과 약산의 중화 적정 곡선이 어떻게 다른지 해석합니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01: 중화 적정 개념 -->
-    <div class="acc-item">
+    <!-- 01 중화 적정과 지시약 -->
+    <div class="acc-item" id="unit3-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Neutralization Titration · 중화 적정 기본</div>
-          <div class="acc-htitle">중화 적정의 원리와 지시약</div>
-          <div class="acc-hdesc">표준 용액 · 중화점 = 중화 반응 완결 지점 · 종말점 · 지시약 변색 범위</div>
+          <div class="acc-subtitle">소단원 01 · Titration & Indicators</div>
+          <div class="acc-htitle">중화 적정과 지시약</div>
+          <div class="acc-hdesc">표준 용액으로 농도 구하기, 지시약의 변색 범위</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">중화 적정이란?</div>
-        <div class="concept-box">
-          <div class="cb-title">⚗️ 중화 적정 (Neutralization Titration)</div>
-          중화 반응의 양적 관계를 이용하여 <strong>농도를 모르는 산이나 염기의 농도를 구하는 방법</strong><br><br>
-          중화 반응: H⁺ + OH⁻ → H₂O (1:1 몰비)<br><br>
-          • <span class="hp">표준 용액</span>: 농도를 정확히 아는 용액<br>
-          • <span class="hp">중화점</span>: 산의 H⁺ mol = 염기의 OH⁻ mol이 되는 지점 (이론적)<br>
-          • <span class="hp">종말점</span>: 지시약의 색이 변하는 지점 (실험적) → 중화점으로 간주
-        </div>
-
-        <div class="sec-title">지시약의 변색 범위</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>지시약</th><th>산성(색)</th><th>변색 pH 범위</th><th>염기성(색)</th><th>적용 적정</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>메틸 오렌지</td>
-              <td>빨강</td>
-              <td>3.1 ~ 4.4</td>
-              <td>노랑</td>
-              <td>강산 + 강염기</td>
-            </tr>
-            <tr>
-              <td>메틸 레드</td>
-              <td>빨강</td>
-              <td>4.4 ~ 6.2</td>
-              <td>노랑</td>
-              <td>강산 + 강염기</td>
-            </tr>
-            <tr>
-              <td>BTB (브로모티몰 블루)</td>
-              <td>노랑</td>
-              <td>6.0 ~ 7.6</td>
-              <td>파랑</td>
-              <td>강산 + 강염기</td>
-            </tr>
-            <tr>
-              <td><span class="hp">페놀프탈레인</span></td>
-              <td>무색</td>
-              <td>8.3 ~ 10.0</td>
-              <td>분홍</td>
-              <td>강산/약산 + 강염기 ✅</td>
-            </tr>
-          </tbody>
-        </table></div>
-
-        <div class="amber-box">
-          <div class="cb-title">🌸 약산을 강염기로 적정할 때 페놀프탈레인을 써야 하는 이유</div>
-          약산(예: CH₃COOH)을 강염기(NaOH)로 적정할 때 중화점에서 pH &gt; 7 (염기성) → pH ≈ 8~9<br><br>
-          • 메틸 레드(변색 pH 4.4~6.2): 중화점 도달 전 색 변화 → 사용 불가 ❌<br>
-          • 페놀프탈레인(변색 pH 8.3~10.0): 중화점 근처에서 색 변화 → 사용 가능 ✅
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 7</div>
-          <div class="quiz-q">25℃에서 강산을 강염기로 중화 적정할 때 중화점의 pH를 구해 보자. 또한 이때 사용할 수 있는 지시약을 모두 골라 보자. (메틸 오렌지, 메틸 레드, BTB, 페놀프탈레인)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 중화점 pH = 7.0</strong><br><br>
-            강산과 강염기의 중화 반응으로 생성되는 염(NaCl 등)은 중성을 나타내므로 중화점 pH = 7.0<br><br>
-            사용 가능한 지시약: 메틸 레드(4.4~6.2), BTB(6.0~7.6), 페놀프탈레인(8.3~10.0)<br>
-            ※ 중화점 근처(pH ≈ 7) pH 급변 구간 내에 변색 범위가 들어오는 것 선택<br>
-            → <strong>메틸 레드, BTB, 페놀프탈레인 모두 사용 가능</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">중화 적정</div>
+중화 반응의 양적 관계를 이용하여 <strong class="hp">농도를 모르는 산이나 염기의 농도</strong>를 구하는 방법입니다. <span class="nw x">H<sup>+</sup></span>과 <span class="nw x">OH<sup>−</sup></span>은 1 : 1의 몰비로 반응하여 물이 됩니다.
+</div><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="염산을 수산화 나트륨 표준 용액으로 중화 적정하는 모습"><line x1="56" y1="8" x2="56" y2="186" stroke="#64748b" stroke-width="4"/><rect x="30" y="184" width="150" height="8" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><line x1="56" y1="50" x2="112" y2="50" stroke="#64748b" stroke-width="3"/><rect x="105" y="24" width="14" height="76" rx="0" fill="#dbeafe" stroke="none" stroke-width="0"/><path d="M105 6 V102 L110 110 V126 M119 6 V102 L114 110 V126" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="105" y1="16" x2="111" y2="16" stroke="#64748b" stroke-width="1"/><line x1="105" y1="26" x2="111" y2="26" stroke="#64748b" stroke-width="1"/><line x1="105" y1="36" x2="111" y2="36" stroke="#64748b" stroke-width="1"/><line x1="105" y1="46" x2="111" y2="46" stroke="#64748b" stroke-width="1"/><line x1="105" y1="56" x2="111" y2="56" stroke="#64748b" stroke-width="1"/><line x1="105" y1="66" x2="111" y2="66" stroke="#64748b" stroke-width="1"/><line x1="105" y1="76" x2="111" y2="76" stroke="#64748b" stroke-width="1"/><line x1="105" y1="86" x2="111" y2="86" stroke="#64748b" stroke-width="1"/><line x1="105" y1="96" x2="111" y2="96" stroke="#64748b" stroke-width="1"/><rect x="100" y="108" width="24" height="6" rx="2" fill="#1d4fb8" stroke="#163f94" stroke-width="1.5"/><polygon points="97.6,162 126.4,162 138,183 86,183" fill="#eef2f7" stroke="none" stroke-width="0"/><ellipse cx="112" cy="167" rx="9" ry="3.5" fill="#f9a8d4" stroke="none" stroke-width="0"/><path d="M101 132 H123 M104 132 V150 L86 183 H138 L120 150 V132" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="121" y1="60" x2="196" y2="48" stroke="#64748b" stroke-width="1"/><text x="202" y="46" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">수산화 나트륨 표준 용액</text><text x="202" y="63" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">(농도를 정확히 아는 용액)</text><line x1="128" y1="172" x2="196" y2="150" stroke="#64748b" stroke-width="1"/><text x="202" y="146" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">염산 + 페놀프탈레인 용액</text><text x="202" y="163" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">(농도를 모르는 용액)</text><text x="202" y="105" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">소모된 부피를 측정</text></svg><figcaption>염산을 수산화 나트륨 표준 용액으로 중화 적정하는 모습</figcaption></figure><div class="flow">
+<div class="flow-box">표준 용액을 넣기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">중화점 찾기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">소모된 표준 용액의 부피 측정</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">농도 계산</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">중화점</span></td><td>이론적으로 중화 반응이 완결되는 지점</td></tr>
+<tr><td><span class="hp">종말점</span></td><td>실험을 통해 중화 반응이 완결되었다고 판단하는 지점. 일반적으로 종말점을 중화점으로 간주</td></tr>
+<tr><td><span class="hp">중화 적정 곡선</span></td><td>넣어 주는 표준 용액의 부피에 따른 혼합 용액의 pH 변화를 나타낸 곡선</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+농도를 모르는 HCl(aq) 20 mL를 0.1 M NaOH(aq)으로 중화 적정했더니 중화점까지 30 mL가 들어갔습니다. HCl(aq)의 농도를 구해 봅시다.<br><br>
+<strong>1단계:</strong> 넣은 <span class="nw x">OH<sup>−</sup></span>의 양 = 0.1 M × 0.03 L = <strong>0.003 mol</strong><br>
+<strong>2단계:</strong> <span class="nw x">H<sup>+</sup></span>과 <span class="nw x">OH<sup>−</sup></span>은 1 : 1로 반응하므로 <span class="nw x">H<sup>+</sup></span>의 양도 0.003 mol입니다.<br>
+<strong>3단계:</strong> HCl(aq)의 농도 = 0.003 mol ÷ 0.02 L = <strong>0.15 M</strong>
+</div><div class="sec-title" style="text-transform:none"><span>지시약의 변색 범위</span></div><p>산 염기 지시약은 <span class="nw x">H<sup>+</sup></span>을 주거나 받는 일종의 브뢴스테드·라우리 산 또는 염기입니다. 지시약마다 색이 변하는 pH 범위가 다릅니다.</p><figure class="fig"><svg viewBox="0 0 360 172" role="img" aria-label="몇 가지 지시약의 변색 범위"><text x="230" y="14" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">색 변화에 따른 pH 범위</text><text x="126" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">2</text><line x1="126" y1="38" x2="126" y2="166" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="166" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">4</text><line x1="166" y1="38" x2="166" y2="166" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="206" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">6</text><line x1="206" y1="38" x2="206" y2="166" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="246" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">8</text><line x1="246" y1="38" x2="246" y2="166" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="286" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">10</text><line x1="286" y1="38" x2="286" y2="166" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="326" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">12</text><line x1="326" y1="38" x2="326" y2="166" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><rect x="114" y="45" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><rect x="180.0" y="45" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><rect x="144.0" y="77" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><rect x="210" y="77" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><rect x="174" y="109" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><rect x="240.0" y="109" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><rect x="221.0" y="141" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><rect x="290" y="141" width="28" height="18" rx="0" fill="#fff" stroke="none" stroke-width="0"/><defs><linearGradient id="rxg1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#facc15"/></linearGradient></defs><text x="6" y="58.5" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">메틸 오렌지</text><rect x="146" y="45" width="30.0" height="18" rx="2" fill="url(#rxg1)" stroke="#64748b" stroke-width="0.8"/><text x="141" y="58.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">빨강</text><text x="181.0" y="58.5" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">노랑</text><defs><linearGradient id="rxg2"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#facc15"/></linearGradient></defs><text x="6" y="90.5" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">메틸 레드</text><rect x="176.0" y="77" width="30.0" height="18" rx="2" fill="url(#rxg2)" stroke="#64748b" stroke-width="0.8"/><text x="171.0" y="90.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">빨강</text><text x="211" y="90.5" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">노랑</text><defs><linearGradient id="rxg3"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#1d4fb8"/></linearGradient></defs><text x="6" y="122.5" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">BTB</text><rect x="206" y="109" width="30.0" height="18" rx="2" fill="url(#rxg3)" stroke="#64748b" stroke-width="0.8"/><text x="201" y="122.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">노랑</text><text x="241.0" y="122.5" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">파랑</text><defs><linearGradient id="rxg4"><stop offset="0" stop-color="#fdf2f8"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><text x="6" y="154.5" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">페놀프탈레인</text><rect x="253.0" y="141" width="33.0" height="18" rx="2" fill="url(#rxg4)" stroke="#64748b" stroke-width="0.8"/><text x="248.0" y="154.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">무색</text><text x="291" y="154.5" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">분홍</text></svg><figcaption>몇 가지 지시약의 변색 범위</figcaption></figure><div class="blue-box">
+<div class="cb-title">🧪 탐구: 중화점 근처의 pH 변화</div>
+<ul class="ls"><li>0.1 M HCl(aq)에 BTB 지시약을 넣고 0.1 M NaOH(aq)으로 초록색이 되게 합니다.</li><li>여기에 0.1 M HCl(aq) 한두 방울을 넣으면 <strong>노란색</strong>, 0.1 M NaOH(aq) 한두 방울을 넣으면 <strong>파란색</strong>이 됩니다.</li><li>중화점 근처에서는 아주 적은 양에도 <strong>pH가 급격하게 변합니다.</strong> 그래서 지시약으로 중화점을 찾을 수 있습니다.</li></ul>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>중화점은 <strong>이론</strong>으로 정해지는 지점, 종말점은 <strong>실험</strong>에서 판단하는 지점입니다.</li><li>지시약의 색이 변하는 pH가 모두 7인 것은 아닙니다. 메틸 레드는 산성 쪽(pH 4.5~6.0), 페놀프탈레인은 염기성 쪽에서 변합니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">0.1 M HCl(aq) 20 mL와 0.1 M <span class="nw x">CH<sub>3</sub>COOH</span>(aq) 20 mL를 각각 0.1 M NaOH(aq)으로 중화 적정한다. 중화점까지 넣어 준 NaOH(aq)의 부피를 비교하고 까닭을 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 20 mL로 서로 같다</strong><br>
+두 산은 몰농도와 부피가 같으므로 녹아 있는 산의 양(mol)이 0.002 mol로 같습니다. 약산은 처음에 일부만 이온화하지만 <span class="nw x">OH<sup>−</sup></span>을 넣으면 계속 이온화하여 끝까지 반응합니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02: 중화 적정 곡선 비교 -->
-    <div class="acc-item">
+    <!-- 02 중화 적정 곡선의 해석 -->
+    <div class="acc-item" id="unit3-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Titration Curves · 강산 vs 약산 곡선 비교</div>
-          <div class="acc-htitle">강산 vs 약산 중화 적정 곡선의 차이</div>
-          <div class="acc-hdesc">강산 중화점 pH=7 · 약산 중화점 pH>7 · 공통: 중화점 근처 pH 급변</div>
+          <div class="acc-subtitle">소단원 02 · Titration Curves</div>
+          <div class="acc-htitle">중화 적정 곡선의 해석</div>
+          <div class="acc-hdesc">처음 pH, 중화점의 pH, 중화점 이후를 비교하기</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">강산을 강염기로 중화 적정할 때</div>
-        <div class="blue-box">
-          <div class="cb-title">📉 강산(HCl) + 강염기(NaOH) 중화 적정 곡선</div>
-          <strong>특징:</strong><br>
-          • 중화점 도달 전: 강산성 유지 (pH 낮음)<br>
-          • 중화점: <span class="hp">pH = 7.0</span> (NaCl 생성, 가수 분해 없음)<br>
-          • 중화점 근처: pH 급격히 증가 (거의 수직)<br>
-          • 중화점 이후: 강염기에 의해 pH 결정 (pH 높음)
-        </div>
-
-        <div class="sec-title">약산을 강염기로 중화 적정할 때</div>
-        <div class="teal-box">
-          <div class="cb-title">📈 약산(CH₃COOH) + 강염기(NaOH) 중화 적정 곡선</div>
-          <strong>특징:</strong><br>
-          • 초기 pH: 강산보다 높음 (같은 농도라도 이온화 덜 됨)<br>
-          • 중화점 전: pH 완만하게 증가<br>
-          • 중화점: <span class="hp">pH &gt; 7.0</span> (CH₃COONa 생성 → 가수 분해로 염기성)<br>
-          • 중화점 근처: pH 급격히 증가<br>
-          • 중화점 이후: 강염기에 의해 pH 결정 (강산 경우와 거의 동일)
-        </div>
-
-        <div class="sec-title">강산 vs 약산 중화 적정 곡선 비교</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>비교 항목</th><th>강산 + 강염기</th><th>약산 + 강염기</th></tr></thead>
-          <tbody>
-            <tr><td>초기 pH</td><td>낮음</td><td>상대적으로 높음</td></tr>
-            <tr><td>중화점 전 pH 변화</td><td>급격히 증가</td><td>완만하게 증가</td></tr>
-            <tr><td>중화점 pH</td><td><span class="hr">pH = 7.0</span></td><td><span class="hb">pH &gt; 7.0</span></td></tr>
-            <tr><td>중화점 근처</td><td>급격한 pH 변화</td><td>급격한 pH 변화</td></tr>
-            <tr><td>중화점 이후</td><td>거의 동일 (강염기 지배)</td><td>거의 동일 (강염기 지배)</td></tr>
-            <tr><td>적합한 지시약</td><td>메틸 레드, BTB, 페놀프탈레인</td><td>페놀프탈레인만 사용 가능</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="green-box">
-          <div class="cb-title">🔑 약산 적정에서 특별한 지점 — 반중화점</div>
-          약산 HA를 강염기 NaOH로 중화 적정할 때,<br>
-          넣어 준 NaOH의 양이 처음 HA의 <strong>절반(½)이 되는 지점</strong>: [HA] ≈ [A⁻]<br><br>
-          이때 Ka = [A⁻][H₃O⁺] / [HA] ≈ [H₃O⁺]<br>
-          → <span class="hg">Ka = [H₃O⁺], 즉 pKa = pH</span><br><br>
-          이 지점의 pH를 측정하면 약산의 이온화 상수(Ka)를 구할 수 있습니다.
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 8</div>
-          <div class="quiz-q">25℃에서 0.2 M HA(aq) 50 mL에 0.1 M NaOH(aq) 50 mL를 혼합한 수용액의 액성을 써 보자. (단, 25℃에서 HA의 이온화 상수 Ka = 1 × 10⁻⁵)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 산성</strong><br><br>
-            HA의 mol = 0.2 × 0.05 = 0.01 mol<br>
-            NaOH의 mol = 0.1 × 0.05 = 0.005 mol<br><br>
-            중화 후 남은 HA = 0.01 − 0.005 = 0.005 mol (미중화)<br>
-            생성된 NaA = 0.005 mol<br><br>
-            HA와 A⁻가 같은 mol (0.005 mol) 존재 → 반중화점<br>
-            Ka = [H₃O⁺] = 1 × 10⁻⁵ → pH = 5 → <strong>산성</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">곡선에서 볼 세 곳</div>
+산을 강염기로 중화 적정하면 산의 세기에 따라 <strong class="hp">처음 pH</strong>와 <strong class="hp">중화점의 pH</strong>가 다릅니다. 중화점 근처에서 pH가 급격하게 변하는 것과 중화점 이후의 모양은 비슷합니다.
+</div><figure class="fig"><svg viewBox="0 0 360 244" role="img" aria-label="0.10 M 강산과 약산 25.0 mL를 0.10 M NaOH(aq)으로 중화 적정할 때의 곡선(25 ℃)"><rect x="44" y="74" width="304" height="21.4" rx="0" fill="#fce7f3" stroke="none" stroke-width="0"/><rect x="44" y="126" width="304" height="19.5" rx="0" fill="#fef3c7" stroke="none" stroke-width="0"/><text x="50" y="89.3" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">페놀프탈레인</text><text x="344" y="140.3" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">메틸 레드</text><line x1="44" y1="113" x2="194" y2="113" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><line x1="194" y1="113" x2="194" y2="204" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><line x1="44" y1="204" x2="350" y2="204" stroke="#1e293b" stroke-width="1.5"/><line x1="44" y1="204" x2="44" y2="14" stroke="#1e293b" stroke-width="1.5"/><text x="14" y="24" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">pH</text><text x="38" y="27" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">14</text><text x="38" y="117" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">7</text><text x="38" y="209" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="350" y="238" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">넣어 준 NaOH(aq)의 부피(mL)</text><text x="194" y="220" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">25.0</text><path d="M44.0 166.6 L47.0 162.6 L50.0 159.7 L53.0 157.6 L56.0 155.9 L59.0 154.6 L62.0 153.5 L65.0 152.5 L68.0 151.6 L71.0 150.8 L74.0 150.1 L77.0 149.4 L80.0 148.8 L83.0 148.2 L86.0 147.6 L89.0 147.1 L92.0 146.6 L95.0 146.1 L98.0 145.6 L101.0 145.1 L104.0 144.6 L107.0 144.1 L110.0 143.7 L113.0 143.2 L116.0 142.8 L119.0 142.3 L122.0 141.9 L125.0 141.4 L128.0 141.0 L131.0 140.5 L134.0 140.0 L137.0 139.6 L140.0 139.1 L143.0 138.6 L146.0 138.1 L149.0 137.5 L152.0 137.0 L155.0 136.4 L158.0 135.8 L161.0 135.2 L164.0 134.5 L167.0 133.8 L170.0 133.0 L173.0 132.1 L176.0 131.1 L179.0 129.9 L182.0 128.5 L185.0 126.8 L188.0 124.4 L188.3 124.1 L188.6 123.8 L188.9 123.4 L189.2 123.1 L189.5 122.7 L189.8 122.3 L190.1 121.9 L190.4 121.4 L190.7 120.9 L191.0 120.3 L191.3 119.7 L191.6 119.1 L191.9 118.3 L192.2 117.4 L192.5 116.4 L192.8 115.1 L193.1 113.5 L193.4 111.2 L193.7 107.3 L194.0 90.6" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.0 191.0 L47.0 190.8 L50.0 190.5 L53.0 190.3 L56.0 190.1 L59.0 189.9 L62.0 189.6 L65.0 189.4 L68.0 189.2 L71.0 188.9 L74.0 188.7 L77.0 188.5 L80.0 188.2 L83.0 188.0 L86.0 187.8 L89.0 187.5 L92.0 187.3 L95.0 187.0 L98.0 186.7 L101.0 186.5 L104.0 186.2 L107.0 185.9 L110.0 185.7 L113.0 185.4 L116.0 185.1 L119.0 184.8 L122.0 184.5 L125.0 184.2 L128.0 183.9 L131.0 183.5 L134.0 183.2 L137.0 182.8 L140.0 182.4 L143.0 182.0 L146.0 181.6 L149.0 181.2 L152.0 180.8 L155.0 180.3 L158.0 179.8 L161.0 179.2 L164.0 178.6 L167.0 177.9 L170.0 177.2 L173.0 176.4 L176.0 175.5 L179.0 174.4 L182.0 173.1 L185.0 171.4 L188.0 169.0 L188.3 168.7 L188.6 168.4 L188.9 168.1 L189.2 167.7 L189.5 167.4 L189.8 167.0 L190.1 166.6 L190.4 166.1 L190.7 165.6 L191.0 165.1 L191.3 164.5 L191.6 163.8 L191.9 163.0 L192.2 162.1 L192.5 161.1 L192.8 159.8 L193.1 158.2 L193.4 155.9 L193.7 152.0 L194.0 113.0" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M194.0 113.0 L194.3 74.0 L194.6 70.1 L194.9 67.8 L195.2 66.2 L195.5 64.9 L195.8 63.9 L196.1 63.1 L196.4 62.3 L196.7 61.6 L197.0 61.1 L197.3 60.5 L197.6 60.0 L197.9 59.6 L198.2 59.2 L198.5 58.8 L198.8 58.4 L199.1 58.1 L199.4 57.8 L199.7 57.5 L200.0 57.2 L203.0 55.0 L206.0 53.4 L209.0 52.2 L212.0 51.2 L215.0 50.4 L218.0 49.7 L221.0 49.1 L224.0 48.5 L227.0 48.1 L230.0 47.6 L233.0 47.2 L236.0 46.8 L239.0 46.5 L242.0 46.2 L245.0 45.9 L248.0 45.6 L251.0 45.4 L254.0 45.1 L257.0 44.9 L260.0 44.7 L263.0 44.5 L266.0 44.3 L269.0 44.1 L272.0 43.9 L275.0 43.7 L278.0 43.6 L281.0 43.4 L284.0 43.3 L287.0 43.1 L290.0 43.0 L293.0 42.9 L296.0 42.7 L299.0 42.6 L302.0 42.5 L305.0 42.4 L308.0 42.3 L311.0 42.2 L314.0 42.1 L317.0 42.0 L320.0 41.9 L323.0 41.8 L326.0 41.7 L329.0 41.6 L332.0 41.5 L335.0 41.4 L338.0 41.4 L341.0 41.3 L344.0 41.2" stroke="#7c3aed" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="194" cy="113" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><circle cx="194" cy="90.6" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><text x="203" y="117.5" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">강산의 중화점 7.00</text><text x="203" y="92.6" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">약산의 중화점 8.72</text><text x="122" y="164.4" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">약산 CH₃COOH</text><text x="112" y="200.4" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">강산 HCl</text><text x="296" y="33.7" fill="#7c3aed" text-anchor="middle" font-weight="700" font-size="12">거의 같음</text></svg><figcaption>0.10 M 강산과 약산 25.0 mL를 0.10 M NaOH(aq)으로 중화 적정할 때의 곡선(25 ℃)</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>비교</th><th>강산 + 강염기</th><th>약산 + 강염기</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">처음 pH</span></td><td>작다</td><td>농도가 같은 강산보다 크다</td></tr>
+<tr><td><span class="hp">중화점 전</span></td><td>강한 산성을 띠다가 중화점에서 급격하게 증가</td><td>완만하게 증가하다가 중화점에서 급격하게 증가</td></tr>
+<tr><td><span class="hp">중화점의 pH</span></td><td>7.0</td><td>7.0보다 크다</td></tr>
+<tr><td><span class="hp">중화점 이후</span></td><td>강염기에 의해 pH가 결정됨</td><td>강산일 때와 거의 같음</td></tr>
+<tr><td><span class="hp">알맞은 지시약</span></td><td>메틸 레드, BTB, 페놀프탈레인</td><td>페놀프탈레인</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🧪 탐구: 실험 자료로 보는 두 곡선</div>
+<p>0.10 M 산 25.0 mL에 0.10 M NaOH(aq)을 넣을 때 혼합 용액의 pH입니다(25 ℃).</p><div class="table-wrap"><table>
+<thead><tr><th>넣어 준 NaOH(aq)의 부피(mL)</th><th>(가) <span class="nw x">HCl(aq)</span></th><th>(나) <span class="nw x">CH<sub>3</sub>COOH(aq)</span></th></tr></thead>
+<tbody>
+<tr><td><span class="hp">0.0</span></td><td>1.00</td><td>2.87</td></tr>
+<tr><td><span class="hp">20.0</span></td><td>1.95</td><td>5.35</td></tr>
+<tr><td><span class="hp">24.9</span></td><td>3.70</td><td>7.14</td></tr>
+<tr><td><span class="hp">25.0 (중화점)</span></td><td><strong>7.00</strong></td><td><strong>8.72</strong></td></tr>
+<tr><td><span class="hp">25.1</span></td><td>10.30</td><td>10.30</td></tr>
+<tr><td><span class="hp">30.0</span></td><td>11.96</td><td>11.96</td></tr>
+</tbody>
+</table></div>
+</div><div class="sec-title" style="text-transform:none"><span>메틸 레드를 약산에 쓸 수 없는 까닭</span></div><p>메틸 레드는 pH 4.5~6.0에서 색이 변합니다. 강산은 중화점 근처에서 pH가 4.0~10.0 정도까지 급격하게 변하므로 이 범위가 포함됩니다. 약산은 7.0~10.0 정도까지 급격하게 변하므로 <strong>중화점에 도달하기 전에</strong> 이미 색이 변합니다.</p><div class="sec-title" style="text-transform:none"><span>중화점의 절반에서 <span class="nw x"><i>K</i><sub>a</sub></span> 읽기</span></div><p>넣어 준 NaOH의 양(mol)이 처음 HA의 양(mol)의 <strong>반</strong>이면 HA와 <span class="nw x">A<sup>−</sup></span>의 양이 거의 같아집니다.</p><div class="formula-box">
+<div class="formula-text"><span class="nw x"><i>K</i><sub>a</sub></span> = <span class="fr"><span><span class="nw x">[A<sup>−</sup>]</span></span><span><span class="nw x">[HA]</span></span></span> × <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> ≈ <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span></div>
+<div class="formula-sub"><span class="nw x">[HA]</span> ≈ <span class="nw x">[A<sup>−</sup>]</span>일 때</div>
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+25 ℃에서 0.1 M 약산 HA(aq) 40 mL에 0.1 M NaOH(aq) 20 mL를 넣었더니 pH가 5.0이었습니다. HA의 이온화 상수를 구해 봅시다.<br><br>
+<strong>1단계:</strong> 처음 HA의 양 = 0.1 × 0.04 = 0.004 mol, 넣은 NaOH의 양 = 0.1 × 0.02 = 0.002 mol → <strong>정확히 반</strong><br>
+<strong>2단계:</strong> 남은 HA 0.002 mol, 생긴 <span class="nw x">A<sup>−</sup></span> 0.002 mol이므로 <span class="nw x">[HA]</span> ≈ <span class="nw x">[A<sup>−</sup>]</span>입니다.<br>
+<strong>3단계:</strong> <span class="nw x"><i>K</i><sub>a</sub></span> ≈ <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span> = <strong><span class="nw x">1×10<sup>−5</sup></span></strong>
+</div><div class="sec-title" style="text-transform:none"><span>염기를 강산으로 적정하면</span></div><figure class="fig"><svg viewBox="0 0 360 244" role="img" aria-label="농도가 같은 강염기와 약염기를 강산으로 중화 적정할 때의 곡선(25 ℃)"><line x1="44" y1="113" x2="194" y2="113" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><line x1="194" y1="135.4" x2="194" y2="204" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><line x1="44" y1="204" x2="350" y2="204" stroke="#1e293b" stroke-width="1.5"/><line x1="44" y1="204" x2="44" y2="14" stroke="#1e293b" stroke-width="1.5"/><text x="14" y="24" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">pH</text><text x="38" y="27" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">14</text><text x="38" y="117" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">7</text><text x="38" y="209" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="350" y="238" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">넣어 준 강산 수용액의 부피(mL)</text><text x="194" y="220" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">중화점</text><path d="M44.0 59.4 L47.0 63.4 L50.0 66.3 L53.0 68.4 L56.0 70.1 L59.0 71.4 L62.0 72.5 L65.0 73.5 L68.0 74.4 L71.0 75.2 L74.0 75.9 L77.0 76.6 L80.0 77.2 L83.0 77.8 L86.0 78.4 L89.0 78.9 L92.0 79.4 L95.0 79.9 L98.0 80.4 L101.0 80.9 L104.0 81.4 L107.0 81.9 L110.0 82.3 L113.0 82.8 L116.0 83.2 L119.0 83.7 L122.0 84.1 L125.0 84.6 L128.0 85.0 L131.0 85.5 L134.0 86.0 L137.0 86.4 L140.0 86.9 L143.0 87.4 L146.0 87.9 L149.0 88.5 L152.0 89.0 L155.0 89.6 L158.0 90.2 L161.0 90.8 L164.0 91.5 L167.0 92.2 L170.0 93.0 L173.0 93.9 L176.0 94.9 L179.0 96.1 L182.0 97.5 L185.0 99.2 L188.0 101.6 L188.3 101.9 L188.6 102.2 L188.9 102.6 L189.2 102.9 L189.5 103.3 L189.8 103.7 L190.1 104.1 L190.4 104.6 L190.7 105.1 L191.0 105.7 L191.3 106.3 L191.6 106.9 L191.9 107.7 L192.2 108.6 L192.5 109.6 L192.8 110.9 L193.1 112.5 L193.4 114.8 L193.7 118.7 L194.0 135.4" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.0 35.0 L47.0 35.2 L50.0 35.5 L53.0 35.7 L56.0 35.9 L59.0 36.1 L62.0 36.4 L65.0 36.6 L68.0 36.8 L71.0 37.1 L74.0 37.3 L77.0 37.5 L80.0 37.8 L83.0 38.0 L86.0 38.2 L89.0 38.5 L92.0 38.7 L95.0 39.0 L98.0 39.3 L101.0 39.5 L104.0 39.8 L107.0 40.1 L110.0 40.3 L113.0 40.6 L116.0 40.9 L119.0 41.2 L122.0 41.5 L125.0 41.8 L128.0 42.1 L131.0 42.5 L134.0 42.8 L137.0 43.2 L140.0 43.6 L143.0 44.0 L146.0 44.4 L149.0 44.8 L152.0 45.2 L155.0 45.7 L158.0 46.2 L161.0 46.8 L164.0 47.4 L167.0 48.1 L170.0 48.8 L173.0 49.6 L176.0 50.5 L179.0 51.6 L182.0 52.9 L185.0 54.6 L188.0 57.0 L188.3 57.3 L188.6 57.6 L188.9 57.9 L189.2 58.3 L189.5 58.6 L189.8 59.0 L190.1 59.4 L190.4 59.9 L190.7 60.4 L191.0 60.9 L191.3 61.5 L191.6 62.2 L191.9 63.0 L192.2 63.9 L192.5 64.9 L192.8 66.2 L193.1 67.8 L193.4 70.1 L193.7 74.0 L194.0 113.0" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M194.0 113.0 L194.3 152.0 L194.6 155.9 L194.9 158.2 L195.2 159.8 L195.5 161.1 L195.8 162.1 L196.1 162.9 L196.4 163.7 L196.7 164.4 L197.0 164.9 L197.3 165.5 L197.6 166.0 L197.9 166.4 L198.2 166.8 L198.5 167.2 L198.8 167.6 L199.1 167.9 L199.4 168.2 L199.7 168.5 L200.0 168.8 L203.0 171.0 L206.0 172.6 L209.0 173.8 L212.0 174.8 L215.0 175.6 L218.0 176.3 L221.0 176.9 L224.0 177.5 L227.0 177.9 L230.0 178.4 L233.0 178.8 L236.0 179.2 L239.0 179.5 L242.0 179.8 L245.0 180.1 L248.0 180.4 L251.0 180.6 L254.0 180.9 L257.0 181.1 L260.0 181.3 L263.0 181.5 L266.0 181.7 L269.0 181.9 L272.0 182.1 L275.0 182.3 L278.0 182.4 L281.0 182.6 L284.0 182.7 L287.0 182.9 L290.0 183.0 L293.0 183.1 L296.0 183.3 L299.0 183.4 L302.0 183.5 L305.0 183.6 L308.0 183.7 L311.0 183.8 L314.0 183.9 L317.0 184.0 L320.0 184.1 L323.0 184.2 L326.0 184.3 L329.0 184.4 L332.0 184.5 L335.0 184.6 L338.0 184.6 L341.0 184.7 L344.0 184.8" stroke="#7c3aed" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="194" cy="113" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><circle cx="194" cy="135.4" r="4" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><text x="203" y="117" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">강염기의 중화점 = 7.0</text><text x="203" y="141.4" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">약염기의 중화점 &lt; 7.0</text><text x="112" y="55.8" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">강염기</text><text x="112" y="102" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">약염기</text></svg><figcaption>농도가 같은 강염기와 약염기를 강산으로 중화 적정할 때의 곡선(25 ℃)</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>비교</th><th>강염기 + 강산</th><th>약염기 + 강산</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">중화점 전</span></td><td>강한 염기성을 띠다가 중화점에서 급격하게 감소</td><td>완만하게 감소하다가 중화점에서 급격하게 감소</td></tr>
+<tr><td><span class="hp">중화점의 pH</span></td><td>7.0</td><td>7.0보다 작다</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>중화점이라고 해서 pH가 항상 7.0인 것은 아닙니다. <strong>약산 + 강염기는 7.0보다 크고, 약염기 + 강산은 7.0보다 작습니다.</strong></li><li>농도와 부피가 같으면 강산과 약산의 <strong>중화점까지 넣어 준 부피는 같습니다.</strong> 달라지는 것은 중화점의 pH입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">25 ℃에서 HA(aq)과 HB(aq)을 20 mL씩 0.1 M NaOH(aq)으로 중화 적정했더니 중화점까지 모두 20 mL가 들어갔다. 처음 pH는 HA(aq)이 4.0, HB(aq)이 1.0이다. 옳은 것을 모두 고르시오.<br>ㄱ. 중화점의 pH는 HA(aq)이 HB(aq)보다 크다.<br>ㄴ. HA(aq)의 중화점은 메틸 레드로 찾을 수 있다.<br>ㄷ. HA의 <span class="nw x"><i>K</i><sub>a</sub></span>는 <span class="nw x">1×10<sup>−7</sup></span>이다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄱ, ㄷ</strong><br>
+넣어 준 부피가 같으므로 두 산의 농도는 모두 0.1 M입니다. 0.1 M에서 pH가 1.0인 HB는 강산, 4.0인 HA는 약산이므로 중화점의 pH는 HA(aq)이 더 큽니다. 약산에는 메틸 레드를 쓸 수 없습니다. <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="nw x">(1×10<sup>−4</sup>)<sup>2</sup></span> ÷ 0.1 = <span class="nw x">1×10<sup>−7</sup></span>입니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit3 -->
 
-<!-- ══════════════════════════════════════
-     소단원 4: 염의 가수 분해
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 4: 염의 가수 분해 ══════════ -->
 <div id="unit4" class="unit-section">
-  <div class="unit-banner ub-purple">
-    <div class="ub-emoji">⚗️</div>
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🧂</div>
     <div>
-      <div class="ub-num ub-num-p">소단원 04 · Hydrolysis of Salts</div>
+      <div class="ub-num">중단원 04</div>
       <div class="ub-title">염의 가수 분해</div>
-      <div class="ub-desc">짝산·짝염기의 이온화 상수 관계(Ka × Kb = Kw), 염이 물과 반응하여 산성·중성·염기성을 나타내는 원리, 다양한 염 수용액의 액성 예측법을 학습합니다.</div>
+      <div class="ub-desc">짝산·짝염기의 이온화 상수 관계를 이용해 염 수용액이 산성, 중성, 염기성 중 무엇인지 판단합니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01: 짝산짝염기 이온화 상수 관계 -->
-    <div class="acc-item">
+    <!-- 01 짝산·짝염기의 이온화 상수 -->
+    <div class="acc-item" id="unit4-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Ka × Kb = Kw · 짝산짝염기 상수 관계</div>
-          <div class="acc-htitle">짝산·짝염기의 이온화 상수 관계</div>
-          <div class="acc-hdesc">Ka × Kb = Kw = 1×10⁻¹⁴ (25℃) · 산 강할수록 짝염기 약함</div>
+          <div class="acc-subtitle">소단원 01 · Conjugate Pair Constants</div>
+          <div class="acc-htitle">짝산·짝염기의 이온화 상수</div>
+          <div class="acc-hdesc">K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>, 산이 셀수록 짝염기는 약하다</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">Ka × Kb = Kw 유도</div>
-        <div class="concept-box">
-          <div class="cb-title">🔢 짝산·짝염기의 이온화 상수 관계 유도</div>
-          산 HA의 이온화: HA + H₂O ⇌ A⁻ + H₃O⁺ &nbsp; Ka = [A⁻][H₃O⁺] / [HA]<br>
-          짝염기 A⁻의 이온화: A⁻ + H₂O ⇌ HA + OH⁻ &nbsp; Kb = [HA][OH⁻] / [A⁻]<br><br>
-          Ka × Kb = ([A⁻][H₃O⁺] / [HA]) × ([HA][OH⁻] / [A⁻])<br>
-          = [H₃O⁺][OH⁻] = <span class="hp">Kw</span>
-        </div>
-        <div class="formula-box">
-          <div class="formula-text">Ka × Kb = Kw = 1 × 10⁻¹⁴ (25℃)</div>
-          <div class="formula-sub">짝산·짝염기 쌍에서 산의 이온화 상수 × 짝염기의 이온화 상수 = 물의 이온화 상수</div>
-        </div>
-
-        <div class="sec-title">이 관계의 의미</div>
-        <div class="green-box">
-          <div class="cb-title">💡 산의 세기 vs 짝염기의 세기</div>
-          Ka가 클수록(강산) → Kb가 작음(약한 짝염기)<br>
-          Ka가 작을수록(약산) → Kb가 큼(강한 짝염기)<br><br>
-          <strong>예시:</strong><br>
-          CH₃COOH: Ka = 1.8 × 10⁻⁵ → CH₃COO⁻의 Kb = Kw/Ka = 5.6 × 10⁻¹⁰<br>
-          HCN: Ka = 6.2 × 10⁻¹⁰ → CN⁻의 Kb = Kw/Ka = 1.6 × 10⁻⁵ (CH₃COO⁻보다 강한 염기)
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 9</div>
-          <div class="quiz-q">25℃에서 산 HA의 이온화 상수 Ka = 1 × 10⁻⁵이다. 25℃에서 HA의 짝염기 A⁻의 이온화 상수(Kb)를 구해 보자. (단, 25℃에서 Kw = 1 × 10⁻¹⁴)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: Kb = 1 × 10⁻⁹</strong><br><br>
-            Ka × Kb = Kw<br>
-            Kb = Kw / Ka = (1 × 10⁻¹⁴) / (1 × 10⁻⁵) = <strong>1 × 10⁻⁹</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">두 상수의 곱은 일정하다</div>
+짝산의 <span class="nw x"><i>K</i><sub>a</sub></span>와 짝염기의 <span class="nw x"><i>K</i><sub>b</sub></span>를 곱하면 <strong class="hp">물의 이온화 상수(<span class="nw x"><i>K</i><sub>w</sub></span>)</strong>가 됩니다. 하나를 알면 다른 하나를 구할 수 있습니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>물질</th><th>이온화 평형</th><th>이온화 상수</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">짝산 HA</span></td><td><span class="eq"><span class="nw x">HA</span> + <span class="nw x">H<sub>2</sub>O</span> ⇌ <span class="nw x">A<sup>−</sup></span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup></span></span></td><td><span class="nw x"><span class="nw x"><i>K</i><sub>a</sub></span> = <span class="fr"><span><span class="nw x">[A<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>]</span></span><span><span class="nw x">[HA]</span></span></span></span></td></tr>
+<tr><td><span class="hp">짝염기 <span class="nw x">A<sup>−</sup></span></span></td><td><span class="eq"><span class="nw x">A<sup>−</sup></span> + <span class="nw x">H<sub>2</sub>O</span> ⇌ <span class="nw x">HA</span> + <span class="nw x">OH<sup>−</sup></span></span></td><td><span class="nw x"><span class="nw x"><i>K</i><sub>b</sub></span> = <span class="fr"><span><span class="nw x">[HA][OH<sup>−</sup>]</span></span><span><span class="nw x">[A<sup>−</sup>]</span></span></span></span></td></tr>
+</tbody>
+</table></div><div class="formula-box">
+<div class="formula-text"><span class="nw x"><i>K</i><sub>a</sub></span> × <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span><span class="nw x">[OH<sup>−</sup>]</span> = <span class="nw x"><i>K</i><sub>w</sub></span></div>
+<div class="formula-sub">25 ℃에서 <span class="nw x"><i>K</i><sub>w</sub></span> = <span class="nw x">1×10<sup>−14</sup></span></div>
+</div><p>두 식을 곱하면 <span class="nw x">[HA]</span>와 <span class="nw x">[A<sup>−</sup>]</span>가 서로 지워지고 <span class="nw x">[H<sub>3</sub>O<sup>+</sup>]</span><span class="nw x">[OH<sup>−</sup>]</span>만 남습니다.</p><figure class="fig"><svg viewBox="0 0 360 198" role="img" aria-label="짝산이 셀수록 짝염기는 약하다(25 ℃)"><rect x="44" y="6" width="134" height="26" rx="4" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><rect x="182" y="6" width="134" height="26" rx="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="78" y="23.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">짝산</text><text x="144" y="23.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="13">K<tspan dy="3" font-size="10">a</tspan></text><text x="216" y="23.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">짝염기</text><text x="282" y="23.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="13">K<tspan dy="3" font-size="10">b</tspan></text><rect x="44" y="36" width="134" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/><rect x="182" y="36" width="134" height="28" rx="4" fill="#eef3fc" stroke="#c7d7f5" stroke-width="1"/><text x="78" y="54.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H₃O⁺</text><text x="144" y="54.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.0</text><text x="216" y="54.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H₂O</text><text x="282" y="54.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.0×10<tspan dy="-4" font-size="10">−14</tspan></text><rect x="44" y="67" width="134" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/><rect x="182" y="67" width="134" height="28" rx="4" fill="#eef3fc" stroke="#c7d7f5" stroke-width="1"/><text x="78" y="85.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><text x="144" y="85.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.8×10<tspan dy="-4" font-size="10">−5</tspan></text><text x="216" y="85.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><text x="282" y="85.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">5.7×10<tspan dy="-4" font-size="10">−10</tspan></text><rect x="44" y="98" width="134" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/><rect x="182" y="98" width="134" height="28" rx="4" fill="#eef3fc" stroke="#c7d7f5" stroke-width="1"/><text x="78" y="116.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">HCN</text><text x="144" y="116.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">6.2×10<tspan dy="-4" font-size="10">−10</tspan></text><text x="216" y="116.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CN⁻</text><text x="282" y="116.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.6×10<tspan dy="-4" font-size="10">−5</tspan></text><rect x="44" y="129" width="134" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/><rect x="182" y="129" width="134" height="28" rx="4" fill="#eef3fc" stroke="#c7d7f5" stroke-width="1"/><text x="78" y="147.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NH₄⁺</text><text x="144" y="147.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">5.6×10<tspan dy="-4" font-size="10">−10</tspan></text><text x="216" y="147.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NH₃</text><text x="282" y="147.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.8×10<tspan dy="-4" font-size="10">−5</tspan></text><rect x="44" y="160" width="134" height="28" rx="4" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/><rect x="182" y="160" width="134" height="28" rx="4" fill="#eef3fc" stroke="#c7d7f5" stroke-width="1"/><text x="78" y="178.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H₂O</text><text x="144" y="178.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.0×10<tspan dy="-4" font-size="10">−14</tspan></text><text x="216" y="178.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">OH⁻</text><text x="282" y="178.5" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.0</text><text x="22" y="50" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">세다</text><line x1="22" y1="168" x2="22.0" y2="66.0" stroke="#c2410c" stroke-width="3"/><polygon points="22,58 26.5,66.0 17.5,66.0" fill="#c2410c"/><text x="22" y="186" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">약하다</text><text x="338" y="50" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">약하다</text><line x1="338" y1="58" x2="338.0" y2="160.0" stroke="#1d4fb8" stroke-width="3"/><polygon points="338,168 333.5,160.0 342.5,160.0" fill="#1d4fb8"/><text x="338" y="186" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">세다</text></svg><figcaption>짝산이 셀수록 짝염기는 약하다(25 ℃)</figcaption></figure><ul class="ls"><li>산의 세기가 강할수록 <strong>짝염기의 세기는 약합니다.</strong></li><li>염기의 세기가 강할수록 <strong>짝산의 세기는 약합니다.</strong></li></ul><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+25 ℃에서 산 HA의 <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="nw x">2×10<sup>−5</sup></span>일 때 짝염기 <span class="nw x">A<sup>−</sup></span>의 <span class="nw x"><i>K</i><sub>b</sub></span>를 구해 봅시다.<br><br>
+<strong>1단계:</strong> HA와 <span class="nw x">A<sup>−</sup></span>은 짝산·짝염기 쌍이므로 <span class="nw x"><i>K</i><sub>a</sub></span> × <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x"><i>K</i><sub>w</sub></span>입니다.<br>
+<strong>2단계:</strong> <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="fr"><span><span class="nw x">1×10<sup>−14</sup></span></span><span><span class="nw x">2×10<sup>−5</sup></span></span></span> = <strong><span class="nw x">5×10<sup>−10</sup></span></strong>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li><span class="nw x"><i>K</i><sub>a</sub></span> × <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x"><i>K</i><sub>w</sub></span>는 <strong>짝을 이루는 두 물질</strong>에만 쓸 수 있습니다. <span class="nw x">CH<sub>3</sub>COOH</span>의 <span class="nw x"><i>K</i><sub>a</sub></span>와 <span class="nw x">NH<sub>3</sub></span>의 <span class="nw x"><i>K</i><sub>b</sub></span>를 곱하면 안 됩니다.</li><li>"약산의 짝염기는 강염기"가 아닙니다. <span class="nw x">CH<sub>3</sub>COO<sup>−</sup></span>은 <span class="nw x">CH<sub>3</sub>COOH</span>의 짝염기지만 <span class="nw x"><i>K</i><sub>b</sub></span>가 매우 작은 <strong>약염기</strong>입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q">25 ℃에서 산 HX의 <span class="nw x"><i>K</i><sub>a</sub></span>는 <span class="nw x">1×10<sup>−4</sup></span>, HY의 <span class="nw x"><i>K</i><sub>a</sub></span>는 <span class="nw x">1×10<sup>−9</sup></span>이다. <span class="nw x">X<sup>−</sup></span>과 <span class="nw x">Y<sup>−</sup></span> 중 더 강한 염기를 고르고, 그 <span class="nw x"><i>K</i><sub>b</sub></span>를 구하시오. (<span class="nw x"><i>K</i><sub>w</sub></span> = <span class="nw x">1×10<sup>−14</sup></span>)</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: <span class="nw x">Y<sup>−</sup></span>, <span class="nw x">1×10<sup>−5</sup></span></strong><br>
+산의 세기는 HX가 더 강하므로 짝염기의 세기는 <span class="nw x">Y<sup>−</sup></span>이 더 강합니다. <span class="nw x">Y<sup>−</sup></span>의 <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x">10<sup>−14</sup></span> ÷ <span class="nw x">10<sup>−9</sup></span> = <span class="nw x">1×10<sup>−5</sup></span>이고, <span class="nw x">X<sup>−</sup></span>의 <span class="nw x"><i>K</i><sub>b</sub></span>는 <span class="nw x">1×10<sup>−10</sup></span>입니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02: 염의 가수 분해 원리 -->
-    <div class="acc-item">
+    <!-- 02 염의 가수 분해 -->
+    <div class="acc-item" id="unit4-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Salt Hydrolysis · 가수 분해 원리</div>
-          <div class="acc-htitle">염의 가수 분해와 수용액의 액성</div>
-          <div class="acc-hdesc">약산 음이온 → 염기성 · 약염기 양이온 → 산성 · 강산+강염기 염 → 중성</div>
+          <div class="acc-subtitle">소단원 02 · Hydrolysis of Salts</div>
+          <div class="acc-htitle">염의 가수 분해</div>
+          <div class="acc-hdesc">염을 이루는 이온이 물과 반응하여 액성이 달라진다</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">염의 가수 분해란?</div>
-        <div class="concept-box">
-          <div class="cb-title">💧 염의 가수 분해 (Hydrolysis of Salts)</div>
-          <span class="hp">염의 가수 분해</span>: 염을 이루는 이온이 물과 반응하여 H₃O⁺ 또는 OH⁻를 생성하는 반응<br><br>
-          → 염 수용액의 액성(산성·중성·염기성)은 염을 생성한 <strong>산과 염기의 세기</strong>에 따라 결정됩니다.
-        </div>
-
-        <div class="sec-title">각 경우별 염의 가수 분해</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>염 생성 반응</th><th>염의 예</th><th>가수 분해</th><th>수용액 액성</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>강산 + 강염기</td>
-              <td>NaCl, KNO₃, CaCl₂</td>
-              <td>가수 분해 ✗</td>
-              <td><span class="hg">중성 (pH = 7)</span></td>
-            </tr>
-            <tr>
-              <td>약산 + 강염기</td>
-              <td>CH₃COONa, NaCN, NaF</td>
-              <td>음이온이 가수 분해</td>
-              <td><span class="hb">염기성 (pH &gt; 7)</span></td>
-            </tr>
-            <tr>
-              <td>강산 + 약염기</td>
-              <td>NH₄Cl, CH₃NH₃Cl</td>
-              <td>양이온이 가수 분해</td>
-              <td><span class="hr">산성 (pH &lt; 7)</span></td>
-            </tr>
-            <tr>
-              <td>약산 + 약염기</td>
-              <td>CH₃COONH₄</td>
-              <td>양·음이온 모두 가수 분해</td>
-              <td>Ka, Kb 비교로 결정</td>
-            </tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">가수 분해 반응식 — CH₃COONa</div>
-        <div class="teal-box">
-          <div class="cb-title">🧪 CH₃COONa 수용액 (약산 + 강염기 → 염기성)</div>
-          CH₃COONa(aq) → Na⁺(aq) + CH₃COO⁻(aq) (완전 이온화)<br><br>
-          CH₃COO⁻는 CH₃COOH의 짝염기 → 약염기로 작용<br>
-          CH₃COO⁻(aq) + H₂O(l) ⇌ CH₃COOH(aq) + OH⁻(aq)<br><br>
-          → OH⁻ 생성 → <span class="ht">염기성 (pH &gt; 7)</span>
-        </div>
-
-        <div class="sec-title">가수 분해 반응식 — NH₄Cl</div>
-        <div class="red-box">
-          <div class="cb-title">🧪 NH₄Cl 수용액 (강산 + 약염기 → 산성)</div>
-          NH₄Cl(aq) → NH₄⁺(aq) + Cl⁻(aq) (완전 이온화)<br><br>
-          NH₄⁺는 NH₃의 짝산 → 약산으로 작용<br>
-          NH₄⁺(aq) + H₂O(l) ⇌ NH₃(aq) + H₃O⁺(aq)<br><br>
-          → H₃O⁺ 생성 → <span class="hr">산성 (pH &lt; 7)</span>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 10</div>
-          <div class="quiz-q">다음 염 수용액의 액성을 예측해 보자.<br>
-          (가) KNO₃(aq) (나) NaF(aq) (HF는 약산) (다) NH₄NO₃(aq)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            (가) KNO₃ = 강염기(KOH) + 강산(HNO₃)의 중화 반응으로 생성 → 가수 분해 ✗ → <strong>중성</strong><br><br>
-            (나) NaF = 강염기(NaOH) + 약산(HF)의 중화 반응으로 생성 → F⁻이 가수 분해<br>
-            F⁻ + H₂O ⇌ HF + OH⁻ → OH⁻ 생성 → <strong>염기성</strong><br><br>
-            (다) NH₄NO₃ = 약염기(NH₃) + 강산(HNO₃)의 중화 반응으로 생성 → NH₄⁺이 가수 분해<br>
-            NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ → H₃O⁺ 생성 → <strong>산성</strong>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">염과 가수 분해</div>
+염은 산의 음이온과 염기의 양이온이 결합한 이온 결합 화합물입니다. 염을 이루는 이온이 물과 반응하여 <strong class="hp"><span class="nw x">H<sub>3</sub>O<sup>+</sup></span>이나 <span class="nw x">OH<sup>−</sup></span>을 생성하는 반응</strong>을 염의 가수 분해라고 합니다.
+</div><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw x">HCl(aq)</span> + <span class="nw x">NaOH(aq)</span> → <span class="nw x">H<sub>2</sub>O(l)</span> + <span class="nw x">NaCl(aq)</span></span></div>
+<div class="formula-sub">산 + 염기 → 물 + 염</div>
+</div><figure class="fig"><svg viewBox="0 0 360 132" role="img" aria-label="BTB 용액을 떨어뜨린 염 수용액의 색"><path d="M53 36 H143 V82 Q143 87 138 87 H58 Q53 87 53 82 Z" fill="#86efac"/><path d="M48 11 L52 17 V82 Q52 88 58 88 H138 Q144 88 144 82 V17 L148 11" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="98" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NaCl 수용액</text><text x="98" y="124" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">녹색: 중성</text><path d="M217 36 H307 V82 Q307 87 302 87 H222 Q217 87 217 82 Z" fill="#93c5fd"/><path d="M212 11 L216 17 V82 Q216 88 222 88 H302 Q308 88 308 82 V17 L312 11" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="262" y="106" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CH₃COONa 수용액</text><text x="262" y="124" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">파란색: 염기성</text></svg><figcaption>BTB 용액을 떨어뜨린 염 수용액의 색</figcaption></figure><div class="sec-title" style="text-transform:none"><span>가수 분해하는 염</span></div><figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="가수 분해하는 염: 약산의 짝염기는 OH⁻을, 약염기의 짝산은 H₃O⁺을 만든다"><path d="M9 62 H171 V186 Q171 191 166 191 H14 Q9 191 9 186 Z" fill="#dbeafe"/><path d="M4 41 L8 47 V186 Q8 192 14 192 H166 Q172 192 172 186 V47 L176 41" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="90" y1="30" x2="90.0" y2="58.0" stroke="#64748b" stroke-width="2"/><polygon points="90,66 85.5,58.0 94.5,58.0" fill="#64748b"/><rect x="50" y="8" width="80" height="24" rx="12" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="90" y="24.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COONa</text><line x1="44" y1="72" x2="108" y2="72" stroke="#64748b" stroke-width="1.5"/><text x="30" y="77" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">Na⁺</text><rect x="98" y="62" width="68" height="24" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="132.0" y="78.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><line x1="132" y1="88" x2="132.0" y2="106.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="132,114 127.5,106.0 136.5,106.0" fill="#1d4fb8"/><text x="124" y="106" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">+ H₂O</text><rect x="38" y="116" width="128" height="26" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="102.0" y="133.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH + OH⁻</text><text x="90" y="160" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">OH⁻ 증가</text><text x="90" y="180" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="13">염기성</text><path d="M189 62 H351 V186 Q351 191 346 191 H194 Q189 191 189 186 Z" fill="#dbeafe"/><path d="M184 41 L188 47 V186 Q188 192 194 192 H346 Q352 192 352 186 V47 L356 41" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="270" y1="30" x2="270.0" y2="58.0" stroke="#64748b" stroke-width="2"/><polygon points="270,66 265.5,58.0 274.5,58.0" fill="#64748b"/><rect x="230" y="8" width="80" height="24" rx="12" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="270" y="24.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">NH₄Cl</text><line x1="224" y1="72" x2="288" y2="72" stroke="#64748b" stroke-width="1.5"/><text x="210" y="77" fill="#64748b" text-anchor="middle" font-weight="700" font-size="12">Cl⁻</text><rect x="278" y="62" width="68" height="24" rx="6" fill="#fff" stroke="#c2410c" stroke-width="1.5"/><text x="312.0" y="78.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NH₄⁺</text><line x1="312" y1="88" x2="312.0" y2="106.0" stroke="#c2410c" stroke-width="2"/><polygon points="312,114 307.5,106.0 316.5,106.0" fill="#c2410c"/><text x="304" y="106" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">+ H₂O</text><rect x="218" y="116" width="128" height="26" rx="6" fill="#fff" stroke="#c2410c" stroke-width="1.5"/><text x="282.0" y="133.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NH₃ + H₃O⁺</text><text x="270" y="160" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">H₃O⁺ 증가</text><text x="270" y="180" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">산성</text></svg><figcaption>가수 분해하는 염: 약산의 짝염기는 OH⁻을, 약염기의 짝산은 H₃O⁺을 만든다</figcaption></figure><ul class="ls"><li><span class="nw x">CH<sub>3</sub>COONa</span>: <span class="eq"><span class="nw x">CH<sub>3</sub>COO<sup>−</sup>(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">CH<sub>3</sub>COOH(aq)</span> + <span class="nw x">OH<sup>−</sup>(aq)</span></span> → <strong>염기성</strong></li><li><span class="nw x">NH<sub>4</sub>Cl</span>: <span class="eq"><span class="nw x">NH<sub>4</sub><sup>+</sup>(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">NH<sub>3</sub>(aq)</span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup>(aq)</span></span> → <strong>산성</strong></li></ul><div class="sec-title" style="text-transform:none"><span>염을 만든 산과 염기로 액성 판단하기</span></div><div class="table-wrap"><table>
+<thead><tr><th>염을 만든 산과 염기</th><th>가수 분해하는 이온</th><th>수용액의 액성</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">강산 + 강염기</span></td><td>없음</td><td>중성</td><td><span class="nw x">NaCl</span>, <span class="nw x">KNO<sub>3</sub></span>, <span class="nw x">CaCl<sub>2</sub></span></td></tr>
+<tr><td><span class="hp">약산 + 강염기</span></td><td>약산의 짝염기(음이온)</td><td>염기성</td><td><span class="nw x">CH<sub>3</sub>COONa</span>, <span class="nw x">NaCN</span>, <span class="nw x">NaF</span></td></tr>
+<tr><td><span class="hp">강산 + 약염기</span></td><td>약염기의 짝산(양이온)</td><td>산성</td><td><span class="nw x">NH<sub>4</sub>Cl</span></td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🧪 탐구: 이온화 상수로 염 수용액의 액성 예측하기</div>
+<ul class="ls"><li><span class="nw x">NH<sub>4</sub>Cl(aq)</span>: <span class="nw x">NH<sub>3</sub></span>의 <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x">1.8×10<sup>−5</sup></span> → <span class="nw x">NH<sub>4</sub><sup>+</sup></span>의 <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="nw x">5.6×10<sup>−10</sup></span> → <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>을 생성하므로 <strong>산성</strong></li><li><span class="nw x">NaCN(aq)</span>: HCN의 <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="nw x">6.2×10<sup>−10</sup></span> → <span class="nw x">CN<sup>−</sup></span>의 <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x">1.6×10<sup>−5</sup></span> → <span class="nw x">OH<sup>−</sup></span>을 생성하므로 <strong>염기성</strong></li></ul>
+</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+25 ℃에서 0.1 M NaA(aq)의 pH가 10.0일 때 약산 HA의 <span class="nw x"><i>K</i><sub>a</sub></span>를 구해 봅시다.<br><br>
+<strong>1단계:</strong> <span class="nw x">A<sup>−</sup></span>이 가수 분해합니다. pOH = 4.0이므로 <span class="nw x">[OH<sup>−</sup>]</span> = <span class="nw x">[HA]</span> = <span class="nw x">1×10<sup>−4</sup></span> M<br>
+<strong>2단계:</strong> <span class="nw x">A<sup>−</sup></span>의 <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="fr"><span><span class="nw x">(1×10<sup>−4</sup>)<sup>2</sup></span></span><span>0.1</span></span> = <span class="nw x">1×10<sup>−7</sup></span><br>
+<strong>3단계:</strong> <span class="nw x"><i>K</i><sub>a</sub></span> = <span class="nw x"><i>K</i><sub>w</sub></span> ÷ <span class="nw x"><i>K</i><sub>b</sub></span> = <span class="nw x">10<sup>−14</sup></span> ÷ <span class="nw x">10<sup>−7</sup></span> = <strong><span class="nw x">1×10<sup>−7</sup></span></strong>
+</div><div class="sec-title" style="text-transform:none"><span>양쪽성 이온이 있는 염: <span class="nw x">NaHCO<sub>3</sub></span></span></div><p><span class="nw x">HCO<sub>3</sub><sup>−</sup></span>은 산으로도, 염기로도 작용합니다. 이때는 두 상수를 비교합니다. 25 ℃에서 <span class="nw x"><i>K</i><sub>a</sub></span>는 <span class="nw x">5×10<sup>−11</sup></span>, <span class="nw x"><i>K</i><sub>b</sub></span>는 <span class="nw x">2.5×10<sup>−8</sup></span>으로 <strong><span class="nw x"><i>K</i><sub>b</sub></span>가 더 크므로</strong> <span class="nw x">NaHCO<sub>3</sub></span> 수용액은 염기성입니다.</p><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>염이 물에 녹아 <strong>이온으로 나누어지는 것</strong>과 가수 분해는 다릅니다. NaCl도 물에서 모두 이온화하지만 가수 분해하지 않습니다.</li><li><span class="nw x">CH<sub>3</sub>COONa</span>에서 가수 분해하는 것은 <span class="nw x">Na<sup>+</sup></span>이 아니라 <strong><span class="nw x">CH<sub>3</sub>COO<sup>−</sup></span></strong>입니다. 강염기의 양이온과 강산의 음이온은 가수 분해하지 않습니다.</li><li>산과 염기가 모두 중화되어 생긴 염이라도 수용액이 항상 중성인 것은 아닙니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q">25 ℃에서 농도가 같은 NaX(aq), NaY(aq), NaCl(aq)이 있다. HX의 <span class="nw x"><i>K</i><sub>a</sub></span>는 <span class="nw x">1×10<sup>−4</sup></span>, HY의 <span class="nw x"><i>K</i><sub>a</sub></span>는 <span class="nw x">1×10<sup>−8</sup></span>이다. pH가 큰 것부터 순서대로 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: NaY(aq), NaX(aq), NaCl(aq)</strong><br>
+NaCl은 가수 분해하지 않아 중성입니다. <span class="nw x">X<sup>−</sup></span>과 <span class="nw x">Y<sup>−</sup></span>은 약산의 짝염기이므로 가수 분해하여 <span class="nw x">OH<sup>−</sup></span>을 생성합니다. HY가 더 약한 산이므로 <span class="nw x">Y<sup>−</sup></span>이 더 강한 염기이고, NaY(aq)의 pH가 가장 큽니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit4 -->
 
-<!-- ══════════════════════════════════════
-     소단원 5: 완충 작용
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 5: 완충 작용 ══════════ -->
 <div id="unit5" class="unit-section">
-  <div class="unit-banner ub-indigo">
+  <div class="unit-banner ub-blue">
     <div class="ub-emoji">🛡️</div>
     <div>
-      <div class="ub-num ub-num-i">소단원 05 · Buffer Solution</div>
+      <div class="ub-num">중단원 05</div>
       <div class="ub-title">완충 작용</div>
-      <div class="ub-desc">완충 용액의 정의와 특징, 약산·짝염기 혼합 시 완충 원리, 산 또는 염기 첨가에 따른 pH 변화 최소화 메커니즘, 혈액 등 생체 내 완충 작용을 학습합니다.</div>
+      <div class="ub-desc">소량의 산이나 염기를 넣어도 pH가 거의 변하지 않는 까닭을 평형 이동으로 이해하고, 혈액과 바닷물의 완충 작용을 알아봅니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 01: 완충 용액 -->
-    <div class="acc-item">
+    <!-- 01 완충 용액 -->
+    <div class="acc-item" id="unit5-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Buffer Solution · 완충 용액의 정의</div>
-          <div class="acc-htitle">완충 용액과 완충 작용의 원리</div>
-          <div class="acc-hdesc">약산 + 짝염기 혼합 · 산 첨가 → 짝염기와 반응 · 염기 첨가 → 약산과 반응</div>
+          <div class="acc-subtitle">소단원 01 · Buffer Solution</div>
+          <div class="acc-htitle">완충 용액</div>
+          <div class="acc-hdesc">약산과 그 짝염기, 약염기와 그 짝산이 섞인 용액</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">완충 용액이란?</div>
-        <div class="concept-box">
-          <div class="cb-title">🛡️ 완충 용액 (Buffer Solution)</div>
-          <span class="hp">완충 용액</span>: 소량의 산이나 염기를 가해도 <strong>pH가 거의 변하지 않는 용액</strong><br><br>
-          완충 용액의 구성:<br>
-          ① <span class="hi">약산 + 그 약산의 짝염기</span> 혼합 (예: CH₃COOH + CH₃COONa)<br>
-          ② <span class="hi">약염기 + 그 약염기의 짝산</span> 혼합 (예: NH₃ + NH₄Cl)
-        </div>
-
-        <div class="sec-title">완충 작용의 원리 — CH₃COOH/CH₃COO⁻ 완충 용액</div>
-        <div class="buffer-box">
-          <div style="font-size:13px;font-weight:800;color:#0c4a6e;margin-bottom:10px;">💧 CH₃COOH + CH₃COONa 완충 용액의 원리</div>
-          <div class="buffer-inner">
-            <div class="buffer-icon">⚖️</div>
-            <div class="buffer-text"><strong>초기 상태:</strong> CH₃COOH(약산)와 CH₃COO⁻(짝염기)가 거의 같은 양으로 공존<br>
-            CH₃COOH ⇌ CH₃COO⁻ + H⁺ 평형 유지</div>
-          </div>
-          <div class="buffer-inner">
-            <div class="buffer-icon">🔴</div>
-            <div class="buffer-text"><strong>강산(H⁺) 첨가 시:</strong><br>
-            CH₃COO⁻ + H⁺ → CH₃COOH<br>
-            → 짝염기(CH₃COO⁻)가 H⁺를 흡수 → pH 거의 변화 없음</div>
-          </div>
-          <div class="buffer-inner">
-            <div class="buffer-icon">🔵</div>
-            <div class="buffer-text"><strong>강염기(OH⁻) 첨가 시:</strong><br>
-            OH⁻ + CH₃COOH → CH₃COO⁻ + H₂O<br>
-            → 약산(CH₃COOH)이 OH⁻를 중화 → pH 거의 변화 없음</div>
-          </div>
-        </div>
-
-        <div class="sec-title">완충 용액의 예시</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>약산/약염기</th><th>짝염기/짝산</th><th>완충 용액 조성</th><th>pH 범위</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>CH₃COOH (아세트산)</td>
-              <td>CH₃COO⁻ (아세트산 이온)</td>
-              <td>CH₃COOH + CH₃COONa</td>
-              <td>약 pH 3.7~5.7</td>
-            </tr>
-            <tr>
-              <td>NH₄⁺ (암모늄 이온)</td>
-              <td>NH₃ (암모니아)</td>
-              <td>NH₃ + NH₄Cl</td>
-              <td>약 pH 8.3~10.3</td>
-            </tr>
-            <tr>
-              <td>H₂CO₃ (탄산)</td>
-              <td>HCO₃⁻ (탄산수소 이온)</td>
-              <td>혈액 내 존재</td>
-              <td>혈액 pH ≈ 7.4</td>
-            </tr>
-          </tbody>
-        </table></div>
-
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 완충 용액이 아닌 것</div>
-          ① 강산 + 강산의 짝염기(= 강염기) — 이미 완전 이온화, 공존 불가<br>
-          예) HCl + NaCl → HCl이 강산이므로 Cl⁻와 HCl의 완충 작용 없음<br><br>
-          ② 약산과 강염기를 1:1 mol로 혼합 → 완전 중화 → 완충 용액 아님<br>
-          예) CH₃COOH 1 L + NaOH 1 L (같은 농도) → CH₃COONa만 생성
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 11</div>
-          <div class="quiz-q">다음 중 완충 용액으로 적절한 것을 모두 골라보자.<br>
-          (가) 1 M HCl(aq) 1 L + 1 M NaCl(aq) 1 L<br>
-          (나) 1 M NH₃(aq) 1 L + 1 M NH₄Cl(aq) 1 L<br>
-          (다) 1 M CH₃COOH(aq) 1 L + 1 M NaOH(aq) 0.5 L</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: (나), (다)</strong><br><br>
-            (가) HCl은 강산, NaCl은 강산의 염 → HCl/Cl⁻ 쌍은 완충 작용 없음 ❌<br><br>
-            (나) NH₃(약염기) + NH₄Cl(약염기의 짝산 염) → <span class="hb">완충 용액 ✅</span><br>
-            NH₃와 NH₄⁺가 공존하므로 산/염기 첨가에 대응 가능<br><br>
-            (다) CH₃COOH 0.01 mol에 NaOH 0.005 mol → 절반만 중화<br>
-            남은 CH₃COOH + 생성된 CH₃COO⁻가 공존 → <span class="hb">완충 용액 ✅</span>
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">완충 용액</div>
+산이나 염기를 <strong class="hp">소량 가해도 pH가 거의 변하지 않는 용액</strong>입니다. 약산과 그 약산의 짝염기, 또는 약염기와 그 약염기의 짝산이 섞여 있습니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>종류</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">약산 + 짝염기</span></td><td><span class="nw x">CH<sub>3</sub>COOH</span>과 <span class="nw x">CH<sub>3</sub>COONa</span>을 섞은 수용액</td></tr>
+<tr><td><span class="hp">약염기 + 짝산</span></td><td><span class="nw x">NH<sub>3</sub></span>와 <span class="nw x">NH<sub>4</sub>Cl</span>을 섞은 수용액</td></tr>
+</tbody>
+</table></div><figure class="fig"><svg viewBox="0 0 360 152" role="img" aria-label="소량의 산과 염기를 넣을 때 BTB 용액의 색 변화"><text x="6" y="38" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">증류수</text><text x="6" y="55" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">색이 크게 변함</text><rect x="121" y="26" width="26" height="40" rx="4" fill="#e6e27a" stroke="none" stroke-width="0"/><path d="M125 8 H143 M126 8 V14 L120 20 V62 Q120 67 125 67 H143 Q148 67 148 62 V20 L142 14 V8" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="215" y="26" width="26" height="40" rx="4" fill="#86efac" stroke="none" stroke-width="0"/><path d="M219 8 H237 M220 8 V14 L214 20 V62 Q214 67 219 67 H237 Q242 67 242 62 V20 L236 14 V8" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="309" y="26" width="26" height="40" rx="4" fill="#3b82f6" stroke="none" stroke-width="0"/><path d="M313 8 H331 M314 8 V14 L308 20 V62 Q308 67 313 67 H331 Q336 67 336 62 V20 L330 14 V8" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="206" y1="48" x2="164.0" y2="48.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="156,48 164.0,43.5 164.0,52.5" fill="#c2410c"/><text x="181" y="38" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">산 첨가</text><line x1="250" y1="48" x2="292.0" y2="48.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="300,48 292.0,52.5 292.0,43.5" fill="#1d4fb8"/><text x="275" y="38" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">염기 첨가</text><text x="6" y="114" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">완충 용액</text><text x="6" y="131" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">거의 그대로</text><rect x="121" y="102" width="26" height="40" rx="4" fill="#e6e27a" stroke="none" stroke-width="0"/><path d="M125 84 H143 M126 84 V90 L120 96 V138 Q120 143 125 143 H143 Q148 143 148 138 V96 L142 90 V84" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="215" y="102" width="26" height="40" rx="4" fill="#e6e27a" stroke="none" stroke-width="0"/><path d="M219 84 H237 M220 84 V90 L214 96 V138 Q214 143 219 143 H237 Q242 143 242 138 V96 L236 90 V84" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="309" y="102" width="26" height="40" rx="4" fill="#e6e27a" stroke="none" stroke-width="0"/><path d="M313 84 H331 M314 84 V90 L308 96 V138 Q308 143 313 143 H331 Q336 143 336 138 V96 L330 90 V84" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="206" y1="124" x2="164.0" y2="124.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="156,124 164.0,119.5 164.0,128.5" fill="#c2410c"/><text x="181" y="114" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">산 첨가</text><line x1="250" y1="124" x2="292.0" y2="124.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="300,124 292.0,128.5 292.0,119.5" fill="#1d4fb8"/><text x="275" y="114" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">염기 첨가</text><line x1="6" y1="76" x2="354" y2="76" stroke="#e2e8f0" stroke-width="1"/></svg><figcaption>소량의 산과 염기를 넣을 때 BTB 용액의 색 변화</figcaption></figure><div class="blue-box">
+<div class="cb-title">🧪 탐구: 물과 완충 용액의 pH 변화</div>
+증류수와 완충 용액에 1.0 M HCl(aq)이나 1.0 M NaOH(aq)을 한 방울씩 떨어뜨리면, 증류수는 pH가 크게 변하지만 완충 용액은 거의 변하지 않습니다.
+</div><div class="sec-title" style="text-transform:none"><span>완충 작용의 원리</span></div><p><span class="nw x">CH<sub>3</sub>COOH</span>은 일부만 이온화하고 <span class="nw x">CH<sub>3</sub>COONa</span>은 모두 이온으로 존재합니다. 그래서 같은 양(mol)을 녹이면 <span class="nw x">CH<sub>3</sub>COOH</span>과 <span class="nw x">CH<sub>3</sub>COO<sup>−</sup></span>이 <strong>거의 같은 양(mol)</strong>으로 존재합니다.</p><figure class="fig"><svg viewBox="0 0 360 212" role="img" aria-label="완충 용액의 원리: 넣은 H⁺과 OH⁻이 반응하여 없어진다"><text x="56" y="16" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">산을 넣으면</text><path d="M11 44 H101 V136 Q101 141 96 141 H16 Q11 141 11 136 Z" fill="#dbeafe"/><path d="M6 27 L10 33 V136 Q10 142 16 142 H96 Q102 142 102 136 V33 L106 27" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="180" y="16" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">완충 용액</text><path d="M135 44 H225 V136 Q225 141 220 141 H140 Q135 141 135 136 Z" fill="#dbeafe"/><path d="M130 27 L134 33 V136 Q134 142 140 142 H220 Q226 142 226 136 V33 L230 27" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="304" y="16" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">염기를 넣으면</text><path d="M259 44 H349 V136 Q349 141 344 141 H264 Q259 141 259 136 Z" fill="#dbeafe"/><path d="M254 27 L258 33 V136 Q258 142 264 142 H344 Q350 142 350 136 V33 L354 27" stroke="#64748b" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="19.0" y="50" width="74" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="56" y="64.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><rect x="19.0" y="73" width="74" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="56" y="87.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><rect x="19.0" y="96" width="74" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="56" y="110.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><rect x="19.0" y="119" width="74" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="56" y="133.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><rect x="143.0" y="50" width="74" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="180" y="64.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><rect x="143.0" y="73" width="74" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="180" y="87.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><rect x="143.0" y="96" width="74" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="180" y="110.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><rect x="143.0" y="119" width="74" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="180" y="133.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><rect x="267.0" y="50" width="74" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="304" y="64.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH</text><rect x="267.0" y="73" width="74" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="304" y="87.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><rect x="267.0" y="96" width="74" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="304" y="110.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><rect x="267.0" y="119" width="74" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="304" y="133.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻</text><line x1="131" y1="90" x2="113.0" y2="90.0" stroke="#c2410c" stroke-width="3"/><polygon points="105,90 113.0,85.5 113.0,94.5" fill="#c2410c"/><line x1="229" y1="90" x2="247.0" y2="90.0" stroke="#1d4fb8" stroke-width="3"/><polygon points="255,90 247.0,94.5 247.0,85.5" fill="#1d4fb8"/><text x="56" y="164" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CH₃COO⁻ + H⁺</text><text x="56" y="181" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">→ CH₃COOH</text><text x="56" y="202" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">약산이 늘어남</text><text x="180" y="164" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">약산과 짝염기가</text><text x="180" y="181" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">함께 존재</text><text x="304" y="164" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CH₃COOH + OH⁻</text><text x="304" y="181" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">→ CH₃COO⁻ + H₂O</text><text x="304" y="202" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">짝염기가 늘어남</text></svg><figcaption>완충 용액의 원리: 넣은 H⁺과 OH⁻이 반응하여 없어진다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>넣은 물질</th><th>일어나는 반응</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">소량의 강산</span></td><td><span class="eq"><span class="nw x">CH<sub>3</sub>COO<sup>−</sup>(aq)</span> + <span class="nw x">H<sup>+</sup>(aq)</span> → <span class="nw x">CH<sub>3</sub>COOH(aq)</span></span></td><td><span class="nw x">H<sup>+</sup></span>이 없어져 pH가 거의 일정</td></tr>
+<tr><td><span class="hp">소량의 강염기</span></td><td><span class="eq"><span class="nw x">OH<sup>−</sup>(aq)</span> + <span class="nw x">CH<sub>3</sub>COOH(aq)</span> → <span class="nw x">CH<sub>3</sub>COO<sup>−</sup>(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span></span></td><td><span class="nw x">OH<sup>−</sup></span>이 없어져 pH가 거의 일정</td></tr>
+</tbody>
+</table></div><p><span class="nw x">NH<sub>3</sub></span>와 <span class="nw x">NH<sub>4</sub>Cl</span>의 완충 용액에 소량의 산을 넣으면 <span class="eq"><span class="nw x">NH<sub>3</sub></span> + <span class="nw x">H<sup>+</sup></span> → <span class="nw x">NH<sub>4</sub><sup>+</sup></span></span> 반응으로 <span class="nw x">H<sup>+</sup></span>이 없어집니다.</p><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+0.2 M <span class="nw x">CH<sub>3</sub>COOH</span>(aq) 100 mL와 0.1 M NaOH(aq) 100 mL를 섞은 용액이 완충 용액인지 판단해 봅시다.<br><br>
+<strong>1단계:</strong> <span class="nw x">CH<sub>3</sub>COOH</span>의 양 = 0.2 × 0.1 = 0.02 mol, NaOH의 양 = 0.1 × 0.1 = 0.01 mol<br>
+<strong>2단계:</strong> NaOH 0.01 mol이 모두 반응하여 <span class="nw x">CH<sub>3</sub>COO<sup>−</sup></span> 0.01 mol이 생기고, <span class="nw x">CH<sub>3</sub>COOH</span> 0.01 mol이 남습니다.<br>
+<strong>3단계:</strong> 약산과 그 짝염기가 함께 있으므로 <strong>완충 용액</strong>입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>강산과 그 염은 완충 용액이 아닙니다. HCl(aq)과 NaCl(aq)을 섞으면 <span class="nw x">Cl<sup>−</sup></span>이 <span class="nw x">H<sup>+</sup></span>과 결합하지 않아 pH를 유지하지 못합니다.</li><li>pH가 <strong>전혀</strong> 변하지 않는 것이 아니라 <strong>거의</strong> 변하지 않는 것입니다. 또 산이나 염기를 소량 넣을 때의 성질입니다.</li><li>산을 넣으면 <span class="nw x">CH<sub>3</sub>COO<sup>−</sup></span>이 줄고 <span class="nw x">CH<sub>3</sub>COOH</span>이 늘어나므로 <span class="fr"><span><span class="nw x">[CH<sub>3</sub>COO<sup>−</sup>]</span></span><span><span class="nw x">[CH<sub>3</sub>COOH]</span></span></span>는 작아집니다. pH가 거의 일정해도 두 물질의 양은 변합니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 9</div>
+<div class="quiz-q">다음 중 완충 용액인 것을 모두 고르시오.<br>ㄱ. 1 M HCl(aq) 1 L + 1 M NaCl(aq) 1 L<br>ㄴ. 1 M <span class="nw x">NH<sub>3</sub>(aq)</span> 1 L + 1 M HCl(aq) 0.5 L<br>ㄷ. 1 M <span class="nw x">CH<sub>3</sub>COOH(aq)</span> 1 L + 1 M NaOH(aq) 1 L</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ</strong><br>
+ㄴ은 <span class="nw x">NH<sub>3</sub></span> 1 mol 중 0.5 mol이 <span class="nw x">NH<sub>4</sub><sup>+</sup></span>으로 바뀌어 약염기와 그 짝산이 0.5 mol씩 있습니다. ㄱ은 강산과 그 염입니다. ㄷ은 <span class="nw x">CH<sub>3</sub>COOH</span>이 모두 중화되어 약산이 거의 남지 않습니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 02: 생체 내 완충 작용 -->
-    <div class="acc-item">
+    <!-- 02 생체 내 완충 작용 -->
+    <div class="acc-item" id="unit5-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">Biological Buffer · 생체 내 완충 작용</div>
-          <div class="acc-htitle">생체 내 완충 작용 — 혈액의 pH 조절</div>
-          <div class="acc-hdesc">H₂CO₃ / HCO₃⁻ 완충 쌍 · 혈액 pH ≈ 7.4 · 운동 시 젖산 발생 → HCO₃⁻ 대응</div>
+          <div class="acc-subtitle">소단원 02 · Buffers in the Body</div>
+          <div class="acc-htitle">생체 내 완충 작용</div>
+          <div class="acc-hdesc">혈액의 pH 7.4를 지키는 탄산과 탄산수소 이온</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">혈액의 완충 작용</div>
-        <div class="concept-box">
-          <div class="cb-title">❤️ 혈액 완충 시스템 — H₂CO₃ / HCO₃⁻</div>
-          혈액은 pH ≈ 7.4로 유지되는 완충 용액 (H₂CO₃ ≈ 0.0012 M, HCO₃⁻ ≈ 0.024 M)<br><br>
-          이산화 탄소가 물에 녹아 탄산 생성:<br>
-          CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq)<br>
-          H₂CO₃(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + H₃O⁺(aq)
-        </div>
-
-        <div class="sec-title">산·염기 변화에 따른 혈액의 완충 작용</div>
-        <div class="point-box">
-          <div class="point-card">
-            <div class="pc-icon">🏃</div>
-            <div class="pc-title">H₃O⁺ 증가 시 (운동 후 젖산)</div>
-            <div class="pc-desc">HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O<br>→ H₃O⁺ 소모 → pH 유지<br>역반응으로 평형 이동</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">⬆️</div>
-            <div class="pc-title">OH⁻ 증가 시</div>
-            <div class="pc-desc">H₂CO₃ + OH⁻ → HCO₃⁻ + H₂O<br>→ OH⁻ 소모 → pH 유지<br>H₂CO₃이 산으로 작용</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">🫁</div>
-            <div class="pc-title">CO₂ 조절 (호흡)</div>
-            <div class="pc-desc">과호흡 → CO₂ 감소 → H₃O⁺ 감소 → pH 증가 (알칼리증)<br>얕은 호흡 → CO₂ 증가 → pH 감소 (산증)</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">💊</div>
-            <div class="pc-title">약물·주사제의 완충제</div>
-            <div class="pc-desc">COVID-19 백신 등에 아세트산 + 아세트산 나트륨 완충제 포함<br>→ pH 안정화 목적</div>
-          </div>
-        </div>
-
-        <div class="sec-title">해양의 산성화와 완충 작용의 한계</div>
-        <div class="amber-box">
-          <div class="cb-title">🌊 해양 산성화 문제</div>
-          해양은 대기 CO₂의 약 25%를 흡수하여 완충 작용을 합니다.<br><br>
-          CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻, H⁺ + CO₃²⁻ ⇌ HCO₃⁻<br><br>
-          그러나 산업 혁명 이후 CO₂ 급증 → 해양 완충 능력 초과 → <strong>해양 산성화</strong><br>
-          → 탄산 이온(CO₃²⁻) 감소 → 산호·조개류 CaCO₃ 형성 장애
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 12</div>
-          <div class="quiz-q">다음은 탄산(H₂CO₃)과 탄산수소 이온(HCO₃⁻)으로 이루어진 완충 용액의 평형 반응이다.<br>
-          H₂CO₃(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + H₃O⁺(aq)<br>
-          완충 용액에 소량의 염기를 넣을 때 일어나는 완충 작용을 평형 이동의 원리로 설명해 보자.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            소량의 염기(NaOH)를 넣으면 OH⁻가 생성됩니다.<br><br>
-            OH⁻는 H₃O⁺와 반응: OH⁻ + H₃O⁺ → 2H₂O → <strong>H₃O⁺ 농도 감소</strong><br><br>
-            르샤틀리에 원리에 의해 H₃O⁺ 농도 감소 → <strong>정반응 방향으로 평형 이동</strong><br>
-            (H₂CO₃ + H₂O → HCO₃⁻ + H₃O⁺ 방향)<br><br>
-            → H₂CO₃이 이온화하여 H₃O⁺를 보충 → <strong>pH가 거의 일정하게 유지</strong>
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 13 (NH₃/NH₄Cl 완충 용액)</div>
-          <div class="quiz-q">약염기인 NH₃와 NH₄Cl로 이루어진 완충 용액에 소량의 산을 넣었을 때 일어나는 변화를 화학 반응식으로 나타내 보자.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            소량의 강산(HCl)을 넣으면 H⁺가 생성됩니다.<br><br>
-            완충 용액에 존재하는 NH₃(약염기)가 H⁺를 흡수:<br>
-            <strong>NH₃(aq) + H⁺(aq) → NH₄⁺(aq)</strong><br><br>
-            → H⁺가 NH₃에 의해 소비 → H₃O⁺ 농도 거의 변화 없음 → <strong>pH 거의 일정</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 03: 종합 정리 -->
-    <div class="acc-item">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">03</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">Ⅰ단원 종합 · 핵심 개념 정리</div>
-          <div class="acc-htitle">산 염기 평형 단원 핵심 요약</div>
-          <div class="acc-hdesc">브뢴스테드·라우리 → 이온화 상수 → 중화 적정 → 가수 분해 → 완충 작용 연결 고리</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-
-        <div class="sec-title">단원 흐름도</div>
-        <div class="flow">
-          <div class="flow-box">브뢴스테드·라우리<br>산 염기 정의</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">이온화 상수<br>Ka, Kb</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">중화 적정 곡선<br>(강산 vs 약산)</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">염의 가수 분해<br>Ka × Kb = Kw</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">완충 작용<br>(생체 내 pH 조절)</div>
-        </div>
-
-        <div class="sec-title">핵심 공식 모음</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>공식</th><th>의미</th><th>적용</th></tr></thead>
-          <tbody>
-            <tr><td>Ka = [A⁻][H₃O⁺] / [HA]</td><td>산의 이온화 상수</td><td>약산 수용액 pH 계산</td></tr>
-            <tr><td>Kb = [BH⁺][OH⁻] / [B]</td><td>염기의 이온화 상수</td><td>약염기 수용액 pH 계산</td></tr>
-            <tr><td>Ka × Kb = Kw</td><td>짝산·짝염기 관계</td><td>염의 가수 분해 원리</td></tr>
-            <tr><td>Kw = [H₃O⁺][OH⁻] = 10⁻¹⁴</td><td>물의 이온화 상수 (25℃)</td><td>pH + pOH = 14</td></tr>
-            <tr><td>pH = −log[H₃O⁺]</td><td>pH 정의</td><td>모든 수용액 pH 계산</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 14 (단원 종합)</div>
-          <div class="quiz-q">다음 설명 중 옳은 것을 모두 골라보자.<br>
-          ㄱ. 브뢴스테드·라우리 정의에서 산은 양성자(H⁺)를 주는 물질이다.<br>
-          ㄴ. Ka가 클수록 약산이다.<br>
-          ㄷ. 강산과 강염기의 중화점 pH는 7.0이다.<br>
-          ㄹ. NaCN 수용액은 산성을 나타낸다. (HCN은 약산)<br>
-          ㅁ. NH₃와 NH₄Cl 혼합 용액은 완충 용액이다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: ㄱ, ㄷ, ㅁ</strong><br><br>
-            ㄱ. ✅ 옳음 — 브뢴스테드·라우리 산 = H⁺ 주는 물질<br><br>
-            ㄴ. ❌ 틀림 — Ka가 클수록 <strong>강산</strong>. (Ka 작을수록 약산)<br><br>
-            ㄷ. ✅ 옳음 — 강산 + 강염기 → 가수 분해 없는 염 생성 → pH = 7.0<br><br>
-            ㄹ. ❌ 틀림 — NaCN = 약산(HCN) + 강염기(NaOH)의 염 → CN⁻가 가수 분해 → <strong>염기성</strong><br><br>
-            ㅁ. ✅ 옳음 — NH₃(약염기) + NH₄Cl(짝산의 염) → 완충 용액 성립
-          </div>
-        </div>
+<div class="concept-box">
+<div class="cb-title">왜 pH를 유지해야 할까?</div>
+생체 내 화학 반응에는 다양한 효소가 관여하고, 효소의 작용은 <strong class="hp">pH의 영향을 크게</strong> 받습니다. 그래서 적정한 pH를 유지하는 것이 매우 중요합니다.
+</div><p>혈액은 pH가 7.4 정도로 일정하게 유지되는 완충 용액입니다. 가장 중요한 물질은 <strong class="hp">탄산(<span class="nw x">H<sub>2</sub>CO<sub>3</sub></span>)과 탄산수소 이온(<span class="nw x">HCO<sub>3</sub><sup>−</sup></span>)</strong>입니다. 혈액에는 약 0.0012 M의 <span class="nw x">H<sub>2</sub>CO<sub>3</sub></span>과 0.024 M의 <span class="nw x">HCO<sub>3</sub><sup>−</sup></span>이 녹아 있습니다.</p><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw x">CO<sub>2</sub>(g)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">H<sub>2</sub>CO<sub>3</sub>(aq)</span></span><br><span class="eq"><span class="nw x">H<sub>2</sub>CO<sub>3</sub>(aq)</span> + <span class="nw x">H<sub>2</sub>O(l)</span> ⇌ <span class="nw x">HCO<sub>3</sub><sup>−</sup>(aq)</span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup>(aq)</span></span></div>
+<div class="formula-sub">혈액에 이산화 탄소가 녹아 탄산이 되고, 탄산이 이온화 평형을 이룹니다</div>
+</div><figure class="fig"><svg viewBox="0 0 360 224" role="img" aria-label="혈액의 완충 작용 모형"><rect x="6" y="72" width="124" height="80" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="68" y="169" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">혈액 (pH 7.4 정도)</text><rect x="11.0" y="88" width="54" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="38" y="102.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">HCO₃⁻</text><rect x="71.0" y="88" width="54" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="98" y="102.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">H₂CO₃</text><rect x="11.0" y="116" width="54" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="38" y="130.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">H₂CO₃</text><rect x="71.0" y="116" width="54" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="98" y="130.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">HCO₃⁻</text><line x1="134" y1="96" x2="175.9" y2="61.1" stroke="#c2410c" stroke-width="3"/><polygon points="182,56 178.7,64.6 173.0,57.7" fill="#c2410c"/><line x1="134" y1="128" x2="175.7" y2="161.0" stroke="#1d4fb8" stroke-width="3"/><polygon points="182,166 172.9,164.6 178.5,157.5" fill="#1d4fb8"/><text x="141" y="56" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">H₃O⁺ 증가</text><text x="156" y="182" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">OH⁻ 증가</text><rect x="190" y="8" width="164" height="62" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><rect x="209.0" y="17" width="54" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="236" y="31.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">H₂CO₃</text><rect x="281.0" y="17" width="54" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="308" y="31.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">H₂CO₃</text><rect x="209.0" y="41" width="54" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="236" y="55.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">H₂CO₃</text><rect x="281.0" y="41" width="54" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="308" y="55.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">HCO₃⁻</text><text x="272" y="90" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">HCO₃⁻ + H₃O⁺</text><text x="272" y="107" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">→ H₂CO₃ + H₂O</text><rect x="190" y="120" width="164" height="62" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><rect x="209.0" y="129" width="54" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="236" y="143.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">HCO₃⁻</text><rect x="281.0" y="129" width="54" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="308" y="143.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">HCO₃⁻</text><rect x="209.0" y="153" width="54" height="20" rx="10" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1"/><text x="236" y="167.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">HCO₃⁻</text><rect x="281.0" y="153" width="54" height="20" rx="10" fill="#c2410c" stroke="#c2410c" stroke-width="1"/><text x="308" y="167.5" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">H₂CO₃</text><text x="272" y="202" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H₂CO₃ + OH⁻</text><text x="272" y="219" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">→ HCO₃⁻ + H₂O</text></svg><figcaption>혈액의 완충 작용 모형</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>혈액의 변화</th><th>반응하는 물질</th><th>평형 이동</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw x">H<sub>3</sub>O<sup>+</sup></span> 증가<br>(심한 운동으로 생긴 젖산 등)</span></td><td><span class="nw x">HCO<sub>3</sub><sup>−</sup></span>이 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>과 반응하여 <span class="nw x">H<sub>2</sub>CO<sub>3</sub></span> 생성</td><td>역반응 쪽 → 증가한 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span> 소모</td></tr>
+<tr><td><span class="hp"><span class="nw x">OH<sup>−</sup></span> 증가</span></td><td><span class="nw x">H<sub>2</sub>CO<sub>3</sub></span>이 <span class="nw x">OH<sup>−</sup></span>과 중화 반응하여 <span class="nw x">HCO<sub>3</sub><sup>−</sup></span> 생성</td><td><span class="nw x">H<sub>3</sub>O<sup>+</sup></span>이 줄어 정반응 쪽 → 증가한 <span class="nw x">OH<sup>−</sup></span> 소모</td></tr>
+</tbody>
+</table></div><div class="sec-title" style="text-transform:none"><span>완충 용액의 pH를 계산하는 식</span></div><div class="formula-box">
+<div class="formula-text">pH = p<span class="nw x"><i>K</i><sub>a</sub></span> + log <span class="fr"><span><span class="nw x">[A<sup>−</sup>]</span></span><span><span class="nw x">[HA]</span></span></span></div>
+<div class="formula-sub">헨더슨·하셀발흐 식</div>
+</div><ul class="ls"><li><strong>헨더슨</strong>: 혈액 속 탄산·탄산염의 완충 작용을 설명하는 방정식을 만들었습니다(1908년).</li><li><strong>하셀발흐</strong>: 이 방정식에 로그 개념을 적용하여 완충 용액의 pH를 쉽게 계산할 수 있게 했습니다(1916년).</li></ul><div class="sec-title" style="text-transform:none"><span>바닷물의 완충 작용과 해양 산성화</span></div><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw x">CO<sub>2</sub></span> + <span class="nw x">H<sub>2</sub>O</span> ⇌ <span class="nw x">H<sub>2</sub>CO<sub>3</sub></span> ⇌ <span class="nw x">H<sup>+</sup></span> + <span class="nw x">HCO<sub>3</sub><sup>−</sup></span></span><br><span class="eq"><span class="nw x">H<sup>+</sup></span> + <span class="nw x">CO<sub>3</sub><sup>2−</sup></span> ⇌ <span class="nw x">HCO<sub>3</sub><sup>−</sup></span></span></div>
+<div class="formula-sub">생긴 <span class="nw x">H<sup>+</sup></span>이 탄산 이온과 반응하므로 해수의 pH는 크게 변하지 않습니다</div>
+</div><div class="flow">
+<div class="flow-box">대기 중 이산화 탄소 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">해수 속 이산화 탄소 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">탄산 이온(<span class="nw x">CO<sub>3</sub><sup>2−</sup></span>) 감소</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">산호, 조개류가 탄산 칼슘(<span class="nw x">CaCO<sub>3</sub></span>)을 만들지 못함</div>
+</div><ul class="ls"><li>해양은 지구에서 배출하는 이산화 탄소의 약 25 %를 흡수합니다.</li><li>산업 혁명 이후 해양 표면의 pH는 8.2에서 8.1로 낮아졌습니다. pH가 0.1 작아지면 <span class="nw x">[H<sup>+</sup>]</span>는 <span class="nw x">10<sup>0.1</sup></span> ≈ <strong>1.3배</strong>가 됩니다.</li></ul><div class="blue-box">
+<div class="cb-title">🌱 약에도 완충제를 넣습니다</div>
+백신과 같은 주사제에는 아세트산과 아세트산 나트륨 같은 완충제가 들어 있습니다. 약이 몸에 흡수될 때 체내 수소 이온 농도가 크게 변하는 것을 막기 위해서입니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li><span class="nw x">H<sub>3</sub>O<sup>+</sup></span>이 늘면 <strong><span class="nw x">HCO<sub>3</sub><sup>−</sup></span></strong>이, <span class="nw x">OH<sup>−</sup></span>이 늘면 <strong><span class="nw x">H<sub>2</sub>CO<sub>3</sub></span></strong>이 반응합니다. 산은 짝염기가, 염기는 약산이 막는다고 정리하세요.</li><li>pH가 8.2에서 8.1로 낮아진 것은 산성화이지만, 바닷물이 <strong>산성이 된 것은 아닙니다.</strong> 여전히 약한 염기성입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 10</div>
+<div class="quiz-q">혈액에 소량의 염기가 들어올 때 일어나는 변화로 옳은 것을 모두 고르시오.<br>ㄱ. <span class="nw x">H<sub>2</sub>CO<sub>3</sub></span>이 <span class="nw x">OH<sup>−</sup></span>과 반응한다.<br>ㄴ. <span class="nw x">HCO<sub>3</sub><sup>−</sup></span>의 양이 줄어든다.<br>ㄷ. <span class="eq"><span class="nw x">H<sub>2</sub>CO<sub>3</sub></span> + <span class="nw x">H<sub>2</sub>O</span> ⇌ <span class="nw x">HCO<sub>3</sub><sup>−</sup></span> + <span class="nw x">H<sub>3</sub>O<sup>+</sup></span></span> 평형이 정반응 쪽으로 이동한다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄱ, ㄷ</strong><br>
+<span class="nw x">OH<sup>−</sup></span>이 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>과 반응하여 <span class="nw x">H<sub>3</sub>O<sup>+</sup></span>의 농도가 감소하므로 평형이 정반응 쪽으로 이동합니다. 전체로 보면 <span class="eq"><span class="nw x">H<sub>2</sub>CO<sub>3</sub></span> + <span class="nw x">OH<sup>−</sup></span> → <span class="nw x">HCO<sub>3</sub><sup>−</sup></span> + <span class="nw x">H<sub>2</sub>O</span></span> 반응이 일어나 <span class="nw x">HCO<sub>3</sub><sup>−</sup></span>의 양은 늘어납니다.</div>
+</div>
       </div>
     </div>
 
@@ -1292,36 +988,20 @@ body p{line-height:1.75;font-size:13.5px;margin:.4rem 0}
 
 </div><!-- /content-wrap -->
 
-<script type="module">
-  import { initializeApp }               from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  const cfg = {
-    apiKey:"AIzaSyD5MQx_rXO_xRYelyKxK090TaKa3Gg2D3k",
-    authDomain:"beta-science.firebaseapp.com",
-    projectId:"beta-science",
-    storageBucket:"beta-science.firebasestorage.app",
-    messagingSenderId:"650652155367",
-    appId:"1:650652155367:web:41d2958e675cb4edd4d142"
-  };
-  const app  = initializeApp(cfg);
-  const auth = getAuth(app);
-  onAuthStateChanged(auth, user => {
-    if (!user && new URLSearchParams(location.search).get('student') !== '1') { location.replace('/login.html'); }
-  });
-</script>
-
 <script>
 function showUnit(n, btn) {
   ['unit1','unit2','unit3','unit4','unit5'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('visible');
   });
-  const target = document.getElementById('unit' + n);
+  const target = document.getElementById('unit'+n);
   if (target) target.classList.add('visible');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  btn.parentElement.scrollLeft = btn.offsetLeft - 40;
   document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
-  window.scrollTo({top: document.querySelector('.tabs-wrap').offsetTop - 10, behavior:'smooth'});
+  const tabsTop = document.querySelector('.tabs-wrap').offsetTop;
+  window.scrollTo({top: tabsTop - 10, behavior:'smooth'});
 }
 
 function toggleAcc(header) {
@@ -1330,7 +1010,9 @@ function toggleAcc(header) {
   document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
   if (!isOpen) {
     item.classList.add('open');
-    setTimeout(() => item.scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+    setTimeout(() => {
+      item.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }, 50);
   }
 }
 
@@ -1341,30 +1023,25 @@ function toggleQuiz(btn) {
   btn.textContent = open ? '정답 확인 ▼' : '정답 닫기 ▲';
 }
 
-const hashMap = {
-  '#unit1':1,'#unit2':2,'#unit3':3,'#unit4':4,'#unit5':5
-};
-window.addEventListener('DOMContentLoaded', () => {
-  const hash = location.hash;
-  if (hash && hashMap[hash]) {
-    const n = hashMap[hash];
-    const btn = document.querySelectorAll('.tab-btn')[n - 1];
-    if (btn) showUnit(n, btn);
-    setTimeout(() => {
-      const el = document.querySelector(hash);
-      if (el) {
-        const hdr = el.querySelector('.acc-header');
-        if (hdr) hdr.click();
-        el.scrollIntoView({behavior:'smooth', block:'start'});
-      }
-    }, 400);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
   }
 });
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape')
-    document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
-});
+// 주소로 중단원·소단원 바로 열기 — 통합과학과 같은 방식 (예: #unit2, #unit2-1)
+(function(){
+  const m = location.hash.match(/^#(?:s|unit)([1-5])(?:-([0-9]+))?$/);
+  const btn = m && document.querySelectorAll('.tab-btn')[m[1]-1];
+  if (!btn) return;
+  showUnit(+m[1], btn);
+  // 중단원만 고르면 첫 소단원을 펼친다
+  const item = document.getElementById('unit' + m[1] + '-' + (m[2] || 1));
+  if (!item) return;
+  const target = m[2] ? item : document.getElementById('unit' + m[1]);
+  toggleAcc(item.querySelector('.acc-header'));
+  setTimeout(function(){ target.scrollIntoView({block:'start'}); }, 400);
+})();
 </script>
 </body>
 </html>

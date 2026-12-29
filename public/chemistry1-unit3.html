@@ -1,29 +1,38 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><script src="/favicon.js"></script>
+<meta charset="UTF-8"><script src="/favicon.js"></script><script type="module" src="/auth-guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>인후쌤의 과학 수업 관리 시스템 · 화학 평형 · Ⅲ. 화학 평형 & 화학 평형 이동</title>
+<title>인후쌤의 과학 수업 관리 시스템 · 화학 · Ⅲ. 화학 평형</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --chem:        #2563eb;
-  --chem-dark:   #1e3a8a;
-  --chem-mid:    #3b82f6;
-  --chem-light:  #60a5fa;
-  --chem-tint:   #eff6ff;
-  --chem-tint2:  #dbeafe;
-  --chem-border: #bfdbfe;
-  --chem-border2:#93c5fd;
+  --navy:        #163f94;
+  --royal:       #1d4fb8;
+  --blue-mid:    #3b82f6;
+  --blue-light:  #60a5fa;
+  --bg-tint:     #eff6ff;
+  --bg-tint2:    #dbeafe;
+  --border:      #bfdbfe;
+  --border-soft: #e0eaff;
 
-  --text:#1d1d1f; --muted:#6e6e73; --dim:#aeaeb2;
-  --bg:#f4f6fb; --white:#fff;
-  --border-soft:#e0eaff;
+  --chem:        #1d4fb8;
+  --chem-dark:   #163f94;
+  --chem-mid:    #3b6fd6;
+  --chem-light:  #6b95e8;
+  --chem-tint:   #eef3fc;
+  --chem-tint2:  #dce7fa;
+  --chem-border: #bfd1f3;
+  --chem-border2:#7f9fdc;
+
+  --text: #1d1d1f; --muted: #6e6e73; --dim: #aeaeb2;
+  --bg: #f4f6fb; --white: #fff;
 
   --green:#059669;--green-bg:#ecfdf5;--green-border:#a7f3d0;
-  --blue2:#2563eb;--blue-bg:#eff6ff;--blue-border:#bfdbfe;
+  --blue2:#1d4fb8;--blue-bg:#eef3fc;--blue-border:#bfd1f3;
   --amber:#d97706;--amber-bg:#fffbeb;--amber-border:#fde68a;
   --red:#dc2626;--red-bg:#fef2f2;--red-border:#fecaca;
   --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-border:#ddd6fe;
@@ -37,10 +46,12 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%}
 
 /* ── Header ── */
 .header{
-  background:#fff;border-bottom:1px solid var(--border-soft);
+  background:#fff;
+  border-bottom:1px solid var(--border-soft);
   padding:0 max(1rem,env(safe-area-inset-left));
   padding-right:max(1rem,env(safe-area-inset-right));
   height:var(--header-h);
@@ -52,10 +63,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .logo-mark{width:28px;height:28px;min-width:28px;background:linear-gradient(135deg,var(--chem-mid),var(--chem-dark));border-radius:8px;display:flex;align-items:center;justify-content:center}
 .brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
-.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.back-btn{padding:0 13px;height:34px;min-width:34px;background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;font-size:12px;font-weight:700;color:var(--chem-dark);white-space:nowrap;transition:background .15s;display:flex;align-items:center;gap:4px}
+.header-badge{display:flex;align-items:center;gap:4px;background:var(--chem-tint);border:1px solid var(--chem-border);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--chem-dark);white-space:nowrap}
+.dot-blue{width:5px;height:5px;background:var(--chem-mid);border-radius:50%;flex-shrink:0}
+.back-btn{
+  padding:0 13px;height:34px;min-width:34px;
+  background:transparent;border:1.5px solid var(--chem-border);border-radius:20px;
+  font-size:12px;font-weight:700;color:var(--chem-dark);white-space:nowrap;
+  transition:background .15s;display:flex;align-items:center;gap:4px;
+}
 .back-btn:hover{background:var(--chem-tint)}
 .back-btn:active{background:var(--chem-tint2);transform:scale(.97)}
 
@@ -77,47 +92,76 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .hero-title{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
 .hero-desc{font-size:clamp(12.5px,3vw,13.5px);color:rgba(255,255,255,.85);line-height:1.7;max-width:560px;margin:0 auto 1.5rem}
 .hero-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.hero-stat-card{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:.75rem 1rem;text-align:center;backdrop-filter:blur(6px);min-width:72px;flex:1 1 72px;max-width:100px;transition:background .2s}
+.hero-stat-card{
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:12px;padding:.75rem 1rem;text-align:center;backdrop-filter:blur(6px);
+  min-width:72px;flex:0 0 auto;transition:background .2s;
+}
 .hero-stat-card:hover{background:rgba(255,255,255,.25)}
 .hs-num{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;color:#fff;line-height:1}
-.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
+.hs-lbl{font-size:11px;color:rgba(255,255,255,.8);margin-top:3px;font-weight:600;letter-spacing:.04em}
 
 /* ── Tabs ── */
-.tabs-wrap{background:var(--white);border-bottom:2px solid var(--chem-border);position:sticky;top:var(--header-h);z-index:400}
-.tabs-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 max(.75rem,env(safe-area-inset-left));padding-right:max(.75rem,env(safe-area-inset-right))}
+.tabs-wrap{
+  background:var(--white);
+  border-bottom:2px solid var(--chem-border);
+  position:sticky;
+  top:var(--header-h);
+  z-index:400;
+}
+.tabs-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:0 max(.75rem,env(safe-area-inset-left));
+  padding-right:max(.75rem,env(safe-area-inset-right));
+}
 .tabs-inner::-webkit-scrollbar{display:none}
-.tab-btn{flex:1 1 auto;min-width:0;padding:0 16px;height:var(--tabs-h);min-height:44px;font-size:13px;font-weight:700;color:var(--muted);border:none;background:none;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab-btn{
+  flex:1 1 auto;min-width:0;
+  padding:0 16px;height:var(--tabs-h);min-height:44px;
+  font-size:13px;font-weight:700;color:var(--muted);
+  border:none;background:none;cursor:pointer;font-family:inherit;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;transition:all .2s;margin-bottom:-2px;
+  border-radius:8px 8px 0 0;
+}
 .tab-btn:hover{color:var(--chem);background:var(--chem-tint)}
 .tab-btn.active{color:var(--chem);border-bottom-color:var(--chem)}
 .tab-btn:active{transform:scale(.97)}
 
 /* ── Content ── */
-.content-wrap{max-width:1100px;margin:0 auto;padding:1.4rem max(1rem,env(safe-area-inset-left)) max(5rem,calc(5rem + env(safe-area-inset-bottom)));padding-right:max(1rem,env(safe-area-inset-right))}
+.content-wrap{
+  max-width:1100px;margin:0 auto;
+  padding:1.4rem max(1rem,env(safe-area-inset-left)) max(5rem,calc(5rem + env(safe-area-inset-bottom)));
+  padding-right:max(1rem,env(safe-area-inset-right));
+}
 .unit-section{display:none}.unit-section.visible{display:block}
 
 /* ── Unit Banner ── */
 .unit-banner{border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1rem}
 .ub-blue{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border)}
 .ub-emoji{font-size:2.2rem;flex-shrink:0;line-height:1;margin-top:2px}
-.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
+.ub-num{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chem);margin-bottom:4px}
 .ub-title{font-size:clamp(1.05rem,4vw,1.25rem);font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
 .ub-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* ── Accordion ── */
 .acc-list{display:flex;flex-direction:column;gap:10px}
 .acc-item{background:var(--white);border:1.5px solid #e5e7eb;border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(37,99,235,.1)}
-.acc-header{display:flex;align-items:center;gap:11px;padding:1rem 1.1rem;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s}
+.acc-item.open{border-color:var(--chem-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:11px;padding:1rem 1.1rem;cursor:pointer;user-select:none;transition:background .15s;-webkit-user-select:none}
 .acc-header:hover{background:var(--chem-tint)}
 .acc-header:active{background:var(--chem-tint2)}
-.acc-num{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--chem-dark);transition:background .2s,color .2s}
+.acc-num{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--chem-tint2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--chem-dark)}
 .acc-item.open .acc-num{background:var(--chem);color:#fff}
 .acc-head-info{flex:1;min-width:0}
-.acc-subtitle{font-size:10px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.acc-subtitle{font-size:11px;font-weight:700;color:var(--chem-border2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;overflow-wrap:anywhere}
 .acc-item.open .acc-subtitle{color:var(--chem)}
 .acc-htitle{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.35}
 .acc-hdesc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.acc-chevron{font-size:14px;color:var(--dim);transition:transform .25s,color .2s;flex-shrink:0}
+.acc-chevron{font-size:14px;color:var(--dim);transition:transform .25s;flex-shrink:0}
 .acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--chem)}
 .acc-body{display:none;padding:0 1.1rem 1.5rem;border-top:1px solid var(--chem-tint2)}
 .acc-item.open .acc-body{display:block}
@@ -148,21 +192,36 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 /* ── Table ── */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.75rem 0;border-radius:11px;border:1.5px solid var(--chem-border)}
 .table-wrap table{width:100%;min-width:420px;border-collapse:collapse;font-size:12.5px}
-.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
-.table-wrap tbody td{padding:9px 12px;border-top:1px solid #e5e7eb;line-height:1.6;word-break:keep-all;vertical-align:top}
+.table-wrap thead th{background:var(--chem-tint2);padding:9px 12px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--chem-dark);white-space:nowrap}
+.table-wrap tbody td{padding:9px 12px;border-top:1px solid #e5e7eb;line-height:1.55;word-break:keep-all}
 .table-wrap tbody tr:hover td{background:var(--chem-tint)}
 
+/* 원자 몰질량 테이블 — 열 많을 때 */
+.table-narrow{min-width:500px}
+
 /* ── Formula Box ── */
-.formula-box{background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));border:2px solid var(--chem-border);border-radius:13px;padding:1.1rem 1.2rem;margin:.75rem 0;text-align:center;overflow:hidden}
-.formula-text{font-size:clamp(.95rem,3.5vw,1.3rem);font-weight:900;color:var(--chem-dark);letter-spacing:-.01em;font-style:italic;word-break:break-all;overflow-wrap:break-word;line-height:1.5}
+.formula-box{
+  background:linear-gradient(135deg,var(--chem-tint),var(--chem-tint2));
+  border:2px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.2rem;margin:.75rem 0;text-align:center;
+  overflow:hidden;
+}
+.formula-text{
+  font-size:clamp(.95rem,3.5vw,1.3rem);font-weight:900;color:var(--chem-dark);
+  letter-spacing:-.01em;font-style:italic;
+  word-break:break-all;overflow-wrap:break-word;line-height:1.5;
+}
 .formula-sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5;word-break:keep-all}
 
 /* ── Flow ── */
 .flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.75rem 0;font-size:13px}
 .flow-box{background:var(--white);border:1.5px solid var(--chem-border);border-radius:8px;padding:7px 11px;font-weight:700;color:var(--chem-dark);text-align:center;font-size:12px;line-height:1.4}
 .flow-arrow{color:var(--chem);font-size:16px;font-weight:900;flex-shrink:0}
+
+/* 모바일에서 flow 세로 정렬 */
 @media(max-width:480px){
   .flow{flex-direction:column;align-items:stretch}
+  .flow-box{text-align:center}
   .flow-arrow{text-align:center;transform:rotate(90deg);display:block;font-size:18px}
 }
 
@@ -182,18 +241,33 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .hv{color:var(--purple);font-weight:800}
 
 /* ── Quiz ── */
-.quiz-wrap{background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));border:1.5px solid var(--chem-border);border-radius:13px;padding:1.1rem 1.1rem;margin-top:1.4rem}
+.quiz-wrap{
+  background:linear-gradient(135deg,var(--chem-tint2),var(--chem-tint));
+  border:1.5px solid var(--chem-border);border-radius:13px;
+  padding:1.1rem 1.1rem;margin-top:1.4rem;
+}
 .quiz-label{font-size:11px;font-weight:800;color:var(--chem-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
 .quiz-q{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.7;margin-bottom:.65rem;word-break:keep-all}
-.quiz-toggle{background:var(--chem);color:#fff;border:none;border-radius:20px;padding:9px 20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s,transform .1s;display:inline-block;min-height:40px}
+.quiz-choices{display:flex;flex-direction:column;gap:4px;margin-bottom:.7rem}
+.choice{font-size:12.5px;color:var(--muted);padding:3px 0;line-height:1.55}
+.quiz-toggle{
+  background:var(--chem);color:#fff;border:none;border-radius:20px;
+  padding:9px 20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .15s, transform .1s;display:inline-block;
+  min-height:40px;
+}
 .quiz-toggle:hover{background:var(--chem-dark)}
 .quiz-toggle:active{transform:scale(.97)}
 .quiz-ans{display:none;margin-top:.75rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:9px;font-size:13px;color:var(--text);line-height:1.8;word-break:keep-all}
 
-/* Body text */
+/* ── Body text ── */
 body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
 
-/* ═══════════════════ RESPONSIVE ═══════════════════ */
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+
+/* 큰 화면 */
 @media(min-width:769px){
   .acc-header{padding:1.2rem 1.5rem}
   .acc-body{padding:0 1.5rem 1.8rem}
@@ -201,17 +275,22 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
   .acc-htitle{font-size:15px}
   .tab-btn{padding:0 28px}
 }
+
+/* 중간 모바일 (≤768px) */
 @media(max-width:768px){
   .hero{padding:1.8rem 1rem 1.5rem}
   .content-wrap{padding:1.1rem .85rem max(4.5rem,calc(4.5rem + env(safe-area-inset-bottom)))}
   .unit-banner{flex-direction:row;gap:.9rem;padding:1rem 1.1rem}
   .ub-emoji{font-size:1.9rem}
-  .header-badge{display:none}
+  .hero-stats{gap:7px}
+  .header-badge{display:none} /* 좁은 화면에서 뱃지 숨김 */
 }
+
+/* 소형 모바일 (≤480px) */
 @media(max-width:480px){
   :root{--header-h:50px;--tabs-h:44px}
   .brand-name{font-size:13px}
-  .back-btn span.txt{display:none}
+  .back-btn span+span{display:none} /* "뒤로" 텍스트 숨기고 아이콘만 */
   .back-btn{padding:0 10px;font-size:14px}
   .unit-banner{padding:.9rem 1rem}
   .ub-title{font-size:1rem}
@@ -223,23 +302,44 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
   .quiz-ans{font-size:12.5px}
   .formula-text{font-size:.88rem}
   .table-wrap table{font-size:12px}
-  .table-wrap thead th{font-size:10px;padding:8px 10px}
+  .table-wrap thead th{font-size:11px;padding:8px 10px}
   .table-wrap tbody td{padding:8px 10px}
   .point-box{grid-template-columns:1fr 1fr}
   .hero-desc{font-size:12px}
   .breadcrumb{gap:4px}
   .bc-item,.bc-current{font-size:11px}
 }
+
+/* 극소형 (≤360px) */
 @media(max-width:360px){
   .point-box{grid-template-columns:1fr}
   .hero-title{font-size:1.25rem}
   .acc-htitle{font-size:13px}
   .formula-text{font-size:.82rem}
 }
+
+/* ── 화학: 탭 3개(옆으로 밀기) · 그림 · 분수 · 수식 ── */
+.tabs-inner .tab-btn{flex:1 0 auto;min-width:max-content}
+.fig{background:#fff;border:1.5px solid var(--chem-border);border-radius:11px;padding:.9rem 1rem .75rem;margin:.75rem 0;text-align:center}
+.fig svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:inherit}
+.fig figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.55;word-break:keep-all}
+.m i{font-family:'Times New Roman',Times,serif;font-size:1.08em}
+.formula-text{word-break:keep-all;font-style:normal}
+.nw,.formula-text .m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;font-size:.92em;margin:0 2px}
+.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
 .unit-section[id],.acc-item[id]{scroll-margin-top:130px}
 .header a.back-btn{text-decoration:none;white-space:nowrap}
+th{text-transform:none!important;letter-spacing:0!important}
+.ls{margin:.5rem 0;padding-left:1.1rem;font-size:13px;line-height:1.8;color:var(--text)}
+.ls li{margin:2px 0;word-break:keep-all}
+.eq{display:inline-block;max-width:100%}
+.ub-desc,.acc-desc{word-break:keep-all}
+sup{font-size:.72em;line-height:0;vertical-align:.45em}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}
+.formula-text sub{font-size:.68em}
 </style>
-<script>(function(){if(new URLSearchParams(location.search).get('student')!=='1')return;var here=location.pathname;function cross(a){var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#')return false;if(/^(javascript:|mailto:|tel:|sms:)/i.test(raw.trim()))return false;try{return new URL(a.href,location.href).pathname!==here;}catch(e){return false;}}function lock(){document.querySelectorAll('a[href]').forEach(function(a){if(!cross(a))return;a.removeAttribute('href');a.style.pointerEvents='none';a.style.cursor='default';a.setAttribute('aria-disabled','true');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock);else lock();document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&cross(a)){e.preventDefault();e.stopPropagation();}},true);})();</script></head>
+</head>
 <body>
 
 <!-- ── Header ── -->
@@ -265,15 +365,15 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
     <div class="breadcrumb">
       <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
       <a href="chemistry1.html" class="bc-item">화학 핵심 정리</a><span class="bc-sep">›</span>
-      <span class="bc-current">⚗️ Ⅲ. 화학 평형</span>
+      <span class="bc-current">⚖️ Ⅲ. 화학 평형</span>
     </div>
-    <div class="hero-eyebrow">⚗️ PART 03 · 화학 평형 · UNIT 03</div>
-    <div class="hero-title">Ⅲ. 화학 평형<br>완벽 상세 학습 가이드</div>
-    <div class="hero-desc">가역 반응·화학 평형·평형 상수·반응 지수, 르샤틀리에 원리와<br>농도·압력·온도에 따른 평형 이동까지 교과서 완벽 정리</div>
+    <div class="hero-eyebrow">📘 PART 03 · 화학 평형 · UNIT 03</div>
+    <div class="hero-title">Ⅲ. 화학 평형<br>소단원별 핵심정리</div>
+    <div class="hero-desc">가역 반응과 화학 평형, 평형 상수, 화학 평형의 이동을<br>동아출판 교과서 순서대로 소단원별로 정리했습니다.</div>
     <div class="hero-stats">
-      <div class="hero-stat-card"><div class="hs-num">2</div><div class="hs-lbl">중단원</div></div>
-      <div class="hero-stat-card"><div class="hs-num">7</div><div class="hs-lbl">소단원</div></div>
-      <div class="hero-stat-card"><div class="hs-num">18</div><div class="hs-lbl">확인 문제</div></div>
+      <div class="hero-stat-card"><div class="hs-num">3</div><div class="hs-lbl">중단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">9</div><div class="hs-lbl">소단원</div></div>
+      <div class="hero-stat-card"><div class="hs-num">9</div><div class="hs-lbl">확인 문제</div></div>
       <div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div>
     </div>
   </div>
@@ -282,646 +382,535 @@ body p{line-height:1.75;font-size:13px;margin:.4rem 0;word-break:keep-all}
 <!-- ── Tabs ── -->
 <div class="tabs-wrap">
   <div class="tabs-inner">
-    <button class="tab-btn active" onclick="showUnit(1,this)">⚖️ 1단원 · 화학 평형</button>
-    <button class="tab-btn" onclick="showUnit(2,this)">🔄 2단원 · 화학 평형 이동</button>
+    <button class="tab-btn active" onclick="showUnit(1,this)">⚖️ 1단원 · 가역 반응과 화학 평형</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">🧮 2단원 · 평형 상수와 반응의 진행 방향 예측</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">🔄 3단원 · 화학 평형의 이동</button>
   </div>
 </div>
 
 <div class="content-wrap">
 
-<!-- ══════════════════════════════════════
-     중단원 1: 화학 평형
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 1: 가역 반응과 화학 평형 ══════════ -->
 <div id="unit1" class="unit-section visible">
   <div class="unit-banner ub-blue">
     <div class="ub-emoji">⚖️</div>
     <div>
       <div class="ub-num">중단원 01</div>
-      <div class="ub-title">화학 평형</div>
-      <div class="ub-desc">가역 반응과 비가역 반응의 차이를 이해하고, 화학 평형 상태의 특징과 평형 상수의 의미, 반응 지수로 반응 진행 방향을 예측하는 방법을 학습합니다.</div>
+      <div class="ub-title">가역 반응과 화학 평형</div>
+      <div class="ub-desc">양쪽으로 모두 진행되는 가역 반응을 알아보고, 겉으로는 멈춘 것처럼 보이는 화학 평형 상태의 특징을 배웁니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 소단원 01: 가역 반응과 화학 평형 -->
+    <!-- 01 가역 반응 -->
     <div class="acc-item" id="unit1-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
           <div class="acc-subtitle">소단원 01 · Reversible Reaction</div>
-          <div class="acc-htitle">가역 반응과 화학 평형</div>
-          <div class="acc-hdesc">정반응↔역반응 · 비가역 반응 · 동적 평형 · 정반응 속도 = 역반응 속도</div>
+          <div class="acc-htitle">가역 반응</div>
+          <div class="acc-hdesc">정반응과 역반응, 가역 반응과 비가역 반응</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">가역 반응과 비가역 반응</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 가역 반응 (Reversible Reaction)</div>
-          반응 조건에 따라 <span class="hp">정반응</span>(반응물 → 생성물)과 <span class="hp">역반응</span>(생성물 → 반응물)이 모두 일어날 수 있는 반응.<br><br>
-          화학 반응식에서 가역 반응은 <strong>⇌</strong> 기호로 나타냅니다.<br><br>
-          예) <strong>황산 구리(II) 오수화물:</strong><br>
-          CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O(l)<br>
-          (파란색) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (흰색)
-        </div>
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 비가역 반응 (Irreversible Reaction)</div>
-          한 방향으로만 일어나는 반응. 생성물이 다시 반응물로 되돌아가기 매우 어렵습니다.<br><br>
-          예)<br>
-          • 메테인 연소: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)<br>
-          • 마그네슘과 염산 반응: Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)
-        </div>
-
-        <div class="sec-title">가역 반응과 비가역 반응 비교</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>구분</th><th>가역 반응</th><th>비가역 반응</th></tr></thead>
-          <tbody>
-            <tr><td><strong>정의</strong></td><td>정반응·역반응 모두 가능</td><td>한 방향으로만 진행</td></tr>
-            <tr><td><strong>화학 반응식 기호</strong></td><td>⇌</td><td>→</td></tr>
-            <tr><td><strong>예시</strong></td><td>암모니아 합성, 석회 동굴 생성, CuSO₄·5H₂O 분해</td><td>메테인 연소, 마그네슘+염산 반응</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">화학 평형 (Chemical Equilibrium)</div>
-        <div class="concept-box">
-          <div class="cb-title">⚖️ 화학 평형이란?</div>
-          가역 반응에서 <span class="hp">정반응 속도 = 역반응 속도</span>가 되어 반응물과 생성물의 농도가 변하지 않고 일정하게 유지되는 상태.<br><br>
-          이는 반응이 멈춘 것이 아니라 <span class="hp">동적 평형(dynamic equilibrium)</span> 상태입니다.
-        </div>
-        <div class="point-box">
-          <div class="point-card">
-            <div class="pc-icon">⚡</div>
-            <div class="pc-title">동적 평형</div>
-            <div class="pc-desc">정반응·역반응이 같은 속도로 지속적으로 진행 중</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">📊</div>
-            <div class="pc-title">농도 일정</div>
-            <div class="pc-desc">반응물·생성물의 농도가 변하지 않고 일정하게 유지</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">👁️</div>
-            <div class="pc-title">겉보기 정지</div>
-            <div class="pc-desc">겉으로는 변화가 없는 것처럼 보이지만 반응은 진행 중</div>
-          </div>
-          <div class="point-card">
-            <div class="pc-icon">🌡️</div>
-            <div class="pc-title">온도에 의존</div>
-            <div class="pc-desc">온도가 일정하면 평형 농도(평형 상수)도 일정</div>
-          </div>
-        </div>
-
-        <div class="sec-title">NO₂ ⇌ N₂O₄ 실험으로 이해하는 화학 평형</div>
-        <div class="blue-box">
-          <div class="cb-title">🧪 2NO₂(g) ⇌ N₂O₄(g) &nbsp; (적갈색 ⇌ 무색)</div>
-          <strong>NO₂만 넣은 경우:</strong> 처음엔 적갈색이 진하다가 점점 옅어지고 일정해짐<br>
-          → 정반응(NO₂→N₂O₄)이 우세하다가 평형 도달<br><br>
-          <strong>N₂O₄만 넣은 경우:</strong> 처음엔 무색이었다가 점점 적갈색이 진해지고 일정해짐<br>
-          → 역반응(N₂O₄→NO₂)이 우세하다가 평형 도달<br><br>
-          두 경우 모두 충분한 시간이 지나면 <span class="hb">같은 평형 상태</span>에 도달합니다.
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 1</div>
-          <div class="quiz-q">반응물이 생성물로 되는 반응을 ( )이라 하고, 생성물이 반응물로 되는 반응을 ( )이라고 한다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 정반응, 역반응</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 2</div>
-          <div class="quiz-q">가역 반응에서 반응물과 생성물의 농도가 변하지 않고 일정하게 유지되는 상태를 ( )(이)라고 한다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 화학 평형</strong><br><br>화학 평형 상태에서 정반응 속도와 역반응 속도가 같으며, 겉으로는 변화가 없는 것처럼 보이는 동적 평형 상태입니다.</div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 3</div>
-          <div class="quiz-q">화학 평형 상태에서 정반응 속도와 역반응 속도가 같다. (○, ×)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: ○ (맞음)</strong><br><br>화학 평형은 정반응과 역반응이 같은 속도로 진행되는 동적 평형 상태입니다.</div>
-        </div>
-
+<div class="concept-box">
+<div class="cb-title">가역 반응이란?</div>
+<strong class="hp">정반응과 역반응이 모두 진행될 수 있는 반응</strong>입니다. 화학 반응식에서 화살표 ⇌ 를 써서 나타냅니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">정반응</span></td><td>반응물이 생성물로 되는 반응</td><td>화학 반응식에서 → 방향</td></tr>
+<tr><td><span class="hp">역반응</span></td><td>생성물이 반응물로 되는 반응</td><td>화학 반응식에서 ← 방향</td></tr>
+<tr><td><span class="hp">가역 반응</span></td><td>정반응과 역반응이 모두 진행될 수 있는 반응</td><td>석회 동굴의 반응, 염화 코발트(Ⅱ)와 물의 반응</td></tr>
+<tr><td><span class="hp">비가역 반응</span></td><td>역반응이 일어나기 매우 어려운 반응</td><td>연소 반응, 앙금 생성 반응, 금속과 산의 반응</td></tr>
+</tbody>
+</table></div><div class="sec-title">석회 동굴에서 일어나는 반응</div><p>석회암의 주성분인 탄산 칼슘이 이산화 탄소를 포함한 지하수와 반응해 녹습니다. 반대로 수용액에서 물이 증발하고 이산화 탄소가 빠져나가면 탄산 칼슘이 다시 석출됩니다.</p><figure class="fig"><svg viewBox="0 0 360 134" role="img" aria-label="석회 동굴에서는 정반응과 역반응이 모두 일어난다"><rect x="6" y="42" width="128" height="48" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="70.0" y="63.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">CaCO₃(석회암)</text><text x="70.0" y="78.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">H₂O + CO₂</text><rect x="226" y="42" width="128" height="48" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="290.0" y="63.0" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">Ca(HCO₃)₂</text><text x="290.0" y="78.0" fill="#c2410c" text-anchor="middle" font-weight="500" font-size="12">수용액</text><line x1="140" y1="56" x2="212.0" y2="56.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="220,56 212.0,60.5 212.0,51.5" fill="#1d4fb8"/><line x1="220" y1="76" x2="148.0" y2="76.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="140,76 148.0,71.5 148.0,80.5" fill="#c2410c"/><text x="180" y="32" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">정반응</text><text x="180" y="14" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">석회 동굴이 만들어짐</text><text x="180" y="104" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">역반응</text><text x="180" y="122" fill="#c2410c" text-anchor="middle" font-weight="500" font-size="12">종유석, 석순이 만들어짐</text></svg><figcaption>석회 동굴에서는 정반응과 역반응이 모두 일어난다</figcaption></figure><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw">CaCO<sub>3</sub></span>(s) + <span class="nw">H<sub>2</sub>O</span>(l) + <span class="nw">CO<sub>2</sub></span>(g) ⇌ <span class="nw">Ca(HCO<sub>3</sub>)<sub>2</sub></span>(aq)</span></div>
+<div class="formula-sub">탄산 칼슘 + 물 + 이산화 탄소 ⇌ 탄산수소 칼슘</div>
+</div><div class="blue-box">
+<div class="cb-title">🧪 탐구: 염화 코발트(Ⅱ) 종이의 색 변화</div>
+<ul class="ls"><li>파란색 종이에 물을 떨어뜨리면 염화 코발트(Ⅱ) 육수화물이 생겨 <strong>붉은색</strong>이 됩니다.</li><li>붉게 변한 종이를 가열하면 다시 <strong>파란색</strong>이 됩니다. → 가역 반응</li><li><span class="eq"><span class="eq"><span class="nw">CoCl<sub>2</sub></span>(s) + <span class="nw">6H<sub>2</sub>O</span>(l) ⇌ <span class="nw">CoCl<sub>2</sub>·6H<sub>2</sub>O</span>(s)</span></span></li></ul>
+</div><figure class="fig"><svg viewBox="0 0 360 112" role="img" aria-label="염화 코발트(Ⅱ) 종이의 색 변화는 양쪽으로 모두 일어난다"><rect x="8" y="34" width="112" height="34" rx="3" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1.5"/><text x="64" y="56" fill="#163f94" text-anchor="middle" font-weight="700" font-size="13">파란색</text><text x="64" y="88" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CoCl₂</text><rect x="240" y="34" width="112" height="34" rx="3" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/><text x="296" y="56" fill="#7f1d1d" text-anchor="middle" font-weight="700" font-size="13">붉은색</text><text x="296" y="88" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">CoCl₂·6H₂O</text><line x1="128" y1="44" x2="224.0" y2="44.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="232,44 224.0,48.5 224.0,39.5" fill="#1d4fb8"/><text x="180" y="32" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">물을 떨어뜨림</text><line x1="232" y1="60" x2="136.0" y2="60.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="128,60 136.0,55.5 136.0,64.5" fill="#c2410c"/><text x="180" y="80" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">가열</text></svg><figcaption>염화 코발트(Ⅱ) 종이의 색 변화는 양쪽으로 모두 일어난다</figcaption></figure><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>정반응과 역반응은 <strong>반응식을 쓴 방향</strong>으로 정합니다. 석회 동굴이 만들어지는 반응을 정반응이라고 하면, 종유석이 만들어지는 반응은 역반응입니다.</li><li>메테인(<span class="nw">CH<sub>4</sub></span>)의 연소처럼 <span class="nw">CO<sub>2</sub></span>와 <span class="nw">H<sub>2</sub>O</span>이 생기는 정반응만 일어나는 반응은 → 로 나타냅니다. 모든 반응에 ⇌ 를 쓰는 것이 아닙니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q"><span class="eq"><span class="eq"><span class="nw">CaCO<sub>3</sub></span>(s) + <span class="nw">H<sub>2</sub>O</span>(l) + <span class="nw">CO<sub>2</sub></span>(g) ⇌ <span class="nw">Ca(HCO<sub>3</sub>)<sub>2</sub></span>(aq)</span></span>에 대한 설명으로 옳은 것을 모두 고르시오.<br>ㄱ. 종유석과 석순은 역반응으로 만들어진다.<br>ㄴ. 수용액에서 이산화 탄소가 빠져나가면서 일어나는 반응은 정반응이다.<br>ㄷ. 메테인의 연소 반응도 이 반응처럼 ⇌ 로 나타낸다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄱ</strong><br>
+ㄴ. 이산화 탄소가 빠져나가면서 탄산 칼슘이 석출되는 반응은 생성물이 반응물로 되는 역반응입니다. ㄷ. 연소 반응은 역반응이 일어나지 않는 비가역 반응입니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 소단원 02: 화학 평형과 평형 상수 -->
+    <!-- 02 화학 평형 상태 -->
     <div class="acc-item" id="unit1-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 02 · Equilibrium Constant</div>
-          <div class="acc-htitle">화학 평형과 평형 상수</div>
-          <div class="acc-hdesc">K = [생성물]계수 / [반응물]계수 · 온도만의 함수 · K 크기로 생성물 비교</div>
+          <div class="acc-subtitle">소단원 02 · Chemical Equilibrium</div>
+          <div class="acc-htitle">화학 평형 상태</div>
+          <div class="acc-hdesc">농도가 일정하게 유지되는 동적 평형 상태</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">평형 상수 (Equilibrium Constant, K)</div>
-        <div class="concept-box">
-          <div class="cb-title">📐 평형 상수란?</div>
-          일정한 온도에서 화학 반응이 평형에 도달했을 때 <span class="hp">반응물의 농도 곱에 대한 생성물의 농도 곱의 비</span>는 처음 농도와 관계없이 항상 일정합니다. 이 값을 <strong>평형 상수(K)</strong>라고 합니다.
-        </div>
-        <div class="formula-box">
-          <div class="formula-text">aA + bB ⇌ cC + dD &nbsp;→&nbsp; K = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ</div>
-          <div class="formula-sub">[A],[B],[C],[D]는 각 물질의 평형 농도(mol/L) · 계수가 지수로 사용됨</div>
-        </div>
-
-        <div class="sec-title">평형 상수의 특징</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>특징</th><th>내용</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">온도에만 의존</span></td><td>일정한 온도에서는 처음 농도와 무관하게 항상 일정한 값</td></tr>
-            <tr><td><span class="hp">농도·압력 무관</span></td><td>농도나 압력이 변해도 평형 상수는 변하지 않음 (온도가 같다면)</td></tr>
-            <tr><td><span class="hp">순수 고체·액체 제외</span></td><td>순수한 고체(s)나 액체(l)는 농도가 일정하므로 평형 상수 식에 포함하지 않음</td></tr>
-            <tr><td><span class="hp">단위 생략</span></td><td>평형 상수는 몰농도로 계산하지만 단위는 표기하지 않음</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">평형 상수로 알 수 있는 정보</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>평형 상수(K) 크기</th><th>의미</th><th>평형 상태</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">K ≫ 1</span></td><td>생성물이 반응물보다 많음</td><td>정반응 방향으로 많이 진행</td></tr>
-            <tr><td><span class="hp">K ≈ 1</span></td><td>반응물과 생성물이 비슷</td><td>중간 정도 진행</td></tr>
-            <tr><td><span class="hp">K ≪ 1</span></td><td>반응물이 생성물보다 많음</td><td>역반응 방향으로 많이 치우침</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">평형 상수 계산 예시</div>
-        <div class="green-box">
-          <div class="cb-title">🧮 H₂(g) + I₂(g) ⇌ 2HI(g) — 평형 상수 계산</div>
-          어떤 온도에서 1 L 용기에 H₂ 1 mol, I₂ 1 mol 넣어 반응 후 HI 1.6 mol 생성됨<br><br>
-          <strong>반응표:</strong><br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H₂ &nbsp;&nbsp; + &nbsp;&nbsp; I₂ &nbsp;&nbsp; ⇌ &nbsp;&nbsp; 2HI<br>
-          초기(mol): 1.0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0<br>
-          반응(mol): -0.8 &nbsp;&nbsp;&nbsp;&nbsp; -0.8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; +1.6<br>
-          평형(mol): 0.2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.6<br><br>
-          <strong>평형 농도(1 L 기준):</strong> [H₂]=0.2 M, [I₂]=0.2 M, [HI]=1.6 M<br>
-          <strong>K = [HI]² / ([H₂][I₂]) = 1.6² / (0.2 × 0.2) = 2.56 / 0.04 = <span class="hp">64</span></strong>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 4</div>
-          <div class="quiz-q">화학 반응이 평형에 도달했을 때 반응물의 농도 곱에 대한 생성물의 농도 곱의 비를 ( )(이)라고 한다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 평형 상수(K)</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 5</div>
-          <div class="quiz-q">반응 HNO₃(aq) ⇌ H⁺(aq) + NO₃⁻(aq)의 평형 상수식을 써 보자.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: K = [H⁺][NO₃⁻] / [HNO₃]</strong><br><br>
-            분자: 생성물의 농도를 각 계수의 거듭제곱으로 곱함 → [H⁺]¹ × [NO₃⁻]¹<br>
-            분모: 반응물의 농도를 각 계수의 거듭제곱으로 곱함 → [HNO₃]¹
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 6</div>
-          <div class="quiz-q">평형 상수에 대한 설명으로 옳지 않은 것은?<br>① 온도가 일정할 때 일정한 값을 갖는다.<br>② 평형 상수는 온도 외에도 농도와 압력의 영향을 받는다.<br>③ 순수한 고체나 액체의 농도는 평형 상수 계산 시 생략한다.<br>④ K가 크면 생성물이 반응물보다 많은 상태에서 평형에 도달한다.<br>⑤ 처음 농도에 관계없이 같은 온도에서는 항상 일정한 K값을 갖는다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: ②</strong><br><br>
-            평형 상수(K)는 <strong>온도에만 의존</strong>합니다. 농도나 압력이 변해도 온도가 동일하다면 평형 상수는 변하지 않습니다. 농도나 압력은 반응 지수(Q)를 변화시켜 평형의 이동 방향만 바꿀 뿐입니다.
-          </div>
-        </div>
-
+<div class="concept-box">
+<div class="cb-title">화학 평형 상태</div>
+가역 반응에서 반응물과 생성물의 농도 변화가 나타나지 않아 <strong class="hp">더 이상 반응이 일어나지 않는 것처럼 보이는 상태</strong>입니다.
+</div><div class="blue-box">
+<div class="cb-title">🧪 탐구: <span class="nw">NO<sub>2</sub></span>와 <span class="nw">N<sub>2</sub>O<sub>4</sub></span>의 가역 반응</div>
+<span class="eq"><span class="eq"><span class="nw">2NO<sub>2</sub></span>(g) ⇌ <span class="nw">N<sub>2</sub>O<sub>4</sub></span>(g)</span></span> (이산화 질소는 적갈색, 사산화 이질소는 무색)<ul class="ls"><li><span class="nw">NO<sub>2</sub></span>만 넣으면 정반응이 진행되어 적갈색이 점점 옅어집니다.</li><li><span class="nw">N<sub>2</sub>O<sub>4</sub></span>만 넣으면 역반응이 진행되어 적갈색의 <span class="nw">NO<sub>2</sub></span>가 생깁니다.</li><li>충분한 시간이 지나면 두 경우 모두 더 이상 색이 변하지 않습니다.</li></ul>
+</div><figure class="fig"><svg viewBox="0 0 360 146" role="img" aria-label="어느 쪽에서 시작해도 충분한 시간이 지나면 두 기체가 함께 존재한다"><circle cx="54" cy="54" r="46" fill="#e7b48a" stroke="#64748b" stroke-width="1.5"/><circle cx="180" cy="54" r="46" fill="#f7dfc4" stroke="#64748b" stroke-width="1.5"/><circle cx="306" cy="54" r="46" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/><circle cx="30" cy="28" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="42" cy="28" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="36" cy="23" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="60" cy="26" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="72" cy="26" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="66" cy="21" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="18" cy="50" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="30" cy="50" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="24" cy="45" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="48" cy="48" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="60" cy="48" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="54" cy="43" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="76" cy="50" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="88" cy="50" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="82" cy="45" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="28" cy="74" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="40" cy="74" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="34" cy="69" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="60" cy="72" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="72" cy="72" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="66" cy="67" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="46" cy="92" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="58" cy="92" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="52" cy="87" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="160" cy="28" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="172" cy="28" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="166" cy="23" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="190" cy="30" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="202" cy="30" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="196" cy="25" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="162" cy="82" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="174" cy="82" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="168" cy="77" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="190" cy="86" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="202" cy="86" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="196" cy="81" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="148" cy="46" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="148" cy="58" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="168" cy="46" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="168" cy="58" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="153" cy="52" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="163" cy="52" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="190" cy="50" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="190" cy="62" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="210" cy="50" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="210" cy="62" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="195" cy="56" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="205" cy="56" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="282" cy="24" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="282" cy="36" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="302" cy="24" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="302" cy="36" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="287" cy="30" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="297" cy="30" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="316" cy="40" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="316" cy="52" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="336" cy="40" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="336" cy="52" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="321" cy="46" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="331" cy="46" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="278" cy="54" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="278" cy="66" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="298" cy="54" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="298" cy="66" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="283" cy="60" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="293" cy="60" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="304" cy="74" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="304" cy="86" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="324" cy="74" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="324" cy="86" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="309" cy="80" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="319" cy="80" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><line x1="104" y1="54" x2="122.0" y2="54.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="130,54 122.0,58.5 122.0,49.5" fill="#1d4fb8"/><line x1="256" y1="54" x2="238.0" y2="54.0" stroke="#c2410c" stroke-width="2"/><polygon points="230,54 238.0,49.5 238.0,58.5" fill="#c2410c"/><text x="54" y="118" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NO₂만 넣음</text><text x="180" y="118" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">화학 평형 상태</text><text x="306" y="118" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">N₂O₄만 넣음</text><text x="54" y="136" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">진한 적갈색</text><text x="180" y="136" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">옅은 적갈색</text><text x="306" y="136" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">무색</text></svg><figcaption>어느 쪽에서 시작해도 충분한 시간이 지나면 두 기체가 함께 존재한다</figcaption></figure><div class="sec-title">시간에 따른 농도 변화</div><figure class="fig"><svg viewBox="0 0 360 186" role="img" aria-label="시간이 지나면 두 물질의 농도가 각각 일정해진다"><rect x="85.2" y="26" width="74.80000000000001" height="112" fill="#eef3fc"/><line x1="85.2" y1="138" x2="85.2" y2="26" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="122.60000000000001" y="40" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">화학 평형</text><path d="M24.0,41.7L26.7,52.0L29.4,61.4L32.2,69.9L34.9,77.6L37.6,84.5L40.3,90.7L43.0,96.1L45.8,100.9L48.5,105.1L51.2,108.7L53.9,111.8L56.6,114.4L59.4,116.5L62.1,118.2L64.8,119.6L67.5,120.6L70.2,121.4L73.0,121.9L75.7,122.3L78.4,122.5L81.1,122.6L83.8,122.6L86.6,122.6L89.3,122.6L92.0,122.6L94.7,122.6L97.4,122.6L100.2,122.6L102.9,122.6L105.6,122.6L108.3,122.6L111.0,122.6L113.8,122.6L116.5,122.6L119.2,122.6L121.9,122.6L124.6,122.6L127.4,122.6L130.1,122.6L132.8,122.6L135.5,122.6L138.2,122.6L141.0,122.6L143.7,122.6L146.4,122.6L149.1,122.6L151.8,122.6L154.6,122.6L157.3,122.6L160.0,122.6" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.0,138.0L26.7,132.8L29.4,128.1L32.2,123.9L34.9,120.0L37.6,116.6L40.3,113.5L43.0,110.8L45.8,108.4L48.5,106.3L51.2,104.5L53.9,102.9L56.6,101.7L59.4,100.6L62.1,99.7L64.8,99.0L67.5,98.5L70.2,98.1L73.0,97.9L75.7,97.7L78.4,97.6L81.1,97.6L83.8,97.5L86.6,97.5L89.3,97.5L92.0,97.5L94.7,97.5L97.4,97.5L100.2,97.5L102.9,97.5L105.6,97.5L108.3,97.5L111.0,97.5L113.8,97.5L116.5,97.5L119.2,97.5L121.9,97.5L124.6,97.5L127.4,97.5L130.1,97.5L132.8,97.5L135.5,97.5L138.2,97.5L141.0,97.5L143.7,97.5L146.4,97.5L149.1,97.5L151.8,97.5L154.6,97.5L157.3,97.5L160.0,97.5" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="24" y1="138" x2="24.0" y2="22.0" stroke="#64748b" stroke-width="1.5"/><polygon points="24,14 28.5,22.0 19.5,22.0" fill="#64748b"/><line x1="24" y1="138" x2="162.0" y2="138.0" stroke="#64748b" stroke-width="1.5"/><polygon points="170,138 162.0,142.5 162.0,133.5" fill="#64748b"/><text x="18" y="22" fill="#64748b" text-anchor="end" font-weight="500" font-size="12"></text><text x="168" y="155" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="18" y="152" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="28" y="21" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">농도</text><text x="124.64" y="91.54560000000001" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">N₂O₄</text><text x="124.64" y="117.5888" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">NO₂</text><text x="92.0" y="176" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NO₂만 넣었을 때</text><rect x="267.2" y="26" width="74.80000000000001" height="112" fill="#eef3fc"/><line x1="267.2" y1="138" x2="267.2" y2="26" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="304.6" y="40" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">화학 평형</text><path d="M206.0,138.0L208.7,136.0L211.4,134.2L214.2,132.6L216.9,131.2L219.6,129.8L222.3,128.7L225.0,127.6L227.8,126.7L230.5,125.9L233.2,125.2L235.9,124.6L238.6,124.2L241.4,123.7L244.1,123.4L246.8,123.2L249.5,123.0L252.2,122.8L255.0,122.7L257.7,122.6L260.4,122.6L263.1,122.6L265.8,122.6L268.6,122.6L271.3,122.6L274.0,122.6L276.7,122.6L279.4,122.6L282.2,122.6L284.9,122.6L287.6,122.6L290.3,122.6L293.0,122.6L295.8,122.6L298.5,122.6L301.2,122.6L303.9,122.6L306.6,122.6L309.4,122.6L312.1,122.6L314.8,122.6L317.5,122.6L320.2,122.6L323.0,122.6L325.7,122.6L328.4,122.6L331.1,122.6L333.8,122.6L336.6,122.6L339.3,122.6L342.0,122.6" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M206.0,89.8L208.7,90.8L211.4,91.7L214.2,92.5L216.9,93.3L219.6,93.9L222.3,94.5L225.0,95.0L227.8,95.5L230.5,95.9L233.2,96.2L235.9,96.5L238.6,96.8L241.4,97.0L244.1,97.1L246.8,97.3L249.5,97.4L252.2,97.4L255.0,97.5L257.7,97.5L260.4,97.5L263.1,97.5L265.8,97.5L268.6,97.5L271.3,97.5L274.0,97.5L276.7,97.5L279.4,97.5L282.2,97.5L284.9,97.5L287.6,97.5L290.3,97.5L293.0,97.5L295.8,97.5L298.5,97.5L301.2,97.5L303.9,97.5L306.6,97.5L309.4,97.5L312.1,97.5L314.8,97.5L317.5,97.5L320.2,97.5L323.0,97.5L325.7,97.5L328.4,97.5L331.1,97.5L333.8,97.5L336.6,97.5L339.3,97.5L342.0,97.5" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="206" y1="138" x2="206.0" y2="22.0" stroke="#64748b" stroke-width="1.5"/><polygon points="206,14 210.5,22.0 201.5,22.0" fill="#64748b"/><line x1="206" y1="138" x2="344.0" y2="138.0" stroke="#64748b" stroke-width="1.5"/><polygon points="352,138 344.0,142.5 344.0,133.5" fill="#64748b"/><text x="200" y="22" fill="#64748b" text-anchor="end" font-weight="500" font-size="12"></text><text x="350" y="155" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="200" y="152" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="210" y="21" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">농도</text><text x="306.64" y="91.54560000000001" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">N₂O₄</text><text x="306.64" y="117.5888" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">NO₂</text><text x="274.0" y="176" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">N₂O₄만 넣었을 때</text></svg><figcaption>시간이 지나면 두 물질의 농도가 각각 일정해진다</figcaption></figure><p>반응물만 넣어도, 생성물만 넣어도 일정한 시간이 지나면 반응물과 생성물의 농도가 모두 일정해집니다.</p><div class="sec-title">왜 농도가 일정할까?</div><p>화학 평형 상태에서는 <strong class="hp">정반응 속도와 역반응 속도가 같습니다.</strong> 겉으로는 정지한 것처럼 보이지만 실제로는 두 반응이 같은 속도로 끊임없이 일어납니다. 이러한 상태를 <strong>동적 평형 상태</strong>라고 합니다.</p><figure class="fig"><svg viewBox="0 0 360 182" role="img" aria-label="반응물만 넣은 경우: 평형에서 두 반응 속도가 같다"><rect x="176" y="26" width="154" height="120" fill="#eef3fc"/><line x1="176" y1="146" x2="176" y2="26" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="253.0" y="40" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">반응 속도 같음</text><path d="M50.0,30.0L55.6,39.5L61.2,48.1L66.8,55.9L72.4,63.0L78.0,69.3L83.6,75.0L89.2,80.0L94.8,84.4L100.4,88.2L106.0,91.5L111.6,94.3L117.2,96.7L122.8,98.7L128.4,100.2L134.0,101.5L139.6,102.5L145.2,103.2L150.8,103.6L156.4,104.0L162.0,104.1L167.6,104.2L173.2,104.2L178.8,104.2L184.4,104.2L190.0,104.2L195.6,104.2L201.2,104.2L206.8,104.2L212.4,104.2L218.0,104.2L223.6,104.2L229.2,104.2L234.8,104.2L240.4,104.2L246.0,104.2L251.6,104.2L257.2,104.2L262.8,104.2L268.4,104.2L274.0,104.2L279.6,104.2L285.2,104.2L290.8,104.2L296.4,104.2L302.0,104.2L307.6,104.2L313.2,104.2L318.8,104.2L324.4,104.2L330.0,104.2" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.0,146.0L55.6,140.7L61.2,135.8L66.8,131.4L72.4,127.5L78.0,123.9L83.6,120.7L89.2,117.9L94.8,115.4L100.4,113.3L106.0,111.4L111.6,109.8L117.2,108.5L122.8,107.4L128.4,106.5L134.0,105.8L139.6,105.2L145.2,104.8L150.8,104.6L156.4,104.4L162.0,104.3L167.6,104.3L173.2,104.2L178.8,104.2L184.4,104.2L190.0,104.2L195.6,104.2L201.2,104.2L206.8,104.2L212.4,104.2L218.0,104.2L223.6,104.2L229.2,104.2L234.8,104.2L240.4,104.2L246.0,104.2L251.6,104.2L257.2,104.2L262.8,104.2L268.4,104.2L274.0,104.2L279.6,104.2L285.2,104.2L290.8,104.2L296.4,104.2L302.0,104.2L307.6,104.2L313.2,104.2L318.8,104.2L324.4,104.2L330.0,104.2" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="50" y1="146" x2="50.0" y2="22.0" stroke="#64748b" stroke-width="1.5"/><polygon points="50,14 54.5,22.0 45.5,22.0" fill="#64748b"/><line x1="50" y1="146" x2="332.0" y2="146.0" stroke="#64748b" stroke-width="1.5"/><polygon points="340,146 332.0,150.5 332.0,141.5" fill="#64748b"/><text x="44" y="22" fill="#64748b" text-anchor="end" font-weight="500" font-size="12"></text><text x="338" y="163" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="44" y="160" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="12" y="22" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">반응</text><text x="12" y="38" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">속도</text><text x="98" y="62" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">정반응 속도</text><text x="98" y="132" fill="#c2410c" text-anchor="start" font-weight="700" font-size="12">역반응 속도</text><text x="253" y="172" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12"></text></svg><figcaption>반응물만 넣은 경우: 평형에서 두 반응 속도가 같다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>시점</th><th>정반응 속도</th><th>역반응 속도</th><th>비교</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">반응물만 넣은 직후</span></td><td>가장 빠름</td><td>0</td><td>정반응 > 역반응</td></tr>
+<tr><td><span class="hp">평형에 도달하기 전</span></td><td>점점 느려짐</td><td>점점 빨라짐</td><td>정반응 > 역반응</td></tr>
+<tr><td><span class="hp">화학 평형 상태</span></td><td>일정</td><td>일정</td><td>정반응 = 역반응</td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>평형 상태는 농도가 <strong>일정한</strong> 상태이지, 반응물과 생성물의 농도가 <strong>같은</strong> 상태가 아닙니다. 농도 그래프에서 두 선이 만나는 곳은 평형이 아니고, 두 선이 모두 수평이 된 곳부터 평형입니다.</li><li>평형 상태에서 반응이 멈춘 것이 아닙니다. 멈춘 것처럼 보일 뿐입니다.</li><li>가역 반응이 평형에 도달하면 반응물과 생성물이 <strong>모두 존재</strong>합니다. 생성물만 남지 않습니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">밀폐된 용기에 <span class="nw">N<sub>2</sub>O<sub>4</sub></span>(g)만 넣고 일정한 온도를 유지했더니 <span class="eq"><span class="eq"><span class="nw">2NO<sub>2</sub></span>(g) ⇌ <span class="nw">N<sub>2</sub>O<sub>4</sub></span>(g)</span></span> 반응이 평형에 도달했다. 옳은 것을 모두 고르시오.<br>ㄱ. 평형에 도달할 때까지 기체의 적갈색은 점점 옅어진다.<br>ㄴ. 평형에 도달하기 전에는 역반응이 정반응보다 빠르다.<br>ㄷ. 평형 상태에서 <span class="nw">NO<sub>2</sub></span>가 <span class="nw">N<sub>2</sub>O<sub>4</sub></span>로 되는 반응이 일어난다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ, ㄷ</strong><br>
+ㄱ. 무색의 <span class="nw">N<sub>2</sub>O<sub>4</sub></span>가 적갈색의 <span class="nw">NO<sub>2</sub></span>로 되므로 적갈색이 나타나 점점 진해집니다. ㄴ. 생성물만 넣었으므로 역반응이 우세하게 진행됩니다. ㄷ. 평형 상태에서도 정반응과 역반응이 같은 속도로 일어납니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 소단원 03: 화학 반응의 진행 방향 예측 -->
+    <!-- 03 상평형과 용해 평형 -->
     <div class="acc-item" id="unit1-3">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">03</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 03 · Reaction Quotient</div>
-          <div class="acc-htitle">화학 반응의 진행 방향 예측</div>
-          <div class="acc-hdesc">반응 지수(Q) vs 평형 상수(K) 비교 · Q&lt;K → 정반응 · Q&gt;K → 역반응</div>
+          <div class="acc-subtitle">소단원 03 · Phase & Solution Equilibrium</div>
+          <div class="acc-htitle">상평형과 용해 평형</div>
+          <div class="acc-hdesc">증발과 응축, 용해와 석출의 동적 평형</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">반응 지수 (Reaction Quotient, Q)</div>
-        <div class="concept-box">
-          <div class="cb-title">📊 반응 지수(Q)란?</div>
-          <span class="hp">반응 지수(Q)</span>: 화학 반응을 <strong>관찰하는 시점</strong>의 반응물과 생성물의 농도를 평형 상수식에 넣어 계산한 값.<br><br>
-          평형 상수(K)와 형태는 동일하지만, <strong>평형 농도가 아닌 현재 농도</strong>를 사용합니다.
-        </div>
-
-        <div class="sec-title">Q와 K의 비교로 반응 진행 방향 예측</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>조건</th><th>반응 진행 방향</th><th>이유</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hr">Q &lt; K</span></td><td>→ <strong>정반응</strong> 우세</td><td>생성물을 더 만들어야 평형 도달 (Q를 K까지 증가시켜야 함)</td></tr>
-            <tr><td><span class="hg">Q = K</span></td><td>→ <strong>평형 상태</strong></td><td>이미 평형 도달, 정반응·역반응 속도 동일</td></tr>
-            <tr><td><span class="hp">Q &gt; K</span></td><td>→ <strong>역반응</strong> 우세</td><td>생성물을 줄여야 평형 도달 (Q를 K까지 감소시켜야 함)</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="formula-box">
-          <div class="formula-text">Q &lt; K → 정반응 &nbsp;|&nbsp; Q = K → 평형 &nbsp;|&nbsp; Q &gt; K → 역반응</div>
-          <div class="formula-sub">반응은 Q = K 가 될 때까지 진행하여 평형에 도달합니다</div>
-        </div>
-
-        <div class="sec-title">계산 예시</div>
-        <div class="green-box">
-          <div class="cb-title">🧮 N₂(g) + 3H₂(g) ⇌ 2NH₃(g), K=200</div>
-          1 L 용기에 N₂, H₂, NH₃를 각각 0.1 mol 넣었을 때 반응 방향은?<br><br>
-          Q = [NH₃]² / ([N₂][H₂]³) = (0.1)² / (0.1 × (0.1)³) = 0.01 / 0.0001 = <strong>100</strong><br><br>
-          Q(100) &lt; K(200) → <span class="hb">정반응이 우세하게 진행</span>하여 NH₃가 더 생성됩니다.
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 7</div>
-          <div class="quiz-q">반응물과 생성물의 현재 농도를 평형 상수식에 넣어 계산한 값을 ( )(이)라고 한다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 반응 지수(Q)</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 8</div>
-          <div class="quiz-q">어떤 온도에서 A(g) ⇌ B(g) 반응의 평형 상수(K)가 1일 때, 처음 농도가 [A]=1 mol/L, [B]=2 mol/L이면 어느 방향으로 반응이 진행하는가?</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 역반응이 우세하게 진행</strong><br><br>
-            Q = [B]/[A] = 2/1 = 2<br>
-            Q(2) &gt; K(1) → 역반응이 우세하게 진행하여 [B]는 감소하고 [A]는 증가합니다.
-          </div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">🚀 심화 문제</div>
-          <div class="quiz-q">어떤 온도에서 PCl₃(g) + Cl₂(g) ⇌ PCl₅(g) 반응의 K=50 이다. 같은 온도에서 [PCl₃]=0.31, [Cl₂]=0.68, [PCl₅]=5.21 mol/L 일 때 반응의 진행 방향을 구하시오.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: 이미 평형 상태</strong><br><br>
-            Q = [PCl₅] / ([PCl₃][Cl₂]) = 5.21 / (0.31 × 0.68) = 5.21 / 0.2108 ≈ <strong>24.7 ≠ 50</strong><br><br>
-            ※ 실제 계산 시 Q ≈ 24.7로 K=50보다 작으므로 <span class="hb">정반응이 우세</span>합니다.<br>
-            만약 Q=K=50이 나왔다면 이미 평형 상태입니다. 반응 지수를 통해 반응 방향을 판단합니다.
-          </div>
-        </div>
-
+<p>상태 변화와 물질의 용해에서도 동적 평형 상태에 도달할 수 있습니다.</p><div class="concept-box">
+<div class="cb-title">상평형</div>
+<strong class="hp">두 가지 이상의 상이 공존하는 평형 상태</strong>입니다. 조건에 따라 고체, 액체, 기체 중 두 가지 또는 세 가지가 평형을 이룹니다.
+</div><figure class="fig"><svg viewBox="0 0 360 212" role="img" aria-label="밀폐된 용기에서 물의 증발과 응축"><path d="M46,14 V26 Q22,32 22,50 V136 Q22,146 32,146 H124 Q134,146 134,136 V50 Q134,32 110,26 V14" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="48" y="6" width="60" height="16" rx="3" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><path d="M23,108 H133 V136 Q133,145 124,145 H32 Q23,145 23,136 Z" fill="#bfdbfe"/><circle cx="32" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="38" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="45" cy="124" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="51" cy="132" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="58" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="64" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="71" cy="124" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="77" cy="132" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="84" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="90" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="97" cy="124" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="103" cy="132" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="110" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="116" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="48" cy="56" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="106" cy="48" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><line x1="40" y1="106" x2="40.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="40,80 44.5,88.0 35.5,88.0" fill="#dc2626"/><line x1="62" y1="106" x2="62.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="62,80 66.5,88.0 57.5,88.0" fill="#dc2626"/><line x1="94" y1="106" x2="94.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="94,80 98.5,88.0 89.5,88.0" fill="#dc2626"/><line x1="116" y1="106" x2="116.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="116,80 120.5,88.0 111.5,88.0" fill="#dc2626"/><line x1="78" y1="80" x2="78.0" y2="98.0" stroke="#059669" stroke-width="2"/><polygon points="78,106 73.5,98.0 82.5,98.0" fill="#059669"/><text x="78" y="164" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">처음</text><text x="78" y="182" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">증발 속도 > 응축 속도</text><path d="M250,14 V26 Q226,32 226,50 V136 Q226,146 236,146 H328 Q338,146 338,136 V50 Q338,32 314,26 V14" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="252" y="6" width="60" height="16" rx="3" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><path d="M227,108 H337 V136 Q337,145 328,145 H236 Q227,145 227,136 Z" fill="#bfdbfe"/><circle cx="236" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="242" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="249" cy="124" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="255" cy="132" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="262" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="268" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="275" cy="124" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="281" cy="132" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="288" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="294" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="301" cy="124" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="307" cy="132" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="314" cy="120" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="320" cy="135" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="244" cy="50" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="264" cy="42" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="288" cy="58" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="310" cy="44" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="324" cy="60" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="260" cy="66" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><circle cx="306" cy="70" r="4" fill="#1d4fb8" stroke="#163f94" stroke-width="0.8"/><line x1="238" y1="106" x2="238.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="238,80 242.5,88.0 233.5,88.0" fill="#dc2626"/><line x1="264" y1="106" x2="264.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="264,80 268.5,88.0 259.5,88.0" fill="#dc2626"/><line x1="290" y1="106" x2="290.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="290,80 294.5,88.0 285.5,88.0" fill="#dc2626"/><line x1="316" y1="106" x2="316.0" y2="88.0" stroke="#dc2626" stroke-width="2"/><polygon points="316,80 320.5,88.0 311.5,88.0" fill="#dc2626"/><line x1="250" y1="80" x2="250.0" y2="98.0" stroke="#059669" stroke-width="2"/><polygon points="250,106 245.5,98.0 254.5,98.0" fill="#059669"/><line x1="276" y1="80" x2="276.0" y2="98.0" stroke="#059669" stroke-width="2"/><polygon points="276,106 271.5,98.0 280.5,98.0" fill="#059669"/><line x1="302" y1="80" x2="302.0" y2="98.0" stroke="#059669" stroke-width="2"/><polygon points="302,106 297.5,98.0 306.5,98.0" fill="#059669"/><line x1="328" y1="80" x2="328.0" y2="98.0" stroke="#059669" stroke-width="2"/><polygon points="328,106 323.5,98.0 332.5,98.0" fill="#059669"/><text x="282" y="164" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">충분한 시간이 지난 후</text><text x="282" y="182" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">증발 속도 = 응축 속도</text><line x1="152" y1="90" x2="198.0" y2="90.0" stroke="#64748b" stroke-width="2.5"/><polygon points="206,90 198.0,94.5 198.0,85.5" fill="#64748b"/><line x1="112" y1="206" x2="112.0" y2="200.0" stroke="#dc2626" stroke-width="2"/><polygon points="112,192 116.5,200.0 107.5,200.0" fill="#dc2626"/><text x="120" y="204" fill="#dc2626" text-anchor="start" font-weight="700" font-size="12">증발</text><line x1="200" y1="192" x2="200.0" y2="198.0" stroke="#059669" stroke-width="2"/><polygon points="200,206 195.5,198.0 204.5,198.0" fill="#059669"/><text x="208" y="204" fill="#059669" text-anchor="start" font-weight="700" font-size="12">응축</text></svg><figcaption>밀폐된 용기에서 물의 증발과 응축</figcaption></figure><div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw">H<sub>2</sub>O</span>(l) ⇌ <span class="nw">H<sub>2</sub>O</span>(g)</span></div>
+<div class="formula-sub">→ 증발 / ← 응축(기체의 일부가 액체로 변하는 현상)</div>
+</div><ul class="ls"><li>처음: 증발하는 물 분자 수가 응축하는 물 분자 수보다 많아 물의 양이 줄어듭니다.</li><li>시간이 지난 후: 두 분자 수가 같아져 물의 양이 일정하게 유지됩니다.</li></ul><div class="concept-box">
+<div class="cb-title">용해 평형</div>
+<strong class="hp">용질이 용해되는 속도와 석출되는 속도가 같아서</strong> 겉으로는 변화가 일어나지 않는 것처럼 보이는 동적 평형 상태입니다. 석출은 용해되어 있던 물질이 분리되어 나오는 현상입니다.
+</div><figure class="fig"><svg viewBox="0 0 360 186" role="img" aria-label="설탕물 속에서 설탕의 용해와 석출"><rect x="4" y="8" width="140" height="112" rx="8" fill="#e0f2fe" stroke="#64748b" stroke-width="1.5"/><circle cx="14" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="24" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="34" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="44" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="54" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="64" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="74" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="84" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="94" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="104" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="114" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="124" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="134" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="17" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="27" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="37" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="47" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="57" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="67" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="77" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="87" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="97" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="107" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="117" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="127" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="137" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="14" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="24" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="34" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="44" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="54" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="64" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="74" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="84" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="94" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="104" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="114" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="124" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="134" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="17" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="27" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="37" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="47" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="57" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="67" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="77" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="87" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="97" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="107" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="117" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="127" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="137" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="34" cy="28" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="80" cy="22" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="118" cy="36" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><line x1="30" y1="80" x2="30.0" y2="62.0" stroke="#dc2626" stroke-width="2"/><polygon points="30,54 34.5,62.0 25.5,62.0" fill="#dc2626"/><line x1="64" y1="80" x2="64.0" y2="62.0" stroke="#dc2626" stroke-width="2"/><polygon points="64,54 68.5,62.0 59.5,62.0" fill="#dc2626"/><line x1="116" y1="80" x2="116.0" y2="62.0" stroke="#dc2626" stroke-width="2"/><polygon points="116,54 120.5,62.0 111.5,62.0" fill="#dc2626"/><line x1="90" y1="54" x2="90.0" y2="72.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="90,80 85.5,72.0 94.5,72.0" fill="#1d4fb8"/><text x="74" y="138" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">처음</text><text x="74" y="156" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">용해 속도 > 석출 속도</text><rect x="216" y="8" width="140" height="112" rx="8" fill="#e0f2fe" stroke="#64748b" stroke-width="1.5"/><circle cx="226" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="236" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="246" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="256" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="266" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="276" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="286" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="296" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="306" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="316" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="326" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="336" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="346" cy="88" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="229" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="239" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="249" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="259" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="269" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="279" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="289" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="299" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="309" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="319" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="329" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="339" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="349" cy="97" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="226" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="236" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="246" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="256" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="266" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="276" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="286" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="296" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="306" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="316" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="326" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="336" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="346" cy="106" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="229" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="239" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="249" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="259" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="269" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="279" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="289" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="299" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="309" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="319" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="329" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="339" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="349" cy="115" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="234" cy="26" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="258" cy="40" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="278" cy="20" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="300" cy="38" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="320" cy="22" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><circle cx="340" cy="40" r="5" fill="#d97706" stroke="#92400e" stroke-width="0.8"/><line x1="240" y1="80" x2="240.0" y2="62.0" stroke="#dc2626" stroke-width="2"/><polygon points="240,54 244.5,62.0 235.5,62.0" fill="#dc2626"/><line x1="280" y1="80" x2="280.0" y2="62.0" stroke="#dc2626" stroke-width="2"/><polygon points="280,54 284.5,62.0 275.5,62.0" fill="#dc2626"/><line x1="320" y1="80" x2="320.0" y2="62.0" stroke="#dc2626" stroke-width="2"/><polygon points="320,54 324.5,62.0 315.5,62.0" fill="#dc2626"/><line x1="260" y1="54" x2="260.0" y2="72.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="260,80 255.5,72.0 264.5,72.0" fill="#1d4fb8"/><line x1="300" y1="54" x2="300.0" y2="72.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="300,80 295.5,72.0 304.5,72.0" fill="#1d4fb8"/><line x1="340" y1="54" x2="340.0" y2="72.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="340,80 335.5,72.0 344.5,72.0" fill="#1d4fb8"/><text x="286" y="138" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">충분한 시간이 지난 후</text><text x="286" y="156" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">용해 속도 = 석출 속도</text><line x1="152" y1="64" x2="200.0" y2="64.0" stroke="#64748b" stroke-width="2.5"/><polygon points="208,64 200.0,68.5 200.0,59.5" fill="#64748b"/><line x1="112" y1="180" x2="112.0" y2="174.0" stroke="#dc2626" stroke-width="2"/><polygon points="112,166 116.5,174.0 107.5,174.0" fill="#dc2626"/><text x="120" y="178" fill="#dc2626" text-anchor="start" font-weight="700" font-size="12">용해</text><line x1="200" y1="166" x2="200.0" y2="172.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="200,180 195.5,172.0 204.5,172.0" fill="#1d4fb8"/><text x="208" y="178" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">석출</text></svg><figcaption>설탕물 속에서 설탕의 용해와 석출</figcaption></figure><div class="formula-box">
+<div class="formula-text">설탕 + 물 ⇌ 설탕물</div>
+<div class="formula-sub">→ 용해 / ← 석출</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>상평형(물)</th><th>용해 평형(설탕)</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">정반응</span></td><td>증발</td><td>용해</td></tr>
+<tr><td><span class="hp">역반응</span></td><td>응축</td><td>석출</td></tr>
+<tr><td><span class="hp">처음</span></td><td>증발 속도 > 응축 속도</td><td>용해 속도 > 석출 속도</td></tr>
+<tr><td><span class="hp">평형 상태</span></td><td>증발 속도 = 응축 속도</td><td>용해 속도 = 석출 속도</td></tr>
+<tr><td><span class="hp">겉으로 보면</span></td><td>물의 양이 일정</td><td>설탕이 더 녹지 않는 것처럼 보임</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 탄산수 속의 용해 평형</div>
+탄산수에서는 물과 이산화 탄소의 용해 평형이 이루어집니다. 이산화 탄소가 녹은 수용액에는 수소 이온(<span class="nw">H<sup>+</sup></span>)과 탄산수소 이온(<span class="nw">HCO<sub>3</sub><sup>−</sup></span>)이 존재합니다.<br><span class="eq"><span class="eq"><span class="nw">CO<sub>2</sub></span> + <span class="nw">H<sub>2</sub>O</span> ⇌ <span class="nw">H<sub>2</sub>CO<sub>3</sub></span></span> ⇌ <span class="nw">H<sup>+</sup></span> + <span class="nw">HCO<sub>3</sub><sup>−</sup></span></span>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>컵에 담긴 물은 계속 증발해 모두 사라집니다. 상평형은 <strong>밀폐된 용기</strong>에서 이루어집니다.</li><li>평형 상태에서 증발이나 용해가 멈춘 것이 아닙니다. 더 녹지 않는 설탕물에 흑설탕을 넣으면 흑설탕이 용해되고 설탕이 석출되면서 수용액이 노란색으로 변합니다.</li><li>온도가 일정하면 밀폐된 용기에서 액체의 <strong>증발 속도는 일정</strong>합니다. 기체 분자 수가 늘면서 빨라지는 것은 <strong>응축 속도</strong>입니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">일정한 온도에서 밀폐된 용기에 액체 A를 넣고 충분한 시간이 지나 상평형에 도달했다. 옳은 것을 모두 고르시오.<br>ㄱ. 평형에 도달할 때까지 A의 증발 속도는 점점 느려진다.<br>ㄴ. 평형에 도달할 때까지 A의 응축 속도는 점점 빨라진다.<br>ㄷ. 평형 상태에서 일정 시간 동안 증발하는 분자 수와 응축하는 분자 수는 같다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ, ㄷ</strong><br>
+ㄱ. 온도가 일정하므로 증발 속도는 일정합니다. ㄴ. 기체 A의 분자 수가 늘어나므로 응축 속도가 빨라져 증발 속도와 같아집니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit1 -->
 
-<!-- ══════════════════════════════════════
-     중단원 2: 화학 평형 이동
-══════════════════════════════════════ -->
+<!-- ══════════ 중단원 2: 평형 상수와 반응의 진행 방향 예측 ══════════ -->
 <div id="unit2" class="unit-section">
   <div class="unit-banner ub-blue">
-    <div class="ub-emoji">🔄</div>
+    <div class="ub-emoji">🧮</div>
     <div>
       <div class="ub-num">중단원 02</div>
-      <div class="ub-title">화학 평형 이동</div>
-      <div class="ub-desc">르샤틀리에 원리를 이해하고 농도·압력·온도 변화에 따른 화학 평형 이동 방향을 예측하며, 생명 현상과 산업 현장에서의 적용 사례를 학습합니다.</div>
+      <div class="ub-title">평형 상수와 반응의 진행 방향 예측</div>
+      <div class="ub-desc">평형 상태의 농도로 평형 상수를 구하고, 반응 지수와 비교해 반응이 어느 쪽으로 진행될지 예측합니다.</div>
     </div>
   </div>
   <div class="acc-list">
 
-    <!-- 소단원 01: 화학 평형 이동 개요 + 농도 변화 -->
+    <!-- 01 평형 상수 -->
     <div class="acc-item" id="unit2-1">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">01</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 01 · Concentration Change</div>
-          <div class="acc-htitle">화학 평형 이동과 농도 변화</div>
-          <div class="acc-hdesc">조건 변화 → 평형 깨짐 → 새로운 평형 · 반응물↑ → 정반응 우세 · 생성물↑ → 역반응 우세</div>
+          <div class="acc-subtitle">소단원 01 · Equilibrium Constant</div>
+          <div class="acc-htitle">평형 상수</div>
+          <div class="acc-hdesc">화학 평형 법칙, 평형 상수식 쓰기와 계산</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">화학 평형 이동 (Equilibrium Shift)</div>
-        <div class="concept-box">
-          <div class="cb-title">🔵 화학 평형 이동이란?</div>
-          화학 반응이 평형 상태일 때 <span class="hp">농도·압력·온도</span> 같은 조건이 달라지면 평형이 깨집니다. 이에 따라 조건의 변화를 감소시키는 쪽으로 정반응 또는 역반응이 우세하게 진행해 <strong>새로운 평형</strong>을 이루는 것을 <span class="hp">화학 평형 이동</span>이라고 합니다.
-        </div>
-
-        <div class="flow">
-          <div class="flow-box">평형 상태</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">조건 변화<br>(농도·압력·온도)</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">평형 깨짐</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">평형 이동<br>(정반응 or 역반응)</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">새로운<br>평형 상태</div>
-        </div>
-
-        <div class="sec-title">농도 변화와 화학 평형 이동</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>변화</th><th>평형 이동 방향</th><th>이유</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">반응물 농도 증가</span></td><td>→ <strong>정반응</strong> 우세</td><td>반응물 농도가 감소하는 방향으로 이동</td></tr>
-            <tr><td><span class="hp">반응물 농도 감소</span></td><td>→ <strong>역반응</strong> 우세</td><td>반응물 농도가 증가하는 방향으로 이동</td></tr>
-            <tr><td><span class="hp">생성물 농도 증가</span></td><td>→ <strong>역반응</strong> 우세</td><td>생성물 농도가 감소하는 방향으로 이동</td></tr>
-            <tr><td><span class="hp">생성물 농도 감소</span></td><td>→ <strong>정반응</strong> 우세</td><td>생성물 농도가 증가하는 방향으로 이동</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="sec-title">다이크로뮴산 칼륨 실험 예시</div>
-        <div class="blue-box">
-          <div class="cb-title">🧪 Cr₂O₇²⁻(aq) + H₂O(l) ⇌ 2CrO₄²⁻(aq) + 2H⁺(aq)</div>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(주황색) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (노란색)<br><br>
-          • <strong>NaOH(aq) 첨가</strong>: OH⁻가 H⁺와 반응 → [H⁺] 감소 → <span class="hb">정반응 우세</span> → 노란색으로 변화<br>
-          • <strong>HCl(aq) 첨가</strong>: H⁺ 증가 → [H⁺] 증가 → <span class="hr">역반응 우세</span> → 주황색으로 변화
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 9</div>
-          <div class="quiz-q">화학 반응이 평형 상태일 때 조건이 달라지면 정반응이나 역반응이 우세하게 일어나 새로운 평형에 도달하는데, 이를 ( )(이)라고 한다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 화학 평형 이동</strong></div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 10</div>
-          <div class="quiz-q">화학 평형 상태에서 반응물을 첨가하면 어느 반응이 우세하게 진행하여 새로운 평형에 도달하는가?</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 정반응이 우세하게 진행</strong><br><br>반응물 농도가 증가하면 이를 감소시키는 방향(정반응)이 우세하게 진행하여 새로운 평형에 도달합니다.</div>
-        </div>
-
+<div class="concept-box">
+<div class="cb-title">몰농도</div>
+용액 1 L 속에 녹아 있는 용질의 양(mol)입니다. 단위는 <strong class="hp">M 또는 mol/L</strong>이고, 물질 A의 몰농도는 [A]로 나타냅니다.
+</div><div class="formula-box">
+<div class="formula-text">몰농도(M) = <span class="fr"><span>용질의 양(mol)</span><span>용액의 부피(L)</span></span></div>
+<div class="formula-sub">용기에 든 기체는 기체의 양(mol)을 용기의 부피(L)로 나눕니다</div>
+</div><div class="blue-box">
+<div class="cb-title">🧪 탐구: 평형 농도에서 규칙 찾기</div>
+같은 온도에서 <span class="nw">NO<sub>2</sub></span>와 <span class="nw">N<sub>2</sub>O<sub>4</sub></span>의 처음 농도를 다르게 하여 <span class="eq"><span class="eq"><span class="nw">2NO<sub>2</sub></span>(g) ⇌ <span class="nw">N<sub>2</sub>O<sub>4</sub></span>(g)</span></span> 반응이 평형에 도달했을 때의 농도를 측정했습니다.
+</div><div class="table-wrap"><table>
+<thead><tr><th>실험</th><th>처음 [<span class="nw">NO<sub>2</sub></span>]</th><th>처음 [<span class="nw">N<sub>2</sub>O<sub>4</sub></span>]</th><th>평형 [<span class="nw">NO<sub>2</sub></span>]</th><th>평형 [<span class="nw">N<sub>2</sub>O<sub>4</sub></span>]</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">Ⅰ</span></td><td>0.0800</td><td>0.0000</td><td>0.0125</td><td>0.0337</td></tr>
+<tr><td><span class="hp">Ⅱ</span></td><td>0.0400</td><td>0.0300</td><td>0.0141</td><td>0.0430</td></tr>
+<tr><td><span class="hp">Ⅲ</span></td><td>0.0000</td><td>0.0700</td><td>0.0169</td><td>0.0616</td></tr>
+</tbody>
+</table></div><p>농도의 단위는 M입니다. 평형 농도로 두 가지 비를 구해 비교합니다.</p><div class="table-wrap"><table>
+<thead><tr><th>평형 농도의 비</th><th>실험 Ⅰ</th><th>실험 Ⅱ</th><th>실험 Ⅲ</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="fr"><span>[<span class="nw">N<sub>2</sub>O<sub>4</sub></span>]</span><span>[<span class="nw">NO<sub>2</sub></span>]</span></span></span></td><td>2.70</td><td>3.05</td><td>3.64</td><td>일정하지 않음</td></tr>
+<tr><td><span class="hp"><span class="fr"><span>[<span class="nw">N<sub>2</sub>O<sub>4</sub></span>]</span><span><span class="nw">[<span class="nw">NO<sub>2</sub></span>]<sup>2</sup></span></span></span></span></td><td>216</td><td>216</td><td>216</td><td><strong>거의 일정</strong></td></tr>
+</tbody>
+</table></div><p>처음 농도가 달라도 <span class="nw">NO<sub>2</sub></span>의 농도를 <strong>계수인 2만큼 제곱</strong>한 비는 거의 일정합니다.</p><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="처음에 NO₂만 넣었을 때의 농도 변화 (실험 Ⅰ)"><rect x="186" y="28" width="150" height="132" fill="#eef3fc"/><line x1="186" y1="160" x2="186" y2="28" stroke="#1d4fb8" stroke-width="1.2" stroke-dasharray="4 3"/><text x="261.0" y="42" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">화학 평형</text><line x1="66" y1="106.9225" x2="186" y2="106.9225" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><line x1="66" y1="140.3125" x2="186" y2="140.3125" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><path d="M66.0,34.0L71.4,47.7L76.8,60.2L82.2,71.5L87.6,81.7L93.0,90.8L98.4,99.0L103.8,106.1L109.2,112.4L114.6,117.9L120.0,122.6L125.4,126.6L130.8,130.0L136.2,132.7L141.6,134.9L147.0,136.7L152.4,138.0L157.8,138.9L163.2,139.6L168.6,140.0L174.0,140.2L179.4,140.3L184.8,140.3L190.2,140.3L195.6,140.3L201.0,140.3L206.4,140.3L211.8,140.3L217.2,140.3L222.6,140.3L228.0,140.3L233.4,140.3L238.8,140.3L244.2,140.3L249.6,140.3L255.0,140.3L260.4,140.3L265.8,140.3L271.2,140.3L276.6,140.3L282.0,140.3L287.4,140.3L292.8,140.3L298.2,140.3L303.6,140.3L309.0,140.3L314.4,140.3L319.8,140.3L325.2,140.3L330.6,140.3L336.0,140.3" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M66.0,160.0L71.4,153.2L76.8,146.9L82.2,141.3L87.6,136.2L93.0,131.6L98.4,127.6L103.8,124.0L109.2,120.8L114.6,118.1L120.0,115.8L125.4,113.8L130.8,112.1L136.2,110.7L141.6,109.6L147.0,108.7L152.4,108.1L157.8,107.6L163.2,107.3L168.6,107.1L174.0,107.0L179.4,106.9L184.8,106.9L190.2,106.9L195.6,106.9L201.0,106.9L206.4,106.9L211.8,106.9L217.2,106.9L222.6,106.9L228.0,106.9L233.4,106.9L238.8,106.9L244.2,106.9L249.6,106.9L255.0,106.9L260.4,106.9L265.8,106.9L271.2,106.9L276.6,106.9L282.0,106.9L287.4,106.9L292.8,106.9L298.2,106.9L303.6,106.9L309.0,106.9L314.4,106.9L319.8,106.9L325.2,106.9L330.6,106.9L336.0,106.9" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="66" y1="160" x2="66.0" y2="24.0" stroke="#64748b" stroke-width="1.5"/><polygon points="66,16 70.5,24.0 61.5,24.0" fill="#64748b"/><line x1="66" y1="160" x2="342.0" y2="160.0" stroke="#64748b" stroke-width="1.5"/><polygon points="350,160 342.0,164.5 342.0,155.5" fill="#64748b"/><text x="72" y="16" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">농도(M)</text><text x="348" y="178" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="60" y="39" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0.0800</text><text x="60" y="111" fill="#163f94" text-anchor="end" font-weight="700" font-size="12">0.0337</text><text x="60" y="145" fill="#c2410c" text-anchor="end" font-weight="700" font-size="12">0.0125</text><text x="60" y="166" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="262" y="100" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">[N₂O₄]</text><text x="262" y="134" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">[NO₂]</text></svg><figcaption>처음에 NO₂만 넣었을 때의 농도 변화 (실험 Ⅰ)</figcaption></figure><div class="concept-box">
+<div class="cb-title">화학 평형 법칙</div>
+일정한 온도에서 어떤 반응이 화학 평형 상태에 있으면 <strong class="hp">반응물의 몰농도 곱에 대한 생성물의 몰농도 곱의 비는 항상 일정</strong>합니다. 이 일정한 값을 <strong>평형 상수</strong>라 하고, 아래 식을 <strong>평형 상수식</strong>이라고 합니다.
+</div><div class="formula-box">
+<div class="formula-text"><i>K</i> = <span class="fr"><span>[C]<sup>c</sup>[D]<sup>d</sup></span><span>[A]<sup>a</sup>[B]<sup>b</sup></span></span></div>
+<div class="formula-sub">aA + bB ⇌ cC + dD 반응이 평형 상태일 때의 몰농도를 넣습니다</div>
+</div><div class="table-wrap"><table>
+<thead><tr><th>평형 상수식의 규칙</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">생성물은 분자, 반응물은 분모</span></td><td><span class="eq"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">3H<sub>2</sub></span>(g) ⇌ <span class="nw">2NH<sub>3</sub></span>(g)</span></span><br><i>K</i> = <span class="fr"><span><span class="nw">[<span class="nw">NH<sub>3</sub></span>]<sup>2</sup></span></span><span>[<span class="nw">N<sub>2</sub></span>]<span class="nw">[<span class="nw">H<sub>2</sub></span>]<sup>3</sup></span></span></span></td></tr>
+<tr><td><span class="hp">계수는 지수로 씀</span></td><td>위 식에서 <span class="nw">H<sub>2</sub></span>는 세제곱, <span class="nw">NH<sub>3</sub></span>는 제곱</td></tr>
+<tr><td><span class="hp">고체와 용매는 넣지 않음</span></td><td><span class="eq"><span class="eq"><span class="nw">CaCO<sub>3</sub></span>(s) ⇌ <span class="nw">CaO</span>(s) + <span class="nw">CO<sub>2</sub></span>(g)</span></span><br><i>K</i> = [<span class="nw">CO<sub>2</sub></span>]</td></tr>
+<tr><td><span class="hp">역반응의 평형 상수는 역수</span></td><td>정반응이 <i>K</i>이면 역반응은 <span class="fr"><span>1</span><span><i>K</i></span></span></td></tr>
+<tr><td><span class="hp">온도가 일정하면 값도 일정</span></td><td>농도에 관계없이 같은 값이고, 단위는 나타내지 않음</td></tr>
+</tbody>
+</table></div><div class="sec-title">평형 상수의 크기가 알려 주는 것</div><figure class="fig"><svg viewBox="0 0 360 152" role="img" aria-label="평형 상수의 크기와 평형 상태에서 존재하는 양"><rect x="2" y="2" width="174" height="146" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><rect x="184" y="2" width="174" height="146" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="89" y="22" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14"><tspan font-style="italic">K</tspan> ≫ 1</text><text x="271" y="22" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14"><tspan font-style="italic">K</tspan> ≪ 1</text><circle cx="31" cy="86" r="22" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="31" y="90" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">반응물</text><circle cx="123" cy="86" r="48" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="123" y="90" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">생성물</text><line x1="56" y1="82" x2="65.0" y2="82.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="73,82 65.0,86.5 65.0,77.5" fill="#1d4fb8"/><line x1="73" y1="91" x2="64.0" y2="91.0" stroke="#c2410c" stroke-width="2"/><polygon points="56,91 64.0,86.5 64.0,95.5" fill="#c2410c"/><circle cx="237" cy="86" r="48" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="237" y="90" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">반응물</text><circle cx="331" cy="86" r="22" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="331" y="90" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">생성물</text><line x1="288" y1="82" x2="298.0" y2="82.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="306,82 298.0,86.5 298.0,77.5" fill="#1d4fb8"/><line x1="306" y1="91" x2="296.0" y2="91.0" stroke="#c2410c" stroke-width="2"/><polygon points="288,91 296.0,86.5 296.0,95.5" fill="#c2410c"/></svg><figcaption>평형 상수의 크기와 평형 상태에서 존재하는 양</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th><i>K</i>의 크기</th><th>예</th><th>평형 상태</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><i>K</i> ≫ 1</span></td><td><span class="eq"><span class="eq"><span class="nw">2NO</span>(g) + <span class="nw">O<sub>2</sub></span>(g) ⇌ <span class="nw">2NO<sub>2</sub></span>(g)</span></span><br><i>K</i> = <span class="nw">6.9×10<sup>5</sup></span> (227 ℃)</td><td>생성물이 반응물보다 더 많이 존재</td></tr>
+<tr><td><span class="hp"><i>K</i> ≪ 1</span></td><td><span class="eq"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">O<sub>2</sub></span>(g) ⇌ <span class="nw">2NO</span>(g)</span></span><br><i>K</i> = <span class="nw">4.2×10<sup>−31</sup></span></td><td>반응물이 생성물보다 더 많이 존재</td></tr>
+</tbody>
+</table></div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+2 L의 강철 용기에 <span class="nw">N<sub>2</sub></span>(g) 3.0몰, <span class="nw">H<sub>2</sub></span>(g) 7.0몰을 넣고 반응시켰더니 평형 상태에서 <span class="nw">NH<sub>3</sub></span>(g) 2.0몰이 생성되었습니다. 평형 상수를 구해 봅시다.<br><br>
+<strong>1단계:</strong> 반응식과 평형 상수식을 씁니다. <span class="eq"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">3H<sub>2</sub></span>(g) ⇌ <span class="nw">2NH<sub>3</sub></span>(g)</span></span>, <span class="nw"><i>K</i> = <span class="fr"><span><span class="nw">[<span class="nw">NH<sub>3</sub></span>]<sup>2</sup></span></span><span>[<span class="nw">N<sub>2</sub></span>]<span class="nw">[<span class="nw">H<sub>2</sub></span>]<sup>3</sup></span></span></span></span><br>
+<strong>2단계:</strong> 계수비로 반응한 양을 구합니다. <span class="nw">NH<sub>3</sub></span> 2.0몰이 생겼으므로 <span class="nw">N<sub>2</sub></span> 1.0몰, <span class="nw">H<sub>2</sub></span> 3.0몰이 반응했습니다. 남은 양은 <span class="nw">N<sub>2</sub></span> <strong>2.0몰</strong>, <span class="nw">H<sub>2</sub></span> <strong>4.0몰</strong>입니다.<br>
+<strong>3단계:</strong> 부피 2 L로 나누어 평형 농도를 구합니다. <span class="nw">[<span class="nw">N<sub>2</sub></span>] = 1.0 M</span>, <span class="nw">[<span class="nw">H<sub>2</sub></span>] = 2.0 M</span>, <span class="nw">[<span class="nw">NH<sub>3</sub></span>] = 1.0 M</span><br>
+<strong>4단계:</strong> 대입합니다. <i>K</i> = <span class="fr"><span>1.0<sup>2</sup></span><span>1.0 × 2.0<sup>3</sup></span></span> = <strong><span class="fr"><span>1</span><span>8</span></span></strong>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>평형 상수식에는 처음 농도가 아니라 <strong>평형 상태의 농도</strong>를 넣습니다.</li><li>양(mol)을 그대로 넣지 않습니다. 용기의 부피가 1 L가 아니면 먼저 부피로 나누어 몰농도로 바꿉니다.</li><li>계수가 붙은 물질은 농도에 계수를 곱하는 것이 아니라 <strong>계수만큼 거듭제곱</strong>합니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">1 L의 강철 용기에 A(g) 1.0몰과 B(g) 1.0몰을 넣고 반응시켰더니 평형 상태에서 C(g) 1.2몰이 생성되었다. 같은 온도에서 다음 두 반응의 평형 상수를 각각 구하시오.<br>(가) <span class="eq">A(g) + B(g) ⇌ 2C(g)</span><br>(나) <span class="eq">2C(g) ⇌ A(g) + B(g)</span></div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 9 (나) <span class="fr"><span>1</span><span>9</span></span></strong><br>
+C 1.2몰이 생기려면 A와 B가 각각 0.6몰씩 반응해야 하므로 평형 농도는 [A] = [B] = 0.4 M, [C] = 1.2 M입니다. (가)는 <span class="fr"><span>1.2<sup>2</sup></span><span>0.4 × 0.4</span></span> = 9이고, (나)는 (가)의 역반응이므로 역수인 <span class="fr"><span>1</span><span>9</span></span>입니다.</div>
+</div>
       </div>
     </div>
 
-    <!-- 소단원 02: 압력 변화와 평형 이동 -->
+    <!-- 02 반응의 진행 방향 예측 -->
     <div class="acc-item" id="unit2-2">
       <div class="acc-header" onclick="toggleAcc(this)">
         <div class="acc-num">02</div>
         <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 02 · Pressure Change</div>
-          <div class="acc-htitle">압력 변화와 화학 평형 이동</div>
-          <div class="acc-hdesc">압력↑ → 기체 분자 수 감소 방향 · 반응 전후 기체 분자 수 동일 → 압력 무관</div>
+          <div class="acc-subtitle">소단원 02 · Reaction Quotient</div>
+          <div class="acc-htitle">반응의 진행 방향 예측</div>
+          <div class="acc-hdesc">반응 지수 Q와 평형 상수 K의 비교</div>
         </div>
         <div class="acc-chevron">▼</div>
       </div>
       <div class="acc-body">
-
-        <div class="sec-title">압력 변화와 화학 평형 이동</div>
-        <div class="concept-box">
-          <div class="cb-title">💨 기체 반응에서 압력 변화의 효과</div>
-          기체는 압력이 변하면 부피(농도)가 달라집니다. 기체의 화학 반응이 평형 상태일 때:<br><br>
-          • <span class="hp">압력 증가</span>: 압력을 낮추는 방향, 즉 <strong>전체 기체 분자 수가 감소하는 방향</strong>으로 평형 이동<br>
-          • <span class="hp">압력 감소</span>: 압력을 높이는 방향, 즉 <strong>전체 기체 분자 수가 증가하는 방향</strong>으로 평형 이동
-        </div>
-
-        <div class="sec-title">기체 분자 수 변화에 따른 압력 영향 정리</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>반응</th><th>압력 증가 시</th><th>압력 감소 시</th></tr></thead>
-          <tbody>
-            <tr><td>반응물 기체 분자 수 &gt; 생성물<br>(예: N₂+3H₂ ⇌ 2NH₃)</td><td>→ <strong>정반응</strong> 우세 (기체 수 감소)</td><td>→ <strong>역반응</strong> 우세 (기체 수 증가)</td></tr>
-            <tr><td>반응물 기체 분자 수 &lt; 생성물<br>(예: 2NO ⇌ N₂+O₂)</td><td>→ <strong>역반응</strong> 우세 (기체 수 감소)</td><td>→ <strong>정반응</strong> 우세 (기체 수 증가)</td></tr>
-            <tr><td>반응 전후 기체 분자 수 동일<br>(예: H₂+I₂ ⇌ 2HI)</td><td>→ <strong>평형 이동 없음</strong></td><td>→ <strong>평형 이동 없음</strong></td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 주의사항 — 불활성 기체 첨가</div>
-          밀폐 용기(부피 고정)에 He 등 <span class="ha">불활성 기체</span>를 넣으면 전체 압력은 증가하지만 <strong>각 기체의 분압(농도)은 변하지 않습니다.</strong><br>
-          → 반응물·생성물의 농도가 변하지 않으므로 <span class="ha">평형 이동 없음</span>
-        </div>
-
-        <div class="sec-title">2NO₂(g) ⇌ N₂O₄(g) 실험으로 이해하기</div>
-        <div class="blue-box">
-          <div class="cb-title">🧪 주사기 압축 실험</div>
-          NO₂(g)(적갈색)와 N₂O₄(g)(무색) 혼합 기체를 주사기에 넣고 피스톤을 누를 때:<br><br>
-          <strong>(가) 처음:</strong> 적갈색<br>
-          <strong>(나) 피스톤 누른 직후:</strong> 부피 감소 → 농도 증가 → 색이 더 진한 적갈색<br>
-          <strong>(다) 시간 충분히 경과 후:</strong> 압력 증가 → 기체 분자 수 감소(N₂O₄ 더 생성) → 무색에 가까워짐<br><br>
-          2NO₂ → N₂O₄: 기체 2몰 → 1몰 (기체 분자 수 감소) → <span class="hb">정반응 우세</span>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 11</div>
-          <div class="quiz-q">기체의 반응이 화학 평형 상태일 때 압력이 증가하면 전체 기체 분자 수가 ( ) 방향으로 평형이 이동해 새로운 평형을 이룬다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 감소하는</strong><br><br>압력이 증가하면 압력을 낮추기 위해 전체 기체 분자 수가 감소하는 방향으로 평형이 이동합니다.</div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 12</div>
-          <div class="quiz-q">다음 기체의 반응이 평형에 도달했을 때 압력이 증가하면 화학 평형이 어느 방향으로 이동하는지 써 보자.<br>(1) N₂(g) + O₂(g) ⇌ 2NO(g) &nbsp;&nbsp; (2) 2NO(g) + Cl₂(g) ⇌ 2NOCl(g)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답:</strong><br><br>
-            (1) N₂+O₂ ⇌ 2NO: 반응물 2몰 → 생성물 2몰 (기체 분자 수 동일)<br>
-            → <strong>평형 이동 없음</strong><br><br>
-            (2) 2NO+Cl₂ ⇌ 2NOCl: 반응물 3몰 → 생성물 2몰 (감소)<br>
-            → 압력 증가 → <strong>정반응 우세</strong> (기체 분자 수 2몰로 감소하는 방향)
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 소단원 03: 온도 변화와 르샤틀리에 원리 -->
-    <div class="acc-item" id="unit2-3">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">03</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 03 · Temperature Change</div>
-          <div class="acc-htitle">온도 변화와 화학 평형 이동 / 르샤틀리에 원리</div>
-          <div class="acc-hdesc">온도↑ → 흡열 반응 우세 · 발열 반응 → 온도↑시 K 감소 · 르샤틀리에 원리 정리</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-
-        <div class="sec-title">온도 변화와 화학 평형 이동</div>
-        <div class="concept-box">
-          <div class="cb-title">🌡️ 온도와 화학 평형</div>
-          화학 반응이 평형 상태일 때 온도를 변화시키면 그 <span class="hp">온도 변화가 감소하는 방향</span>으로 반응이 진행하여 새로운 평형을 이룹니다.<br><br>
-          • <span class="hp">온도 증가</span>: 온도를 낮추는 방향, 즉 <strong>흡열 반응(에너지 흡수)</strong> 쪽으로 평형 이동<br>
-          • <span class="hp">온도 감소</span>: 온도를 높이는 방향, 즉 <strong>발열 반응(에너지 방출)</strong> 쪽으로 평형 이동
-        </div>
-
-        <div class="sec-title">온도 변화에 따른 평형 상수 변화</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>정반응 종류</th><th>온도 증가</th><th>온도 감소</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">정반응이 발열 반응</span><br>(역반응이 흡열)</td><td>역반응 우세<br>→ <strong>K 감소</strong></td><td>정반응 우세<br>→ <strong>K 증가</strong></td></tr>
-            <tr><td><span class="hp">정반응이 흡열 반응</span><br>(역반응이 발열)</td><td>정반응 우세<br>→ <strong>K 증가</strong></td><td>역반응 우세<br>→ <strong>K 감소</strong></td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="amber-box">
-          <div class="cb-title">⚠️ 온도 변화만 평형 상수를 바꾼다!</div>
-          농도와 압력의 변화는 <span class="ha">반응 지수(Q)만 바꾸고</span> 평형 상수(K)는 그대로 유지됩니다.<br>
-          그러나 <span class="ha">온도 변화</span>는 평형 상수(K) 자체가 달라집니다. 이것이 온도 변화가 나머지 변화들과 결정적으로 다른 점입니다.
-        </div>
-
-        <div class="sec-title">CoB 실험 — 온도 변화와 평형 이동</div>
-        <div class="blue-box">
-          <div class="cb-title">🧪 [Co(H₂O)₆]²⁺(aq) + 4Cl⁻(aq) ⇌ [CoCl₄]²⁻(aq) + 6H₂O(l)</div>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(붉은색) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (파란색)<br>
-          <strong>정반응 = 흡열 반응</strong><br><br>
-          • <strong>얼음물(온도 낮춤)</strong>: 온도 높이는 방향 = 발열 반응(역반응) 우세 → <span class="hp">붉은색</span>으로 변화<br>
-          • <strong>뜨거운 물(온도 높임)</strong>: 온도 낮추는 방향 = 흡열 반응(정반응) 우세 → <span class="hb">파란색</span>으로 변화
-        </div>
-
-        <div class="sec-title">르샤틀리에 원리 (Le Chatelier's Principle)</div>
-        <div class="concept-box">
-          <div class="cb-title">📋 르샤틀리에 원리 (1884년 발표)</div>
-          <strong>"화학 반응이 평형 상태일 때 외부 조건(농도·압력·온도)이 변하면, 그 변화의 영향을 줄이는 방향으로 반응이 진행하여 새로운 평형을 이룬다."</strong><br><br>
-          • 농도 증가 → 그 물질의 농도를 <span class="hp">감소</span>시키는 방향으로 이동<br>
-          • 압력 증가 → 기체 분자 수를 <span class="hp">감소</span>시키는 방향으로 이동<br>
-          • 온도 증가 → 온도를 <span class="hp">낮추는</span>(흡열 반응 방향으로) 이동
-        </div>
-
-        <div class="sec-title">농도·압력·온도 변화 종합 정리</div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>변화 요인</th><th>변화 내용</th><th>평형 이동 방향</th><th>K 변화</th></tr></thead>
-          <tbody>
-            <tr><td rowspan="2"><span class="hp">농도</span></td><td>반응물 첨가 / 생성물 제거</td><td>정반응 우세</td><td>변화 없음</td></tr>
-            <tr><td>반응물 제거 / 생성물 첨가</td><td>역반응 우세</td><td>변화 없음</td></tr>
-            <tr><td rowspan="2"><span class="hp">압력</span></td><td>압력 증가 (기체 분자 수 ≠)</td><td>기체 분자 수 감소 방향</td><td>변화 없음</td></tr>
-            <tr><td>압력 감소 (기체 분자 수 ≠)</td><td>기체 분자 수 증가 방향</td><td>변화 없음</td></tr>
-            <tr><td rowspan="2"><span class="hp">온도</span></td><td>온도 증가</td><td>흡열 반응 방향</td><td><strong>변화 있음</strong></td></tr>
-            <tr><td>온도 감소</td><td>발열 반응 방향</td><td><strong>변화 있음</strong></td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 13</div>
-          <div class="quiz-q">정반응이 발열 반응인 경우, 온도를 낮추면 어느 반응이 우세하게 진행하는가?</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 정반응이 우세하게 진행</strong><br><br>온도를 낮추면 온도를 높이는(열을 방출하는) 방향 = 발열 반응인 정반응이 우세하게 진행합니다.</div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 14</div>
-          <div class="quiz-q">다음 화학 반응이 평형에 도달했을 때 온도를 높이면 평형 상수(K)는 어떻게 변하는가?<br><br>2NO₂(g) ⇌ N₂O₄(g) &nbsp; (정반응: 발열 반응)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: K가 감소한다</strong><br><br>
-            온도 증가 → 흡열 반응인 역반응(N₂O₄ → 2NO₂) 우세 → 생성물(N₂O₄) 감소, 반응물(NO₂) 증가<br>
-            → K = [N₂O₄]/[NO₂]² 값이 <strong>감소</strong>합니다.
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 소단원 04: 일상생활 속 화학 평형 이동 -->
-    <div class="acc-item" id="unit2-4">
-      <div class="acc-header" onclick="toggleAcc(this)">
-        <div class="acc-num">04</div>
-        <div class="acc-head-info">
-          <div class="acc-subtitle">소단원 04 · Real-life Applications</div>
-          <div class="acc-htitle">일상생활 속의 화학 평형 이동</div>
-          <div class="acc-hdesc">헤모글로빈과 산소 운반 · 고산병 · 암모니아 합성 공정 · 르샤틀리에 원리 적용</div>
-        </div>
-        <div class="acc-chevron">▼</div>
-      </div>
-      <div class="acc-body">
-
-        <div class="sec-title">생명 현상 — 혈액의 산소 운반</div>
-        <div class="concept-box">
-          <div class="cb-title">🩸 헤모글로빈(Hb)과 산소 결합</div>
-          Hb(aq) + 4O₂(g) ⇌ Hb(O₂)₄(aq)<br><br>
-          • <strong>폐(산소 농도 높음)</strong>: [O₂] 높음 → <span class="hb">정반응 우세</span> → 산화 헤모글로빈 생성 → 산소 흡수<br>
-          • <strong>조직(산소 농도 낮음)</strong>: [O₂] 낮음 → <span class="hr">역반응 우세</span> → 산소 방출 → 조직에 산소 공급<br><br>
-          이는 농도 변화에 따른 화학 평형 이동 원리입니다.
-        </div>
-
-        <div class="blue-box">
-          <div class="cb-title">🏔️ 고산병과 적응</div>
-          고지대는 산소 농도가 낮으므로 폐에서 정반응이 잘 일어나지 않아 조직에 산소 공급 부족 → 구토·현기증(고산병)<br><br>
-          <strong>고지대에서 3주 이상 체류 시:</strong> 체내 헤모글로빈 양이 늘어나 정반응이 다시 활성화됨<br>
-          → 우리 몸의 <span class="hb">항상성</span>: 외부 환경 변화에 대응해 자신의 상태를 일정하게 유지하려는 성질<br><br>
-          <strong>고압 산소 치료:</strong> 압력 증가 → O₂ 분압 증가 → 정반응 우세 → 더 많은 산화 헤모글로빈 생성 → 산소 공급↑
-        </div>
-
-        <div class="sec-title">산업 현장 — 암모니아 합성 (하버-보슈법)</div>
-        <div class="concept-box">
-          <div class="cb-title">🏭 N₂(g) + 3H₂(g) ⇌ 2NH₃(g) &nbsp; (정반응: 발열 반응)</div>
-          수득률을 높이려면 르샤틀리에 원리를 적용합니다.
-        </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>조건 변화</th><th>평형 이동</th><th>실제 문제</th></tr></thead>
-          <tbody>
-            <tr><td><span class="hp">압력 증가</span></td><td>정반응 우세 (기체 4몰→2몰)<br>→ NH₃ 수득률 ↑</td><td>높은 압력을 견디는 설비 필요, 비용 증가</td></tr>
-            <tr><td><span class="hp">온도 감소</span></td><td>정반응 우세 (발열 반응)<br>→ NH₃ 수득률 ↑</td><td>온도가 낮으면 반응 속도 느려져 효율 저하</td></tr>
-            <tr><td><span class="hp">NH₃ 제거</span></td><td>정반응 우세<br>→ NH₃ 계속 생성</td><td>냉각해 NH₃ 액화 제거 → 평형 계속 우측 이동</td></tr>
-            <tr><td><span class="hp">촉매 사용</span></td><td>반응 속도↑ (평형 이동 ×)</td><td>적정 온도에서 빠르게 반응 → 생산 효율↑</td></tr>
-          </tbody>
-        </table></div>
-
-        <div class="green-box">
-          <div class="cb-title">✅ 실제 암모니아 합성 조건</div>
-          <strong>온도:</strong> 400~500℃ (낮으면 느리고, 높으면 수득률 저하 → 적정값 선택)<br>
-          <strong>압력:</strong> 150~300기압 (높을수록 수득률 높지만 설비 비용↑ → 경제적 적정값)<br>
-          <strong>촉매:</strong> 산화철(Fe₃O₄) 계열 촉매 사용 → 낮은 온도에서도 반응 속도 확보<br>
-          <strong>NH₃ 제거:</strong> 생성된 암모니아를 냉각해 액화 분리 → 평형을 계속 정반응 방향으로 유도
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 15</div>
-          <div class="quiz-q">혈액이 체내에 산소를 공급하는 과정에서 화학 평형 이동이 관여한다. (○, ×)</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: ○ (맞음)</strong><br><br>폐(O₂ 농도 높음)에서는 정반응이 우세하여 산화 헤모글로빈이 생성되고, 산소 농도가 낮은 조직에서는 역반응이 우세하여 산소를 방출합니다. 이는 농도 변화에 따른 화학 평형 이동의 대표적 예입니다.</div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">✏️ 확인 문제 16</div>
-          <div class="quiz-q">암모니아 합성 과정은 전체 기체 분자 수가 감소하는 반응이므로 수득률을 높이려면 기체의 압력을 어떻게 해야 하는가?</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans"><strong class="hp">정답: 압력을 높여야 한다</strong><br><br>N₂+3H₂ → 2NH₃: 반응물 4몰 → 생성물 2몰 (기체 분자 수 감소)<br>압력을 높이면 기체 분자 수를 감소시키는 방향(정반응)이 우세하여 NH₃ 수득률이 증가합니다.</div>
-        </div>
-
-        <div class="quiz-wrap">
-          <div class="quiz-label">🔥 심화 문제 — 르샤틀리에 종합</div>
-          <div class="quiz-q">다음은 PCl₅(g)이 분해되어 PCl₃(g)와 Cl₂(g)가 생성되는 반응의 화학 반응식이다.<br><br>PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) &nbsp; (정반응: 흡열 반응)<br><br>이 반응이 평형을 이룰 때, 정반응이 우세하게 진행되게 하는 조건을 모두 고르시오.<br><br>ㄱ. 온도를 낮춘다. &nbsp; ㄴ. Cl₂(g)를 첨가한다. &nbsp; ㄷ. PCl₅(g)을 첨가한다. &nbsp; ㄹ. 기체의 압력을 낮춘다.</div>
-          <button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
-          <div class="quiz-ans">
-            <strong class="hp">정답: ㄷ, ㄹ</strong><br><br>
-            <strong>ㄱ. 틀림</strong> — 정반응이 흡열 반응이므로, 온도를 낮추면 <strong>역반응</strong>(발열)이 우세<br>
-            <strong>ㄴ. 틀림</strong> — Cl₂(생성물) 첨가 → 생성물 농도 증가 → <strong>역반응</strong> 우세<br>
-            <strong>ㄷ. 옳음</strong> — PCl₅(반응물) 첨가 → 반응물 농도 증가 → <strong>정반응</strong> 우세 ✓<br>
-            <strong>ㄹ. 옳음</strong> — PCl₅(1몰) → PCl₃+Cl₂(2몰): 반응 전후 기체 1몰→2몰 (증가)<br>
-            압력을 낮추면 기체 분자 수가 증가하는 방향(정반응) 우세 ✓
-          </div>
-        </div>
-
+<div class="concept-box">
+<div class="cb-title">반응 지수(Q)</div>
+평형 상수식에 반응물과 생성물의 <strong class="hp">현재 농도</strong>를 대입하여 얻은 값입니다. 평형 상수와 비교하면 반응의 진행 방향을 예측할 수 있습니다.
+</div><div class="formula-box">
+<div class="formula-text"><i>Q</i> = <span class="fr"><span>[C]<sup>c</sup>[D]<sup>d</sup></span><span>[A]<sup>a</sup>[B]<sup>b</sup></span></span></div>
+<div class="formula-sub">aA + bB ⇌ cC + dD 반응의 현재 상태에서 각 물질의 몰농도를 넣습니다</div>
+</div><figure class="fig"><svg viewBox="0 0 360 188" role="img" aria-label="Q가 K와 같아지는 쪽으로 반응이 진행된다"><line x1="8" y1="134" x2="352" y2="134" stroke="#64748b" stroke-width="1.5"/><rect x="20" y="100" width="26" height="34" rx="3" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="33" y="116" fill="#fff" text-anchor="middle" font-weight="700" font-size="13"><tspan font-style="italic">Q</tspan></text><rect x="50" y="60" width="26" height="74" rx="3" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="63" y="76" fill="#fff" text-anchor="middle" font-weight="700" font-size="13"><tspan font-style="italic">K</tspan></text><rect x="152" y="60" width="26" height="74" rx="3" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="165" y="76" fill="#fff" text-anchor="middle" font-weight="700" font-size="13"><tspan font-style="italic">Q</tspan></text><rect x="182" y="60" width="26" height="74" rx="3" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="195" y="76" fill="#fff" text-anchor="middle" font-weight="700" font-size="13"><tspan font-style="italic">K</tspan></text><rect x="284" y="22" width="26" height="112" rx="3" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="297" y="38" fill="#fff" text-anchor="middle" font-weight="700" font-size="13"><tspan font-style="italic">Q</tspan></text><rect x="314" y="60" width="26" height="74" rx="3" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="327" y="76" fill="#fff" text-anchor="middle" font-weight="700" font-size="13"><tspan font-style="italic">K</tspan></text><line x1="84" y1="92" x2="136.4" y2="74.5" stroke="#059669" stroke-width="2.5"/><polygon points="144,72 137.8,78.8 135.0,70.3" fill="#059669"/><line x1="276" y1="48" x2="223.6" y2="65.5" stroke="#dc2626" stroke-width="2.5"/><polygon points="216,68 222.2,61.2 225.0,69.7" fill="#dc2626"/><text x="114" y="64" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">정반응 우세</text><text x="240" y="38" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">역반응 우세</text><text x="48" y="154" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14"><tspan font-style="italic">Q</tspan> &lt; <tspan font-style="italic">K</tspan></text><text x="180" y="154" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14"><tspan font-style="italic">Q</tspan> = <tspan font-style="italic">K</tspan></text><text x="312" y="154" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="14"><tspan font-style="italic">Q</tspan> &gt; <tspan font-style="italic">K</tspan></text><text x="56" y="176" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">생성물이 증가해야 함</text><text x="180" y="176" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">평형 상태</text><text x="304" y="176" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">반응물이 증가해야 함</text></svg><figcaption>Q가 K와 같아지는 쪽으로 반응이 진행된다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>비교</th><th>평형에 도달하려면</th><th>진행 방향</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw"><i>Q</i> &lt; <i>K</i></span></span></td><td>반응물이 소모되고 생성물의 농도가 증가해야 함</td><td>정반응이 우세하게 진행</td></tr>
+<tr><td><span class="hp"><span class="nw"><i>Q</i> = <i>K</i></span></span></td><td>농도가 변하지 않음</td><td>화학 평형 상태</td></tr>
+<tr><td><span class="hp"><span class="nw"><i>Q</i> &gt; <i>K</i></span></span></td><td>생성물이 소모되고 반응물의 농도가 증가해야 함</td><td>역반응이 우세하게 진행</td></tr>
+</tbody>
+</table></div><p>반응물만 넣으면 정반응 쪽으로, 생성물만 넣으면 역반응 쪽으로 진행됩니다. 반응물과 생성물을 함께 넣었을 때는 반응 지수를 구해야 방향을 알 수 있습니다.</p><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+어떤 온도에서 <span class="eq"><span class="eq"><span class="nw">H<sub>2</sub></span>(g) + <span class="nw">I<sub>2</sub></span>(g) ⇌ <span class="nw">2HI</span>(g)</span></span> 반응의 평형 상수는 16입니다. 1 L 용기에 <span class="nw">H<sub>2</sub></span> 0.1몰, <span class="nw">I<sub>2</sub></span> 0.1몰, <span class="nw">HI</span> 0.8몰을 넣으면 반응은 어느 쪽으로 진행될까요?<br><br>
+<strong>1단계:</strong> 부피가 1 L이므로 [<span class="nw">H<sub>2</sub></span>] = 0.1 M, [<span class="nw">I<sub>2</sub></span>] = 0.1 M, [<span class="nw">HI</span>] = 0.8 M입니다.<br>
+<strong>2단계:</strong> <i>Q</i> = <span class="fr"><span><span class="nw">[<span class="nw">HI</span>]<sup>2</sup></span></span><span>[<span class="nw">H<sub>2</sub></span>][<span class="nw">I<sub>2</sub></span>]</span></span> = <span class="fr"><span>0.8<sup>2</sup></span><span>0.1 × 0.1</span></span> = <strong>64</strong><br>
+<strong>3단계:</strong> <i>Q</i>(64) &gt; <i>K</i>(16)이므로 <strong>역반응</strong>이 우세하게 진행됩니다.
+</div><div class="sec-title">암모니아 생성 반응으로 연습하기</div><p>500 ℃에서 <span class="eq"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">3H<sub>2</sub></span>(g) ⇌ <span class="nw">2NH<sub>3</sub></span>(g)</span></span> 반응의 평형 상수는 <span class="nw">6.2×10<sup>−2</sup></span>입니다. 처음 농도(M)를 달리하면 진행 방향이 달라집니다.</p><div class="table-wrap"><table>
+<thead><tr><th>실험</th><th>[<span class="nw">N<sub>2</sub></span>]</th><th>[<span class="nw">H<sub>2</sub></span>]</th><th>[<span class="nw">NH<sub>3</sub></span>]</th><th><i>Q</i></th><th>판단</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">Ⅰ</span></td><td><span class="nw">1.0×10<sup>−5</sup></span></td><td><span class="nw">2.0×10<sup>−3</sup></span></td><td><span class="nw">1.0×10<sup>−3</sup></span></td><td><span class="nw">1.3×10<sup>7</sup></span></td><td><span class="nw"><i>Q</i> &gt; <i>K</i><br>역반응 우세</span></td></tr>
+<tr><td><span class="hp">Ⅱ</span></td><td><span class="nw">1.5×10<sup>−5</sup></span></td><td><span class="nw">3.5×10<sup>−1</sup></span></td><td><span class="nw">2.0×10<sup>−4</sup></span></td><td><span class="nw">6.2×10<sup>−2</sup></span></td><td><span class="nw"><i>Q</i> = <i>K</i><br>평형 상태</span></td></tr>
+<tr><td><span class="hp">Ⅲ</span></td><td>5.0</td><td><span class="nw">1.0×10<sup>−2</sup></span></td><td><span class="nw">1.0×10<sup>−4</sup></span></td><td><span class="nw">2.0×10<sup>−3</sup></span></td><td><span class="nw"><i>Q</i> &lt; <i>K</i><br>정반응 우세</span></td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 헤모글로빈과 일산화 탄소</div>
+헤모글로빈(Hb)이 산소와 결합하는 반응의 평형 상수는 1.8, 일산화 탄소와 결합하는 반응의 평형 상수는 306입니다. 같은 농도의 <span class="nw">O<sub>2</sub></span>와 <span class="nw">CO</span>가 있으면 평형 상수가 큰 <span class="nw">CO</span>가 헤모글로빈과 더 많이 결합합니다.
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li><i>Q</i>와 <i>K</i>는 식의 모양이 같습니다. <i>K</i>에는 <strong>평형 상태의 농도</strong>, <i>Q</i>에는 <strong>현재 농도</strong>를 넣는 점이 다릅니다.</li><li><i>Q</i> &lt; <i>K</i>는 생성물이 부족하다는 뜻이므로 정반응입니다. <i>Q</i>가 <i>K</i>와 같아지는 쪽으로 진행된다고 생각하면 헷갈리지 않습니다.</li><li>한쪽이 우세하다는 것은 다른 쪽 반응이 전혀 일어나지 않는다는 뜻이 아닙니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">어떤 온도에서 <span class="eq">A(g) + B(g) ⇌ C(g)</span> 반응의 평형 상수는 2이다. 이 온도에서 2 L의 강철 용기에 A(g), B(g), C(g)를 각각 1몰씩 넣었을 때 반응은 어떻게 되는가?</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 평형 상태이므로 어느 쪽으로도 우세하게 진행되지 않는다.</strong><br>
+부피가 2 L이므로 몰농도는 모두 0.5 M입니다. <i>Q</i> = <span class="fr"><span>0.5</span><span>0.5 × 0.5</span></span> = 2이므로 <i>Q</i> = <i>K</i>입니다. 양(mol)을 그대로 넣어 <i>Q</i> = 1로 계산하면 정반응이 우세하다고 잘못 판단하게 됩니다.</div>
+</div>
       </div>
     </div>
 
   </div>
 </div><!-- /unit2 -->
 
-</div><!-- /content-wrap -->
+<!-- ══════════ 중단원 3: 화학 평형의 이동 ══════════ -->
+<div id="unit3" class="unit-section">
+  <div class="unit-banner ub-blue">
+    <div class="ub-emoji">🔄</div>
+    <div>
+      <div class="ub-num">중단원 03</div>
+      <div class="ub-title">화학 평형의 이동</div>
+      <div class="ub-desc">농도, 압력, 온도가 변할 때 평형이 어느 쪽으로 이동하는지 알아보고, 우리 몸과 산업 현장의 예에 적용합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  const cfg = {
-    apiKey:"AIzaSyD5MQx_rXO_xRYelyKxK090TaKa3Gg2D3k",
-    authDomain:"beta-science.firebaseapp.com",
-    projectId:"beta-science",
-    storageBucket:"beta-science.firebasestorage.app",
-    messagingSenderId:"650652155367",
-    appId:"1:650652155367:web:41d2958e675cb4edd4d142"
-  };
-  const app = initializeApp(cfg);
-  const auth = getAuth(app);
-  onAuthStateChanged(auth, user => {
-    if (!user && new URLSearchParams(location.search).get('student') !== '1') { location.replace('/login.html'); }
-  });
-</script>
+    <!-- 01 농도 변화와 평형 이동 -->
+    <div class="acc-item" id="unit3-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01 · Effect of Concentration</div>
+          <div class="acc-htitle">농도 변화와 평형 이동</div>
+          <div class="acc-hdesc">평형 이동의 원리, 농도 변화를 감소시키는 방향</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">화학 평형 이동</div>
+농도, 압력, 온도 같은 조건이 변해 평형 상태가 깨지면, 새로운 평형 상태에 도달할 때까지 <strong class="hp">정반응과 역반응 중 한쪽 반응이 우세하게 진행</strong>됩니다. 이 과정을 화학 평형 이동이라고 합니다.
+</div><figure class="fig"><svg viewBox="0 0 360 174" role="img" aria-label="물이 옮겨 가 수면의 높이가 다시 같아지는 것은 평형 이동과 비슷하다"><rect x="4" y="72" width="40" height="28" fill="#93c5fd"/><path d="M4,36 V100 H44 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="58" y="72" width="40" height="28" fill="#93c5fd"/><path d="M58,36 V100 H98 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M24,101 V122 H78 V101" stroke="#64748b" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M24,100 V122 H78 V100" stroke="#93c5fd" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="132" y="46" width="40" height="54" fill="#93c5fd"/><path d="M132,36 V100 H172 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="186" y="66" width="40" height="34" fill="#93c5fd"/><path d="M186,36 V100 H226 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M152,101 V122 H206 V101" stroke="#64748b" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M152,100 V122 H206 V100" stroke="#93c5fd" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="162" y1="122" x2="190.0" y2="122.0" stroke="#163f94" stroke-width="2"/><polygon points="198,122 190.0,126.5 190.0,117.5" fill="#163f94"/><rect x="260" y="58" width="40" height="42" fill="#93c5fd"/><path d="M260,36 V100 H300 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="314" y="58" width="40" height="42" fill="#93c5fd"/><path d="M314,36 V100 H354 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M280,101 V122 H334 V101" stroke="#64748b" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M280,100 V122 H334 V100" stroke="#93c5fd" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="102" y1="76" x2="118.0" y2="76.0" stroke="#64748b" stroke-width="2.5"/><polygon points="126,76 118.0,80.5 118.0,71.5" fill="#64748b"/><line x1="230" y1="76" x2="246.0" y2="76.0" stroke="#64748b" stroke-width="2.5"/><polygon points="254,76 246.0,80.5 246.0,71.5" fill="#64748b"/><line x1="152" y1="8" x2="152.0" y2="32.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="152,40 147.5,32.0 156.5,32.0" fill="#1d4fb8"/><text x="162" y="20" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">물을 더 부음</text><text x="51" y="148" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">평형 상태</text><text x="179" y="148" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">평형에서 벗어남</text><text x="307" y="148" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">새로운 평형 상태</text><text x="179" y="166" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">오른쪽으로 이동</text><text x="307" y="166" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">처음보다 높아짐</text></svg><figcaption>물이 옮겨 가 수면의 높이가 다시 같아지는 것은 평형 이동과 비슷하다</figcaption></figure><div class="concept-box">
+<div class="cb-title">평형 이동의 원리(르샤틀리에 원리)</div>
+농도, 압력, 온도가 변하면 <strong class="hp">그 변화를 감소시킬 수 있는 반응</strong>이 우세하게 일어나 평형이 이동하고, 충분한 시간이 지나면 새로운 평형에 도달합니다.
+</div><div class="flow">
+<div class="flow-box">평형 상태</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">농도, 압력, 온도 변화</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">평형 상태에서 벗어남</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">한쪽 반응이 우세하게 진행</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">새로운 평형 상태</div>
+</div><div class="sec-title">농도를 변화시키면?</div><div class="table-wrap"><table>
+<thead><tr><th>변화</th><th>평형 이동 방향</th><th>Q와 K</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">반응물 농도 증가</span></td><td>반응물이 감소하는 정반응 쪽</td><td><i>Q</i> &lt; <i>K</i></td></tr>
+<tr><td><span class="hp">반응물 농도 감소</span></td><td>반응물이 증가하는 역반응 쪽</td><td><i>Q</i> &gt; <i>K</i></td></tr>
+<tr><td><span class="hp">생성물 농도 증가</span></td><td>생성물이 감소하는 역반응 쪽</td><td><i>Q</i> &gt; <i>K</i></td></tr>
+<tr><td><span class="hp">생성물 농도 감소</span></td><td>생성물이 증가하는 정반응 쪽</td><td><i>Q</i> &lt; <i>K</i></td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🧪 탐구: 크로뮴산 이온과 다이크로뮴산 이온</div>
+<span class="eq">2<span class="nw">CrO<sub>4</sub><sup>2−</sup></span>(aq) + 2<span class="nw">H<sup>+</sup></span>(aq) ⇌ <span class="nw">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup></span>(aq) + <span class="nw">H<sub>2</sub>O</span>(l)</span><br>크로뮴산 이온은 노란색, 다이크로뮴산 이온은 주황색입니다.<ul class="ls"><li>염산을 넣으면 <span class="nw">H<sup>+</sup></span> 농도가 증가 → <span class="nw">H<sup>+</sup></span>이 소모되는 <strong>정반응</strong> 쪽으로 이동 → 주황색</li><li>수산화 나트륨 수용액을 넣으면 <span class="nw">OH<sup>−</sup></span>과 <span class="nw">H<sup>+</sup></span>이 반응해 <span class="nw">H<sup>+</sup></span> 농도가 감소 → <span class="nw">H<sup>+</sup></span>이 생성되는 <strong>역반응</strong> 쪽으로 이동 → 노란색</li></ul>
+</div><figure class="fig"><svg viewBox="0 0 360 158" role="img" aria-label="크로뮴산 칼륨 수용액에 염산과 수산화 나트륨 수용액을 차례로 넣을 때"><path d="M34,62 H68 V91.0 A17.0,17.0 0 0 1 34,91.0 Z" stroke="none" stroke-width="0" fill="#fde047" stroke-linejoin="round" stroke-linecap="round"/><path d="M34,8 V91.0 A17.0,17.0 0 0 0 68,91.0 V8" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M163,56 H197 V91.0 A17.0,17.0 0 0 1 163,91.0 Z" stroke="none" stroke-width="0" fill="#fb923c" stroke-linejoin="round" stroke-linecap="round"/><path d="M163,8 V91.0 A17.0,17.0 0 0 0 197,91.0 V8" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M292,50 H326 V91.0 A17.0,17.0 0 0 1 292,91.0 Z" stroke="none" stroke-width="0" fill="#fde047" stroke-linejoin="round" stroke-linecap="round"/><path d="M292,8 V91.0 A17.0,17.0 0 0 0 326,91.0 V8" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="80" y1="64" x2="142.0" y2="64.0" stroke="#64748b" stroke-width="2.5"/><polygon points="150,64 142.0,68.5 142.0,59.5" fill="#64748b"/><line x1="210" y1="64" x2="272.0" y2="64.0" stroke="#64748b" stroke-width="2.5"/><polygon points="280,64 272.0,68.5 272.0,59.5" fill="#64748b"/><text x="115" y="38" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">HCl(aq)</text><text x="115" y="54" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">첨가</text><text x="245" y="38" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">NaOH(aq)</text><text x="245" y="54" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">첨가</text><text x="115" y="84" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">H⁺ 증가</text><text x="245" y="84" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">H⁺ 감소</text><text x="51" y="128" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">노란색</text><text x="180" y="128" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">주황색</text><text x="309" y="128" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">노란색</text><text x="51" y="146" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">CrO₄²⁻</text><text x="180" y="146" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">Cr<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">O</tspan><tspan dy="3" font-size="9">7</tspan><tspan dy="-7" font-size="9">2−</tspan><tspan dy="4"> 많음</tspan></text><text x="309" y="146" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">CrO₄²⁻ 많음</text></svg><figcaption>크로뮴산 칼륨 수용액에 염산과 수산화 나트륨 수용액을 차례로 넣을 때</figcaption></figure><div class="sec-title">그래프로 읽기</div><p><span class="eq"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">3H<sub>2</sub></span>(g) ⇌ <span class="nw">2NH<sub>3</sub></span>(g)</span></span> 반응이 1 L 강철 용기에서 평형 상태일 때, 한 물질의 양을 갑자기 바꾸면 아래와 같이 변합니다. 갑자기 꺾인 선이 <strong>넣거나 뺀 물질</strong>입니다.</p><figure class="fig"><svg viewBox="0 0 360 206" role="img" aria-label="암모니아 생성 반응의 평형에서 한 물질의 양을 바꾸었을 때"><rect x="44" y="22" width="76" height="140" fill="#eef3fc"/><rect x="164" y="22" width="48" height="140" fill="#eef3fc"/><rect x="256" y="22" width="84" height="140" fill="#eef3fc"/><line x1="120" y1="22" x2="120" y2="162" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="212" y1="22" x2="212" y2="162" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M44,52 H120 V52L122.2,50.6L124.4,49.3L126.6,48.1L128.8,47.1L131.0,46.2L133.2,45.4L135.4,44.7L137.6,44.2L139.8,43.7L142.0,43.2L144.2,42.9L146.4,42.6L148.6,42.4L150.8,42.3L153.0,42.2L155.2,42.1L157.4,42.0L159.6,42.0L161.8,42.0L164.0,42.0H212 V62L214.2,60.6L216.4,59.3L218.6,58.1L220.8,57.1L223.0,56.2L225.2,55.4L227.4,54.7L229.6,54.2L231.8,53.7L234.0,53.2L236.2,52.9L238.4,52.6L240.6,52.4L242.8,52.3L245.0,52.2L247.2,52.1L249.4,52.0L251.6,52.0L253.8,52.0L256.0,52.0H340" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="50" y="46" fill="#dc2626" text-anchor="start" font-weight="700" font-size="12">NH₃</text><path d="M44,92 H120 V92L122.2,92.9L124.4,93.6L126.6,94.3L128.8,94.9L131.0,95.5L133.2,95.9L135.4,96.4L137.6,96.7L139.8,97.0L142.0,97.2L144.2,97.5L146.4,97.6L148.6,97.7L150.8,97.8L153.0,97.9L155.2,98.0L157.4,98.0L159.6,98.0L161.8,98.0L164.0,98.0H212 V98L214.2,98.9L216.4,99.6L218.6,100.3L220.8,100.9L223.0,101.5L225.2,101.9L227.4,102.4L229.6,102.7L231.8,103.0L234.0,103.2L236.2,103.5L238.4,103.6L240.6,103.7L242.8,103.8L245.0,103.9L247.2,104.0L249.4,104.0L251.6,104.0L253.8,104.0L256.0,104.0H340" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="50" y="86" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">N₂</text><path d="M44,140 H120 V108L122.2,110.6L124.4,112.9L126.6,114.9L128.8,116.8L131.0,118.4L133.2,119.8L135.4,121.1L137.6,122.1L139.8,123.0L142.0,123.8L144.2,124.4L146.4,124.8L148.6,125.2L150.8,125.5L153.0,125.7L155.2,125.9L157.4,125.9L159.6,126.0L161.8,126.0L164.0,126.0H212 V126L214.2,128.0L216.4,129.8L218.6,131.4L220.8,132.8L223.0,134.1L225.2,135.2L227.4,136.2L229.6,137.0L231.8,137.7L234.0,138.2L236.2,138.7L238.4,139.1L240.6,139.4L242.8,139.6L245.0,139.8L247.2,139.9L249.4,140.0L251.6,140.0L253.8,140.0L256.0,140.0H340" stroke="#059669" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="50" y="134" fill="#059669" text-anchor="start" font-weight="700" font-size="12">H₂</text><line x1="44" y1="162" x2="44.0" y2="20.0" stroke="#64748b" stroke-width="1.5"/><polygon points="44,12 48.5,20.0 39.5,20.0" fill="#64748b"/><line x1="44" y1="162" x2="344.0" y2="162.0" stroke="#64748b" stroke-width="1.5"/><polygon points="352,162 344.0,166.5 344.0,157.5" fill="#64748b"/><text x="38" y="28" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">양</text><text x="38" y="43" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">(mol)</text><text x="350" y="200" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">시간</text><text x="82" y="17" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">평형</text><text x="188" y="17" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">평형</text><text x="298" y="17" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">평형</text><text x="120" y="180" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">(가)</text><text x="212" y="180" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">(나)</text><text x="120" y="198" fill="#059669" text-anchor="middle" font-weight="700" font-size="12">H₂ 첨가</text><text x="212" y="198" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">NH₃ 제거</text></svg><figcaption>암모니아 생성 반응의 평형에서 한 물질의 양을 바꾸었을 때</figcaption></figure><ul class="ls"><li>(가) <span class="nw">H<sub>2</sub></span> 첨가: <span class="nw">H<sub>2</sub></span>와 <span class="nw">N<sub>2</sub></span>는 줄고 <span class="nw">NH<sub>3</sub></span>는 늘어남 → 정반응 쪽</li><li>(나) <span class="nw">NH<sub>3</sub></span> 제거: <span class="nw">NH<sub>3</sub></span>가 다시 늘고 <span class="nw">N<sub>2</sub></span>와 <span class="nw">H<sub>2</sub></span>는 줄어듦 → 정반응 쪽</li></ul><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>평형이 이동해도 넣은 물질의 농도가 원래대로 돌아가는 것은 아닙니다. 변화를 <strong>감소</strong>시킬 뿐입니다. 그림의 (가)에서 새 평형의 <span class="nw">H<sub>2</sub></span>는 처음보다 많습니다.</li><li>온도가 일정하면 농도를 바꾸어도 <strong>평형 상수 <i>K</i>는 변하지 않습니다.</strong> 변하는 것은 <i>Q</i>입니다.</li><li>같은 반응을 <span class="nw">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup></span>이 왼쪽에 오도록 쓰면 정반응과 역반응의 이름이 서로 바뀝니다. 색 변화로 외우지 말고 주어진 반응식의 방향을 먼저 확인하세요.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">강철 용기에서 <span class="eq"><span class="eq"><span class="nw">2SO<sub>2</sub></span>(g) + <span class="nw">O<sub>2</sub></span>(g) ⇌ <span class="nw">2SO<sub>3</sub></span>(g)</span></span> 반응이 평형 상태이다. 온도를 일정하게 유지하면서 <span class="nw">O<sub>2</sub></span>(g)를 더 넣어 새로운 평형에 도달했을 때, 처음 평형과 비교하여 옳은 것을 모두 고르시오.<br>ㄱ. <span class="nw">SO<sub>2</sub></span>의 양(mol)은 감소한다.<br>ㄴ. <span class="nw">O<sub>2</sub></span>의 양(mol)은 처음보다 적다.<br>ㄷ. 평형 상수는 커진다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄱ</strong><br>
+<span class="nw">O<sub>2</sub></span>의 농도가 증가하면 정반응 쪽으로 평형이 이동하므로 <span class="nw">SO<sub>2</sub></span>는 감소하고 <span class="nw">SO<sub>3</sub></span>은 증가합니다. ㄴ. 넣어 준 <span class="nw">O<sub>2</sub></span>의 일부만 소모되므로 처음보다 많습니다. ㄷ. 온도가 일정하므로 평형 상수는 일정합니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 02 압력 변화와 평형 이동 -->
+    <div class="acc-item" id="unit3-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02 · Effect of Pressure</div>
+          <div class="acc-htitle">압력 변화와 평형 이동</div>
+          <div class="acc-hdesc">기체의 양(mol)이 변하는 방향으로 판단</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">압력을 변화시키면?</div>
+압력을 높이면 <strong class="hp">기체의 양(mol)이 감소하는 방향</strong>으로, 압력을 낮추면 <strong class="hp">기체의 양(mol)이 증가하는 방향</strong>으로 평형이 이동합니다.
+</div><figure class="fig"><svg viewBox="0 0 360 212" role="img" aria-label="암모니아 생성 반응: 압력에 따라 기체의 양(mol)이 달라진다"><rect x="4" y="48" width="88" height="88" fill="#f1f5f9"/><path d="M4,20 V136 H92 V20" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="5" y="40" width="86" height="8" rx="1" fill="#64748b" stroke="#64748b" stroke-width="1.5"/><rect x="38" y="24" width="20" height="16" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><circle cx="15" cy="60" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="25" cy="60" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="65" cy="66" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="75" cy="66" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="33" cy="92" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="43" cy="92" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="67" cy="112" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="77" cy="112" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="43" cy="58" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="49" cy="58" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="77" cy="80" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="83" cy="80" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="15" cy="78" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="21" cy="78" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="55" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="61" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="13" cy="106" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="19" cy="106" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="41" cy="112" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="47" cy="112" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="25" cy="126" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="31" cy="126" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="53" cy="128" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="59" cy="128" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="42" cy="78" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="54" cy="78" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="48" cy="80" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="48" cy="74" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="74" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="86" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="80" cy="100" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="80" cy="94" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><rect x="136" y="70" width="88" height="66" fill="#f1f5f9"/><path d="M136,20 V136 H224 V20" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="137" y="62" width="86" height="8" rx="1" fill="#64748b" stroke="#64748b" stroke-width="1.5"/><rect x="158" y="46" width="20" height="16" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><rect x="182" y="46" width="20" height="16" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><circle cx="147" cy="82" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="157" cy="82" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="183" cy="96" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="193" cy="96" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="203" cy="124" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="213" cy="124" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="173" cy="80" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="179" cy="80" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="147" cy="102" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="153" cy="102" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="167" cy="108" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="173" cy="108" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="207" cy="108" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="213" cy="108" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="183" cy="128" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="189" cy="128" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="196" cy="84" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="208" cy="84" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="202" cy="86" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="202" cy="80" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="206" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="218" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="212" cy="100" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="212" cy="94" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="152" cy="124" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="164" cy="124" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="158" cy="126" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="158" cy="120" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="184" cy="116" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="196" cy="116" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="190" cy="118" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="190" cy="112" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><rect x="268" y="88" width="88" height="48" fill="#f1f5f9"/><path d="M268,20 V136 H356 V20" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="269" y="80" width="86" height="8" rx="1" fill="#64748b" stroke="#64748b" stroke-width="1.5"/><rect x="278" y="64" width="20" height="16" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><rect x="302" y="64" width="20" height="16" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><rect x="326" y="64" width="20" height="16" rx="2" fill="#d97706" stroke="#92400e" stroke-width="1.5"/><circle cx="279" cy="100" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="289" cy="100" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="313" cy="128" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="323" cy="128" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="303" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="309" cy="98" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="341" cy="128" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="347" cy="128" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="320" cy="102" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="332" cy="102" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="326" cy="104" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="326" cy="98" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="338" cy="112" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="350" cy="112" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="344" cy="114" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="344" cy="108" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="276" cy="118" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="288" cy="118" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="282" cy="120" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="282" cy="114" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="296" cy="116" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="308" cy="116" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="302" cy="118" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="302" cy="112" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="316" cy="116" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="328" cy="116" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="322" cy="118" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="322" cy="112" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="286" cy="130" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="298" cy="130" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="292" cy="132" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="292" cy="126" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><line x1="132" y1="54" x2="104.0" y2="54.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="96,54 104.0,49.5 104.0,58.5" fill="#c2410c"/><line x1="228" y1="54" x2="256.0" y2="54.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="264,54 256.0,58.5 256.0,49.5" fill="#1d4fb8"/><text x="114" y="26" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">압력</text><text x="114" y="42" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">감소</text><text x="246" y="26" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">압력</text><text x="246" y="42" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">증가</text><text x="180" y="156" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">초기 평형 상태</text><text x="48" y="156" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">역반응 쪽 이동</text><text x="312" y="156" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">정반응 쪽 이동</text><text x="48" y="174" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">기체의 양 증가</text><text x="312" y="174" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">기체의 양 감소</text><circle cx="80" cy="199" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><circle cx="90" cy="199" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><text x="102" y="203" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">N₂</text><circle cx="161" cy="199" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="167" cy="199" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><text x="176" y="203" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">H₂</text><circle cx="236" cy="202" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="248" cy="202" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="242" cy="204" r="3" fill="#ffffff" stroke="#64748b" stroke-width="1"/><circle cx="242" cy="198" r="5" fill="#3b6fd6" stroke="#163f94" stroke-width="0.8"/><text x="256" y="203" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">NH₃</text></svg><figcaption>암모니아 생성 반응: 압력에 따라 기체의 양(mol)이 달라진다</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>변화</th><th><span class="eq"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">3H<sub>2</sub></span>(g) ⇌ <span class="nw">2NH<sub>3</sub></span>(g)</span></span>에서</th><th>이동 방향</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nw">압력 증가</span></span></td><td>기체의 양이 감소하는 방향<br>(4몰 → 2몰)</td><td><span class="nw">정반응 쪽</span></td></tr>
+<tr><td><span class="hp"><span class="nw">압력 감소</span></span></td><td>기체의 양이 증가하는 방향<br>(2몰 → 4몰)</td><td><span class="nw">역반응 쪽</span></td></tr>
+</tbody>
+</table></div><div class="sec-title">반응 지수로 확인하기</div><div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+<span class="eq"><span class="eq"><span class="nw">N<sub>2</sub></span>(g) + <span class="nw">3H<sub>2</sub></span>(g) ⇌ <span class="nw">2NH<sub>3</sub></span>(g)</span></span> 반응이 평형 상태일 때 혼합 기체의 부피를 절반으로 줄이면 반응은 어느 쪽으로 진행될까요? (온도는 일정)<br><br>
+<strong>1단계:</strong> 부피가 절반이 되면 <span class="nw">N<sub>2</sub></span>, <span class="nw">H<sub>2</sub></span>, <span class="nw">NH<sub>3</sub></span>의 농도는 각각 <strong>2배</strong>가 됩니다.<br>
+<strong>2단계:</strong> <i>Q</i> = <span class="fr"><span>(2[<span class="nw">NH<sub>3</sub></span>])<sup>2</sup></span><span>(2[<span class="nw">N<sub>2</sub></span>])(2[<span class="nw">H<sub>2</sub></span>])<sup>3</sup></span></span> = <span class="fr"><span>4</span><span>16</span></span><i>K</i> = <strong><span class="fr"><span>1</span><span>4</span></span><i>K</i></strong><br>
+<strong>3단계:</strong> <i>Q</i> &lt; <i>K</i>이므로 <strong>정반응</strong>이 우세하게 진행되어 새로운 평형에 도달합니다.
+</div><div class="blue-box">
+<div class="cb-title">🧪 탐구: <span class="nw">NO<sub>2</sub></span>와 <span class="nw">N<sub>2</sub>O<sub>4</sub></span> 혼합 기체 누르기</div>
+<span class="eq"><span class="eq"><span class="nw">2NO<sub>2</sub></span>(g) ⇌ <span class="nw">N<sub>2</sub>O<sub>4</sub></span>(g)</span></span> (적갈색 ⇌ 무색)<ul class="ls"><li>누른 직후: 부피가 줄어 <span class="nw">NO<sub>2</sub></span>의 농도가 커지므로 색이 <strong>진해집니다.</strong></li><li>충분한 시간이 지난 후: 기체의 양이 감소하는 정반응 쪽으로 이동해 <span class="nw">NO<sub>2</sub></span>가 줄어들므로 직후보다 색이 <strong>옅어집니다.</strong></li></ul>
+</div><figure class="fig"><svg viewBox="0 0 360 162" role="img" aria-label="이산화 질소와 사산화 이질소 혼합 기체에 압력을 가할 때의 색 변화"><rect x="32" y="34" width="44" height="70" rx="0" fill="#fbe3cd" stroke="none" stroke-width="0"/><path d="M32,10 V104 H76 V10" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="33" y="20" width="42" height="14" rx="2" fill="#64748b" stroke="#64748b" stroke-width="1.5"/><rect x="46" y="104" width="16" height="12" rx="2" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><text x="54" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">초기 평형</text><text x="54" y="154" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12"></text><rect x="158" y="68" width="44" height="36" rx="0" fill="#c9773b" stroke="none" stroke-width="0"/><path d="M158,10 V104 H202 V10" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="159" y="54" width="42" height="14" rx="2" fill="#64748b" stroke="#64748b" stroke-width="1.5"/><rect x="172" y="104" width="16" height="12" rx="2" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><text x="180" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">압력 가한 직후</text><text x="180" y="154" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">진해짐</text><rect x="284" y="68" width="44" height="36" rx="0" fill="#e6a874" stroke="none" stroke-width="0"/><path d="M284,10 V104 H328 V10" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="285" y="54" width="42" height="14" rx="2" fill="#64748b" stroke="#64748b" stroke-width="1.5"/><rect x="298" y="104" width="16" height="12" rx="2" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/><text x="306" y="136" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">충분한 시간 후</text><text x="306" y="154" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">직후보다 옅어짐</text><line x1="92" y1="70" x2="134.0" y2="70.0" stroke="#64748b" stroke-width="2.5"/><polygon points="142,70 134.0,74.5 134.0,65.5" fill="#64748b"/><line x1="218" y1="70" x2="260.0" y2="70.0" stroke="#64748b" stroke-width="2.5"/><polygon points="268,70 260.0,74.5 260.0,65.5" fill="#64748b"/></svg><figcaption>이산화 질소와 사산화 이질소 혼합 기체에 압력을 가할 때의 색 변화</figcaption></figure><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li><span class="eq"><span class="eq"><span class="nw">H<sub>2</sub></span>(g) + <span class="nw">F<sub>2</sub></span>(g) ⇌ <span class="nw">2HF</span>(g)</span></span>처럼 반응이 진행되어도 기체의 양(mol)이 변하지 않으면 압력을 변화시켜도 <strong>평형은 이동하지 않습니다.</strong></li><li>강철 용기에 헬륨(He)처럼 반응과 관계없는 기체를 넣으면 반응물과 생성물의 농도가 변하지 않으므로 평형이 이동하지 않습니다.</li><li>압력이 변해도 온도가 일정하면 <i>K</i>는 일정합니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q">다음 반응이 각각 평형 상태에 있을 때, 온도를 일정하게 유지하면서 용기의 부피를 줄여 압력을 높였다. 평형이 정반응 쪽으로 이동하는 것과 이동하지 않는 것을 차례로 고르시오.<br>(가) <span class="eq"><span class="eq"><span class="nw">CH<sub>4</sub></span>(g) + <span class="nw">2H<sub>2</sub>S</span>(g) ⇌ <span class="nw">CS<sub>2</sub></span>(g) + <span class="nw">4H<sub>2</sub></span>(g)</span></span><br>(나) <span class="eq"><span class="eq"><span class="nw">2SO<sub>2</sub></span>(g) + <span class="nw">O<sub>2</sub></span>(g) ⇌ <span class="nw">2SO<sub>3</sub></span>(g)</span></span><br>(다) <span class="eq"><span class="eq"><span class="nw">H<sub>2</sub></span>(g) + <span class="nw">I<sub>2</sub></span>(g) ⇌ <span class="nw">2HI</span>(g)</span></span></div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 정반응 쪽: (나), 이동하지 않음: (다)</strong><br>
+압력을 높이면 기체의 양이 감소하는 방향으로 이동합니다. 기체의 계수 합은 (가) 3 → 5, (나) 3 → 2, (다) 2 → 2입니다. (가)는 역반응 쪽, (나)는 정반응 쪽으로 이동하고 (다)는 이동하지 않습니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 03 온도 변화와 평형 이동 -->
+    <div class="acc-item" id="unit3-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03 · Effect of Temperature</div>
+          <div class="acc-htitle">온도 변화와 평형 이동</div>
+          <div class="acc-hdesc">흡열 반응과 발열 반응, 평형 상수도 변한다</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">온도를 변화시키면?</div>
+온도를 높이면 온도를 낮추는 <strong class="hp">흡열 반응</strong> 쪽으로, 온도를 낮추면 온도를 높이는 <strong class="hp">발열 반응</strong> 쪽으로 평형이 이동합니다.
+</div><div class="blue-box">
+<div class="cb-title">🧪 탐구: 염화 코발트(Ⅱ) 수용액의 색 변화</div>
+<span class="eq"><span class="nw">Co(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup></span>(aq) + 4<span class="nw">Cl<sup>−</sup></span>(aq) ⇌ <span class="nw">CoCl<sub>4</sub><sup>2−</sup></span>(aq) + <span class="nw">6H<sub>2</sub>O</span>(l)</span><br>정반응은 흡열 반응입니다. 왼쪽의 <span class="nw">Co(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup></span>은 분홍색, 오른쪽의 <span class="nw">CoCl<sub>4</sub><sup>2−</sup></span>은 파란색이고, 두 이온의 양이 비슷한 평형 상태에서는 보라색입니다.<ul class="ls"><li>뜨거운 물에 넣으면 흡열 반응인 정반응 쪽으로 이동 → <strong>파란색</strong></li><li>차가운 물에 넣으면 발열 반응인 역반응 쪽으로 이동 → <strong>분홍색</strong></li></ul>
+</div><figure class="fig"><svg viewBox="0 0 360 184" role="img" aria-label="염화 코발트(Ⅱ) 수용액의 온도를 변화시킬 때"><rect x="8" y="52" width="88" height="66" fill="#dbeafe"/><path d="M6,36 V110 Q6,120 16,120 H88 Q98,120 98,110 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M38,68 H66 V94.0 A14.0,14.0 0 0 1 38,94.0 Z" stroke="none" stroke-width="0" fill="#f472b6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38,6 V94.0 A14.0,14.0 0 0 0 66,94.0 V6" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="142" fill="#be185d" text-anchor="middle" font-weight="700" font-size="12">분홍색</text><text x="52" y="160" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">역반응(발열) 쪽</text><rect x="136" y="52" width="88" height="66" fill="#f1f5f9"/><path d="M134,36 V110 Q134,120 144,120 H216 Q226,120 226,110 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M166,68 H194 V94.0 A14.0,14.0 0 0 1 166,94.0 Z" stroke="none" stroke-width="0" fill="#a21caf" stroke-linejoin="round" stroke-linecap="round"/><path d="M166,6 V94.0 A14.0,14.0 0 0 0 194,94.0 V6" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="180" y="142" fill="#86198f" text-anchor="middle" font-weight="700" font-size="12">보라색</text><text x="180" y="160" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">초기 평형 상태</text><rect x="264" y="52" width="88" height="66" fill="#fee2e2"/><path d="M262,36 V110 Q262,120 272,120 H344 Q354,120 354,110 V36" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M294,68 H322 V94.0 A14.0,14.0 0 0 1 294,94.0 Z" stroke="none" stroke-width="0" fill="#2563eb" stroke-linejoin="round" stroke-linecap="round"/><path d="M294,6 V94.0 A14.0,14.0 0 0 0 322,94.0 V6" stroke="#64748b" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="308" y="142" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">파란색</text><text x="308" y="160" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">정반응(흡열) 쪽</text><line x1="130" y1="66" x2="110.0" y2="66.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="102,66 110.0,61.5 110.0,70.5" fill="#1d4fb8"/><line x1="230" y1="66" x2="250.0" y2="66.0" stroke="#dc2626" stroke-width="2.5"/><polygon points="258,66 250.0,70.5 250.0,61.5" fill="#dc2626"/><text x="116" y="36" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">온도</text><text x="116" y="52" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">낮춤</text><text x="244" y="36" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">온도</text><text x="244" y="52" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">높임</text><text x="52" y="177" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">이동</text><text x="308" y="177" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">이동</text></svg><figcaption>염화 코발트(Ⅱ) 수용액의 온도를 변화시킬 때</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>정반응의 종류</th><th>온도를 높이면</th><th>온도를 낮추면</th><th>온도가 높아질 때 <i>K</i></th></tr></thead>
+<tbody>
+<tr><td><span class="hp">흡열 반응</span></td><td>정반응 쪽으로 이동</td><td>역반응 쪽으로 이동</td><td>커짐</td></tr>
+<tr><td><span class="hp">발열 반응</span></td><td>역반응 쪽으로 이동</td><td>정반응 쪽으로 이동</td><td>작아짐</td></tr>
+</tbody>
+</table></div><div class="sec-title">온도에 따른 평형 상수</div><div class="table-wrap"><table>
+<thead><tr><th>정반응</th><th>화학 반응식</th><th>온도에 따른 <i>K</i></th></tr></thead>
+<tbody>
+<tr><td><span class="hp">흡열 반응</span></td><td><span class="eq"><span class="eq"><span class="nw">N<sub>2</sub>O<sub>4</sub></span>(g) ⇌ <span class="nw">2NO<sub>2</sub></span>(g)</span></span></td><td>25 ℃: 0.15<br>127 ℃: 47.9<br>227 ℃: <span class="nw">1.7×10<sup>3</sup></span></td></tr>
+<tr><td><span class="hp">발열 반응</span></td><td><span class="eq"><span class="eq"><span class="nw">2SO<sub>2</sub></span>(g) + <span class="nw">O<sub>2</sub></span>(g) ⇌ <span class="nw">2SO<sub>3</sub></span>(g)</span></span></td><td>25 ℃: <span class="nw">4.0×10<sup>24</sup></span><br>227 ℃: <span class="nw">2.5×10<sup>10</sup></span><br>427 ℃: <span class="nw">3.0×10<sup>4</sup></span></td></tr>
+</tbody>
+</table></div><div class="sec-title">세 가지 조건을 한눈에</div><div class="table-wrap"><table>
+<thead><tr><th>조건</th><th>이동 방향</th><th>평형 상수 <i>K</i></th></tr></thead>
+<tbody>
+<tr><td><span class="hp">농도</span></td><td>농도 변화를 감소시키는 방향</td><td>일정</td></tr>
+<tr><td><span class="hp">압력</span></td><td>압력 변화를 감소시키는 방향(기체의 양으로 판단)</td><td>일정</td></tr>
+<tr><td><span class="hp">온도</span></td><td>높이면 흡열 쪽, 낮추면 발열 쪽</td><td><strong>변함</strong></td></tr>
+</tbody>
+</table></div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>농도, 압력, 온도 중 <strong>평형 상수를 변화시키는 것은 온도뿐</strong>입니다.</li><li>정반응이 흡열 반응이면 역반응은 발열 반응입니다. 문제에서 흡열이나 발열이 어느 쪽 반응을 가리키는지 확인하세요.</li><li>온도가 높아진다고 <i>K</i>가 항상 커지는 것은 아닙니다. 정반응이 발열 반응이면 작아집니다.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q">다음은 <span class="eq">A(g) + 3B(g) ⇌ 2C(g)</span> 반응의 온도에 따른 평형 상수이다.<div class="table-wrap"><table>
+<thead><tr><th>온도</th><th>400 K</th><th>500 K</th><th>600 K</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">평형 상수</span></td><td>40</td><td>0.5</td><td>0.02</td></tr>
+</tbody>
+</table></div>옳은 것을 모두 고르시오.<br>ㄱ. 정반응은 흡열 반응이다.<br>ㄴ. 평형 상태에서 온도를 낮추면 C(g)의 양이 증가한다.<br>ㄷ. 500 K의 평형 상태에서 압력을 높이면 평형 상수는 0.5보다 커진다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: ㄴ</strong><br>
+ㄱ. 온도가 높아질수록 <i>K</i>가 작아지므로 정반응은 발열 반응입니다. ㄴ. 온도를 낮추면 발열 반응인 정반응 쪽으로 이동해 C가 증가합니다. ㄷ. 압력을 높이면 정반응 쪽으로 이동하지만, 온도가 일정하므로 평형 상수는 0.5로 일정합니다.</div>
+</div>
+      </div>
+    </div>
+
+    <!-- 04 화학 평형 이동의 적용 -->
+    <div class="acc-item" id="unit3-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04 · Applications</div>
+          <div class="acc-htitle">화학 평형 이동의 적용</div>
+          <div class="acc-hdesc">산소 운반, 암모니아 합성, 조개껍데기</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">우리 몸: 산소의 운반</div><p>적혈구에 있는 헤모글로빈(Hb)은 산소와 결합해 산소헤모글로빈(<span class="nw">HbO<sub>2</sub></span>)이 됩니다. 이 결합은 가역 반응입니다.</p><div class="formula-box">
+<div class="formula-text">Hb(aq) + <span class="eq"><span class="nw">O<sub>2</sub></span>(aq) ⇌ <span class="nw">HbO<sub>2</sub></span>(aq)</span></div>
+<div class="formula-sub">산소의 농도에 따라 평형이 이동합니다</div>
+</div><figure class="fig"><svg viewBox="0 0 360 158" role="img" aria-label="폐에서 조직 세포로 산소를 운반하는 헤모글로빈"><ellipse cx="48" cy="74" rx="42" ry="28" fill="#f87171" stroke="#991b1b" stroke-width="1.5"/><ellipse cx="48" cy="74" rx="24" ry="14" fill="#fca5a5" stroke="#f87171" stroke-width="1"/><circle cx="18" cy="74" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="28" cy="60" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="48" cy="55" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="68" cy="60" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="78" cy="74" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="68" cy="88" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="48" cy="93" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="28" cy="88" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><ellipse cx="180" cy="74" rx="42" ry="28" fill="#f87171" stroke="#991b1b" stroke-width="1.5"/><ellipse cx="180" cy="74" rx="24" ry="14" fill="#fca5a5" stroke="#f87171" stroke-width="1"/><circle cx="150" cy="74" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><circle cx="160" cy="60" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><circle cx="180" cy="55" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><circle cx="200" cy="60" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><circle cx="210" cy="74" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><circle cx="200" cy="88" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><circle cx="180" cy="93" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><circle cx="160" cy="88" r="4.5" fill="#7c3aed" stroke="#7f1d1d" stroke-width="1"/><ellipse cx="312" cy="74" rx="42" ry="28" fill="#f87171" stroke="#991b1b" stroke-width="1.5"/><ellipse cx="312" cy="74" rx="24" ry="14" fill="#fca5a5" stroke="#f87171" stroke-width="1"/><circle cx="282" cy="74" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="292" cy="60" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="312" cy="55" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="332" cy="60" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="342" cy="74" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="332" cy="88" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="312" cy="93" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><circle cx="292" cy="88" r="4.5" fill="#ffffff" stroke="#7f1d1d" stroke-width="1"/><line x1="94" y1="74" x2="126.0" y2="74.0" stroke="#059669" stroke-width="2.5"/><polygon points="134,74 126.0,78.5 126.0,69.5" fill="#059669"/><line x1="226" y1="74" x2="258.0" y2="74.0" stroke="#059669" stroke-width="2.5"/><polygon points="266,74 258.0,78.5 258.0,69.5" fill="#059669"/><circle cx="18" cy="12" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="26" cy="12" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="42" cy="18" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="50" cy="18" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="66" cy="10" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="74" cy="10" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><line x1="48" y1="26" x2="48.0" y2="36.0" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="48,44 43.5,36.0 52.5,36.0" fill="#1d4fb8"/><circle cx="284" cy="10" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="292" cy="10" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="310" cy="16" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="318" cy="16" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="334" cy="10" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="342" cy="10" r="4.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/><line x1="312" y1="44" x2="312.0" y2="33.0" stroke="#c2410c" stroke-width="2.5"/><polygon points="312,25 316.5,33.0 307.5,33.0" fill="#c2410c"/><text x="48" y="122" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">폐포의 모세혈관</text><text x="48" y="140" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">O₂ 농도 높음</text><text x="180" y="122" fill="#7c3aed" text-anchor="middle" font-weight="700" font-size="12">산소헤모글로빈</text><text x="180" y="140" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">HbO₂로 운반</text><text x="306" y="122" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">조직 세포 모세혈관</text><text x="306" y="140" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">O₂ 농도 낮음</text></svg><figcaption>폐에서 조직 세포로 산소를 운반하는 헤모글로빈</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>장소</th><th>산소 농도</th><th>평형 이동</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">폐포의 모세혈관</span></td><td>높음</td><td><span class="nw">정반응 쪽</span></td><td>헤모글로빈이 산소와 결합</td></tr>
+<tr><td><span class="hp">조직 세포의 모세혈관</span></td><td>낮음</td><td><span class="nw">역반응 쪽</span></td><td>산소가 분리되어 조직 세포로 이동</td></tr>
+</tbody>
+</table></div><div class="blue-box">
+<div class="cb-title">🌱 고산병</div>
+산소의 농도가 낮은 높은 산에서는 역반응 쪽으로 평형이 이동해 헤모글로빈과 산소가 분리됩니다. 그래서 조직 세포로 산소가 잘 전달되지 못해 탈수, 구토 같은 증상이 나타납니다.
+</div><div class="sec-title">산업 현장: 암모니아 합성</div><div class="concept-box">
+<div class="cb-title">수득률</div>
+화학 반응에서 이론적으로 얻을 수 있는 생성물의 최대량과 실제로 얻은 생성물 양의 비입니다. 암모니아의 생성 반응은 <strong class="hp">발열 반응이고 기체의 양(mol)이 감소</strong>하므로, 온도를 낮추고 압력을 높이면 수득률이 커집니다.
+</div><figure class="fig"><svg viewBox="0 0 360 256" role="img" aria-label="압력과 온도에 따른 암모니아의 수득률"><line x1="46" y1="174.0" x2="306" y2="174.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="40" y="178.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">20</text><line x1="46" y1="136.0" x2="306" y2="136.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="40" y="140.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">40</text><line x1="46" y1="98.0" x2="306" y2="98.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="40" y="102.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">60</text><line x1="46" y1="60.0" x2="306" y2="60.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="40" y="64.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">80</text><line x1="46" y1="22.0" x2="306" y2="22.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="40" y="26.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">100</text><line x1="98.0" y1="212" x2="98.0" y2="22" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="98.0" y="228" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">200</text><line x1="150.0" y1="212" x2="150.0" y2="22" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="150.0" y="228" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">400</text><line x1="202.0" y1="212" x2="202.0" y2="22" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="202.0" y="228" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">600</text><line x1="254.0" y1="212" x2="254.0" y2="22" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="254.0" y="228" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">800</text><line x1="306.0" y1="212" x2="306.0" y2="22" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="306.0" y="228" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">1000</text><path d="M98.0,141.7 C102.3,138.7 115.3,129.2 124.0,123.7 C132.7,118.1 145.7,111.0 150.0,108.5L150,179.7C145.7,180.8 132.7,184.0 124.0,186.3 C115.3,188.7 102.3,192.7 98.0,193.9 Z" stroke="none" stroke-width="0" fill="#a7f3d0" stroke-linejoin="round" stroke-linecap="round"/><path d="M46.0,212.0 C47.1,203.1 48.2,174.3 52.5,158.8 C56.8,143.3 64.4,130.0 72.0,118.9 C79.6,107.8 85.0,101.2 98.0,92.3 C111.0,83.4 132.7,72.5 150.0,65.7 C167.3,58.9 184.7,54.9 202.0,51.5 C219.3,48.0 236.7,46.4 254.0,44.8 C271.3,43.2 297.3,42.4 306.0,42.0" stroke="#dc2626" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="310" y="40.95000000000002" fill="#dc2626" text-anchor="start" font-weight="700" font-size="12">200 ℃</text><path d="M46.0,212.0 C47.7,206.3 52.1,188.6 56.4,177.8 C60.7,167.0 65.1,157.2 72.0,147.4 C78.9,137.6 85.0,129.0 98.0,118.9 C111.0,108.8 132.7,94.8 150.0,86.6 C167.3,78.4 184.7,73.9 202.0,69.5 C219.3,65.1 236.7,62.4 254.0,60.0 C271.3,57.6 297.3,56.0 306.0,55.2" stroke="#7c3aed" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="310" y="56.25" fill="#7c3aed" text-anchor="start" font-weight="700" font-size="12">300 ℃</text><path d="M46.0,212.0 C47.7,208.5 52.1,198.4 56.4,191.1 C60.7,183.8 65.1,176.5 72.0,168.3 C78.9,160.1 85.0,151.7 98.0,141.7 C111.0,131.7 132.7,117.6 150.0,108.5 C167.3,99.3 184.7,92.5 202.0,86.6 C219.3,80.7 236.7,76.9 254.0,73.3 C271.3,69.7 297.3,66.2 306.0,64.8" stroke="#059669" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="310" y="70.75" fill="#059669" text-anchor="start" font-weight="700" font-size="12">400 ℃</text><path d="M46.0,212.0 C50.3,208.8 63.3,198.9 72.0,193.0 C80.7,187.1 85.0,183.7 98.0,176.8 C111.0,170.0 132.7,159.6 150.0,152.2 C167.3,144.7 184.7,138.1 202.0,132.2 C219.3,126.3 236.7,121.3 254.0,117.0 C271.3,112.7 297.3,108.3 306.0,106.6" stroke="#d97706" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="310" y="110.55000000000001" fill="#d97706" text-anchor="start" font-weight="700" font-size="12">500 ℃</text><path d="M46.0,212.0 C50.3,210.4 63.3,205.5 72.0,202.5 C80.7,199.5 85.0,197.8 98.0,193.9 C111.0,190.1 132.7,183.8 150.0,179.7 C167.3,175.6 184.7,172.4 202.0,169.2 C219.3,166.1 236.7,163.1 254.0,160.7 C271.3,158.3 297.3,155.9 306.0,155.0" stroke="#1d4fb8" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="310" y="159.0" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">600 ℃</text><line x1="46" y1="212" x2="46.0" y2="20.0" stroke="#64748b" stroke-width="1.5"/><polygon points="46,12 50.5,20.0 41.5,20.0" fill="#64748b"/><line x1="46" y1="212" x2="314.0" y2="212.0" stroke="#64748b" stroke-width="1.5"/><polygon points="322,212 314.0,216.5 314.0,207.5" fill="#64748b"/><text x="52" y="14" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">수득률(%)</text><text x="40" y="230" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="306" y="248" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">압력(기압)</text><line x1="136" y1="182" x2="164" y2="196" stroke="#1e293b" stroke-width="1"/><text x="168" y="203" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">공업적으로 쓰이는 범위</text></svg><figcaption>압력과 온도에 따른 암모니아의 수득률</figcaption></figure><div class="table-wrap"><table>
+<thead><tr><th>조건</th><th>수득률만 생각하면</th><th>실제 산업 현장</th><th>까닭</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">온도</span></td><td>낮을수록 유리</td><td>400 ℃~600 ℃</td><td>너무 낮으면 생성되는 데 시간이 오래 걸림</td></tr>
+<tr><td><span class="hp">압력</span></td><td>높을수록 유리</td><td>300기압 정도</td><td>너무 높으면 단단한 용기가 필요해 비용이 많이 듦</td></tr>
+<tr><td><span class="hp">촉매</span></td><td>-</td><td>함께 사용</td><td>자신은 소모되지 않으면서 반응 속도를 변화시킴</td></tr>
+</tbody>
+</table></div><p>냉각 코일로 암모니아를 액체로 만들면 <span class="nw">NH<sub>3</sub></span> 기체의 농도가 낮아져 정반응 쪽으로 평형이 이동합니다. 반응하지 않은 질소와 수소는 버리지 않고 다시 반응시킵니다.</p><div class="sec-title">바다: 얇아지는 조개껍데기</div><div class="table-wrap"><table>
+<thead><tr><th>반응</th><th>화학 반응식</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">(가) 탄산 칼슘의 이온화</span></td><td><span class="eq"><span class="nw">CaCO<sub>3</sub></span>(s) ⇌ <span class="nw">Ca<sup>2+</sup></span>(aq) + <span class="nw">CO<sub>3</sub><sup>2−</sup></span>(aq)</span></td></tr>
+<tr><td><span class="hp">(나) 이산화 탄소의 용해</span></td><td><span class="eq"><span class="eq"><span class="nw">CO<sub>2</sub></span>(g) + <span class="nw">H<sub>2</sub>O</span>(l)</span> + <span class="nw">CO<sub>3</sub><sup>2−</sup></span>(aq) ⇌ 2<span class="nw">HCO<sub>3</sub><sup>−</sup></span>(aq)</span></td></tr>
+</tbody>
+</table></div><div class="flow">
+<div class="flow-box">대기 중 <span class="nw">CO<sub>2</sub></span> 농도 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">(나) 정반응 쪽 이동</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box"><span class="nw">CO<sub>3</sub><sup>2−</sup></span> 농도 감소</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">(가) 정반응 쪽 이동</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">조개껍데기가 얇아짐</div>
+</div><div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>암모니아 합성에서 실제 조건은 수득률이 가장 큰 조건이 아닙니다. <strong>소요 시간과 비용</strong>까지 고려한 조건입니다.</li><li>조개껍데기처럼 두 평형이 이어진 경우에는 <strong>두 반응에 모두 들어 있는 물질</strong>(<span class="nw">CO<sub>3</sub><sup>2−</sup></span>)의 농도가 어떻게 변하는지부터 찾으세요.</li></ul>
+</div><div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 9</div>
+<div class="quiz-q">혈액 속에서 다음 세 반응이 평형을 이루고 있다.<br>(가) <span class="eq"><span class="eq"><span class="nw">CO<sub>2</sub></span>(g) ⇌ <span class="nw">CO<sub>2</sub></span>(aq)</span></span><br>(나) <span class="eq"><span class="eq"><span class="nw">CO<sub>2</sub></span>(aq) + <span class="nw">H<sub>2</sub>O</span>(l) ⇌ <span class="nw">H<sub>2</sub>CO<sub>3</sub></span>(aq)</span></span><br>(다) <span class="eq"><span class="eq"><span class="nw">H<sub>2</sub>CO<sub>3</sub></span>(aq) + <span class="nw">H<sub>2</sub>O</span>(l)</span> ⇌ <span class="nw">HCO<sub>3</sub><sup>−</sup></span>(aq) + <span class="nw">H<sub>3</sub>O<sup>+</sup></span>(aq)</span><br>과호흡으로 몸에서 <span class="nw">CO<sub>2</sub></span>가 많이 제거될 때, (가)~(다)의 평형 이동 방향과 <span class="nw">H<sub>3</sub>O<sup>+</sup></span> 농도의 변화를 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가)~(다) 모두 역반응 쪽, <span class="nw">H<sub>3</sub>O<sup>+</sup></span> 농도는 감소</strong><br>
+<span class="nw">CO<sub>2</sub></span>(g)가 제거되면 이를 늘리는 역반응 쪽으로 (가)가 이동해 <span class="nw">CO<sub>2</sub></span>(aq)가 줄어듭니다. 그러면 (나)의 반응물이 줄어 역반응 쪽으로 이동하고 <span class="nw">H<sub>2</sub>CO<sub>3</sub></span>이 감소합니다. 이어서 (다)도 역반응 쪽으로 이동하므로 <span class="nw">H<sub>3</sub>O<sup>+</sup></span>의 농도가 감소합니다.</div>
+</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /unit3 -->
+
+</div><!-- /content-wrap -->
 
 <script>
 function showUnit(n, btn) {
-  ['unit1','unit2'].forEach(id => {
+  ['unit1','unit2','unit3'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('visible');
   });
@@ -929,6 +918,7 @@ function showUnit(n, btn) {
   if (target) target.classList.add('visible');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  btn.parentElement.scrollLeft = btn.offsetLeft - 40;
   document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
   const tabsTop = document.querySelector('.tabs-wrap').offsetTop;
   window.scrollTo({top: tabsTop - 10, behavior:'smooth'});
@@ -941,12 +931,7 @@ function toggleAcc(header) {
   if (!isOpen) {
     item.classList.add('open');
     setTimeout(() => {
-      const rect = item.getBoundingClientRect();
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const headerH = document.querySelector('.header').offsetHeight + document.querySelector('.tabs-wrap').offsetHeight;
-      if (rect.top < headerH + 10) {
-        window.scrollTo({top: scrollTop + rect.top - headerH - 10, behavior:'smooth'});
-      }
+      item.scrollIntoView({behavior:'smooth', block:'nearest'});
     }, 50);
   }
 }
@@ -966,7 +951,7 @@ document.addEventListener('keydown', e => {
 
 // 주소로 중단원·소단원 바로 열기 — 통합과학과 같은 방식 (예: #unit2, #unit2-1)
 (function(){
-  const m = location.hash.match(/^#(?:s|unit)([1-6])(?:-([0-9]+))?$/);
+  const m = location.hash.match(/^#(?:s|unit)([1-3])(?:-([0-9]+))?$/);
   const btn = m && document.querySelectorAll('.tab-btn')[m[1]-1];
   if (!btn) return;
   showUnit(+m[1], btn);
