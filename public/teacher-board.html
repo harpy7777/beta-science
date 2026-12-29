@@ -1055,7 +1055,7 @@ nav.tb-nav,nav.page-nav{height:47px!important;box-sizing:border-box!important}
       <button class="cc-tab" onclick="setCCSubjFilter('화학',this)">화학</button>
       <button class="cc-tab" onclick="setCCSubjFilter('물질과 에너지',this)">물질과 에너지</button>
       <button class="cc-tab" onclick="setCCSubjFilter('화학 반응의 세계',this)">화학 반응의 세계</button>
-      <button class="cc-tab" onclick="setCCSubjFilter('물리',this)">물리</button>
+      <button class="cc-tab" onclick="setCCSubjFilter('물리학',this)">물리학</button>
       <button class="cc-tab" onclick="setCCSubjFilter('역학과 에너지',this)">역학과 에너지</button>
       <button class="cc-tab" onclick="setCCSubjFilter('전자기와 양자',this)">전자기와 양자</button>
       <select class="cc-class-filter" id="cc-class-filter" onchange="setCCClassFilter(this.value)">
@@ -1079,7 +1079,7 @@ nav.tb-nav,nav.page-nav{height:47px!important;box-sizing:border-box!important}
           <span class="cc-label">과목 *</span>
           <select class="cc-sel" id="cc-subj">
             <option>내신</option><option>통합과학</option><option>화학</option>
-            <option>물질과 에너지</option><option>화학 반응의 세계</option><option>물리</option><option>역학과 에너지</option><option>전자기와 양자</option>
+            <option>물질과 에너지</option><option>화학 반응의 세계</option><option>물리학</option><option>역학과 에너지</option><option>전자기와 양자</option>
           </select>
         </div>
         <div>
@@ -1638,7 +1638,7 @@ window.onCCSearchInput = function(){
 window.renderClassCards = function() {
   const search = (document.getElementById('cc-search')?.value || '').trim().toLowerCase();
   let list = ccData;
-  if (ccSubjFilter !== '전체') list = list.filter(c => c.subject === ccSubjFilter);
+  if (ccSubjFilter !== '전체') list = list.filter(c => (c.subject === '물리' ? '물리학' : c.subject) === ccSubjFilter);
   if (ccClassFilter && ccClassFilter !== '전체') {
     if (ccClassFilter === '__none__') list = list.filter(c => !c.className);
     else list = list.filter(c => c.className === ccClassFilter);
@@ -1651,7 +1651,7 @@ window.renderClassCards = function() {
   const wrap = document.getElementById('cc-list-wrap');
   if (!list.length) { wrap.innerHTML='<div class="empty-hint">수업카드가 없습니다</div>'; return; }
   wrap.innerHTML = `<div class="cc-list">${list.map(c => {
-    const subj = esc(c.subject || '—');
+    const subj = esc((c.subject === '물리' ? '물리학' : c.subject) || '—');
     const teacher = c.teacher ? esc(c.teacher) : '—';
     const teacherCls = c.teacher ? '' : 'cc-v-gray';
     const dateTxt = c.classDate || '—';

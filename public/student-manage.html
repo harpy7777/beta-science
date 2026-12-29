@@ -996,7 +996,7 @@ body.modal-open { position: static; top: auto; left: auto; right: auto; width: a
         <label class="sm-subj-label"><input type="checkbox" class="sm-subj-chk" value="화학"><span>화학</span></label>
         <label class="sm-subj-label"><input type="checkbox" class="sm-subj-chk" value="물질과 에너지"><span>물질과 에너지</span></label>
         <label class="sm-subj-label"><input type="checkbox" class="sm-subj-chk" value="화학 반응의 세계"><span>화학 반응의 세계</span></label>
-        <label class="sm-subj-label"><input type="checkbox" class="sm-subj-chk" value="물리"><span>물리</span></label>
+        <label class="sm-subj-label"><input type="checkbox" class="sm-subj-chk" value="물리학"><span>물리학</span></label>
         <label class="sm-subj-label"><input type="checkbox" class="sm-subj-chk" value="역학과 에너지"><span>역학과 에너지</span></label>
         <label class="sm-subj-label"><input type="checkbox" class="sm-subj-chk" value="전자기와 양자"><span>전자기와 양자</span></label>
       </div>
@@ -1087,7 +1087,7 @@ body.modal-open { position: static; top: auto; left: auto; right: auto; width: a
       <span class="cc-label">수강 과목 <span class="req">*</span></span>
       <select class="cc-sel" id="cc-w-subj">
         <option>내신</option><option>통합과학</option><option>화학</option>
-        <option>물질과 에너지</option><option>화학 반응의 세계</option><option>물리</option><option>역학과 에너지</option><option>전자기와 양자</option>
+        <option>물질과 에너지</option><option>화학 반응의 세계</option><option>물리학</option><option>역학과 에너지</option><option>전자기와 양자</option>
       </select>
     </div>
     <div class="sm-field">
@@ -1185,7 +1185,7 @@ body.modal-open { position: static; top: auto; left: auto; right: auto; width: a
             <span class="cc-label">수강 과목 <span class="req">*</span></span>
             <select class="cc-sel" id="bt-subj">
               <option>내신</option><option>통합과학</option><option>화학</option>
-              <option>물질과 에너지</option><option>화학 반응의 세계</option><option>물리</option><option>역학과 에너지</option><option>전자기와 양자</option>
+              <option>물질과 에너지</option><option>화학 반응의 세계</option><option>물리학</option><option>역학과 에너지</option><option>전자기와 양자</option>
             </select>
           </div>
           <div class="sm-field">
@@ -3106,6 +3106,7 @@ window.loadBatch = async function() {
     if (dr) return;
     const el = document.getElementById(id);
     if (!el || !v) return;
+    if (v === '물리') v = '물리학';
     const o = [...el.options].find(x => x.value === v);
     if (o) el.value = v;
   };
@@ -3522,7 +3523,7 @@ window.renderCards = function() {
     const grade = s.grade || '';
     const bg = GBG[grade] || '#f5f5f7', col = GCOL[grade] || '#6e6e73', short = GSHORT[grade] || (grade || '—');
     const sid = s.id || '';
-    const subs = (s.subject && s.subject !== '-') ? String(s.subject).split(',').map(x => x.trim()).filter(Boolean) : [];
+    const subs = (s.subject && s.subject !== '-') ? String(s.subject).split(',').map(x => x.trim() === '물리' ? '물리학' : x.trim()).filter(Boolean) : [];
     const subHtml = subs.length ? subs.map(x => `<span class="sm-subj">${esc(x)}</span>`).join('') : '<span class="sm-subj none">과목 미등록</span>';
     const cn = studentClassNames(s);
     const chList = classHistoryOf(s);
@@ -3767,7 +3768,7 @@ window.useSuggestedId = function() {
 
 /* ════════ 등록/수정 모달 ════════ */
 function setSubjChecks(values) {
-  const vals = Array.isArray(values) ? values : [];
+  const vals = (Array.isArray(values) ? values : []).map(v => v === '물리' ? '물리학' : v); // 예전 이름 '물리'도 물리학으로 읽는다
   document.querySelectorAll('.sm-subj-chk').forEach(cb => {
     const on = vals.includes(cb.value);
     cb.checked = on;
@@ -4319,6 +4320,7 @@ function ccFillFrom(card) {
   const setSel = (id, v) => {
     const el = document.getElementById(id);
     if (!el || !v) return;
+    if (v === '물리') v = '물리학';
     if ([...el.options].some(o => o.value === String(v))) el.value = String(v);
   };
   setSel('cc-w-subj', card.subject);
@@ -4498,7 +4500,7 @@ window.openClassCard = function(fireId) {
     (pendingOf(s) ? `<span style="margin-left:auto;color:#b45309;font-weight:800;">🔁 보강 대기 ${pendingOf(s)}회</span>` : '');
   document.getElementById('cc-w-date').value = todayStr();
   document.getElementById('cc-w-teacher').value = (s.teacher && s.teacher !== '-') ? s.teacher : '';
-  const subs = (s.subject && s.subject !== '-') ? String(s.subject).split(',').map(x => x.trim()).filter(Boolean) : [];
+  const subs = (s.subject && s.subject !== '-') ? String(s.subject).split(',').map(x => x.trim() === '물리' ? '물리학' : x.trim()).filter(Boolean) : [];
   const subjSel = document.getElementById('cc-w-subj');
   if (subs.length) { const opt = [...subjSel.options].find(o => o.value === subs[0] || o.text === subs[0]); if (opt) subjSel.value = opt.value; }
   const clsSel = document.getElementById('cc-w-class');

@@ -75,7 +75,7 @@ function DeleteConfirmModal({
   );
 }
 
-const FIXED_SUBJECTS = ['전체', '중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계', '물리', '역학과 에너지', '전자기와 양자'];
+const FIXED_SUBJECTS = ['전체', '중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계', '물리학', '역학과 에너지', '전자기와 양자'];
 
 // 탭(라벨)과 시험(exam)이 매칭되는지 판정.
 // 중등 탭(중1과학/중2과학/중3과학)은 학년+과목(과학내신) 조합으로 매칭하고,
@@ -85,6 +85,7 @@ function matchSubjectTab(exam: Exam, tab: string): boolean {
   if (tab === '중1과학') return exam.grade === '중1' && exam.subject === '과학내신';
   if (tab === '중2과학') return exam.grade === '중2' && exam.subject === '과학내신';
   if (tab === '중3과학') return exam.grade === '중3' && exam.subject === '과학내신';
+  if (tab === '물리학') return exam.subject === '물리학' || exam.subject === '물리'; // 예전 이름도 함께
   return exam.subject === tab;
 }
 

@@ -41,7 +41,7 @@ interface MasterTest {
   regDate: string;
 }
 
-const SUBJECTS = ['중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계', '물리', '역학과 에너지', '전자기와 양자'];
+const SUBJECTS = ['중1과학', '중2과학', '중3과학', '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계', '물리학', '역학과 에너지', '전자기와 양자'];
 const GRADES = ['중등1학년', '중등2학년', '중등3학년', '고등1학년', '고등2학년', '고등3학년'];
 const ANSWER_OPTIONS = ['1', '2', '3', '4', '5'];
 
@@ -203,7 +203,7 @@ export default function MasterTestCreator({ user }: { user: User }) {
 
   const filtered = tests.filter(t =>
     (!filterGrade || t.grade === filterGrade) &&
-    (!filterSubject || t.subject === filterSubject)
+    (!filterSubject || (t.subject === '물리' ? '물리학' : t.subject) === filterSubject)
   );
 
   const hasFilter = filterGrade || filterSubject;

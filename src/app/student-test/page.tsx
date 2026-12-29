@@ -16,7 +16,7 @@ const VALID_GRADES = Object.keys(GRADE_MAP);
 const SUBJECT_ORDER = [
   '과학내신', '과학선행',
   '통합과학1', '통합과학2', '화학', '물질과 에너지', '화학 반응의 세계',
-  '물리', '역학과 에너지', '전자기와 양자',
+  '물리학', '역학과 에너지', '전자기와 양자',
 ];
 
 type Step = 'login' | 'pickgrade' | 'subject' | 'select';
@@ -71,6 +71,7 @@ function makeMultiSubExam(exam: Exam): Exam & { subType: 'multiple' } {
 // ★ 과목명 정규화: 공백 제거, 비어있으면 "과목 미지정"으로 묶음
 function normSubject(s?: string): string {
   const t = (s ?? '').trim();
+  if (t === '물리') return '물리학'; // 예전 이름도 함께
   return t || '과목 미지정';
 }
 

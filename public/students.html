@@ -583,7 +583,7 @@ nav.tb-nav,nav.page-nav{height:47px!important;box-sizing:border-box!important}
         <label class="subj-label"><input type="checkbox" class="subj-chk" value="화학" onchange="toggleSubjLabel(this)"><span class="check-dot"></span>화학</label>
         <label class="subj-label"><input type="checkbox" class="subj-chk" value="물질과 에너지" onchange="toggleSubjLabel(this)"><span class="check-dot"></span>물질과 에너지</label>
         <label class="subj-label"><input type="checkbox" class="subj-chk" value="화학 반응의 세계" onchange="toggleSubjLabel(this)"><span class="check-dot"></span>화학 반응의 세계</label>
-        <label class="subj-label"><input type="checkbox" class="subj-chk" value="물리" onchange="toggleSubjLabel(this)"><span class="check-dot"></span>물리</label>
+        <label class="subj-label"><input type="checkbox" class="subj-chk" value="물리학" onchange="toggleSubjLabel(this)"><span class="check-dot"></span>물리학</label>
         <label class="subj-label"><input type="checkbox" class="subj-chk" value="역학과 에너지" onchange="toggleSubjLabel(this)"><span class="check-dot"></span>역학과 에너지</label>
         <label class="subj-label"><input type="checkbox" class="subj-chk" value="전자기와 양자" onchange="toggleSubjLabel(this)"><span class="check-dot"></span>전자기와 양자</label>
       </div>
@@ -1015,7 +1015,7 @@ window.renderTable=function(){
   if(mob){
     tb.innerHTML='';
     ml.innerHTML=pd.map(s=>{
-      const subs=s.subject&&s.subject!=='-'?s.subject.split(',').map(x=>`<span class="subject-tag">${e(x.trim())}</span>`).join(''):'<span style="font-size:11px;color:#aeaeb2">과목 없음</span>';
+      const subs=s.subject&&s.subject!=='-'?s.subject.split(',').map(x=>`<span class="subject-tag">${e(x.trim()==='물리'?'물리학':x.trim())}</span>`).join(''):'<span style="font-size:11px;color:#aeaeb2">과목 없음</span>';
       const cls=studentClasses(s);
       const clsTags=cls.length?cls.map(c=>`<span class="class-tag${c.stale?' stale':''}">${c.stale?'⚠ ':''}${e(c.name)}</span>`).join(''):'<span class="class-none">반 미배정</span>';
       const info=ccCache[s.fireId]||{count:0,teacher:''},hc=info.count>0;
@@ -1034,7 +1034,7 @@ window.renderTable=function(){
   }else{
     ml.innerHTML='';
     tb.innerHTML=pd.map(s=>{
-      const subs=s.subject&&s.subject!=='-'?s.subject.split(',').map(x=>`<span class="subject-tag">${e(x.trim())}</span>`).join(''):'<span style="color:#aeaeb2">-</span>';
+      const subs=s.subject&&s.subject!=='-'?s.subject.split(',').map(x=>`<span class="subject-tag">${e(x.trim()==='물리'?'물리학':x.trim())}</span>`).join(''):'<span style="color:#aeaeb2">-</span>';
       const cls=studentClasses(s);
       const clsCell=cls.length?cls.map(c=>`<span class="class-tag${c.stale?' stale':''}">${c.stale?'⚠ ':''}${e(c.name)}</span>`).join(''):'<span class="class-none">미배정</span>';
       const info=ccCache[s.fireId]||{count:0,teacher:''},hc=info.count>0;
@@ -1248,7 +1248,7 @@ window.openEditModal=function(fi){
   document.getElementById('inputTeacher').value=withTeacherSuffix(s.teacher);   // 기존 값도 "○○○ 선생님" 형태로 정리해서 표시
   document.getElementById('inputPhone').value=(s.phone&&s.phone!=='-')?s.phone:'';
   document.getElementById('inputStudentPhone').value=(s.studentPhone&&s.studentPhone!=='-')?s.studentPhone:'';
-  const subjects=(s.subject&&s.subject!=='-')?s.subject.split(',').map(x=>x.trim()):[];
+  const subjects=(s.subject&&s.subject!=='-')?s.subject.split(',').map(x=>x.trim()==='물리'?'물리학':x.trim()):[];
   document.querySelectorAll('.subj-chk').forEach(cb=>{const on=subjects.includes(cb.value);cb.checked=on;cb.closest('.subj-label').classList.toggle('checked',on);});
   resetPhotoUI();
   currentPhotoUrl=s.photoUrl||'';

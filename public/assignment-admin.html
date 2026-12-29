@@ -944,14 +944,14 @@ function addVideoCard(lec){
    · 학생 화면은 클리닉 문서에 들어간 videoId 만 쓰므로,
      목록에서 강의를 지워도 이미 보낸 클리닉은 그대로 재생된다
    ══════════════════════════════════════════════════════════ */
-const LEC_SUBJECTS=['중1과학','중2과학','중3과학','통합과학1','통합과학2','화학','물질과 에너지','화학 반응의 세계','물리','역학과 에너지','전자기와 양자','생명과학','지구과학','기타'];
+const LEC_SUBJECTS=['중1과학','중2과학','중3과학','통합과학1','통합과학2','화학','물질과 에너지','화학 반응의 세계','물리학','역학과 에너지','전자기와 양자','생명과학','지구과학','기타'];
 let lecCache=null, curLecSubj=null;
 
 async function loadLectures(force){
   if(lecCache && !force) return lecCache;
   try{
     const snap=await getDocs(collection(db,'lectures'));
-    lecCache=snap.docs.map(d=>({ docId:d.id, ...d.data() })).filter(x=>x && /^[A-Za-z0-9_-]{11}$/.test(String(x.videoId||'')));
+    lecCache=snap.docs.map(d=>({ docId:d.id, ...d.data() })).map(x=>x.subject==='물리'?{...x,subject:'물리학'}:x).filter(x=>x && /^[A-Za-z0-9_-]{11}$/.test(String(x.videoId||'')));
   }catch(err){ console.error('lectures load',err); lecCache=null; throw err; }
   return lecCache;
 }
@@ -1654,7 +1654,7 @@ function curList(){
   const all=onlineCache||[];
   return curSource==='retest' ? all.filter(x=>x&&x.isRetest===true) : all.filter(x=>!(x&&x.isRetest===true));
 }
-function examSubject(e){ return (e.subject||'').trim(); }
+function examSubject(e){ const s=(e.subject||'').trim(); return s==='물리'?'물리학':s; }
 /* 과목 탭 그룹: '과학내신' 중등 시험은 학년별(중1과학/중2과학/중3과학)로 분리 */
 function examGroup(e){
   const subj=examSubject(e);
@@ -1726,7 +1726,7 @@ function buildSrcTabs(){
   mk('🔁 재시험','retest');
   mk('📝 마스터테스트','master');
 }
-const SUBJECT_ORDER=['중1과학','중2과학','중3과학','통합과학1','통합과학2','화학','물질과 에너지','화학 반응의 세계','물리','역학과 에너지','전자기와 양자'];
+const SUBJECT_ORDER=['중1과학','중2과학','중3과학','통합과학1','통합과학2','화학','물질과 에너지','화학 반응의 세계','물리학','역학과 에너지','전자기와 양자'];
 function buildSubjTabs(){
   const subjects=[];
   curList().forEach(e=>{ const s=examGroup(e); if(s && !subjects.includes(s)) subjects.push(s); });
