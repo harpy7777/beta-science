@@ -327,7 +327,10 @@ export async function getExamsByTeacher(teacherId: string): Promise<Exam[]> {
     orderBy('regDate', 'desc')
   );
   const snap = await getDocs(q);
-  const exams = snap.docs.map(d => ({ ...d.data(), id: d.id }) as Exam);
+  // 보관한 옛 시험(isArchived)은 선생님 목록에서도 뺀다. 문서와 성적은 그대로 남아 있다.
+  const exams = snap.docs
+    .filter(d => d.data().isArchived !== true)
+    .map(d => ({ ...d.data(), id: d.id }) as Exam);
   return sortExamsByUnit(exams);
 }
 

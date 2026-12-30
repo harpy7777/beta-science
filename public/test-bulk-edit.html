@@ -357,6 +357,7 @@ async function loadAll(){
   tests = []; testMap = {}; rows = []; rowMap = {};
   snap.docs.forEach(d => {
     const data = d.data() || {};
+    if (data.isArchived === true) return;   // 보관한 옛 시험은 보여 주지 않는다
     const qs = Array.isArray(data.questions) ? data.questions : [];
     if (!qs.some(q => q && (q.type === 'ox' || q.type === 'multiple'))) return;
     const t = {
