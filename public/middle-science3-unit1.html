@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="/auth-guard.js"></script>
+  <script src="/favicon.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel='icon' type='image/svg+xml' href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpolygon points='70,8 121,38 121,102 70,132 19,102 19,38' fill='none' stroke='%231d4fb8' stroke-width='8' stroke-linejoin='round'/%3E%3Cpolygon points='70,38 97,53 97,87 70,102 43,87 43,53' fill='none' stroke='%231d4fb8' stroke-width='4' stroke-linejoin='round' stroke-dasharray='10 6'/%3E%3Ccircle cx='70' cy='8' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='121' cy='38' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='121' cy='102' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='70' cy='132' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='19' cy='102' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='19' cy='38' r='10' fill='%231d4fb8'/%3E%3C/svg%3E">
+<title>인후쌤의 과학 수업 관리 시스템 · 화학 반응의 규칙성</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  /* 인디고 계열 (중2 메인 팔레트) */
+  --ind-dark:    #163f94;
+  --ind-main:    #1d4fb8;
+  --ind-mid:     #1d4fb8;
+  --ind-light:   #1d4fb8;
+  --ind-bright:  #6f93dc;
+  --ind-tint:    #eef3fc;
+  --ind-tint2:   #e1eafa;
+  --ind-border:  #c3d3f2;
+  --ind-border2: #6f93dc;
+
+  /* 보조 색상 박스 */
+  --green:#059669; --green-bg:#ecfdf5; --green-border:#a7f3d0;
+  --blue2:#2563eb; --blue-bg:#eff6ff;  --blue-border:#bfdbfe;
+  --amber:#d97706; --amber-bg:#fffbeb; --amber-border:#fde68a;
+  --red:#dc2626;   --red-bg:#fef2f2;   --red-border:#fecaca;
+  --teal:#0f766e;  --teal-bg:#f0fdfa;  --teal-border:#99f6e4;
+
+  --text:#1d1d1f; --muted:#6e6e73; --dim:#aeaeb2;
+  --bg:#f7f9fd;   --white:#fff;
+  --radius-sm:10px; --radius:14px; --radius-lg:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+p{line-height:1.78;font-size:13.5px;margin:.4rem 0}
+
+/* HEADER */
+.header{background:#fff;border-bottom:1px solid #e0e7ff;padding:0 1rem;padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:500;box-shadow:0 1px 0 #e0e7ff}
+.header-left{display:flex;align-items:center;gap:9px;cursor:pointer;transition:opacity .15s}
+.header-left:hover{opacity:.75}
+.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--ind-mid) 0%,var(--ind-dark) 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(29,79,184,.32)}
+.brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px}
+.header-badge{display:flex;align-items:center;gap:5px;background:var(--ind-tint2);border:1px solid var(--ind-border);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--ind-dark);white-space:nowrap}
+.dot-ind{width:5px;height:5px;background:var(--ind-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.back-btn{padding:7px 14px;min-height:36px;background:transparent;border:1.5px solid var(--ind-border);border-radius:20px;font-size:12px;font-weight:700;color:var(--ind-dark);cursor:pointer;white-space:nowrap;transition:background .15s}
+.back-btn:hover{background:var(--ind-tint)}
+.back-btn:active{background:var(--ind-tint2)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--ind-dark) 0%,var(--ind-main) 55%,var(--ind-mid) 100%);padding:2.8rem 1.5rem 2.2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-deco{position:absolute;right:10%;top:15%;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.12);pointer-events:none}
+.hero-deco2{position:absolute;right:18%;top:25%;width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(255,255,255,.1);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.breadcrumb{display:flex;align-items:center;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap;justify-content:center}
+.bc-item{font-size:12px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;transition:color .15s}
+.bc-item:hover{color:#fff}
+.bc-sep{font-size:12px;color:rgba(255,255,255,.4)}
+.bc-current{font-size:12px;color:#fff;font-weight:700}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.hero-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
+.hero-desc{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.7;max-width:580px;margin:0 auto 1.8rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-stat-card{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.9rem 1.4rem;text-align:center;backdrop-filter:blur(6px);min-width:80px;transition:background .2s}
+.hero-stat-card:hover{background:rgba(255,255,255,.25)}
+.hs-num{font-size:1.8rem;font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:4px;font-weight:600;letter-spacing:.04em}
+
+/* TABS */
+.tabs-wrap{background:#fff;border-bottom:2px solid var(--ind-border);position:sticky;top:54px;z-index:400}
+.tabs-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;overflow-x:auto;justify-content:center;gap:4px;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{padding:13px 26px;font-size:13px;font-weight:700;color:var(--muted);border:none;background:none;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab-btn:hover{color:var(--ind-mid);background:var(--ind-tint)}
+.tab-btn.active{color:var(--ind-mid);border-bottom-color:var(--ind-mid)}
+
+/* CONTENT */
+.content-wrap{max-width:1100px;margin:0 auto;padding:1.8rem 1.5rem 5rem}
+.unit-section{display:none}
+.unit-section.visible{display:block}
+
+/* UNIT BANNER */
+.unit-banner{border-radius:var(--radius-lg);padding:1.4rem 1.8rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:1.2rem;background:linear-gradient(135deg,var(--ind-tint),var(--ind-tint2));border:2px solid var(--ind-border)}
+.ub-emoji{font-size:2.6rem;flex-shrink:0}
+.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ind-mid);margin-bottom:4px}
+.ub-title{font-size:1.25rem;font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
+.ub-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ACCORDION */
+.acc-list{display:flex;flex-direction:column;gap:12px}
+.acc-item{background:#fff;border:1.5px solid #e5e7eb;border-radius:var(--radius-lg);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:var(--ind-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:12px;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;transition:background .15s}
+.acc-header:hover{background:var(--ind-tint)}
+.acc-num{width:32px;height:32px;border-radius:10px;background:var(--ind-tint2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--ind-dark);flex-shrink:0;transition:background .2s}
+.acc-item.open .acc-num{background:var(--ind-mid);color:#fff}
+.acc-head-info{flex:1}
+.acc-subtitle{font-size:10px;font-weight:700;color:var(--ind-border2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.acc-item.open .acc-subtitle{color:var(--ind-mid)}
+.acc-htitle{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.acc-hdesc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.acc-chevron{font-size:16px;color:var(--dim);transition:transform .25s;flex-shrink:0}
+.acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--ind-mid)}
+.acc-body{display:none;padding:0 1.5rem 1.8rem;border-top:1px solid var(--ind-tint2)}
+.acc-item.open .acc-body{display:block}
+
+/* SECTION TITLE */
+.sec-title{font-size:12px;font-weight:800;color:var(--ind-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.4rem 0 .75rem;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:4px;height:16px;background:var(--ind-mid);border-radius:2px;display:block;flex-shrink:0}
+
+/* CONTENT BOXES — 인디고 테마 */
+.concept-box{background:var(--ind-tint);border:1.5px solid var(--ind-border);border-left:4px solid var(--ind-mid);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.concept-box .cb-title{font-weight:800;color:var(--ind-dark);font-size:14px;margin-bottom:.4rem}
+.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.green-box .cb-title{font-weight:800;color:#065f46;font-size:14px;margin-bottom:.4rem}
+.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.amber-box .cb-title{font-weight:800;color:#92400e;font-size:14px;margin-bottom:.4rem}
+.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.blue-box .cb-title{font-weight:800;color:#1e40af;font-size:14px;margin-bottom:.4rem}
+.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.red-box .cb-title{font-weight:800;color:#991b1b;font-size:14px;margin-bottom:.4rem}
+.teal-box{background:var(--teal-bg);border:1.5px solid var(--teal-border);border-left:4px solid var(--teal);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.teal-box .cb-title{font-weight:800;color:var(--teal);font-size:14px;margin-bottom:.4rem}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:.8rem 0;border-radius:var(--radius);border:1.5px solid var(--ind-border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--ind-tint2);padding:10px 14px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ind-dark)}
+tbody td{padding:10px 14px;border-top:1px solid #e5e7eb;line-height:1.6;vertical-align:top}
+tbody tr:hover td{background:var(--ind-tint)}
+
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.8rem 0}
+.flow-box{background:#fff;border:1.5px solid var(--ind-border);border-radius:8px;padding:7px 12px;font-weight:700;color:var(--ind-dark);text-align:center;font-size:12px;line-height:1.4}
+.flow-arrow{color:var(--ind-mid);font-size:18px;font-weight:900}
+
+/* POINT CARDS */
+.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:.8rem 0}
+.point-card{background:#fff;border:1.5px solid var(--ind-border);border-radius:var(--radius);padding:1rem;text-align:center;transition:border-color .2s,box-shadow .2s}
+.point-card:hover{border-color:var(--ind-mid);box-shadow:0 4px 12px rgba(29,79,184,.12)}
+.pc-icon{font-size:1.8rem;margin-bottom:6px}
+.pc-title{font-size:13px;font-weight:800;color:var(--ind-mid);margin-bottom:4px}
+.pc-desc{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* HIGHLIGHT */
+.hp{color:var(--ind-dark);font-weight:800}
+.hg{color:var(--green);font-weight:800}
+.ha{color:var(--amber);font-weight:800}
+.hb{color:var(--blue2);font-weight:800}
+.hr{color:var(--red);font-weight:800}
+.ht{color:var(--teal);font-weight:800}
+
+/* FORMULA */
+.formula-box{background:linear-gradient(135deg,var(--ind-tint),var(--ind-tint2));border:2px solid var(--ind-border);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;margin:.8rem 0;text-align:center}
+.formula-text{font-size:1.3rem;font-weight:900;color:var(--ind-dark);letter-spacing:-.01em;font-style:italic}
+.formula-sub{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:8px;margin:.8rem 0}
+.step-item{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1.5px solid #e5e7eb;border-radius:var(--radius);padding:.9rem 1.1rem;transition:border-color .2s}
+.step-item:hover{border-color:var(--ind-border)}
+.step-num{width:28px;height:28px;border-radius:8px;background:var(--ind-mid);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-content{flex:1}
+.step-title{font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* QUIZ */
+.quiz-wrap{background:linear-gradient(135deg,var(--ind-tint2),var(--ind-tint));border:1.5px solid var(--ind-border);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;margin-top:1.6rem}
+.quiz-label{font-size:11px;font-weight:800;color:var(--ind-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.quiz-q{font-size:14px;font-weight:700;color:var(--text);line-height:1.65;margin-bottom:.7rem}
+.quiz-toggle{background:var(--ind-mid);color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+.quiz-toggle:hover{background:var(--ind-dark)}
+.quiz-ans{display:none;margin-top:.8rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:10px;font-size:13.5px;color:var(--text);line-height:1.75;border:1px solid var(--ind-border)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0}
+.chip{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;background:var(--ind-tint2);color:var(--ind-dark);border:1px solid var(--ind-border)}
+.chip-g{background:var(--green-bg);color:#065f46;border-color:var(--green-border)}
+.chip-r{background:var(--red-bg);color:#991b1b;border-color:var(--red-border)}
+.chip-a{background:var(--amber-bg);color:#92400e;border-color:var(--amber-border)}
+.chip-b{background:var(--blue-bg);color:#1e40af;border-color:var(--blue-border)}
+.chip-t{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-border)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{padding:2rem 1rem 1.8rem}
+  .hero-title{font-size:1.45rem}
+  .hero-desc{font-size:13px}
+  .hero-eyebrow{font-size:10px;padding:4px 11px}
+  .hero-stats{gap:7px}
+  .hero-stat-card{min-width:68px;padding:.75rem .9rem}
+  .hs-num{font-size:1.45rem}
+  .hs-lbl{font-size:9px}
+  .tabs-inner{justify-content:flex-start;gap:0;padding:0 .5rem}
+  .tab-btn{padding:11px 13px;font-size:11.5px;border-radius:6px 6px 0 0}
+  .content-wrap{padding:1.2rem .85rem 4rem}
+  .unit-banner{flex-direction:column;gap:.75rem;padding:1.1rem}
+  .ub-emoji{font-size:2.1rem}
+  .ub-title{font-size:1.1rem}
+  .acc-header{padding:.95rem 1rem;gap:10px}
+  .acc-num{width:30px;height:30px;font-size:12px;border-radius:8px}
+  .acc-htitle{font-size:14px}
+  .acc-hdesc{font-size:11.5px}
+  .acc-body{padding:0 1rem 1.4rem}
+  .point-box{grid-template-columns:1fr 1fr}
+  .steps{gap:7px}
+  .step-item{padding:.8rem .95rem}
+  table{font-size:12px}
+  thead th{font-size:10px;padding:8px 10px}
+  tbody td{padding:8px 10px}
+  .concept-box,.green-box,.amber-box,.blue-box,.red-box,.teal-box{padding:.85rem 1rem;font-size:13px}
+  .formula-box{padding:1rem 1.1rem}
+  .formula-text{font-size:1.15rem}
+  .quiz-wrap{padding:1rem 1.1rem}
+  .quiz-q{font-size:13px}
+}
+@media(max-width:520px){
+  .brand-name{font-size:13px}
+  .header-badge{font-size:9px;padding:3px 8px}
+  .hero-deco,.hero-deco2{display:none}
+  .hero{padding:1.7rem .9rem 1.5rem}
+  .hero-title{font-size:1.28rem;letter-spacing:-.025em}
+  .hero-desc{font-size:12.5px;margin-bottom:1.4rem}
+  .breadcrumb{gap:4px;margin-bottom:.9rem}
+  .bc-item,.bc-current,.bc-sep{font-size:11px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;max-width:280px;margin:0 auto}
+  .hero-stat-card{min-width:0;padding:.7rem .5rem}
+  .hs-num{font-size:1.3rem}
+  .tabs-inner{padding:0 .3rem}
+  .tab-btn{padding:10px 11px;font-size:11px;white-space:nowrap}
+  .ub-title{font-size:1rem}
+  .ub-desc{font-size:12px}
+  .acc-header{padding:.85rem .9rem;gap:8px}
+  .acc-htitle{font-size:13.5px}
+  .acc-hdesc{font-size:11px}
+  .acc-body{padding:0 .9rem 1.2rem}
+  .sec-title{font-size:11px}
+  .point-box{grid-template-columns:1fr}
+  .pc-icon{font-size:1.5rem}
+  .pc-title{font-size:12px}
+  .pc-desc{font-size:11.5px}
+  .step-num{width:26px;height:26px;font-size:12px;border-radius:7px;flex-shrink:0}
+  .step-title{font-size:12.5px}
+  .step-desc{font-size:12px}
+  .formula-text{font-size:1rem}
+  .formula-sub{font-size:11px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  .quiz-q{font-size:12.5px}
+  .quiz-toggle{font-size:11.5px;padding:6px 15px}
+  .quiz-ans{font-size:13px}
+  .chip,.chip-g,.chip-r,.chip-a,.chip-b,.chip-t{font-size:10.5px;padding:3px 10px}
+}
+/* 보충 그림 */
+.fig{margin:.8rem 0;padding:16px;background:#fff;border:1.5px solid #c3d3f2;border-radius:var(--radius)}
+.fig svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+body{word-break:keep-all;overflow-wrap:anywhere}
+.fig text{font-family:inherit;font-size:13px}
+.fig p{text-align:center;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+/* 중3 보충 */
+.ls{margin:.5rem 0;padding-left:1.1rem;line-height:1.8}.ls li{margin:4px 0}
+.nw{white-space:nowrap}.eq{display:inline-block;max-width:100%}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}sup{font-size:.72em;line-height:0;vertical-align:.45em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.3}.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.acc-body p{margin:8px 0;line-height:1.8}
+.formula-text{font-style:normal!important}
+.acc-body>.ls{font-size:13px}
+.table-wrap td:first-child .hp{word-break:keep-all}
+.table-wrap .eq,.nb{white-space:nowrap}
+.table-wrap th,.table-wrap td{overflow-wrap:break-word;word-break:keep-all}
+figure.fig figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>(function(){if(new URLSearchParams(location.search).get('student')!=='1')return;var here=location.pathname;function cross(a){var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#')return false;if(/^(javascript:|mailto:|tel:|sms:)/i.test(raw.trim()))return false;try{return new URL(a.href,location.href).pathname!==here;}catch(e){return false;}}function lock(){document.querySelectorAll('a[href]').forEach(function(a){if(!cross(a))return;a.removeAttribute('href');a.style.pointerEvents='none';a.style.cursor='default';a.setAttribute('aria-disabled','true');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock);else lock();document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&cross(a)){e.preventDefault();e.stopPropagation();}},true);})();</script></head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="index.html" class="header-left">
+    <div class="logo-mark">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
+        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <span class="brand-name" style="font-size:clamp(11px,3vw,14px);line-height:1.15">인후쌤의 과학 수업 관리 시스템</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div class="header-badge"><span class="dot-ind"></span>ONLINE</div>
+    <button class="back-btn" onclick="history.back()">← 뒤로</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
+      <a href="middle-science3.html" class="bc-item">중학 과학 3</a><span class="bc-sep">›</span>
+      <span class="bc-current">🧪 Ⅰ. 화학 반응의 규칙성</span>
+    </div>
+    <div class="hero-eyebrow">🧪 중학 과학 3 · 비상교육 · 1단원</div>
+    <div class="hero-title">Ⅰ. 화학 반응의 규칙성</div>
+    <div class="hero-desc">비상교육 교과서 순서대로 소단원별로 정리했습니다.</div>
+    <div class="hero-stats"><div class="hero-stat-card"><div class="hs-num">3</div><div class="hs-lbl">중단원</div></div><div class="hero-stat-card"><div class="hs-num">8</div><div class="hs-lbl">소단원</div></div><div class="hero-stat-card"><div class="hs-num">8</div><div class="hs-lbl">확인 문제</div></div><div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showUnit(1,this)">🧪 중단원1 · 화학 변화와 화학 반응식</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">⚖️ 중단원2 · 화학 반응의 규칙</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">🔥 중단원3 · 화학 반응과 열에너지</button>
+  </div>
+</div>
+
+<div class="content-wrap">
+<div id="unit1" class="unit-section visible">
+  <div class="unit-banner">
+    <div class="ub-emoji">🧪</div>
+    <div>
+      <div class="ub-num">중단원 01</div>
+      <div class="ub-title">화학 변화와 화학 반응식</div>
+      <div class="ub-desc">물리 변화와 화학 변화를 구별하고, 화학 반응을 화학 반응식으로 표현합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit1-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">주변에서 일어나는 물질의 변화</div>
+          <div class="acc-hdesc">물리 변화 · 화학 변화 · 양초가 탈 때의 변화</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="sec-title">물리 변화와 화학 변화</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>물리 변화</th><th>화학 변화</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">뜻</span></td><td>물질의 성질은 변하지 않으면서 모양이나 상태가 변하는 것</td><td>물질의 성질이 변해 처음 물질과는 성질이 다른 새로운 물질로 변하는 것</td></tr>
+<tr><td><span class="hp">물질의 성질</span></td><td>변하지 않는다</td><td>변한다</td></tr>
+<tr><td><span class="hp">예</span></td><td>얼음이 녹는다, 물이 끓는다, 철사가 구부러진다, 유리컵이 깨진다</td><td>종이가 탄다, 김치가 익는다, 쇠못이 녹슨다, 깎아 둔 사과가 갈색으로 변한다</td></tr>
+</tbody>
+</table></div>
+<div class="concept-box">
+<div class="cb-title">화학 변화가 일어났을 때 볼 수 있는 모습</div>
+<ul class="ls"><li>물질의 <span class="hp">냄새나 색</span>이 변하기도 한다.</li><li><span class="hp">빛과 열</span>이 발생하기도 한다.</li></ul>
+</div>
+<div class="sec-title">두 변화가 함께 일어나는 예: 양초</div>
+<div class="table-wrap"><table>
+<thead><tr><th>모습</th><th>변화</th><th>까닭</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">양초가 녹는다</span></td><td>물리 변화</td><td>상태만 변한다</td></tr>
+<tr><td><span class="hp">양초가 탄다</span></td><td>화학 변화</td><td>빛과 열을 내면서 다른 물질로 변한다</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>얼음이 녹아 물이 되어도 색, 끓는점과 같은 물의 성질은 변하지 않는다. 상태가 변했다고 새로운 물질이 된 것은 아니다.</li><li>깎아 둔 사과가 갈색으로 변하는 것은 사과에 들어 있는 성분이 <span class="hp">산소와 반응</span>하여 성질이 변하기 때문이다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">캠핑장에서 다음과 같은 변화를 보았다. 화학 변화를 모두 고르고, 그렇게 판단한 까닭을 쓰시오.<br>(가) 장작이 빛과 열을 내며 탔다.<br>(나) 아이스박스 속 얼음이 녹아 물이 되었다.<br>(다) 양초가 녹아 흘러내렸다.<br>(라) 깎아 둔 사과가 갈색으로 변했다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가), (라). 처음 물질과는 성질이 다른 새로운 물질로 변했기 때문이다</strong><br><br>장작이 타는 것과 사과가 산소와 반응하여 갈색으로 변하는 것은 물질의 성질이 변하는 화학 변화이다. 얼음이 녹는 것과 양초가 녹는 것은 성질은 변하지 않고 상태만 변하는 물리 변화이다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit1-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">새로운 물질을 생성하는 화학 변화</div>
+          <div class="acc-hdesc">탄산수소 나트륨과 식초의 반응 · 석회수의 변화</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">화학 변화의 특징</div>
+화학 변화에서는 처음 물질과 <span class="hp">성질이 다른 새로운 물질</span>이 생성된다.
+</div>
+<div class="sec-title">탐구: 탄산수소 나트륨과 식초의 반응</div>
+<div class="table-wrap"><table>
+<thead><tr><th>관찰한 곳</th><th>일어난 변화</th><th>알 수 있는 것</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">삼각 플라스크</span></td><td>기체가 발생한다</td><td>탄산수소 나트륨과 식초가 반응하여 이산화 탄소가 생성된다</td></tr>
+<tr><td><span class="hp">집기병 속 석회수</span></td><td>뿌옇게 흐려진다</td><td>석회수와 이산화 탄소가 반응하여 물에 녹지 않는 탄산 칼슘이 생성된다</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="새로운 물질이 생성되었음을 석회수로 확인한다"><rect x="8" y="34" width="104" height="60" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="60.0" y="61.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">탄산수소 나트륨</text><text x="60.0" y="76.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">+ 식초</text><line x1="114" y1="64" x2="132.0" y2="64.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="140,64 132.0,68.5 132.0,59.5" fill="#1d4fb8"/><rect x="142" y="34" width="84" height="60" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="184.0" y="61.0" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">이산화 탄소</text><text x="184.0" y="76.0" fill="#065f46" text-anchor="middle" font-weight="500" font-size="12">기체 발생</text><line x1="228" y1="64" x2="244.0" y2="64.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="252,64 244.0,68.5 244.0,59.5" fill="#1d4fb8"/><rect x="254" y="34" width="98" height="60" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="303.0" y="61.0" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">석회수</text><text x="303.0" y="76.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">뿌옇게 흐려짐</text><text x="60" y="118" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">삼각 플라스크</text><text x="184" y="118" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">고무관으로 이동</text><text x="303" y="118" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">집기병</text><text x="303" y="136" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">탄산 칼슘 생성</text></svg><figcaption>새로운 물질이 생성되었음을 석회수로 확인한다</figcaption></figure>
+<div class="blue-box">
+<div class="cb-title">🌱 생활 속 예</div>
+<ul class="ls"><li>발포 바이타민을 물에 넣으면 기체가 발생한다. 화학 변화가 일어나 새로운 물질이 생성되기 때문이다.</li><li>자전거를 오랫동안 세워 두면 철이 공기 중의 산소, 수분과 반응하여 녹슨다.</li></ul>
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>이 실험에서는 화학 변화가 <span class="hp">두 번</span> 일어난다. 삼각 플라스크에서는 이산화 탄소가, 집기병에서는 탄산 칼슘이 새로 생성된다.</li><li>석회수가 뿌옇게 흐려진 것은 이산화 탄소가 뿌연 기체여서가 아니라, 물에 녹지 않는 탄산 칼슘이 생성되었기 때문이다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">탄산수소 나트륨과 식초가 반응할 때 발생한 기체를 석회수에 넣었더니 석회수가 뿌옇게 흐려졌다. 발생한 기체와 석회수에서 새로 생성된 물질을 차례대로 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 이산화 탄소, 탄산 칼슘</strong><br><br>석회수는 이산화 탄소와 반응하여 물에 녹지 않는 탄산 칼슘을 생성하므로 뿌옇게 흐려진다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit1-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03</div>
+          <div class="acc-htitle">화학 반응을 표현하는 화학 반응식</div>
+          <div class="acc-hdesc">화학 반응 · 계수 맞추기 · 계수의 비와 입자 수의 비</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">화학 반응</div>
+<span class="hp">화학 변화가 일어나는 과정</span>을 화학 반응이라고 한다. 화학 반응이 일어날 때 <span class="hp">원자의 종류와 수는 변하지 않고 원자의 배열이 달라져</span> 새로운 물질이 생성된다.
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">반응물</span></td><td>화학 반응이 일어나기 전 물질</td></tr>
+<tr><td><span class="hp">생성물</span></td><td>화학 반응 후 새롭게 만들어진 물질</td></tr>
+<tr><td><span class="hp">화학식</span></td><td>물질을 이루는 원자의 종류와 수를 원소 기호와 숫자로 나타낸 식</td></tr>
+<tr><td><span class="hp">화학 반응식</span></td><td>화학식을 이용하여 화학 반응을 표현한 것</td></tr>
+<tr><td><span class="hp">계수</span></td><td>화학 반응식에서 화학식 앞에 있는 숫자</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 140" role="img" aria-label="물 생성 반응 모형: 원자의 종류와 수는 그대로이고 배열이 달라진다"><circle cx="28" cy="44" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="28" y="48" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="44" cy="44" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="44" y="48" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="76" cy="44" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="76" y="48" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="92" cy="44" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="92" y="48" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="114" y="49" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="18">+</text><circle cx="140" cy="44" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="140" y="48" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="160" cy="44" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="160" y="48" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><line x1="186" y1="44" x2="214.0" y2="44.0" stroke="#64748b" stroke-width="2"/><polygon points="222,44 214.0,48.5 214.0,39.5" fill="#64748b"/><circle cx="241" cy="49" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="241" y="53" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="267" cy="49" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="267" y="53" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="254" cy="37" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="254" y="41" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="299" cy="49" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="299" y="53" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="325" cy="49" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="325" y="53" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="312" cy="37" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="312" y="41" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="60" y="82" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">수소</text><text x="150" y="82" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">산소</text><text x="284" y="82" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">물</text><rect x="16" y="96" width="160" height="30" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="96.0" y="115.5" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">반응물</text><rect x="228" y="96" width="112" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="284.0" y="115.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">생성물</text></svg><figcaption>물 생성 반응 모형: 원자의 종류와 수는 그대로이고 배열이 달라진다</figcaption></figure>
+<div class="sec-title">화학 반응식으로 표현하는 방법</div>
+<div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>하는 일</th><th>물 생성 반응</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">1단계</span></span></td><td>반응물은 화살표 왼쪽, 생성물은 오른쪽에 적고, 두 가지 이상이면 +로 연결한다</td><td><span class="nb">수소 + 산소 → 물</span></td></tr>
+<tr><td><span class="hp"><span class="nb">2단계</span></span></td><td>반응물과 생성물을 화학식으로 표현한다</td><td><span class="eq"><span class="nw">H<sub>2</sub></span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">H<sub>2</sub>O</span></span></td></tr>
+<tr><td><span class="hp"><span class="nb">3단계</span></span></td><td>반응 전후에 원자의 종류와 수가 같도록 계수를 맞춘다</td><td><span class="eq"><span class="nw">2H<sub>2</sub></span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">2H<sub>2</sub>O</span></span></td></tr>
+</tbody>
+</table></div>
+<div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+<span class="eq"><span class="nw">H<sub>2</sub></span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">H<sub>2</sub>O</span></span>의 계수를 맞춰 보자.<br><br>
+<strong>1단계:</strong> 산소 원자는 반응 전 2개, 반응 후 1개이다. 물의 계수를 2로 한다.<br>
+<strong>2단계:</strong> 생성물의 수소 원자가 4개가 되었으므로 수소의 계수를 2로 한다.<br>
+<strong>3단계:</strong> 확인하면 반응 전후 모두 수소 원자 4개, 산소 원자 2개이다.
+</div>
+<p>산화 칼슘과 물이 반응해 수산화 칼슘을 생성하는 반응은 <span class="eq"><span class="nw">CaO</span> + <span class="nw">H<sub>2</sub>O</span> → <span class="nw">Ca(OH)<sub>2</sub></span></span>로 표현한다.</p>
+<div class="sec-title">화학 반응식으로 알 수 있는 것</div>
+<ul class="ls"><li>반응물과 생성물의 <span class="hp">종류</span></li><li>계수의 비 = 반응물과 생성물의 <span class="hp">입자 수의 비</span></li></ul>
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="암모니아 생성 반응에서 계수의 비와 입자 수의 비"><circle cx="30" cy="40" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="30" y="44" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="50" cy="40" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="50" y="44" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><text x="72" y="45" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="18">+</text><circle cx="100" cy="22" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="100" y="26" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="116" cy="22" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="116" y="26" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="100" cy="44" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="100" y="48" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="116" cy="44" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="116" y="48" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="100" cy="66" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="100" y="70" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="116" cy="66" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="116" y="70" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><line x1="140" y1="44" x2="170.0" y2="44.0" stroke="#64748b" stroke-width="2"/><polygon points="178,44 170.0,48.5 170.0,39.5" fill="#64748b"/><circle cx="208" cy="46" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="208" y="50" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="236" cy="46" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="236" y="50" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="222" cy="35" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="222" y="39" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="222" cy="53" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="222" y="57" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="272" cy="46" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="272" y="50" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="300" cy="46" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="300" y="50" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="286" cy="35" r="12" fill="#3b6fd6" stroke="#334155" stroke-width="1"/><text x="286" y="39" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">N</text><circle cx="286" cy="53" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="286" y="57" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="40" y="98" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">질소 1개</text><text x="108" y="98" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">수소 3개</text><text x="254" y="98" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">암모니아 2개</text><rect x="20" y="112" width="320" height="28" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="130.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">계수의 비 1&nbsp;:&nbsp;3&nbsp;:&nbsp;2 = 입자 수의 비 1&nbsp;:&nbsp;3&nbsp;:&nbsp;2</text></svg><figcaption>암모니아 생성 반응에서 계수의 비와 입자 수의 비</figcaption></figure>
+<div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw">N<sub>2</sub></span> + <span class="nw">3H<sub>2</sub></span> → <span class="nw">2NH<sub>3</sub></span></span></div>
+<div class="formula-sub">질소 분자 1개와 수소 분자 3개가 반응하여 암모니아 분자 2개가 생성된다</div>
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>계수는 간단한 정수로 나타내고, 1이면 생략한다.</li><li>원자의 수는 반응 전후에 같지만 <span class="hp">분자의 수는 달라질 수 있다</span>. 암모니아 생성 반응에서는 분자 4개가 반응하여 2개가 생성된다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">암모니아 생성 반응에서 질소 분자 3개가 모두 반응할 때 필요한 수소 분자의 수와 생성되는 암모니아 분자의 수를 구하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 수소 분자 9개, 암모니아 분자 6개</strong><br><br>계수의 비가 1&nbsp;:&nbsp;3&nbsp;:&nbsp;2이므로 입자 수의 비도 1&nbsp;:&nbsp;3&nbsp;:&nbsp;2이다. 질소가 3개이면 수소는 9개, 암모니아는 6개이다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="unit2" class="unit-section">
+  <div class="unit-banner">
+    <div class="ub-emoji">⚖️</div>
+    <div>
+      <div class="ub-num">중단원 02</div>
+      <div class="ub-title">화학 반응의 규칙</div>
+      <div class="ub-desc">화학 반응에서 성립하는 질량과 부피의 규칙을 실험 자료와 모형으로 설명합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit2-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">화학 반응에서 보존되는 질량</div>
+          <div class="acc-hdesc">질량 보존 법칙 · 질량이 보존되는 까닭 · 연소와 질량</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">질량 보존 법칙</div>
+화학 반응이 일어날 때 <span class="hp">반응물의 전체 질량과 생성물의 전체 질량은 같다</span>.
+</div>
+<div class="sec-title">탐구: 화학 반응 전후의 질량</div>
+<div class="table-wrap"><table>
+<thead><tr><th>반응</th><th>관찰 결과</th><th>전체 질량</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">아이오딘화 칼륨 수용액과 질산 은 수용액</span></td><td>노란색 앙금인 아이오딘화 은이 생성된다</td><td><span class="nb">변하지 않는다</span></td></tr>
+<tr><td><span class="hp">달걀 껍데기와 묽은 염산</span></td><td>이산화 탄소 기체가 발생한다</td><td><span class="nb">변하지 않는다</span></td></tr>
+</tbody>
+</table></div>
+<ul class="ls"><li><span class="hp">앙금</span>: 일반적으로 용매에 녹지 않고 가라앉는 물질</li><li><span class="hp">염산</span>: 수소와 염소가 결합한 물질인 염화 수소가 물에 녹은 용액</li></ul>
+<div class="sec-title">질량 보존 법칙이 성립하는 까닭</div>
+<p>화학 반응이 일어날 때 물질을 구성하는 원자의 배열은 달라지지만, <span class="hp">원자의 종류와 수는 변하지 않는다</span>. 원자가 없어지거나 새로 생기지 않으므로 전체 질량이 변하지 않는다.</p>
+<figure class="fig"><svg viewBox="0 0 360 158" role="img" aria-label="메테인 연소 반응 모형: 원자의 배열만 달라지고 종류와 수는 그대로이다"><circle cx="40" cy="27" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="40" y="31" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="40" cy="65" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="40" y="69" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="21" cy="46" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="21" y="50" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="59" cy="46" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="59" y="50" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="40" cy="46" r="12" fill="#334155" stroke="#334155" stroke-width="1"/><text x="40" y="50" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><text x="80" y="51" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">+</text><circle cx="110" cy="32" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="110" y="36" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="130" cy="32" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="130" y="36" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="110" cy="62" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="110" y="66" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="130" cy="62" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="130" y="66" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><line x1="152" y1="46" x2="176.0" y2="46.0" stroke="#64748b" stroke-width="2"/><polygon points="184,46 176.0,50.5 176.0,41.5" fill="#64748b"/><circle cx="203" cy="46" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="203" y="50" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="241" cy="46" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="241" y="50" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="222" cy="46" r="11" fill="#334155" stroke="#334155" stroke-width="1"/><text x="222" y="50" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">C</text><text x="268" y="51" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">+</text><circle cx="295" cy="37" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="295" y="41" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="321" cy="37" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="321" y="41" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="308" cy="25" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="308" y="29" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="295" cy="73" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="295" y="77" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="321" cy="73" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="321" y="77" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="308" cy="61" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="308" y="65" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="40" y="98" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">메테인</text><text x="120" y="98" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">산소</text><text x="222" y="98" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">이산화 탄소</text><text x="308" y="98" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">물</text><rect x="4" y="110" width="168" height="42" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="88.0" y="128.0" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">반응 전</text><text x="88.0" y="143.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">탄소 1, 수소 4, 산소 4</text><rect x="188" y="110" width="168" height="42" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="272.0" y="128.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">반응 후</text><text x="272.0" y="143.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">탄소 1, 수소 4, 산소 4</text></svg><figcaption>메테인 연소 반응 모형: 원자의 배열만 달라지고 종류와 수는 그대로이다</figcaption></figure>
+<div class="sec-title">질량이 달라진 것처럼 보이는 반응</div>
+<div class="table-wrap"><table>
+<thead><tr><th>반응</th><th>측정한 질량</th><th>까닭</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">뚜껑을 닫지 않은 병에서 탄산 칼슘과 염산의 반응</span></td><td>반응 전보다 작게 측정된다</td><td>발생한 이산화 탄소가 공기 중으로 날아간다</td></tr>
+<tr><td><span class="hp">종이의 연소</span></td><td>남은 재의 질량이 처음 종이보다 작다</td><td>이산화 탄소, 수증기 등의 기체가 공기 중으로 날아간다</td></tr>
+<tr><td><span class="hp">강철 솜의 연소</span></td><td>산화 철의 질량이 처음 강철 솜보다 크다</td><td>철이 공기 중의 산소와 결합한다</td></tr>
+</tbody>
+</table></div>
+<div class="formula-box">
+<div class="formula-text"><span class="eq"><span class="nw">CaCO<sub>3</sub></span> + <span class="nw">2HCl</span> → <span class="nw">CaCl<sub>2</sub></span> + <span class="nw">CO<sub>2</sub></span> + <span class="nw">H<sub>2</sub>O</span></span></div>
+<div class="formula-sub">탄산 칼슘과 염산이 반응하면 염화 칼슘, 이산화 탄소, 물이 생성된다</div>
+</div>
+<div class="blue-box">
+<div class="cb-title">🌱 질량 보존 법칙의 발견</div>
+라부아지에는 산화 수은을 분해하여 얻은 수은과 산소의 전체 질량이 분해 전 산화 수은의 질량과 같다는 것을 실험으로 확인했다.
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>종이나 강철 솜이 연소할 때에도 질량 보존 법칙은 성립한다. <span class="hp">날아간 기체나 결합한 산소의 질량까지</span> 더해서 비교해야 한다.</li><li>달걀 껍데기의 주성분은 탄산 칼슘이다. 이 실험에서 병의 뚜껑을 꽉 막는 것은 발생한 기체가 빠져나가지 않게 하기 위해서이다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">달걀 껍데기와 묽은 염산이 든 병의 전체 질량이 반응 전 85.0&nbsp;g이었다. 뚜껑을 열고 반응시켰더니 반응 후 84.2&nbsp;g이 되었다. 공기 중으로 날아간 이산화 탄소의 질량과, 뚜껑을 꽉 막고 같은 실험을 했을 때 반응 후 전체 질량을 차례대로 구하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 0.8&nbsp;g, 85.0&nbsp;g</strong><br><br>뚜껑을 열면 발생한 이산화 탄소가 날아간 만큼 질량이 작게 측정되므로 85.0&nbsp;g − 84.2&nbsp;g = 0.8&nbsp;g이다. 뚜껑을 꽉 막으면 기체가 빠져나가지 못하므로 질량 보존 법칙에 따라 85.0&nbsp;g 그대로이다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit2-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">화합물을 구성하는 원소의 질량비</div>
+          <div class="acc-hdesc">일정 성분비 법칙 · 산화 구리(Ⅱ)와 물의 질량비</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">일정 성분비 법칙</div>
+화합물을 구성하는 <span class="hp">성분 원소 사이에는 일정한 질량비가 성립한다</span>.
+</div>
+<ul class="ls"><li><span class="hp">화합물</span>: 두 종류 이상의 원소가 결합하여 이루어진 물질. 물(<span class="nw">H<sub>2</sub>O</span>)이 그 예이다.</li></ul>
+<div class="sec-title">탐구: 구리와 산소의 질량 관계</div>
+<p>구리를 가열하면 공기 중의 산소와 반응하여 산화 구리(Ⅱ)가 생성된다. 반응한 산소의 질량은 산화 구리(Ⅱ)의 질량에서 구리의 질량을 빼서 구한다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>구리 <span class="nb" style="text-transform:none">(g)</span></th><th>산화 구리(Ⅱ) <span class="nb" style="text-transform:none">(g)</span></th><th>산소 <span class="nb" style="text-transform:none">(g)</span></th><th>구리 : 산소</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">1.2</span></td><td>1.5</td><td>0.3</td><td>4&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">2.0</span></td><td>2.5</td><td>0.5</td><td>4&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">2.8</span></td><td>3.5</td><td>0.7</td><td>4&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">3.6</span></td><td>4.5</td><td>0.9</td><td>4&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">4.4</span></td><td>5.5</td><td>1.1</td><td>4&nbsp;:&nbsp;1</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 216" role="img" aria-label="구리의 질량이 커질수록 반응하는 산소의 질량도 비례하여 커진다"><line x1="58" y1="136.0" x2="127.6" y2="136.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="127.6" y1="172" x2="127.6" y2="136.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="58" y1="112.0" x2="174.0" y2="112.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="174.0" y1="172" x2="174.0" y2="112.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="58" y1="88.0" x2="220.4" y2="88.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="220.4" y1="172" x2="220.4" y2="88.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="58" y1="64.0" x2="266.8" y2="64.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="266.8" y1="172" x2="266.8" y2="64.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="58" y1="40.0" x2="313.2" y2="40.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="313.2" y1="172" x2="313.2" y2="40.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><line x1="58" y1="172" x2="338.0" y2="172.0" stroke="#64748b" stroke-width="1.5"/><polygon points="346,172 338.0,176.5 338.0,167.5" fill="#64748b"/><line x1="58" y1="172" x2="58.0" y2="32.0" stroke="#64748b" stroke-width="1.5"/><polygon points="58,24 62.5,32.0 53.5,32.0" fill="#64748b"/><line x1="58" y1="172" x2="313.2" y2="40.0" stroke="#1d4fb8" stroke-width="2.5"/><circle cx="127.6" cy="136.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="127.6" y="190" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">1.2</text><text x="50" y="140.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0.3</text><circle cx="174.0" cy="112.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="174.0" y="190" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">2.0</text><text x="50" y="116.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0.5</text><circle cx="220.4" cy="88.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="220.4" y="190" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">2.8</text><text x="50" y="92.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0.7</text><circle cx="266.8" cy="64.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="266.8" y="190" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">3.6</text><text x="50" y="68.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0.9</text><circle cx="313.2" cy="40.0" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="313.2" y="190" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">4.4</text><text x="50" y="44.5" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">1.1</text><text x="50" y="190" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">0</text><text x="58" y="15" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">산소의 질량(g)</text><text x="200" y="210" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">구리의 질량(g)</text></svg><figcaption>구리의 질량이 커질수록 반응하는 산소의 질량도 비례하여 커진다</figcaption></figure>
+<div class="sec-title">일정 성분비 법칙이 성립하는 까닭</div>
+<p>화합물을 구성하는 <span class="hp">원자의 질량비와 개수비가 일정하기</span> 때문이다. 물 분자로 확인해 보자.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>물 분자</th><th>수소 : 산소</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">원자 1개의 질량비</span></td><td>1&nbsp;:&nbsp;16</td></tr>
+<tr><td><span class="hp">원자의 개수비</span></td><td>2&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">성분 원소의 질량비</span></td><td>(2 × 1) : (1 × 16) = 1&nbsp;:&nbsp;8</td></tr>
+</tbody>
+</table></div>
+<p>원자들이 일정한 개수비로 결합하므로 각 화합물은 <span class="hp">고유한 화학식</span>으로 표현할 수 있다. 수소 원자와 산소 원자가 2&nbsp;:&nbsp;1로 결합하는 물은 <span class="nw">H<sub>2</sub>O</span>, 구리와 산소가 1&nbsp;:&nbsp;1로 결합하는 산화 구리(Ⅱ)는 <span class="nw">CuO</span>이다.</p>
+<div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+암모니아(<span class="nw">NH<sub>3</sub></span>)를 구성하는 질소와 수소의 질량비를 구해 보자. (질소 원자 1개와 수소 원자 1개의 질량비는 14&nbsp;:&nbsp;1)<br><br>
+<strong>1단계:</strong> 암모니아 분자를 구성하는 질소 원자와 수소 원자의 개수비는 1&nbsp;:&nbsp;3이다.<br>
+<strong>2단계:</strong> 질소 : 수소의 질량비는 (1 × 14) : (3 × 1) = 14&nbsp;:&nbsp;3이다.
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>4&nbsp;:&nbsp;1은 구리와 <span class="hp">산소</span>의 질량비이다. 구리와 산화 구리(Ⅱ)의 질량비로 착각하지 않는다.</li><li>원자의 개수비와 성분 원소의 질량비는 다르다. 물에서 수소와 산소의 개수비는 2&nbsp;:&nbsp;1이지만 질량비는 1&nbsp;:&nbsp;8이다.</li><li>산화 구리에는 산소와 구리의 결합 비율에 따라 산화 구리(Ⅰ)(<span class="nw">Cu<sub>2</sub>O</span>)과 산화 구리(Ⅱ)(<span class="nw">CuO</span>)의 두 종류가 있다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">마그네슘 4.5&nbsp;g을 모두 연소시켰더니 산화 마그네슘 7.5&nbsp;g이 생성되었다. 산화 마그네슘 20&nbsp;g을 얻으려면 마그네슘과 산소가 각각 몇 g 반응해야 하는지 구하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 마그네슘 12&nbsp;g, 산소 8&nbsp;g</strong><br><br>마그네슘 4.5&nbsp;g과 반응한 산소는 7.5&nbsp;g − 4.5&nbsp;g = 3.0&nbsp;g이므로 마그네슘과 산소의 질량비는 3&nbsp;:&nbsp;2이다. 따라서 마그네슘 : 산소 : 산화 마그네슘 = 3&nbsp;:&nbsp;2&nbsp;:&nbsp;5이고, 산화 마그네슘이 20&nbsp;g이면 마그네슘은 12&nbsp;g, 산소는 8&nbsp;g이다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit2-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03</div>
+          <div class="acc-htitle">기체 반응에서 기체의 부피비</div>
+          <div class="acc-hdesc">기체 반응 법칙 · 부피비와 계수의 비 · 같은 부피 속 분자 수</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">기체 반응 법칙</div>
+일정한 온도와 압력에서 기체가 반응하여 새로운 기체를 생성할 때 <span class="hp">각 기체의 부피 사이에는 간단한 정수비가 성립한다</span>.
+</div>
+<div class="sec-title">자료 해석: 수증기 생성 반응</div>
+<div class="table-wrap"><table>
+<thead><tr><th>넣은 수소 <span class="nb" style="text-transform:none">(mL)</span></th><th>넣은 산소 <span class="nb" style="text-transform:none">(mL)</span></th><th>생성된 수증기 <span class="nb" style="text-transform:none">(mL)</span></th><th>남은 기체</th><th><span class="nb">반응한</span><br><span class="nb">수소 : 산소</span></th></tr></thead>
+<tbody>
+<tr><td><span class="hp">20</span></td><td>20</td><td>20</td><td>산소 10&nbsp;mL</td><td>20&nbsp;:&nbsp;10 = 2&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">20</span></td><td>40</td><td>20</td><td>산소 30&nbsp;mL</td><td>20&nbsp;:&nbsp;10 = 2&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">40</span></td><td>20</td><td>40</td><td>없음</td><td>40&nbsp;:&nbsp;20 = 2&nbsp;:&nbsp;1</td></tr>
+<tr><td><span class="hp">40</span></td><td>10</td><td>20</td><td>수소 20&nbsp;mL</td><td>20&nbsp;:&nbsp;10 = 2&nbsp;:&nbsp;1</td></tr>
+</tbody>
+</table></div>
+<p>수소, 산소, 수증기의 부피비는 항상 <span class="hp">2&nbsp;:&nbsp;1&nbsp;:&nbsp;2</span>이고, 이는 화학 반응식의 계수의 비와 같다.</p>
+<div class="sec-title">부피비와 입자 수의 비</div>
+<p>같은 온도, 같은 압력에서 기체는 종류에 관계없이 <span class="hp">같은 부피 속에 같은 수의 분자</span>가 들어 있다. 따라서 반응물과 생성물이 모두 기체이면 계수의 비, 부피비, 입자 수의 비가 모두 같다.</p>
+<figure class="fig"><svg viewBox="0 0 360 136" role="img" aria-label="수증기 생성 반응: 같은 크기의 상자 안에 같은 수의 분자가 들어 있다"><rect x="14" y="10" width="50" height="50" rx="2" fill="#f5f8fe" stroke="#1d4fb8" stroke-width="1.5"/><rect x="64" y="10" width="50" height="50" rx="2" fill="#f5f8fe" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="31" cy="35" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="31" y="39" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="47" cy="35" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="47" y="39" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="81" cy="35" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="81" y="39" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="97" cy="35" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="97" y="39" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><text x="130" y="40" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">+</text><rect x="146" y="10" width="50" height="50" rx="2" fill="#f5f8fe" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="161" cy="35" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="161" y="39" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="181" cy="35" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="181" y="39" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><line x1="204" y1="35" x2="228.0" y2="35.0" stroke="#64748b" stroke-width="2"/><polygon points="236,35 228.0,39.5 228.0,30.5" fill="#64748b"/><rect x="244" y="10" width="50" height="50" rx="2" fill="#f5f8fe" stroke="#1d4fb8" stroke-width="1.5"/><rect x="294" y="10" width="50" height="50" rx="2" fill="#f5f8fe" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="256" cy="42" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="256" y="46" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="282" cy="42" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="282" y="46" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="269" cy="30" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="269" y="34" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><circle cx="306" cy="42" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="306" y="46" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="332" cy="42" r="9" fill="#ffffff" stroke="#334155" stroke-width="1"/><text x="332" y="46" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">H</text><circle cx="319" cy="30" r="12" fill="#dc2626" stroke="#334155" stroke-width="1"/><text x="319" y="34" fill="#fff" text-anchor="middle" font-weight="700" font-size="12">O</text><text x="64" y="80" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">수소 2H₂</text><text x="171" y="80" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">산소 O₂</text><text x="294" y="80" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">수증기 2H₂O</text><rect x="10" y="96" width="340" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="180.0" y="115.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">계수의 비 = 부피비 = 입자 수의 비 = 2&nbsp;:&nbsp;1&nbsp;:&nbsp;2</text></svg><figcaption>수증기 생성 반응: 같은 크기의 상자 안에 같은 수의 분자가 들어 있다</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>반응</th><th>화학 반응식</th><th>부피비</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">수증기 생성</span></td><td><span class="eq"><span class="nw">2H<sub>2</sub></span> + <span class="nw">O<sub>2</sub></span> → <span class="nw">2H<sub>2</sub>O</span></span></td><td><span class="nb">2&nbsp;:&nbsp;1&nbsp;:&nbsp;2</span></td></tr>
+<tr><td><span class="hp">암모니아 생성</span></td><td><span class="eq"><span class="nw">N<sub>2</sub></span> + <span class="nw">3H<sub>2</sub></span> → <span class="nw">2NH<sub>3</sub></span></span></td><td><span class="nb">1&nbsp;:&nbsp;3&nbsp;:&nbsp;2</span></td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🌱 기체 반응 법칙과 분자</div>
+아보가드로는 원자들이 모여 있는 분자를 생각해 냈다. 분자 개념 덕분에 원자가 쪼개지지 않는다는 생각과 어긋나지 않게 기체 반응 법칙을 설명할 수 있다.
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>기체 반응 법칙은 <span class="hp">기체 반응에서만</span> 적용된다. 탄산 칼슘과 염산의 반응은 이산화 탄소 기체가 발생하지만 반응물이 고체와 액체이므로 부피 사이에 일정한 정수비가 성립하지 않는다.</li><li>부피비는 넣은 부피가 아니라 <span class="hp">반응한 부피</span>로 구한다. 남은 기체는 빼고 계산한다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">일정한 온도와 압력에서 질소 40&nbsp;mL와 수소 90&nbsp;mL를 넣고 어느 한 기체가 모두 없어질 때까지 반응시켰다. 생성된 암모니아의 부피와 남은 기체의 종류와 부피를 구하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 암모니아 60&nbsp;mL, 질소 10&nbsp;mL</strong><br><br>질소 : 수소 : 암모니아의 부피비는 1&nbsp;:&nbsp;3&nbsp;:&nbsp;2이다. 수소 90&nbsp;mL가 모두 반응할 때 질소는 30&nbsp;mL가 필요하고 암모니아는 60&nbsp;mL가 생성된다. 따라서 질소가 40&nbsp;mL − 30&nbsp;mL = 10&nbsp;mL 남는다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="unit3" class="unit-section">
+  <div class="unit-banner">
+    <div class="ub-emoji">🔥</div>
+    <div>
+      <div class="ub-num">중단원 03</div>
+      <div class="ub-title">화학 반응과 열에너지</div>
+      <div class="ub-desc">화학 반응에서 열에너지가 출입함을 알고, 주변에서 이용하는 예를 찾습니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit3-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">화학 반응에서의 열에너지 출입</div>
+          <div class="acc-hdesc">발열 반응 · 흡열 반응 · 주변의 온도 변화</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">화학 반응과 열에너지</div>
+화학 반응이 일어날 때 열에너지가 <span class="hp">출입</span>한다. 열에너지를 방출하기도 하고 흡수하기도 한다.
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>발열 반응</th><th>흡열 반응</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">뜻</span></td><td>화학 반응이 일어날 때 주변으로 열에너지를 방출해 주변의 온도가 높아지는 반응</td><td>화학 반응이 일어날 때 주변에서 열에너지를 흡수해 주변의 온도가 낮아지는 반응</td></tr>
+<tr><td><span class="hp"><span class="nb">열에너지</span></span></td><td>주변으로 방출한다</td><td>주변에서 흡수한다</td></tr>
+<tr><td><span class="hp"><span class="nb">주변의</span><br><span class="nb">온도</span></span></td><td>높아진다</td><td>낮아진다</td></tr>
+<tr><td><span class="hp"><span class="nb">이용한</span><br><span class="nb">예</span></span></td><td>손난로: 철 가루가 공기 중의 산소와 반응한다</td><td>냉각 팩: 질산 암모늄이 물에 녹는다</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="발열 반응은 열에너지를 주변으로 방출하고, 흡열 반응은 주변에서 흡수한다"><text x="88" y="16" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">발열 반응: 열에너지 방출</text><rect x="4" y="67" width="52" height="30" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="30.0" y="86.5" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">반응물</text><line x1="58" y1="82" x2="110.0" y2="82.0" stroke="#64748b" stroke-width="2"/><polygon points="118,82 110.0,86.5 110.0,77.5" fill="#64748b"/><rect x="120" y="67" width="52" height="30" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="146.0" y="86.5" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">생성물</text><line x1="70" y1="60" x2="64.4" y2="41.6" stroke="#c2410c" stroke-width="2"/><polygon points="62,34 68.7,40.3 60.1,43.0" fill="#c2410c"/><line x1="70" y1="104" x2="64.4" y2="122.4" stroke="#c2410c" stroke-width="2"/><polygon points="62,130 60.1,121.0 68.7,123.7" fill="#c2410c"/><line x1="88" y1="60" x2="88.0" y2="42.0" stroke="#c2410c" stroke-width="2"/><polygon points="88,34 92.5,42.0 83.5,42.0" fill="#c2410c"/><line x1="88" y1="104" x2="88.0" y2="122.0" stroke="#c2410c" stroke-width="2"/><polygon points="88,130 83.5,122.0 92.5,122.0" fill="#c2410c"/><line x1="106" y1="60" x2="111.6" y2="41.6" stroke="#c2410c" stroke-width="2"/><polygon points="114,34 115.9,43.0 107.3,40.3" fill="#c2410c"/><line x1="106" y1="104" x2="111.6" y2="122.4" stroke="#c2410c" stroke-width="2"/><polygon points="114,130 107.3,123.7 115.9,121.0" fill="#c2410c"/><text x="88" y="150" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">주변의 온도가 높아진다</text><line x1="180" y1="8" x2="180" y2="152" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/><text x="272" y="16" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">흡열 반응: 열에너지 흡수</text><rect x="188" y="67" width="52" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="214.0" y="86.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">반응물</text><line x1="242" y1="82" x2="294.0" y2="82.0" stroke="#64748b" stroke-width="2"/><polygon points="302,82 294.0,86.5 294.0,77.5" fill="#64748b"/><rect x="304" y="67" width="52" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="330.0" y="86.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">생성물</text><line x1="246" y1="34" x2="251.6" y2="52.4" stroke="#1d4fb8" stroke-width="2"/><polygon points="254,60 247.3,53.7 255.9,51.0" fill="#1d4fb8"/><line x1="246" y1="130" x2="251.6" y2="111.6" stroke="#1d4fb8" stroke-width="2"/><polygon points="254,104 255.9,113.0 247.3,110.3" fill="#1d4fb8"/><line x1="272" y1="34" x2="272.0" y2="52.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="272,60 267.5,52.0 276.5,52.0" fill="#1d4fb8"/><line x1="272" y1="130" x2="272.0" y2="112.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="272,104 276.5,112.0 267.5,112.0" fill="#1d4fb8"/><line x1="298" y1="34" x2="292.4" y2="52.4" stroke="#1d4fb8" stroke-width="2"/><polygon points="290,60 288.1,51.0 296.7,53.7" fill="#1d4fb8"/><line x1="298" y1="130" x2="292.4" y2="111.6" stroke="#1d4fb8" stroke-width="2"/><polygon points="290,104 296.7,110.3 288.1,113.0" fill="#1d4fb8"/><text x="272" y="150" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">주변의 온도가 낮아진다</text></svg><figcaption>발열 반응은 열에너지를 주변으로 방출하고, 흡열 반응은 주변에서 흡수한다</figcaption></figure>
+<div class="sec-title">탐구: 열에너지 출입 확인하기</div>
+<p>온도에 따라 색이 변하는 <span class="hp">열 변색 붙임딱지</span>를 삼각 플라스크에 붙이고 색 변화를 관찰한다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>넣은 물질</th><th>붙임딱지</th><th>열에너지 출입</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">물과 염화 칼슘</span></td><td>체온용 (약 30 ℃ 전후에서 색이 변한다)</td><td>발열 반응이 일어나 주변의 온도가 높아진다</td></tr>
+<tr><td><span class="hp">수산화 바륨과 염화 암모늄</span></td><td>저온용 (10 ℃ 이하에서 색이 변한다)</td><td>흡열 반응이 일어나 주변의 온도가 낮아진다</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>흡열 반응은 열에너지를 흡수하므로 따뜻해진다고 생각하기 쉽다. <span class="hp">주변에서</span> 열에너지를 흡수하기 때문에 주변의 온도는 낮아진다.</li><li>손난로와 냉각 팩은 모두 안에서 반응이 일어나 온도가 변한다. 열에너지가 출입하는 방향이 반대일 뿐이다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q">구연산과 탄산수소 나트륨이 들어 있는 발포 바이타민을 물에 넣은 컵을 만졌더니 차가웠다. 이와 열에너지 출입 방향이 같은 것을 다음에서 고르고 까닭을 쓰시오.<br>(가) 염화 칼슘이 물에 용해될 때<br>(나) 수산화 바륨과 염화 암모늄이 반응할 때</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (나)</strong><br><br>컵이 차갑게 느껴진 것은 주변에서 열에너지를 흡수하는 흡열 반응이 일어났기 때문이다. (나)는 흡열 반응이고, (가)는 주변으로 열에너지를 방출하는 발열 반응이다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit3-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">열에너지가 출입하는 화학 반응 예</div>
+          <div class="acc-hdesc">냉각 장치 만들기 · 주변의 발열 반응과 흡열 반응</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">열에너지 출입의 이용</div>
+발열 반응은 <span class="hp">음식을 데우거나 난방</span>을 할 때, 흡열 반응은 <span class="hp">차갑게 할 때</span> 이용할 수 있다.
+</div>
+<div class="sec-title">탐구: 간단한 냉각 장치 만들기</div>
+<div class="flow">
+<div class="flow-box">물이 담긴<br>지퍼 백 넣기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">봉지 입구<br>밀봉하기</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">지퍼 백을<br>눌러 섞기</div>
+</div>
+<p>질산 암모늄이 담긴 봉지에 물이 담긴 지퍼 백을 넣고 입구를 밀봉한다. 지퍼 백을 손으로 눌러 물이 나오게 한 다음, 물과 질산 암모늄이 섞이게 한다.</p>
+<p>질산 암모늄이 물에 용해될 때 주변에서 열에너지를 흡수하므로 주변의 온도가 낮아진다. 이 장치를 가방 안쪽에 넣으면 간이 냉장 보관 가방으로 쓸 수 있다.</p>
+<div class="sec-title">주변에서 볼 수 있는 예</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>반응</th><th>이용하거나 나타나는 모습</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">발열 반응</span></td><td>메테인의 연소</td><td>메테인이 주성분인 도시가스가 연소할 때 방출하는 열에너지로 음식을 조리하거나 난방을 한다</td></tr>
+<tr><td><span class="hp">발열 반응</span></td><td>산화 칼슘과 물의 반응</td><td>발열 팩에 물을 부어 발열 도시락의 음식을 데운다</td></tr>
+<tr><td><span class="hp">발열 반응</span></td><td>나무의 연소</td><td>열에너지를 방출한다</td></tr>
+<tr><td><span class="hp">흡열 반응</span></td><td>탄산수소 나트륨의 분해</td><td>제빵 소다가 든 빵 반죽을 가열하면 이산화 탄소 기체가 발생하여 빵이 부풀어 오른다</td></tr>
+<tr><td><span class="hp">흡열 반응</span></td><td>질산 암모늄의 용해</td><td>냉각 팩이 차가워진다</td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🌱 더 알아보기</div>
+<ul class="ls"><li>철 산화물 등 몇 가지 금속 산화물과 알루미늄이 반응하면 열에너지를 방출해 온도가 약 3000 ℃까지 올라간다. 이를 이용하면 철을 매우 빠르게 녹여 용접할 수 있다.</li><li>순간접착제의 시아노아크릴레이트가 면장갑의 셀룰로스와 반응하면 열에너지를 방출한다. 그래서 면장갑을 끼고 사용하면 화상을 입을 수 있다.</li></ul>
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>빵을 구울 때 오븐이 뜨겁다고 해서 탄산수소 나트륨의 분해가 발열 반응인 것은 아니다. 탄산수소 나트륨은 <span class="hp">열에너지를 흡수해</span> 분해된다.</li><li>제빵 소다의 탄산수소 나트륨이 분해되면 이산화 탄소, 탄산 나트륨, 물이 생성된다. 빵을 부풀게 하는 것은 이 가운데 이산화 탄소 기체이다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q">다음 반응을 주변으로 열에너지를 방출하는 것과 주변에서 열에너지를 흡수하는 것으로 나누시오.<br>(가) 발열 팩에서 산화 칼슘과 물이 반응한다.<br>(나) 빵 반죽 속 탄산수소 나트륨이 분해된다.<br>(다) 가스레인지에서 도시가스가 연소한다.<br>(라) 냉각 팩에서 질산 암모늄이 물에 용해된다.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 방출하는 것은 (가), (다)이고 흡수하는 것은 (나), (라)이다</strong><br><br>산화 칼슘과 물의 반응, 도시가스의 주성분인 메테인의 연소는 발열 반응이다. 탄산수소 나트륨의 분해와 질산 암모늄의 용해는 흡열 반응이다. (나)는 가열할 때 일어나지만 열에너지를 흡수하는 반응이다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /content-wrap -->
+
+<script>
+function showUnit(n, btn) {
+  document.querySelectorAll('.unit-section').forEach(el => el.classList.remove('visible'));
+  document.getElementById('unit' + n).classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  window.scrollTo({top: document.querySelector('.tabs-wrap').offsetTop - 10, behavior:'smooth'});
+}
+
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) {
+    item.classList.add('open');
+    setTimeout(() => item.scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+  }
+}
+
+function toggleQuiz(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.style.display === 'block';
+  ans.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '정답 확인 ▼' : '정답 닫기 ▲';
+}
+
+const hashMap = {'#unit1':1,'#unit1-1':1,'#unit1-2':1,'#unit1-3':1,'#unit2':2,'#unit2-1':2,'#unit2-2':2,'#unit2-3':2,'#unit3':3,'#unit3-1':3,'#unit3-2':3};
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = location.hash;
+  if (hash && hashMap[hash]) {
+    const n = hashMap[hash];
+    const btn = document.querySelectorAll('.tab-btn')[n-1];
+    if (btn) showUnit(n, btn);
+    setTimeout(() => {
+      const el = document.querySelector(hash);
+      if (el) {
+        const hdr = el.querySelector('.acc-header');
+        if (hdr) hdr.click();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }, 400);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+});
+</script>
+</body>
+</html>

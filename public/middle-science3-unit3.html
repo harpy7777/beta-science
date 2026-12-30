@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="/auth-guard.js"></script>
+  <script src="/favicon.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel='icon' type='image/svg+xml' href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpolygon points='70,8 121,38 121,102 70,132 19,102 19,38' fill='none' stroke='%231d4fb8' stroke-width='8' stroke-linejoin='round'/%3E%3Cpolygon points='70,38 97,53 97,87 70,102 43,87 43,53' fill='none' stroke='%231d4fb8' stroke-width='4' stroke-linejoin='round' stroke-dasharray='10 6'/%3E%3Ccircle cx='70' cy='8' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='121' cy='38' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='121' cy='102' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='70' cy='132' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='19' cy='102' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='19' cy='38' r='10' fill='%231d4fb8'/%3E%3C/svg%3E">
+<title>인후쌤의 과학 수업 관리 시스템 · 수권과 해수의 순환</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  /* 인디고 계열 (중2 메인 팔레트) */
+  --ind-dark:    #163f94;
+  --ind-main:    #1d4fb8;
+  --ind-mid:     #1d4fb8;
+  --ind-light:   #1d4fb8;
+  --ind-bright:  #6f93dc;
+  --ind-tint:    #eef3fc;
+  --ind-tint2:   #e1eafa;
+  --ind-border:  #c3d3f2;
+  --ind-border2: #6f93dc;
+
+  /* 보조 색상 박스 */
+  --green:#059669; --green-bg:#ecfdf5; --green-border:#a7f3d0;
+  --blue2:#2563eb; --blue-bg:#eff6ff;  --blue-border:#bfdbfe;
+  --amber:#d97706; --amber-bg:#fffbeb; --amber-border:#fde68a;
+  --red:#dc2626;   --red-bg:#fef2f2;   --red-border:#fecaca;
+  --teal:#0f766e;  --teal-bg:#f0fdfa;  --teal-border:#99f6e4;
+
+  --text:#1d1d1f; --muted:#6e6e73; --dim:#aeaeb2;
+  --bg:#f7f9fd;   --white:#fff;
+  --radius-sm:10px; --radius:14px; --radius-lg:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+p{line-height:1.78;font-size:13.5px;margin:.4rem 0}
+
+/* HEADER */
+.header{background:#fff;border-bottom:1px solid #e0e7ff;padding:0 1rem;padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:500;box-shadow:0 1px 0 #e0e7ff}
+.header-left{display:flex;align-items:center;gap:9px;cursor:pointer;transition:opacity .15s}
+.header-left:hover{opacity:.75}
+.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--ind-mid) 0%,var(--ind-dark) 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(29,79,184,.32)}
+.brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px}
+.header-badge{display:flex;align-items:center;gap:5px;background:var(--ind-tint2);border:1px solid var(--ind-border);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--ind-dark);white-space:nowrap}
+.dot-ind{width:5px;height:5px;background:var(--ind-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.back-btn{padding:7px 14px;min-height:36px;background:transparent;border:1.5px solid var(--ind-border);border-radius:20px;font-size:12px;font-weight:700;color:var(--ind-dark);cursor:pointer;white-space:nowrap;transition:background .15s}
+.back-btn:hover{background:var(--ind-tint)}
+.back-btn:active{background:var(--ind-tint2)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--ind-dark) 0%,var(--ind-main) 55%,var(--ind-mid) 100%);padding:2.8rem 1.5rem 2.2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-deco{position:absolute;right:10%;top:15%;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.12);pointer-events:none}
+.hero-deco2{position:absolute;right:18%;top:25%;width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(255,255,255,.1);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.breadcrumb{display:flex;align-items:center;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap;justify-content:center}
+.bc-item{font-size:12px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;transition:color .15s}
+.bc-item:hover{color:#fff}
+.bc-sep{font-size:12px;color:rgba(255,255,255,.4)}
+.bc-current{font-size:12px;color:#fff;font-weight:700}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.hero-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
+.hero-desc{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.7;max-width:580px;margin:0 auto 1.8rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-stat-card{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.9rem 1.4rem;text-align:center;backdrop-filter:blur(6px);min-width:80px;transition:background .2s}
+.hero-stat-card:hover{background:rgba(255,255,255,.25)}
+.hs-num{font-size:1.8rem;font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:4px;font-weight:600;letter-spacing:.04em}
+
+/* TABS */
+.tabs-wrap{background:#fff;border-bottom:2px solid var(--ind-border);position:sticky;top:54px;z-index:400}
+.tabs-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;overflow-x:auto;justify-content:center;gap:4px;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{padding:13px 26px;font-size:13px;font-weight:700;color:var(--muted);border:none;background:none;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab-btn:hover{color:var(--ind-mid);background:var(--ind-tint)}
+.tab-btn.active{color:var(--ind-mid);border-bottom-color:var(--ind-mid)}
+
+/* CONTENT */
+.content-wrap{max-width:1100px;margin:0 auto;padding:1.8rem 1.5rem 5rem}
+.unit-section{display:none}
+.unit-section.visible{display:block}
+
+/* UNIT BANNER */
+.unit-banner{border-radius:var(--radius-lg);padding:1.4rem 1.8rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:1.2rem;background:linear-gradient(135deg,var(--ind-tint),var(--ind-tint2));border:2px solid var(--ind-border)}
+.ub-emoji{font-size:2.6rem;flex-shrink:0}
+.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ind-mid);margin-bottom:4px}
+.ub-title{font-size:1.25rem;font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
+.ub-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ACCORDION */
+.acc-list{display:flex;flex-direction:column;gap:12px}
+.acc-item{background:#fff;border:1.5px solid #e5e7eb;border-radius:var(--radius-lg);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:var(--ind-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:12px;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;transition:background .15s}
+.acc-header:hover{background:var(--ind-tint)}
+.acc-num{width:32px;height:32px;border-radius:10px;background:var(--ind-tint2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--ind-dark);flex-shrink:0;transition:background .2s}
+.acc-item.open .acc-num{background:var(--ind-mid);color:#fff}
+.acc-head-info{flex:1}
+.acc-subtitle{font-size:10px;font-weight:700;color:var(--ind-border2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.acc-item.open .acc-subtitle{color:var(--ind-mid)}
+.acc-htitle{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.acc-hdesc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.acc-chevron{font-size:16px;color:var(--dim);transition:transform .25s;flex-shrink:0}
+.acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--ind-mid)}
+.acc-body{display:none;padding:0 1.5rem 1.8rem;border-top:1px solid var(--ind-tint2)}
+.acc-item.open .acc-body{display:block}
+
+/* SECTION TITLE */
+.sec-title{font-size:12px;font-weight:800;color:var(--ind-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.4rem 0 .75rem;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:4px;height:16px;background:var(--ind-mid);border-radius:2px;display:block;flex-shrink:0}
+
+/* CONTENT BOXES — 인디고 테마 */
+.concept-box{background:var(--ind-tint);border:1.5px solid var(--ind-border);border-left:4px solid var(--ind-mid);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.concept-box .cb-title{font-weight:800;color:var(--ind-dark);font-size:14px;margin-bottom:.4rem}
+.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.green-box .cb-title{font-weight:800;color:#065f46;font-size:14px;margin-bottom:.4rem}
+.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.amber-box .cb-title{font-weight:800;color:#92400e;font-size:14px;margin-bottom:.4rem}
+.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.blue-box .cb-title{font-weight:800;color:#1e40af;font-size:14px;margin-bottom:.4rem}
+.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.red-box .cb-title{font-weight:800;color:#991b1b;font-size:14px;margin-bottom:.4rem}
+.teal-box{background:var(--teal-bg);border:1.5px solid var(--teal-border);border-left:4px solid var(--teal);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.teal-box .cb-title{font-weight:800;color:var(--teal);font-size:14px;margin-bottom:.4rem}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:.8rem 0;border-radius:var(--radius);border:1.5px solid var(--ind-border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--ind-tint2);padding:10px 14px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ind-dark)}
+tbody td{padding:10px 14px;border-top:1px solid #e5e7eb;line-height:1.6;vertical-align:top}
+tbody tr:hover td{background:var(--ind-tint)}
+
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.8rem 0}
+.flow-box{background:#fff;border:1.5px solid var(--ind-border);border-radius:8px;padding:7px 12px;font-weight:700;color:var(--ind-dark);text-align:center;font-size:12px;line-height:1.4}
+.flow-arrow{color:var(--ind-mid);font-size:18px;font-weight:900}
+
+/* POINT CARDS */
+.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:.8rem 0}
+.point-card{background:#fff;border:1.5px solid var(--ind-border);border-radius:var(--radius);padding:1rem;text-align:center;transition:border-color .2s,box-shadow .2s}
+.point-card:hover{border-color:var(--ind-mid);box-shadow:0 4px 12px rgba(29,79,184,.12)}
+.pc-icon{font-size:1.8rem;margin-bottom:6px}
+.pc-title{font-size:13px;font-weight:800;color:var(--ind-mid);margin-bottom:4px}
+.pc-desc{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* HIGHLIGHT */
+.hp{color:var(--ind-dark);font-weight:800}
+.hg{color:var(--green);font-weight:800}
+.ha{color:var(--amber);font-weight:800}
+.hb{color:var(--blue2);font-weight:800}
+.hr{color:var(--red);font-weight:800}
+.ht{color:var(--teal);font-weight:800}
+
+/* FORMULA */
+.formula-box{background:linear-gradient(135deg,var(--ind-tint),var(--ind-tint2));border:2px solid var(--ind-border);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;margin:.8rem 0;text-align:center}
+.formula-text{font-size:1.3rem;font-weight:900;color:var(--ind-dark);letter-spacing:-.01em;font-style:italic}
+.formula-sub{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:8px;margin:.8rem 0}
+.step-item{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1.5px solid #e5e7eb;border-radius:var(--radius);padding:.9rem 1.1rem;transition:border-color .2s}
+.step-item:hover{border-color:var(--ind-border)}
+.step-num{width:28px;height:28px;border-radius:8px;background:var(--ind-mid);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-content{flex:1}
+.step-title{font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* QUIZ */
+.quiz-wrap{background:linear-gradient(135deg,var(--ind-tint2),var(--ind-tint));border:1.5px solid var(--ind-border);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;margin-top:1.6rem}
+.quiz-label{font-size:11px;font-weight:800;color:var(--ind-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.quiz-q{font-size:14px;font-weight:700;color:var(--text);line-height:1.65;margin-bottom:.7rem}
+.quiz-toggle{background:var(--ind-mid);color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+.quiz-toggle:hover{background:var(--ind-dark)}
+.quiz-ans{display:none;margin-top:.8rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:10px;font-size:13.5px;color:var(--text);line-height:1.75;border:1px solid var(--ind-border)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0}
+.chip{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;background:var(--ind-tint2);color:var(--ind-dark);border:1px solid var(--ind-border)}
+.chip-g{background:var(--green-bg);color:#065f46;border-color:var(--green-border)}
+.chip-r{background:var(--red-bg);color:#991b1b;border-color:var(--red-border)}
+.chip-a{background:var(--amber-bg);color:#92400e;border-color:var(--amber-border)}
+.chip-b{background:var(--blue-bg);color:#1e40af;border-color:var(--blue-border)}
+.chip-t{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-border)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{padding:2rem 1rem 1.8rem}
+  .hero-title{font-size:1.45rem}
+  .hero-desc{font-size:13px}
+  .hero-eyebrow{font-size:10px;padding:4px 11px}
+  .hero-stats{gap:7px}
+  .hero-stat-card{min-width:68px;padding:.75rem .9rem}
+  .hs-num{font-size:1.45rem}
+  .hs-lbl{font-size:9px}
+  .tabs-inner{justify-content:flex-start;gap:0;padding:0 .5rem}
+  .tab-btn{padding:11px 13px;font-size:11.5px;border-radius:6px 6px 0 0}
+  .content-wrap{padding:1.2rem .85rem 4rem}
+  .unit-banner{flex-direction:column;gap:.75rem;padding:1.1rem}
+  .ub-emoji{font-size:2.1rem}
+  .ub-title{font-size:1.1rem}
+  .acc-header{padding:.95rem 1rem;gap:10px}
+  .acc-num{width:30px;height:30px;font-size:12px;border-radius:8px}
+  .acc-htitle{font-size:14px}
+  .acc-hdesc{font-size:11.5px}
+  .acc-body{padding:0 1rem 1.4rem}
+  .point-box{grid-template-columns:1fr 1fr}
+  .steps{gap:7px}
+  .step-item{padding:.8rem .95rem}
+  table{font-size:12px}
+  thead th{font-size:10px;padding:8px 10px}
+  tbody td{padding:8px 10px}
+  .concept-box,.green-box,.amber-box,.blue-box,.red-box,.teal-box{padding:.85rem 1rem;font-size:13px}
+  .formula-box{padding:1rem 1.1rem}
+  .formula-text{font-size:1.15rem}
+  .quiz-wrap{padding:1rem 1.1rem}
+  .quiz-q{font-size:13px}
+}
+@media(max-width:520px){
+  .brand-name{font-size:13px}
+  .header-badge{font-size:9px;padding:3px 8px}
+  .hero-deco,.hero-deco2{display:none}
+  .hero{padding:1.7rem .9rem 1.5rem}
+  .hero-title{font-size:1.28rem;letter-spacing:-.025em}
+  .hero-desc{font-size:12.5px;margin-bottom:1.4rem}
+  .breadcrumb{gap:4px;margin-bottom:.9rem}
+  .bc-item,.bc-current,.bc-sep{font-size:11px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;max-width:280px;margin:0 auto}
+  .hero-stat-card{min-width:0;padding:.7rem .5rem}
+  .hs-num{font-size:1.3rem}
+  .tabs-inner{padding:0 .3rem}
+  .tab-btn{padding:10px 11px;font-size:11px;white-space:nowrap}
+  .ub-title{font-size:1rem}
+  .ub-desc{font-size:12px}
+  .acc-header{padding:.85rem .9rem;gap:8px}
+  .acc-htitle{font-size:13.5px}
+  .acc-hdesc{font-size:11px}
+  .acc-body{padding:0 .9rem 1.2rem}
+  .sec-title{font-size:11px}
+  .point-box{grid-template-columns:1fr}
+  .pc-icon{font-size:1.5rem}
+  .pc-title{font-size:12px}
+  .pc-desc{font-size:11.5px}
+  .step-num{width:26px;height:26px;font-size:12px;border-radius:7px;flex-shrink:0}
+  .step-title{font-size:12.5px}
+  .step-desc{font-size:12px}
+  .formula-text{font-size:1rem}
+  .formula-sub{font-size:11px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  .quiz-q{font-size:12.5px}
+  .quiz-toggle{font-size:11.5px;padding:6px 15px}
+  .quiz-ans{font-size:13px}
+  .chip,.chip-g,.chip-r,.chip-a,.chip-b,.chip-t{font-size:10.5px;padding:3px 10px}
+}
+/* 보충 그림 */
+.fig{margin:.8rem 0;padding:16px;background:#fff;border:1.5px solid #c3d3f2;border-radius:var(--radius)}
+.fig svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+body{word-break:keep-all;overflow-wrap:anywhere}
+.fig text{font-family:inherit;font-size:13px}
+.fig p{text-align:center;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+/* 중3 보충 */
+.ls{margin:.5rem 0;padding-left:1.1rem;line-height:1.8}.ls li{margin:4px 0}
+.nw{white-space:nowrap}.eq{display:inline-block;max-width:100%}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}sup{font-size:.72em;line-height:0;vertical-align:.45em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.3}.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.acc-body p{margin:8px 0;line-height:1.8}
+.formula-text{font-style:normal!important}
+.acc-body>.ls{font-size:13px}
+.table-wrap td:first-child .hp{word-break:keep-all}
+.table-wrap .eq,.nb{white-space:nowrap}
+.table-wrap th,.table-wrap td{overflow-wrap:break-word;word-break:keep-all}
+figure.fig figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>(function(){if(new URLSearchParams(location.search).get('student')!=='1')return;var here=location.pathname;function cross(a){var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#')return false;if(/^(javascript:|mailto:|tel:|sms:)/i.test(raw.trim()))return false;try{return new URL(a.href,location.href).pathname!==here;}catch(e){return false;}}function lock(){document.querySelectorAll('a[href]').forEach(function(a){if(!cross(a))return;a.removeAttribute('href');a.style.pointerEvents='none';a.style.cursor='default';a.setAttribute('aria-disabled','true');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock);else lock();document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&cross(a)){e.preventDefault();e.stopPropagation();}},true);})();</script></head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="index.html" class="header-left">
+    <div class="logo-mark">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
+        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <span class="brand-name" style="font-size:clamp(11px,3vw,14px);line-height:1.15">인후쌤의 과학 수업 관리 시스템</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div class="header-badge"><span class="dot-ind"></span>ONLINE</div>
+    <button class="back-btn" onclick="history.back()">← 뒤로</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
+      <a href="middle-science3.html" class="bc-item">중학 과학 3</a><span class="bc-sep">›</span>
+      <span class="bc-current">🌊 Ⅲ. 수권과 해수의 순환</span>
+    </div>
+    <div class="hero-eyebrow">🌊 중학 과학 3 · 비상교육 · 3단원</div>
+    <div class="hero-title">Ⅲ. 수권과 해수의 순환</div>
+    <div class="hero-desc">비상교육 교과서 순서대로 소단원별로 정리했습니다.</div>
+    <div class="hero-stats"><div class="hero-stat-card"><div class="hs-num">2</div><div class="hs-lbl">중단원</div></div><div class="hero-stat-card"><div class="hs-num">6</div><div class="hs-lbl">소단원</div></div><div class="hero-stat-card"><div class="hs-num">6</div><div class="hs-lbl">확인 문제</div></div><div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showUnit(1,this)">💧 중단원1 · 수권의 활용과 가치</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">🌊 중단원2 · 해수의 특성과 순환</button>
+  </div>
+</div>
+
+<div class="content-wrap">
+<div id="unit1" class="unit-section visible">
+  <div class="unit-banner">
+    <div class="ub-emoji">💧</div>
+    <div>
+      <div class="ub-num">중단원 01</div>
+      <div class="ub-title">수권의 활용과 가치</div>
+      <div class="ub-desc">수권을 이루는 물의 분포를 알고, 자원으로서 물의 가치를 이해합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit1-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">다양하게 분포하는 물</div>
+          <div class="acc-hdesc">수권 · 해수와 담수 · 수권을 이루는 물의 비율</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">수권을 이루는 물</div>
+<ul class="ls"><li>수권은 <span class="hp">해수, 빙하, 지하수, 하천수, 호수</span> 등 지구에 분포하는 물로 이루어져 있다.</li><li><span class="hp">해수</span>는 짠맛이 나는 물이다.</li><li><span class="hp">담수</span>는 짠맛이 나지 않는 물이다. 빙하, 지하수, 하천수, 호수는 대부분 짠맛이 나지 않는다.</li></ul>
+</div>
+<div class="sec-title">수권을 이루는 물의 특징</div>
+<div class="table-wrap"><table>
+<thead><tr><th>물</th><th>상태와 맛</th><th>분포하는 곳</th><th>비율</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">해수</span></td><td>액체, 짠맛</td><td>바다</td><td><span class="nb"><span class="nb">97.47 %</span></span></td></tr>
+<tr><td><span class="hp">빙하</span></td><td>고체, 담수</td><td>극지방이나 고산 지대</td><td><span class="nb"><span class="nb">1.76 %</span></span></td></tr>
+<tr><td><span class="hp">지하수</span></td><td>액체, 담수</td><td>지표면 아래</td><td><span class="nb"><span class="nb">0.76 %</span></span></td></tr>
+<tr><td><span class="hp">하천수와 호수</span></td><td>액체, 담수</td><td>지표면</td><td><span class="nb"><span class="nb">0.01 %</span></span></td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 164" role="img" aria-label="수권을 이루는 물의 비율: 아래 막대는 담수 부분만 늘려서 나타낸 것이다"><text x="8" y="20" fill="#163f94" text-anchor="start" font-weight="700" font-size="12">수권 전체</text><text x="352" y="20" fill="#c2410c" text-anchor="end" font-weight="700" font-size="12">담수 2.53 %</text><rect x="8" y="28" width="335.3" height="34" rx="0" fill="#dbe7fb" stroke="#1d4fb8" stroke-width="1.5"/><rect x="343.3" y="28" width="8.7" height="34" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/><text x="172" y="50" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">해수 97.47 %</text><line x1="343.3" y1="62" x2="8" y2="98" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/><line x1="352" y1="62" x2="352" y2="98" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/><text x="306" y="88" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">담수</text><rect x="8" y="98" width="239.3" height="34" rx="0" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><rect x="247.3" y="98" width="103.3" height="34" rx="0" fill="#fef3c7" stroke="#c2410c" stroke-width="1.5"/><rect x="350.6" y="98" width="1.4" height="34" rx="0" fill="#059669" stroke="#059669" stroke-width="1"/><text x="128" y="120" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">빙하 1.76 %</text><text x="299" y="120" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">지하수 0.76 %</text><text x="352" y="154" fill="#059669" text-anchor="end" font-weight="700" font-size="12">하천수와 호수 0.01 %</text></svg><figcaption>수권을 이루는 물의 비율: 아래 막대는 담수 부분만 늘려서 나타낸 것이다</figcaption></figure>
+<p>수권은 해수가 대부분을 차지하고, 다음으로 빙하, 지하수가 많은 양을 차지한다. 하천수와 호수는 그 양이 매우 적다.</p>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>담수 중에서 가장 많은 것은 <span class="hp">빙하</span>이다. 지표면에 드러나 있는 하천수와 호수가 가장 적다.</li><li><span class="nb">1.76 %</span>, <span class="nb">0.76 %</span>, <span class="nb">0.01 %는</span> 담수가 아니라 <span class="hp">수권 전체</span>를 기준으로 한 비율이다. 세 값을 더하면 담수의 비율인 <span class="nb">2.53 %가</span> 된다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">수권 전체의 물을 <span class="nb">1000 L라고</span> 하자. 이때 담수는 <span class="nb">몇 L인지</span> 구하고, 담수 중 고체로 분포하는 물은 <span class="nb">몇 L인지</span> 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 담수 <span class="nb">25.3 L</span>, 고체로 분포하는 물(빙하) <span class="nb">17.6 L</span></strong><br><br>담수는 수권 전체의 <span class="nb">2.53 %이므로</span> <span class="nb">1000 L</span> 중 <span class="nb">25.3 L이다</span>. 담수 중 고체인 물은 빙하이고, 수권 전체의 <span class="nb">1.76 %이므로</span> <span class="nb">17.6 L이다</span>.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit1-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">수자원으로 가치 있는 물</div>
+          <div class="acc-hdesc">수자원 · 물의 활용 · 지하수의 가치 · 지속가능한 활용</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">수자원</div>
+<ul class="ls"><li>사람이 살아가는 데 활용할 수 있는 물을 <span class="hp">수자원</span>이라고 한다.</li><li>물은 생명 유지, 식량 생산, 경제 활동 등 우리 생활의 다양한 분야에서 활용된다.</li></ul>
+</div>
+<div class="sec-title">수권을 이루는 물의 활용</div>
+<div class="table-wrap"><table>
+<thead><tr><th>물</th><th>활용</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">해수</span></td><td>냉각수와 같은 공업 용수 등으로 활용한다. 짠맛을 제거하면 담수가 부족한 지역에서 활용할 수 있다</td></tr>
+<tr><td><span class="hp">빙하</span></td><td>고체이므로 녹여서 담수가 부족한 고산 지대에서 활용할 수 있다</td></tr>
+<tr><td><span class="hp">지하수</span></td><td>바로 이용할 수 있다. 농작물 재배, 온천수, 마실 수 있는 물 등으로 활용한다</td></tr>
+<tr><td><span class="hp">하천수와 호수</span></td><td>바로 이용할 수 있다. 지표에 드러나 있어 가장 쉽게 활용할 수 있지만 그 양이 매우 적다</td></tr>
+</tbody>
+</table></div>
+<p>수권에서 우리가 주로 활용하는 물은 <span class="hp">담수</span>이다.</p>
+<div class="concept-box">
+<div class="cb-title">지하수가 수자원으로서 가치가 높은 까닭</div>
+<ul class="ls"><li>하천수와 호수보다 <span class="hp">양이 많다</span>. 지하수, 하천수, 호수만 비교하면 지하수가 <span class="nb">98.70 %</span>, 하천수와 호수가 <span class="nb">1.30 %이다</span>.</li><li>수질이 비교적 깨끗하다.</li><li>전 지역에 분포한다.</li><li><span class="hp">빗물이 지하로 스며들면서 채워지므로</span> 지속적으로 활용할 수 있다.</li></ul>
+</div>
+<div class="sec-title">지속가능한 수자원 활용</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">필요한 까닭</span></td><td>물 사용량은 증가하는데 수자원은 양이 한정되어 있다. 기후 변화의 영향으로 지역에 따라 물이 오염되거나 부족한 상황도 발생한다</td></tr>
+<tr><td><span class="hp">활용 방안</span></td><td>지속가능한 수자원 활용 법률을 제정한다. 빗물을 모아 정원을 가꾸거나 청소할 때 사용한다</td></tr>
+<tr><td><span class="hp">생활 속 실천</span></td><td>씻는 시간 줄이기, 설거지통 사용하기, 양치할 때 컵 사용하기, 세제를 많이 사용하지 않기, 기름을 하수구에 버리지 않기</td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🌱 물의 용도</div>
+<ul class="ls"><li>일상에서 이용하는 <span class="hp">생활 용수</span>, 농업에 이용하는 <span class="hp">농업 용수</span>, 공업에 이용하는 <span class="hp">공업 용수</span>, 하천 유지와 환경 보전에 필요한 <span class="hp">유지 용수</span> 등이 있다.</li><li>용도별 이용량을 파악하면 미래의 수요를 예측하여 대비할 수 있다.</li></ul>
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>해수도 수자원이다. 냉각수 등으로 활용하고, 짠맛을 제거하면 담수가 부족한 지역에서도 활용할 수 있다.</li><li>활용하기 가장 쉬운 물은 하천수와 호수이지만, 양은 지하수가 훨씬 많다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">어느 마을은 바다와 고산 지대에서 멀고, 가뭄이 자주 발생하여 하천수와 호수의 물이 부족하다. 이 마을에서 활용하기에 알맞은 수권의 물을 쓰고, 그 물을 지속적으로 활용할 수 있는 까닭을 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 지하수, 빗물이 지하로 스며들면서 채워지기 때문이다</strong><br><br>지하수는 전 지역에 분포하므로 지표에 드러나 있는 물이 부족하거나 가뭄이 자주 발생하는 지역에서 끌어 올려 이용할 수 있다. 빗물이 지하로 스며들면서 채워지므로 지속적으로 활용할 수 있다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="unit2" class="unit-section">
+  <div class="unit-banner">
+    <div class="ub-emoji">🌊</div>
+    <div>
+      <div class="ub-num">중단원 02</div>
+      <div class="ub-title">해수의 특성과 순환</div>
+      <div class="ub-desc">해수의 수온과 염분 분포를 해석하고, 해류가 하는 역할을 설명합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit2-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">위도와 깊이에 따른 해수의 온도</div>
+          <div class="acc-hdesc">해수면의 수온 · 혼합층, 수온 약층, 심해층 · 계절별 수온</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">위도에 따른 해수면의 수온</div>
+<ul class="ls"><li>해수면의 수온은 <span class="hp">태양 복사 에너지</span>의 영향을 받는다.</li><li>태양 복사 에너지양은 저위도 지역에서 고위도 지역으로 갈수록 감소한다. 따라서 해수면의 수온은 <span class="hp">저위도에서 높고 고위도에서 낮다</span>.</li><li>수온이 같은 지점을 연결한 선은 대체로 <span class="hp">위도와 나란하게</span> 나타난다.</li></ul>
+</div>
+<div class="sec-title">깊이에 따른 해수의 수온</div>
+<div class="table-wrap"><table>
+<thead><tr><th>층</th><th>수온</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">혼합층</span></span></td><td>해수면 부근에서 수온이 높고 일정한 층</td><td>태양 복사 에너지가 대부분 흡수되고, 바람의 영향으로 해수가 섞인다. 바람이 강하게 부는 지역일수록 두껍다</td></tr>
+<tr><td><span class="hp"><span class="nb">수온 약층</span></span></td><td>깊이가 깊어질수록 수온이 급격하게 낮아지는 층</td><td>위쪽과 아래쪽의 물이 잘 섞이지 않는다</td></tr>
+<tr><td><span class="hp"><span class="nb">심해층</span></span></td><td>수온이 낮고 거의 일정한 층</td><td>태양 복사 에너지가 도달하지 못한다. 일 년 동안 수온이 거의 변하지 않고, 위도에 따른 수온 차이도 거의 없다</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 236" role="img" aria-label="중위도 지역에서 깊이에 따른 해수의 수온 변화"><rect x="52" y="44" width="300" height="33" rx="0" fill="#fff7ed" stroke="none" stroke-width="0"/><rect x="52" y="77" width="300" height="55" rx="0" fill="#ecfdf5" stroke="none" stroke-width="0"/><rect x="52" y="132" width="300" height="94" rx="0" fill="#eef3fc" stroke="none" stroke-width="0"/><text x="6" y="18" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">깊이(m)</text><text x="127" y="16" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">수온(°C)</text><text x="77" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">5</text><line x1="77" y1="40" x2="77" y2="44" stroke="#64748b" stroke-width="1"/><text x="102" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">10</text><line x1="102" y1="40" x2="102" y2="44" stroke="#64748b" stroke-width="1"/><text x="127" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">15</text><line x1="127" y1="40" x2="127" y2="44" stroke="#64748b" stroke-width="1"/><text x="152" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">20</text><line x1="152" y1="40" x2="152" y2="44" stroke="#64748b" stroke-width="1"/><text x="177" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">25</text><line x1="177" y1="40" x2="177" y2="44" stroke="#64748b" stroke-width="1"/><text x="46" y="81" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">150</text><text x="46" y="136" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">1000</text><text x="46" y="204" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">3000</text><line x1="52" y1="77" x2="352" y2="77" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><line x1="52" y1="132" x2="352" y2="132" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><line x1="48" y1="200" x2="52" y2="200" stroke="#64748b" stroke-width="1"/><line x1="52" y1="44" x2="196" y2="44" stroke="#64748b" stroke-width="1.5"/><line x1="52" y1="44" x2="52.0" y2="220.0" stroke="#64748b" stroke-width="1.5"/><polygon points="52,228 47.5,220.0 56.5,220.0" fill="#64748b"/><rect x="46" y="100" width="12" height="6" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="46" y1="101" x2="58" y2="98" stroke="#64748b" stroke-width="1"/><line x1="46" y1="107" x2="58" y2="104" stroke="#64748b" stroke-width="1"/><path d="M167 44 V68 Q167 77 154 82 L98 114 Q71 128 71 156 V224" stroke="#dc2626" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="280" y="57" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="13">혼합층</text><text x="280" y="72" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">수온이 높고 일정</text><text x="280" y="102" fill="#059669" text-anchor="middle" font-weight="700" font-size="13">수온 약층</text><text x="280" y="119" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">급격하게 낮아짐</text><text x="280" y="174" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="13">심해층</text><text x="280" y="191" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">낮고 거의 일정</text></svg><figcaption>중위도 지역에서 깊이에 따른 해수의 수온 변화</figcaption></figure>
+<div class="sec-title">우리나라 주변 해역의 계절별 수온</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>여름</th><th>겨울</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">태양 복사 에너지양</span></td><td>많다</td><td>적다</td></tr>
+<tr><td><span class="hp">해수면의 수온</span></td><td>높다</td><td>낮다</td></tr>
+<tr><td><span class="hp">바람의 세기</span></td><td>약하다</td><td>강하다</td></tr>
+<tr><td><span class="hp">혼합층의 두께</span></td><td>얇다</td><td>두껍다</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 232" role="img" aria-label="깊이에 따른 동해의 계절별 수온 분포"><text x="6" y="18" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">깊이(m)</text><text x="200" y="16" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">수온(°C)</text><text x="91.0" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">5</text><line x1="91.0" y1="44" x2="91.0" y2="222" stroke="#dbe3ef" stroke-width="1"/><text x="138.0" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">10</text><line x1="138.0" y1="44" x2="138.0" y2="222" stroke="#dbe3ef" stroke-width="1"/><text x="185.0" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">15</text><line x1="185.0" y1="44" x2="185.0" y2="222" stroke="#dbe3ef" stroke-width="1"/><text x="232.0" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">20</text><line x1="232.0" y1="44" x2="232.0" y2="222" stroke="#dbe3ef" stroke-width="1"/><text x="279.0" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">25</text><line x1="279.0" y1="44" x2="279.0" y2="222" stroke="#dbe3ef" stroke-width="1"/><text x="326.0" y="36" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">30</text><line x1="326.0" y1="44" x2="326.0" y2="222" stroke="#dbe3ef" stroke-width="1"/><text x="38" y="72.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">100</text><line x1="44" y1="68.0" x2="326" y2="68.0" stroke="#dbe3ef" stroke-width="1"/><text x="38" y="96.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">200</text><line x1="44" y1="92.0" x2="326" y2="92.0" stroke="#dbe3ef" stroke-width="1"/><text x="38" y="120.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">300</text><line x1="44" y1="116.0" x2="326" y2="116.0" stroke="#dbe3ef" stroke-width="1"/><text x="38" y="144.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">400</text><line x1="44" y1="140.0" x2="326" y2="140.0" stroke="#dbe3ef" stroke-width="1"/><text x="38" y="168.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">500</text><line x1="44" y1="164.0" x2="326" y2="164.0" stroke="#dbe3ef" stroke-width="1"/><text x="38" y="192.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">600</text><line x1="44" y1="188.0" x2="326" y2="188.0" stroke="#dbe3ef" stroke-width="1"/><text x="38" y="216.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">700</text><line x1="44" y1="212.0" x2="326" y2="212.0" stroke="#dbe3ef" stroke-width="1"/><line x1="44" y1="44" x2="330" y2="44" stroke="#64748b" stroke-width="1.5"/><line x1="44" y1="44" x2="44" y2="222" stroke="#64748b" stroke-width="1.5"/><path d="M283.7 44.0 C282.1 44.8 282.9 46.7 274.3 48.8 C265.7 50.9 250.0 53.3 232.0 56.5 C214.0 59.7 183.4 64.1 166.2 68.0 C149.0 71.9 139.6 76.0 128.6 80.0 C117.6 84.0 108.2 88.0 100.4 92.0 C92.6 96.0 86.6 99.6 81.6 104.0 C76.6 108.4 73.3 112.4 70.3 118.4 C67.3 124.4 65.3 130.4 63.7 140.0 C62.2 149.6 61.9 162.4 60.9 176.0 C60.0 189.6 58.6 214.0 58.1 221.6" stroke="#c2410c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M169.0 44.0 C168.7 46.4 167.6 54.0 167.1 58.4 C166.7 62.8 167.0 66.4 166.2 70.4 C165.4 74.4 165.6 78.6 162.4 82.4 C159.3 86.2 154.6 90.0 147.4 93.2 C140.2 96.4 128.6 99.1 119.2 101.6 C109.8 104.1 98.4 105.9 91.0 108.3 C83.6 110.7 78.9 112.7 75.0 116.0 C71.1 119.3 69.4 124.0 67.5 128.0 C65.6 132.0 64.4 138.0 63.7 140.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="272" y="72" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="14">여름</text><text x="184" y="102" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="14">겨울</text></svg><figcaption>깊이에 따른 동해의 계절별 수온 분포</figcaption></figure>
+<div class="blue-box">
+<div class="cb-title">🧪 탐구: 해수의 연직 수온 분포</div>
+<ul class="ls"><li>적외선등으로 수면을 가열하면 깊이가 깊어질수록 수온이 낮아진다.</li><li>이때 선풍기로 수면에 바람을 일으키면 수면 부근에 <span class="hp">수온이 일정한 구간</span>이 나타난다.</li><li>깊이에 따른 해수의 수온 분포는 태양 복사 에너지와 바람의 영향을 받는다.</li></ul>
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>해수면의 수온은 <span class="hp">태양 복사 에너지</span>, 혼합층의 두께는 <span class="hp">바람의 세기</span>와 관련짓는다.</li><li>여름에는 해수면의 수온이 높고 심해층의 수온은 거의 변하지 않는다. 그래서 수온 약층 위쪽과 아래쪽의 수온 차이는 겨울보다 여름에 크다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">두 해역 A, B는 해수면의 수온이 같고, 혼합층의 두께는 A가 <span class="nb"><span class="nb">40 m</span></span>, B가 <span class="nb"><span class="nb">120 m</span></span>이다. 바람이 더 강하게 부는 해역을 고르고, 두 해역의 심해층 수온은 어떠할지 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: B, 심해층의 수온은 거의 차이가 없다</strong><br><br>혼합층의 두께는 바람이 강하게 부는 지역일수록 두꺼워지므로 혼합층이 더 두꺼운 B에서 바람이 더 강하게 분다. 심해층은 태양 복사 에너지가 도달하지 못해 수온이 낮고 거의 일정하며, 위도에 따른 차이도 거의 없다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit2-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">해수에 녹아 있는 물질</div>
+          <div class="acc-hdesc">염류와 염분 · 실용염분단위 · 지역에 따른 염분</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">염류와 염분</div>
+<ul class="ls"><li><span class="hp">염류</span>: 해수에 녹아 있는 여러 가지 물질</li><li><span class="hp">염분</span>: 해수 <span class="nb">1000 g에</span> 녹아 있는 염류의 총량을 g 수로 나타낸 것</li><li>염분의 단위는 <span class="hp">실용염분단위(psu)</span>이며, 전 세계 해수의 평균 염분은 <span class="nb"><span class="nb">35 psu</span></span>이다.</li></ul>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 222" role="img" aria-label="염분이 35 psu인 해수 1000 g에 들어 있는 물질"><rect x="8" y="10" width="332" height="32" rx="0" fill="#dbe7fb" stroke="#1d4fb8" stroke-width="1.5"/><rect x="340" y="10" width="12" height="32" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/><text x="174" y="31" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">물 965 g</text><line x1="346" y1="42" x2="346" y2="60" stroke="#c2410c" stroke-width="1.5"/><text x="352" y="76" fill="#c2410c" text-anchor="end" font-weight="700" font-size="12">염류 35 g</text><line x1="8" y1="84" x2="352" y2="84" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/><text x="94" y="105" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">염화 나트륨</text><rect x="102" y="93" width="195.8" height="15" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/><text x="303.84000000000003" y="105" fill="#9a3412" text-anchor="start" font-weight="700" font-size="12">27.2 g</text><text x="94" y="126" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">염화 마그네슘</text><rect x="102" y="114" width="27.4" height="15" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/><text x="135.36" y="126" fill="#9a3412" text-anchor="start" font-weight="700" font-size="12">3.8 g</text><text x="94" y="147" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">황산 마그네슘</text><rect x="102" y="135" width="12.2" height="15" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/><text x="120.24" y="147" fill="#9a3412" text-anchor="start" font-weight="700" font-size="12">1.7 g</text><text x="94" y="168" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">황산 칼슘</text><rect x="102" y="156" width="9.4" height="15" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/><text x="117.36" y="168" fill="#9a3412" text-anchor="start" font-weight="700" font-size="12">1.3 g</text><text x="94" y="189" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">황산 칼륨</text><rect x="102" y="177" width="6.5" height="15" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/><text x="114.48" y="189" fill="#9a3412" text-anchor="start" font-weight="700" font-size="12">0.9 g</text><text x="94" y="210" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">기타</text><rect x="102" y="198" width="0.7" height="15" rx="0" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/><text x="108.72" y="210" fill="#9a3412" text-anchor="start" font-weight="700" font-size="12">0.1 g</text></svg><figcaption>염분이 35 psu인 해수 1000 g에 들어 있는 물질</figcaption></figure>
+<ul class="ls"><li>염류 중 가장 많은 양을 차지하는 것은 <span class="hp">염화 나트륨</span>이다.</li><li>해수가 짠맛과 쓴맛이 나는 까닭은 해수에 녹아 있는 <span class="hp">염화 나트륨과 염화 마그네슘</span> 때문이다.</li><li>실용염분단위는 해수에 전류를 흘려 보내 측정한 염분 단위로, 그 값은 해수 <span class="nb">1000 g에</span> 포함된 염류의 총량과 거의 일치한다.</li></ul>
+<div class="sec-title">지역에 따른 해수의 염분</div>
+<p>해수의 염분은 <span class="hp">강수량, 증발량, 지형</span> 등의 영향을 받는다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>지역</th><th>염분</th><th>까닭</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">강수량이 증발량보다 많은 지역</span></td><td>낮다</td><td>내리는 물이 증발하는 물보다 많다</td></tr>
+<tr><td><span class="hp">증발량이 강수량보다 많은 지역</span></td><td>높다</td><td>증발하는 물이 내리는 물보다 많다</td></tr>
+<tr><td><span class="hp">바다로 흘러드는 큰 강이 있는 지역</span></td><td>낮다</td><td>강에서 물이 유입된다</td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🌱 빙하와 염분</div>
+지구 온난화의 영향으로 북극 지방의 빙하가 녹으면 주변 해수에 물이 유입되어 염분이 낮아질 것이다.
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>염류는 녹아 있는 <span class="hp">물질</span>이고, 염분은 그 양을 나타낸 <span class="hp">값</span>이다.</li><li>염분은 지역에 따라 다르지만 각 염류가 차지하는 <span class="hp">비율</span>은 어느 해역에서나 일정하다. 해수가 오랜 시간 이동하면서 골고루 섞였기 때문이다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">염분이 <span class="nb">40 psu인</span> 해수 <span class="nb">500 g에</span> 녹아 있는 염류의 총량은 약 <span class="nb">몇 g인지</span> 구하시오. 또 전체 염류에서 염화 나트륨이 차지하는 비율은 염분이 <span class="nb">35 psu인</span> 해수와 비교하여 어떠한지 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 약 <span class="nb">20 g</span>, 비율은 같다</strong><br><br>염분이 <span class="nb">40 psu이면</span> 해수 <span class="nb">1000 g에</span> 염류가 약 <span class="nb">40 g</span> 녹아 있으므로 <span class="nb">500 g에는</span> 약 <span class="nb">20 g이</span> 녹아 있다. 염분이 달라도 각 염류가 차지하는 비율은 어느 해역에서나 일정하다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit2-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03</div>
+          <div class="acc-htitle">우리나라 주변 해양의 수온과 염분</div>
+          <div class="acc-hdesc">동해, 황해, 남해의 수온과 염분 · 실시간 해양 관측 자료</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">위치에 따라 다른 수온과 염분</div>
+우리나라 주변 해양은 <span class="hp">위치에 따라</span> 수온과 염분이 다르게 나타난다.
+</div>
+<div class="sec-title">일반적인 해역별 특징</div>
+<div class="table-wrap"><table>
+<thead><tr><th>해역</th><th>수온</th><th>염분</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">동해</span></td><td>남해보다 낮다</td><td>황해보다 높다</td></tr>
+<tr><td><span class="hp">황해</span></td><td>남해보다 낮다</td><td>동해와 남해보다 <span class="hp">낮다</span></td></tr>
+<tr><td><span class="hp">남해</span></td><td>동해와 황해보다 <span class="hp">높다</span></td><td>황해보다 높다</td></tr>
+</tbody>
+</table></div>
+<div class="concept-box">
+<div class="cb-title">황해의 염분이 낮은 까닭</div>
+황해는 <span class="hp">육지에서 흘러들어오는 강물의 양이 많아</span> 동해와 남해보다 염분이 낮다.
+</div>
+<div class="blue-box">
+<div class="cb-title">🧪 탐구: 실시간 해양 관측 자료 분석</div>
+<ul class="ls"><li>국립해양조사원 누리집의 실시간 해양 관측 자료에서 해역별 관측소의 수온과 염분을 확인한다.</li><li>관측소의 예: 동해는 속초, 울릉도, 포항 / 황해는 인천, 보령, 군산 / 남해는 부산, 여수, 제주도</li><li>염분이 낮은 관측소는 주변 지형을 함께 확인한다. 근처에 강이 있으면 물이 유입되어 염분이 낮아진다.</li></ul>
+</div>
+<div class="blue-box">
+<div class="cb-title">🌱 제주도 인근 해수의 염분</div>
+중국에서 황해로 흘러나온 강물이 제주도 인근 해역까지 도달할 때가 있다. 이때 제주도 인근 해역에 물이 유입되므로 해수의 염분이 낮아질 것이다.
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>수온은 <span class="hp">남해가 높은 것</span>, 염분은 <span class="hp">황해가 낮은 것</span>이 기준이다. 두 가지를 바꾸어 기억하지 않는다.</li><li>강물이 흘러들면 해수에 물이 유입되므로 염분은 높아지는 것이 아니라 <span class="hp">낮아진다</span>.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">어느 날 동해, 황해, 남해에서 측정한 값이 다음과 같다고 하자. A는 <span class="nb">12 °C</span>, <span class="nb">33.9 psu이고</span>, B는 <span class="nb">11 °C</span>, <span class="nb">31.2 psu이며</span>, C는 <span class="nb">17 °C</span>, <span class="nb">33.7 psu이다</span>. 일반적인 특징이 그대로 나타났다면 A, B, C는 각각 어느 해역인지 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: A 동해, B 황해, C 남해</strong><br><br>염분이 가장 낮은 B는 강물이 많이 흘러들어오는 황해이다. 수온이 가장 높은 C는 남해이고, 나머지 A는 동해이다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit2-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04</div>
+          <div class="acc-htitle">대기 대순환으로 생기는 해수의 순환</div>
+          <div class="acc-hdesc">해류 · 북태평양 아열대 순환 · 난류와 한류 · 해류의 역할</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">해류</span></td><td>바다에서 일정한 방향으로 나타나는 해수의 흐름</td></tr>
+<tr><td><span class="hp">해양 표층 순환</span></td><td>대기 대순환으로 바람이 불면서 발생한 해류들이 대규모로 연결되어 순환 구조를 이루는 것</td></tr>
+<tr><td><span class="hp">북태평양 아열대 순환</span></td><td>해양 표층 순환 중 북태평양에서 형성된 해류들이 이루는 순환</td></tr>
+<tr><td><span class="hp">난류</span></td><td>저위도에서 고위도로 흐르는 따뜻한 해류</td></tr>
+<tr><td><span class="hp">한류</span></td><td>고위도에서 저위도로 흐르는 차가운 해류</td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🧪 탐구: 해류가 발생하는 까닭</div>
+수조에 물을 채우고 선풍기로 수면에 바람을 일으키면 수조의 물이 이동한다. 바다에서도 대기 대순환으로 <span class="hp">바람이 불면서</span> 해류가 발생한다.
+</div>
+<div class="sec-title">북태평양 아열대 순환</div>
+<figure class="fig"><svg viewBox="0 0 360 256" role="img" aria-label="북태평양 아열대 순환: 네 해류가 이어져 순환한다"><rect x="56" y="28" width="248" height="196" rx="0" fill="#eef3fc" stroke="none" stroke-width="0"/><rect x="4" y="28" width="52" height="196" rx="0" fill="#ecfdf5" stroke="#a7d8c2" stroke-width="1"/><rect x="304" y="28" width="52" height="196" rx="0" fill="#ecfdf5" stroke="#a7d8c2" stroke-width="1"/><text x="30" y="122" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">서쪽</text><text x="30" y="138" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">연안</text><text x="330" y="122" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">동쪽</text><text x="330" y="138" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">연안</text><text x="180" y="18" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">↑ 고위도 방향</text><text x="180" y="244" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">↓ 저위도 방향</text><text x="180" y="46" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">북태평양 해류 (중위도 지역)</text><line x1="92" y1="60" x2="260.0" y2="60.0" stroke="#1d4fb8" stroke-width="5"/><polygon points="268,60 260.0,64.5 260.0,55.5" fill="#1d4fb8"/><text x="180" y="216" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">북적도 해류 (저위도 지역)</text><line x1="268" y1="196" x2="100.0" y2="196.0" stroke="#1d4fb8" stroke-width="5"/><polygon points="92,196 100.0,191.5 100.0,200.5" fill="#1d4fb8"/><line x1="74" y1="180" x2="74.0" y2="84.0" stroke="#dc2626" stroke-width="5"/><polygon points="74,76 78.5,84.0 69.5,84.0" fill="#dc2626"/><line x1="286" y1="76" x2="286.0" y2="172.0" stroke="#1d4fb8" stroke-width="5"/><polygon points="286,180 281.5,172.0 290.5,172.0" fill="#1d4fb8"/><text x="84" y="124" fill="#b91c1c" text-anchor="start" font-weight="700" font-size="12">쿠로시오 해류</text><text x="84" y="140" fill="#b91c1c" text-anchor="start" font-weight="500" font-size="12">난류</text><text x="276" y="124" fill="#163f94" text-anchor="end" font-weight="700" font-size="12">캘리포니아 해류</text><text x="276" y="140" fill="#163f94" text-anchor="end" font-weight="500" font-size="12">한류</text><line x1="118" y1="102" x2="140.3" y2="79.7" stroke="#7c3aed" stroke-width="2.5"/><polygon points="146,74 143.5,82.8 137.2,76.5" fill="#7c3aed"/><line x1="144" y1="102" x2="166.3" y2="79.7" stroke="#7c3aed" stroke-width="2.5"/><polygon points="172,74 169.5,82.8 163.2,76.5" fill="#7c3aed"/><text x="204" y="94" fill="#7c3aed" text-anchor="middle" font-weight="700" font-size="12">편서풍</text><line x1="236" y1="156" x2="213.7" y2="178.3" stroke="#7c3aed" stroke-width="2.5"/><polygon points="208,184 210.5,175.2 216.8,181.5" fill="#7c3aed"/><line x1="210" y1="156" x2="187.7" y2="178.3" stroke="#7c3aed" stroke-width="2.5"/><polygon points="182,184 184.5,175.2 190.8,181.5" fill="#7c3aed"/><text x="148" y="174" fill="#7c3aed" text-anchor="middle" font-weight="700" font-size="12">무역풍</text></svg><figcaption>북태평양 아열대 순환: 네 해류가 이어져 순환한다</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>해류</th><th>흐르는 곳</th><th>방향</th></tr></thead>
+<tbody>
+<tr><td><span class="hp">북적도 해류</span></td><td>저위도 지역</td><td>무역풍의 영향으로 동쪽 → 서쪽</td></tr>
+<tr><td><span class="hp">쿠로시오 해류</span></td><td>서쪽 연안</td><td>저위도 → 고위도 (난류)</td></tr>
+<tr><td><span class="hp">북태평양 해류</span></td><td>중위도 지역</td><td>편서풍의 영향으로 서쪽 → 동쪽</td></tr>
+<tr><td><span class="hp">캘리포니아 해류</span></td><td>동쪽 연안</td><td>고위도 → 저위도 (한류)</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">우리나라 주변 해류</div>
+<ul class="ls"><li>쿠로시오 해류의 일부는 제주도 남쪽에서 갈라져 우리나라의 동해와 황해로 흐른다.</li><li>동해를 흐르는 난류를 <span class="hp">동한 난류</span>, 황해를 흐르는 난류를 <span class="hp">황해 난류</span>라고 한다.</li><li>동해에는 한류인 <span class="hp">북한 한류</span>도 흐른다.</li></ul>
+<div class="sec-title">해류의 역할</div>
+<figure class="fig"><svg viewBox="0 0 360 112" role="img" aria-label="해류의 역할: 지구의 에너지를 재분배한다"><rect x="6" y="20" width="112" height="56" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="62.0" y="45.0" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">저위도 지역</text><text x="62.0" y="60.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">에너지 감소</text><line x1="122" y1="48" x2="230.0" y2="48.0" stroke="#dc2626" stroke-width="4"/><polygon points="238,48 230.0,52.5 230.0,43.5" fill="#dc2626"/><text x="180" y="36" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">해류</text><text x="180" y="70" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">남는 에너지 운반</text><rect x="242" y="20" width="112" height="56" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="298.0" y="45.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">고위도 지역</text><text x="298.0" y="60.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">에너지 증가</text><text x="180" y="100" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">지구 기후에 영향을 줄 수 있다</text></svg><figcaption>해류의 역할: 지구의 에너지를 재분배한다</figcaption></figure>
+<div class="concept-box">
+<div class="cb-title">에너지를 재분배하는 해류</div>
+해류는 순환하면서 저위도 지역의 남는 에너지를 고위도 지역으로 <span class="hp">운반한다</span>. 해류가 순환하지 않으면 저위도 지역은 더 더워지고, 고위도 지역은 더 추워질 것이다. 해류의 순환이 변화하면 지구 기후에 변화가 일어날 수도 있다.
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>무역풍의 영향을 받는 북적도 해류와 편서풍의 영향을 받는 북태평양 해류는 <span class="hp">흐르는 방향이 서로 반대</span>이다.</li><li>쿠로시오 해류는 북태평양의 <span class="hp">서쪽</span> 연안, 캘리포니아 해류는 <span class="hp">동쪽</span> 연안에서 흐른다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">북적도 해류에 띄운 물체가 북태평양 아열대 순환을 따라 한 바퀴 돌아 처음 위치로 돌아왔다고 하자. 북적도 해류 다음에 지나는 해류를 순서대로 쓰고, 그중 한류를 고르시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 쿠로시오 해류 → 북태평양 해류 → 캘리포니아 해류, 한류는 캘리포니아 해류</strong><br><br>북적도 해류는 서쪽으로 흘러 서쪽 연안의 쿠로시오 해류로 이어진다. 이어서 북태평양 해류를 따라 동쪽으로 이동하고, 동쪽 연안의 캘리포니아 해류를 따라 저위도로 돌아온다. 고위도에서 저위도로 흐르는 차가운 해류는 캘리포니아 해류이다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /content-wrap -->
+
+<script>
+function showUnit(n, btn) {
+  document.querySelectorAll('.unit-section').forEach(el => el.classList.remove('visible'));
+  document.getElementById('unit' + n).classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  window.scrollTo({top: document.querySelector('.tabs-wrap').offsetTop - 10, behavior:'smooth'});
+}
+
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) {
+    item.classList.add('open');
+    setTimeout(() => item.scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+  }
+}
+
+function toggleQuiz(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.style.display === 'block';
+  ans.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '정답 확인 ▼' : '정답 닫기 ▲';
+}
+
+const hashMap = {'#unit1':1,'#unit1-1':1,'#unit1-2':1,'#unit2':2,'#unit2-1':2,'#unit2-2':2,'#unit2-3':2,'#unit2-4':2};
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = location.hash;
+  if (hash && hashMap[hash]) {
+    const n = hashMap[hash];
+    const btn = document.querySelectorAll('.tab-btn')[n-1];
+    if (btn) showUnit(n, btn);
+    setTimeout(() => {
+      const el = document.querySelector(hash);
+      if (el) {
+        const hdr = el.querySelector('.acc-header');
+        if (hdr) hdr.click();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }, 400);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+});
+</script>
+</body>
+</html>

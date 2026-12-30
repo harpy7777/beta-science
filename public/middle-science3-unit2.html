@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script type="module" src="/auth-guard.js"></script>
+  <script src="/favicon.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel='icon' type='image/svg+xml' href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpolygon points='70,8 121,38 121,102 70,132 19,102 19,38' fill='none' stroke='%231d4fb8' stroke-width='8' stroke-linejoin='round'/%3E%3Cpolygon points='70,38 97,53 97,87 70,102 43,87 43,53' fill='none' stroke='%231d4fb8' stroke-width='4' stroke-linejoin='round' stroke-dasharray='10 6'/%3E%3Ccircle cx='70' cy='8' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='121' cy='38' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='121' cy='102' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='70' cy='132' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='19' cy='102' r='10' fill='%231d4fb8'/%3E%3Ccircle cx='19' cy='38' r='10' fill='%231d4fb8'/%3E%3C/svg%3E">
+<title>인후쌤의 과학 수업 관리 시스템 · 날씨와 기후 변화</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  /* 인디고 계열 (중2 메인 팔레트) */
+  --ind-dark:    #163f94;
+  --ind-main:    #1d4fb8;
+  --ind-mid:     #1d4fb8;
+  --ind-light:   #1d4fb8;
+  --ind-bright:  #6f93dc;
+  --ind-tint:    #eef3fc;
+  --ind-tint2:   #e1eafa;
+  --ind-border:  #c3d3f2;
+  --ind-border2: #6f93dc;
+
+  /* 보조 색상 박스 */
+  --green:#059669; --green-bg:#ecfdf5; --green-border:#a7f3d0;
+  --blue2:#2563eb; --blue-bg:#eff6ff;  --blue-border:#bfdbfe;
+  --amber:#d97706; --amber-bg:#fffbeb; --amber-border:#fde68a;
+  --red:#dc2626;   --red-bg:#fef2f2;   --red-border:#fecaca;
+  --teal:#0f766e;  --teal-bg:#f0fdfa;  --teal-border:#99f6e4;
+
+  --text:#1d1d1f; --muted:#6e6e73; --dim:#aeaeb2;
+  --bg:#f7f9fd;   --white:#fff;
+  --radius-sm:10px; --radius:14px; --radius-lg:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+p{line-height:1.78;font-size:13.5px;margin:.4rem 0}
+
+/* HEADER */
+.header{background:#fff;border-bottom:1px solid #e0e7ff;padding:0 1rem;padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:500;box-shadow:0 1px 0 #e0e7ff}
+.header-left{display:flex;align-items:center;gap:9px;cursor:pointer;transition:opacity .15s}
+.header-left:hover{opacity:.75}
+.logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--ind-mid) 0%,var(--ind-dark) 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(29,79,184,.32)}
+.brand-name{font-size:14px;font-weight:700;color:#1d1d1f;letter-spacing:-.3px}
+.header-badge{display:flex;align-items:center;gap:5px;background:var(--ind-tint2);border:1px solid var(--ind-border);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--ind-dark);white-space:nowrap}
+.dot-ind{width:5px;height:5px;background:var(--ind-mid);border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.back-btn{padding:7px 14px;min-height:36px;background:transparent;border:1.5px solid var(--ind-border);border-radius:20px;font-size:12px;font-weight:700;color:var(--ind-dark);cursor:pointer;white-space:nowrap;transition:background .15s}
+.back-btn:hover{background:var(--ind-tint)}
+.back-btn:active{background:var(--ind-tint2)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--ind-dark) 0%,var(--ind-main) 55%,var(--ind-mid) 100%);padding:2.8rem 1.5rem 2.2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::after{content:'';position:absolute;left:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-deco{position:absolute;right:10%;top:15%;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.12);pointer-events:none}
+.hero-deco2{position:absolute;right:18%;top:25%;width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(255,255,255,.1);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.breadcrumb{display:flex;align-items:center;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap;justify-content:center}
+.bc-item{font-size:12px;color:rgba(255,255,255,.65);font-weight:500;cursor:pointer;transition:color .15s}
+.bc-item:hover{color:#fff}
+.bc-sep{font-size:12px;color:rgba(255,255,255,.4)}
+.bc-current{font-size:12px;color:#fff;font-weight:700}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.hero-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:.6rem}
+.hero-desc{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.7;max-width:580px;margin:0 auto 1.8rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-stat-card{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.9rem 1.4rem;text-align:center;backdrop-filter:blur(6px);min-width:80px;transition:background .2s}
+.hero-stat-card:hover{background:rgba(255,255,255,.25)}
+.hs-num{font-size:1.8rem;font-weight:900;color:#fff;line-height:1}
+.hs-lbl{font-size:10px;color:rgba(255,255,255,.8);margin-top:4px;font-weight:600;letter-spacing:.04em}
+
+/* TABS */
+.tabs-wrap{background:#fff;border-bottom:2px solid var(--ind-border);position:sticky;top:54px;z-index:400}
+.tabs-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;overflow-x:auto;justify-content:center;gap:4px;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{padding:13px 26px;font-size:13px;font-weight:700;color:var(--muted);border:none;background:none;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab-btn:hover{color:var(--ind-mid);background:var(--ind-tint)}
+.tab-btn.active{color:var(--ind-mid);border-bottom-color:var(--ind-mid)}
+
+/* CONTENT */
+.content-wrap{max-width:1100px;margin:0 auto;padding:1.8rem 1.5rem 5rem}
+.unit-section{display:none}
+.unit-section.visible{display:block}
+
+/* UNIT BANNER */
+.unit-banner{border-radius:var(--radius-lg);padding:1.4rem 1.8rem;margin-bottom:1.8rem;display:flex;align-items:center;gap:1.2rem;background:linear-gradient(135deg,var(--ind-tint),var(--ind-tint2));border:2px solid var(--ind-border)}
+.ub-emoji{font-size:2.6rem;flex-shrink:0}
+.ub-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ind-mid);margin-bottom:4px}
+.ub-title{font-size:1.25rem;font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:4px}
+.ub-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ACCORDION */
+.acc-list{display:flex;flex-direction:column;gap:12px}
+.acc-item{background:#fff;border:1.5px solid #e5e7eb;border-radius:var(--radius-lg);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:var(--ind-border);box-shadow:0 4px 20px rgba(29,79,184,.1)}
+.acc-header{display:flex;align-items:center;gap:12px;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;transition:background .15s}
+.acc-header:hover{background:var(--ind-tint)}
+.acc-num{width:32px;height:32px;border-radius:10px;background:var(--ind-tint2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--ind-dark);flex-shrink:0;transition:background .2s}
+.acc-item.open .acc-num{background:var(--ind-mid);color:#fff}
+.acc-head-info{flex:1}
+.acc-subtitle{font-size:10px;font-weight:700;color:var(--ind-border2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.acc-item.open .acc-subtitle{color:var(--ind-mid)}
+.acc-htitle{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.acc-hdesc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.acc-chevron{font-size:16px;color:var(--dim);transition:transform .25s;flex-shrink:0}
+.acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--ind-mid)}
+.acc-body{display:none;padding:0 1.5rem 1.8rem;border-top:1px solid var(--ind-tint2)}
+.acc-item.open .acc-body{display:block}
+
+/* SECTION TITLE */
+.sec-title{font-size:12px;font-weight:800;color:var(--ind-dark);letter-spacing:.06em;text-transform:uppercase;margin:1.4rem 0 .75rem;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:4px;height:16px;background:var(--ind-mid);border-radius:2px;display:block;flex-shrink:0}
+
+/* CONTENT BOXES — 인디고 테마 */
+.concept-box{background:var(--ind-tint);border:1.5px solid var(--ind-border);border-left:4px solid var(--ind-mid);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.concept-box .cb-title{font-weight:800;color:var(--ind-dark);font-size:14px;margin-bottom:.4rem}
+.green-box{background:var(--green-bg);border:1.5px solid var(--green-border);border-left:4px solid var(--green);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.green-box .cb-title{font-weight:800;color:#065f46;font-size:14px;margin-bottom:.4rem}
+.amber-box{background:var(--amber-bg);border:1.5px solid var(--amber-border);border-left:4px solid var(--amber);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.amber-box .cb-title{font-weight:800;color:#92400e;font-size:14px;margin-bottom:.4rem}
+.blue-box{background:var(--blue-bg);border:1.5px solid var(--blue-border);border-left:4px solid var(--blue2);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.blue-box .cb-title{font-weight:800;color:#1e40af;font-size:14px;margin-bottom:.4rem}
+.red-box{background:var(--red-bg);border:1.5px solid var(--red-border);border-left:4px solid var(--red);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.red-box .cb-title{font-weight:800;color:#991b1b;font-size:14px;margin-bottom:.4rem}
+.teal-box{background:var(--teal-bg);border:1.5px solid var(--teal-border);border-left:4px solid var(--teal);border-radius:var(--radius);padding:1rem 1.2rem;margin:.6rem 0;line-height:1.75;font-size:13.5px}
+.teal-box .cb-title{font-weight:800;color:var(--teal);font-size:14px;margin-bottom:.4rem}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:.8rem 0;border-radius:var(--radius);border:1.5px solid var(--ind-border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--ind-tint2);padding:10px 14px;text-align:left;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ind-dark)}
+tbody td{padding:10px 14px;border-top:1px solid #e5e7eb;line-height:1.6;vertical-align:top}
+tbody tr:hover td{background:var(--ind-tint)}
+
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.8rem 0}
+.flow-box{background:#fff;border:1.5px solid var(--ind-border);border-radius:8px;padding:7px 12px;font-weight:700;color:var(--ind-dark);text-align:center;font-size:12px;line-height:1.4}
+.flow-arrow{color:var(--ind-mid);font-size:18px;font-weight:900}
+
+/* POINT CARDS */
+.point-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:.8rem 0}
+.point-card{background:#fff;border:1.5px solid var(--ind-border);border-radius:var(--radius);padding:1rem;text-align:center;transition:border-color .2s,box-shadow .2s}
+.point-card:hover{border-color:var(--ind-mid);box-shadow:0 4px 12px rgba(29,79,184,.12)}
+.pc-icon{font-size:1.8rem;margin-bottom:6px}
+.pc-title{font-size:13px;font-weight:800;color:var(--ind-mid);margin-bottom:4px}
+.pc-desc{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* HIGHLIGHT */
+.hp{color:var(--ind-dark);font-weight:800}
+.hg{color:var(--green);font-weight:800}
+.ha{color:var(--amber);font-weight:800}
+.hb{color:var(--blue2);font-weight:800}
+.hr{color:var(--red);font-weight:800}
+.ht{color:var(--teal);font-weight:800}
+
+/* FORMULA */
+.formula-box{background:linear-gradient(135deg,var(--ind-tint),var(--ind-tint2));border:2px solid var(--ind-border);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;margin:.8rem 0;text-align:center}
+.formula-text{font-size:1.3rem;font-weight:900;color:var(--ind-dark);letter-spacing:-.01em;font-style:italic}
+.formula-sub{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:8px;margin:.8rem 0}
+.step-item{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1.5px solid #e5e7eb;border-radius:var(--radius);padding:.9rem 1.1rem;transition:border-color .2s}
+.step-item:hover{border-color:var(--ind-border)}
+.step-num{width:28px;height:28px;border-radius:8px;background:var(--ind-mid);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-content{flex:1}
+.step-title{font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* QUIZ */
+.quiz-wrap{background:linear-gradient(135deg,var(--ind-tint2),var(--ind-tint));border:1.5px solid var(--ind-border);border-radius:var(--radius-lg);padding:1.2rem 1.4rem;margin-top:1.6rem}
+.quiz-label{font-size:11px;font-weight:800;color:var(--ind-dark);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.quiz-q{font-size:14px;font-weight:700;color:var(--text);line-height:1.65;margin-bottom:.7rem}
+.quiz-toggle{background:var(--ind-mid);color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+.quiz-toggle:hover{background:var(--ind-dark)}
+.quiz-ans{display:none;margin-top:.8rem;padding:.9rem 1rem;background:rgba(255,255,255,.85);border-radius:10px;font-size:13.5px;color:var(--text);line-height:1.75;border:1px solid var(--ind-border)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0}
+.chip{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;background:var(--ind-tint2);color:var(--ind-dark);border:1px solid var(--ind-border)}
+.chip-g{background:var(--green-bg);color:#065f46;border-color:var(--green-border)}
+.chip-r{background:var(--red-bg);color:#991b1b;border-color:var(--red-border)}
+.chip-a{background:var(--amber-bg);color:#92400e;border-color:var(--amber-border)}
+.chip-b{background:var(--blue-bg);color:#1e40af;border-color:var(--blue-border)}
+.chip-t{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-border)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{padding:2rem 1rem 1.8rem}
+  .hero-title{font-size:1.45rem}
+  .hero-desc{font-size:13px}
+  .hero-eyebrow{font-size:10px;padding:4px 11px}
+  .hero-stats{gap:7px}
+  .hero-stat-card{min-width:68px;padding:.75rem .9rem}
+  .hs-num{font-size:1.45rem}
+  .hs-lbl{font-size:9px}
+  .tabs-inner{justify-content:flex-start;gap:0;padding:0 .5rem}
+  .tab-btn{padding:11px 13px;font-size:11.5px;border-radius:6px 6px 0 0}
+  .content-wrap{padding:1.2rem .85rem 4rem}
+  .unit-banner{flex-direction:column;gap:.75rem;padding:1.1rem}
+  .ub-emoji{font-size:2.1rem}
+  .ub-title{font-size:1.1rem}
+  .acc-header{padding:.95rem 1rem;gap:10px}
+  .acc-num{width:30px;height:30px;font-size:12px;border-radius:8px}
+  .acc-htitle{font-size:14px}
+  .acc-hdesc{font-size:11.5px}
+  .acc-body{padding:0 1rem 1.4rem}
+  .point-box{grid-template-columns:1fr 1fr}
+  .steps{gap:7px}
+  .step-item{padding:.8rem .95rem}
+  table{font-size:12px}
+  thead th{font-size:10px;padding:8px 10px}
+  tbody td{padding:8px 10px}
+  .concept-box,.green-box,.amber-box,.blue-box,.red-box,.teal-box{padding:.85rem 1rem;font-size:13px}
+  .formula-box{padding:1rem 1.1rem}
+  .formula-text{font-size:1.15rem}
+  .quiz-wrap{padding:1rem 1.1rem}
+  .quiz-q{font-size:13px}
+}
+@media(max-width:520px){
+  .brand-name{font-size:13px}
+  .header-badge{font-size:9px;padding:3px 8px}
+  .hero-deco,.hero-deco2{display:none}
+  .hero{padding:1.7rem .9rem 1.5rem}
+  .hero-title{font-size:1.28rem;letter-spacing:-.025em}
+  .hero-desc{font-size:12.5px;margin-bottom:1.4rem}
+  .breadcrumb{gap:4px;margin-bottom:.9rem}
+  .bc-item,.bc-current,.bc-sep{font-size:11px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;max-width:280px;margin:0 auto}
+  .hero-stat-card{min-width:0;padding:.7rem .5rem}
+  .hs-num{font-size:1.3rem}
+  .tabs-inner{padding:0 .3rem}
+  .tab-btn{padding:10px 11px;font-size:11px;white-space:nowrap}
+  .ub-title{font-size:1rem}
+  .ub-desc{font-size:12px}
+  .acc-header{padding:.85rem .9rem;gap:8px}
+  .acc-htitle{font-size:13.5px}
+  .acc-hdesc{font-size:11px}
+  .acc-body{padding:0 .9rem 1.2rem}
+  .sec-title{font-size:11px}
+  .point-box{grid-template-columns:1fr}
+  .pc-icon{font-size:1.5rem}
+  .pc-title{font-size:12px}
+  .pc-desc{font-size:11.5px}
+  .step-num{width:26px;height:26px;font-size:12px;border-radius:7px;flex-shrink:0}
+  .step-title{font-size:12.5px}
+  .step-desc{font-size:12px}
+  .formula-text{font-size:1rem}
+  .formula-sub{font-size:11px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  .quiz-q{font-size:12.5px}
+  .quiz-toggle{font-size:11.5px;padding:6px 15px}
+  .quiz-ans{font-size:13px}
+  .chip,.chip-g,.chip-r,.chip-a,.chip-b,.chip-t{font-size:10.5px;padding:3px 10px}
+}
+/* 보충 그림 */
+.fig{margin:.8rem 0;padding:16px;background:#fff;border:1.5px solid #c3d3f2;border-radius:var(--radius)}
+.fig svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+body{word-break:keep-all;overflow-wrap:anywhere}
+.fig text{font-family:inherit;font-size:13px}
+.fig p{text-align:center;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+/* 중3 보충 */
+.ls{margin:.5rem 0;padding-left:1.1rem;line-height:1.8}.ls li{margin:4px 0}
+.nw{white-space:nowrap}.eq{display:inline-block;max-width:100%}
+sub{font-size:.72em;line-height:0;vertical-align:-.25em}sup{font-size:.72em;line-height:0;vertical-align:.45em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.3}.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.acc-body p{margin:8px 0;line-height:1.8}
+.formula-text{font-style:normal!important}
+.acc-body>.ls{font-size:13px}
+.table-wrap td:first-child .hp{word-break:keep-all}
+.table-wrap .eq,.nb{white-space:nowrap}
+.table-wrap th,.table-wrap td{overflow-wrap:break-word;word-break:keep-all}
+figure.fig figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>(function(){if(new URLSearchParams(location.search).get('student')!=='1')return;var here=location.pathname;function cross(a){var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#')return false;if(/^(javascript:|mailto:|tel:|sms:)/i.test(raw.trim()))return false;try{return new URL(a.href,location.href).pathname!==here;}catch(e){return false;}}function lock(){document.querySelectorAll('a[href]').forEach(function(a){if(!cross(a))return;a.removeAttribute('href');a.style.pointerEvents='none';a.style.cursor='default';a.setAttribute('aria-disabled','true');});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lock);else lock();document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&cross(a)){e.preventDefault();e.stopPropagation();}},true);})();</script></head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="index.html" class="header-left">
+    <div class="logo-mark">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="7" r="3" fill="rgba(255,255,255,0.9)"/>
+        <path d="M3.5 16c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <span class="brand-name" style="font-size:clamp(11px,3vw,14px);line-height:1.15">인후쌤의 과학 수업 관리 시스템</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div class="header-badge"><span class="dot-ind"></span>ONLINE</div>
+    <button class="back-btn" onclick="history.back()">← 뒤로</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html" class="bc-item">🏠 홈</a><span class="bc-sep">›</span>
+      <a href="middle-science3.html" class="bc-item">중학 과학 3</a><span class="bc-sep">›</span>
+      <span class="bc-current">🌦️ Ⅱ. 날씨와 기후 변화</span>
+    </div>
+    <div class="hero-eyebrow">🌦️ 중학 과학 3 · 비상교육 · 2단원</div>
+    <div class="hero-title">Ⅱ. 날씨와 기후 변화</div>
+    <div class="hero-desc">비상교육 교과서 순서대로 소단원별로 정리했습니다.</div>
+    <div class="hero-stats"><div class="hero-stat-card"><div class="hs-num">3</div><div class="hs-lbl">중단원</div></div><div class="hero-stat-card"><div class="hs-num">10</div><div class="hs-lbl">소단원</div></div><div class="hero-stat-card"><div class="hs-num">10</div><div class="hs-lbl">확인 문제</div></div><div class="hero-stat-card"><div class="hs-num">2022</div><div class="hs-lbl">개정과정</div></div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showUnit(1,this)">🌍 중단원1 · 지구의 기온과 대기 대순환</button>
+    <button class="tab-btn" onclick="showUnit(2,this)">☁️ 중단원2 · 구름 생성과 강수 과정</button>
+    <button class="tab-btn" onclick="showUnit(3,this)">🌀 중단원3 · 기압과 날씨 변화</button>
+  </div>
+</div>
+
+<div class="content-wrap">
+<div id="unit1" class="unit-section visible">
+  <div class="unit-banner">
+    <div class="ub-emoji">🌍</div>
+    <div>
+      <div class="ub-num">중단원 01</div>
+      <div class="ub-title">지구의 기온과 대기 대순환</div>
+      <div class="ub-desc">대기권의 구조, 복사 평형과 지구 온난화, 대기 대순환을 정리합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit1-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">네 개의 권역으로 이루어진 대기권</div>
+          <div class="acc-hdesc">대류권 · 성층권 · 중간권 · 열권의 특징</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">기권(대기권)</div>
+지구를 둘러싸고 있는 공기의 층을 <span class="hp">기권 또는 대기권</span>이라고 한다. 대기권은 <span class="hp">높이에 따른 기온 변화</span>를 기준으로 대류권, 성층권, 중간권, 열권의 네 개 권역으로 구분된다.
+</div>
+<figure class="fig"><svg viewBox="0 0 360 304" role="img" aria-label="높이에 따른 대기권의 기온 변화 (권역 사이의 높이 비례는 고려하지 않음)"><rect x="8" y="14" width="344" height="66" rx="0" fill="#f3eefc" stroke="#cbd5e1" stroke-width="1"/><text x="18" y="51" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">열권</text><rect x="8" y="80" width="344" height="66" rx="0" fill="#fff7ed" stroke="#cbd5e1" stroke-width="1"/><text x="18" y="117" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">중간권</text><rect x="8" y="146" width="344" height="66" rx="0" fill="#ecfdf5" stroke="#cbd5e1" stroke-width="1"/><text x="18" y="183" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">성층권</text><rect x="8" y="212" width="344" height="66" rx="0" fill="#eef3fc" stroke="#cbd5e1" stroke-width="1"/><text x="18" y="249" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">대류권</text><text x="348" y="75" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">약 80 km</text><text x="348" y="141" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">약 50 km</text><text x="348" y="207" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">약 11 km</text><path d="M328.0 278.0 C315.7 272.3 275.7 253.0 254.0 244.0 C232.3 235.0 209.5 229.3 198.0 224.0 C186.5 218.7 184.3 216.3 185.0 212.0 C185.7 207.7 191.2 204.7 202.0 198.0 C212.8 191.3 236.3 179.0 250.0 172.0 C263.7 165.0 276.8 160.3 284.0 156.0 C291.2 151.7 293.3 149.5 293.0 146.0 C292.7 142.5 295.2 141.0 282.0 135.0 C268.8 129.0 237.3 117.2 214.0 110.0 C190.7 102.8 156.7 97.0 142.0 92.0 C127.3 87.0 126.0 84.0 126.0 80.0 C126.0 76.0 126.7 74.0 142.0 68.0 C157.3 62.0 190.0 52.7 218.0 44.0 C246.0 35.3 294.7 20.7 310.0 16.0" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="138.0" y1="278" x2="138.0" y2="283" stroke="#64748b" stroke-width="1"/><text x="138.0" y="296" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">−80</text><line x1="178.0" y1="278" x2="178.0" y2="283" stroke="#64748b" stroke-width="1"/><text x="178.0" y="296" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">−60</text><line x1="218.0" y1="278" x2="218.0" y2="283" stroke="#64748b" stroke-width="1"/><text x="218.0" y="296" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">−40</text><line x1="258.0" y1="278" x2="258.0" y2="283" stroke="#64748b" stroke-width="1"/><text x="258.0" y="296" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">−20</text><line x1="298.0" y1="278" x2="298.0" y2="283" stroke="#64748b" stroke-width="1"/><text x="298.0" y="296" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">0</text><line x1="338.0" y1="278" x2="338.0" y2="283" stroke="#64748b" stroke-width="1"/><text x="338.0" y="296" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">20</text><text x="66" y="296" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">기온(°C)</text></svg><figcaption>높이에 따른 대기권의 기온 변화 (권역 사이의 높이 비례는 고려하지 않음)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>권역</th><th>높이 올라갈수록 기온</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">열권</span><br><span class="nb">약 80 km 이상</span></span></td><td>높아진다</td><td>공기가 희박하고 낮과 밤의 기온 차가 매우 크다. 오로라가 발생하기도 한다</td></tr>
+<tr><td><span class="hp"><span class="nb">중간권</span><br><span class="nb">약 50~80 km</span></span></td><td>낮아진다</td><td>대류는 일어나지만 수증기가 거의 없어 기상 현상은 나타나지 않는다. 유성이 발생하기도 한다</td></tr>
+<tr><td><span class="hp"><span class="nb">성층권</span><br><span class="nb">약 11~50 km</span></span></td><td>높아진다</td><td>대류가 일어나지 않는다. 오존층이 있다</td></tr>
+<tr><td><span class="hp"><span class="nb">대류권</span><br><span class="nb">지표면~약 11 km</span></span></td><td>낮아진다</td><td>대류가 활발하고 수증기가 있어 구름이 만들어질 수 있으며, 눈이나 비 등 기상 현상이 나타나기도 한다</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">함께 알아 둘 용어</div>
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">오존층</span></span></td><td>성층권에서 오존이 모여 있는 부분. 오존은 태양에서 오는 자외선을 흡수한다</td></tr>
+<tr><td><span class="hp"><span class="nb">유성</span></span></td><td>우주에 있는 티끌이나 작은 암석 조각 등이 지구 대기권으로 들어오면서 대기와의 마찰로 빛을 내는 현상</td></tr>
+<tr><td><span class="hp"><span class="nb">오로라</span></span></td><td>태양에서 방출된 전기적 성질을 띤 입자가 지구 대기에 부딪쳐 빛을 내는 현상</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>대류권과 중간권은 모두 대류가 일어난다. 중간권에 눈이나 비가 없는 것은 대류가 없어서가 아니라 <span class="hp">수증기가 거의 없기</span> 때문이다.</li><li>유성은 중간권, 오로라는 열권에서 발생한다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 1</div>
+<div class="quiz-q">대기권의 두 권역 (가)와 (나)는 모두 높이 올라갈수록 기온이 낮아진다. (가)에서는 눈이나 비가 내리기도 하지만 (나)에서는 내리지 않는다. (가)와 (나)의 이름을 쓰고, 이런 차이가 나는 까닭을 설명하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: (가) 대류권, (나) 중간권</strong><br><br>높이 올라갈수록 기온이 낮아지는 권역은 대류권과 중간권이다. 두 권역 모두 대류가 일어나지만, 중간권에는 수증기가 거의 없어서 눈이나 비와 같은 기상 현상이 나타나지 않는다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit1-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">복사 평형에 영향을 주는 대기</div>
+          <div class="acc-hdesc">복사 평형 · 온실 효과 · 지구의 복사 평형</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">복사</span> <span class="nb">에너지</span></span></td><td>물체가 복사의 방식으로 흡수하고 방출하는 에너지</td></tr>
+<tr><td><span class="hp"><span class="nb">복사</span> <span class="nb">평형</span></span></td><td>어떤 물체가 흡수하는 복사 에너지양과 방출하는 복사 에너지양이 같은 상태</td></tr>
+<tr><td><span class="hp"><span class="nb">태양</span> <span class="nb">복사</span> <span class="nb">에너지</span></span></td><td>태양이 우주로 방출하는 에너지로, 복사의 방식으로 지구에 도달한다</td></tr>
+<tr><td><span class="hp"><span class="nb">지구</span> <span class="nb">복사</span> <span class="nb">에너지</span></span></td><td>지구의 지표면과 대기에서 방출되는 에너지로, 복사의 방식으로 우주에 방출된다</td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🧪 탐구: 복사 에너지를 받는 물체의 온도 변화</div>
+적외선등으로 검은색 알루미늄 컵을 계속 가열하면 컵 속의 온도는 처음에는 높아지다가 시간이 지나면 <span class="hp">더 이상 높아지지 않고 일정해진다</span>. 컵이 복사 평형을 이루기 때문이다.
+</div>
+<figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="복사 에너지를 계속 받는 물체의 온도 변화"><line x1="40" y1="164" x2="40.0" y2="22.0" stroke="#64748b" stroke-width="1.5"/><polygon points="40,14 44.5,22.0 35.5,22.0" fill="#64748b"/><line x1="40" y1="164" x2="342.0" y2="164.0" stroke="#64748b" stroke-width="1.5"/><polygon points="350,164 342.0,168.5 342.0,159.5" fill="#64748b"/><text x="30" y="14" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">온도</text><text x="342" y="182" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">시간</text><path d="M40 146 C75 96 110 72 160 72 L340 72" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="160" y1="72" x2="160" y2="164" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/><text x="98" y="182" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">온도가 높아진다</text><text x="246" y="182" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">온도가 일정하다</text><rect x="182" y="88" width="156" height="42" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="260.0" y="106.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">흡수하는 양 = 방출하는 양</text><text x="260.0" y="121.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">복사 평형</text><rect x="46" y="18" width="158" height="26" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="125.0" y="35.5" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">흡수하는 양 &gt; 방출하는 양</text><line x1="98" y1="44" x2="98" y2="86" stroke="#c2410c" stroke-width="1" stroke-dasharray="3 3"/></svg><figcaption>복사 에너지를 계속 받는 물체의 온도 변화</figcaption></figure>
+<div class="sec-title">지구와 달의 평균 온도</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>지구</th><th>달</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">평균</span> <span class="nb">온도</span></span></td><td>약 15 °C</td><td>약 −18 °C</td></tr>
+<tr><td><span class="hp"><span class="nb">태양으로부터의</span> <span class="nb">거리</span></span></td><td>달과 비슷하다</td><td>지구와 비슷하다</td></tr>
+<tr><td><span class="hp"><span class="nb">대기</span></span></td><td>있다</td><td>없다</td></tr>
+</tbody>
+</table></div>
+<div class="concept-box">
+<div class="cb-title">온실 효과</div>
+<ul class="ls"><li>지표면에서 방출되는 복사 에너지는 대부분 대기에 흡수되었다가 우주와 지표면으로 다시 방출된다.</li><li>대기에서 지표면으로 방출되는 복사 에너지의 영향으로 지구의 평균 온도가 높게 나타나는 것을 <span class="hp">온실 효과</span>라고 한다.</li><li>온실 효과를 일으키는 기체를 <span class="hp">온실 기체</span>라고 한다. 수증기, 이산화 탄소, 메테인 등이 있다.</li></ul>
+</div>
+<div class="sec-title">지구의 복사 평형</div>
+<figure class="fig"><svg viewBox="0 0 360 236" role="img" aria-label="지구에서 복사 평형이 일어나는 과정 (태양 복사 에너지를 100이라고 할 때)"><rect x="0" y="60" width="360" height="126" rx="0" fill="#e0ecfb" stroke="none" stroke-width="0"/><rect x="0" y="186" width="360" height="48" rx="0" fill="#e7f3e4" stroke="none" stroke-width="0"/><text x="272" y="80" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">대기</text><text x="8" y="226" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">지표면</text><text x="44" y="16" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">태양 복사</text><text x="44" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">에너지 100</text><line x1="44" y1="38" x2="44.0" y2="176.0" stroke="#d97706" stroke-width="4"/><polygon points="44,184 39.5,176.0 48.5,176.0" fill="#d97706"/><text x="4" y="204" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">지표면에 흡수 50</text><line x1="48" y1="134" x2="60.0" y2="134.0" stroke="#d97706" stroke-width="3"/><polygon points="68,134 60.0,138.5 60.0,129.5" fill="#d97706"/><text x="72" y="130" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">대기에</text><text x="72" y="146" fill="#1e293b" text-anchor="start" font-weight="500" font-size="12">흡수 20</text><text x="138" y="16" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">대기와 지표면에서</text><text x="138" y="32" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">반사 30</text><line x1="46" y1="84" x2="120" y2="98" stroke="#d97706" stroke-width="3"/><line x1="120" y1="99" x2="120.0" y2="48.0" stroke="#d97706" stroke-width="3"/><polygon points="120,40 124.5,48.0 115.5,48.0" fill="#d97706"/><line x1="156" y1="184" x2="156.0" y2="48.0" stroke="#d97706" stroke-width="2"/><polygon points="156,40 160.5,48.0 151.5,48.0" fill="#d97706"/><text x="268" y="14" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">지구 복사 에너지 70</text><path d="M206 24 L206 19 L322 19 L322 24" stroke="#64748b" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="212" y="41" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">우주로 방출</text><text x="322" y="41" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">우주로 방출</text><line x1="206" y1="184" x2="206.0" y2="55.0" stroke="#dc2626" stroke-width="1.6"/><polygon points="206,47 210.5,55.0 201.5,55.0" fill="#dc2626"/><line x1="236" y1="184" x2="236.0" y2="134.0" stroke="#dc2626" stroke-width="4"/><polygon points="236,126 240.5,134.0 231.5,134.0" fill="#dc2626"/><text x="252" y="117" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">대기에 흡수</text><text x="216" y="204" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">지표면에서 방출</text><line x1="322" y1="106" x2="322.0" y2="55.0" stroke="#dc2626" stroke-width="4"/><polygon points="322,47 326.5,55.0 317.5,55.0" fill="#dc2626"/><line x1="322" y1="118" x2="322.0" y2="176.0" stroke="#dc2626" stroke-width="4"/><polygon points="322,184 317.5,176.0 326.5,176.0" fill="#dc2626"/><text x="357" y="204" fill="#1e293b" text-anchor="end" font-weight="500" font-size="12">지표면으로 방출</text></svg><figcaption>지구에서 복사 평형이 일어나는 과정 (태양 복사 에너지를 100이라고 할 때)</figcaption></figure>
+<ul class="ls"><li>태양 복사 에너지 100 중 약 30은 우주로 반사되고, 약 70은 대기와 지표면에 흡수된다.</li><li>지구는 흡수한 양과 같은 약 70의 지구 복사 에너지를 우주로 방출하여 복사 평형을 이룬다. 이 70은 지표면에서 우주로 바로 나가는 양과 대기에서 우주로 나가는 양을 합한 것이다.</li></ul>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>복사 평형은 에너지를 흡수하지도 방출하지도 않는 상태가 아니다. <span class="hp">흡수하는 양과 방출하는 양이 같은</span> 상태이다.</li><li>달도 복사 평형을 이룬다. 지구는 온실 효과 때문에 달보다 <span class="hp">높은 온도에서</span> 복사 평형을 이룬다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 2</div>
+<div class="quiz-q">지구로 들어오는 태양 복사 에너지를 200이라고 하자. 우주로 반사되는 양과, 복사 평형을 이룬 지구가 우주로 방출하는 지구 복사 에너지의 양은 각각 약 얼마인지 구하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 반사되는 양 약 60, 방출하는 양 약 140</strong><br><br>100 중 약 30이 반사되고 약 70이 흡수되므로, 200이면 약 60이 반사되고 약 140이 흡수된다. 복사 평형에서는 흡수한 양과 방출하는 양이 같으므로 방출하는 양도 약 140이다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit1-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03</div>
+          <div class="acc-htitle">더워지는 지구와 환경 재난</div>
+          <div class="acc-hdesc">지구 온난화 · 환경 재난 · 공존하는 방법</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">지구 온난화</div>
+대기 중 증가한 온실 기체의 영향으로 <span class="hp">온실 효과가 강화되어</span> 지구의 평균 온도가 높아지는 현상을 지구 온난화라고 한다.
+</div>
+<div class="sec-title">지구 온난화가 일어나는 과정</div>
+<div class="flow">
+<div class="flow-box">화석 연료<br>사용 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">대기 중<br>온실 기체 증가</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">온실 효과<br>강화</div>
+<div class="flow-arrow">→</div>
+<div class="flow-box">지구의 평균<br>온도 상승</div>
+</div>
+<ul class="ls"><li>산업이 발달하면서 석탄, 석유와 같은 화석 연료의 사용이 증가하여 이산화 탄소, 메테인 등이 많이 배출되었다.</li><li>그 결과 지구가 <span class="hp">복사 평형을 이루는 평균 온도가 더 높아지게</span> 되었다.</li><li>극지방의 빙하가 감소하거나 해수면이 상승하는 등 지구 환경에 큰 변화가 일어난다.</li></ul>
+<div class="sec-title">기후 변화의 영향으로 발생하는 환경 재난</div>
+<div class="table-wrap"><table>
+<thead><tr><th>환경 재난</th><th>나타나는 피해</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">기상</span> <span class="nb">이변</span></span></td><td>폭염, 가뭄이 심해지고 날씨가 건조해져 산불이 자주 발생한다</td></tr>
+<tr><td><span class="hp"><span class="nb">해수면</span> <span class="nb">상승</span></span></td><td>극지방의 빙하가 녹아 해수면이 상승하여 침수 피해를 입는 해안 지역이 발생한다</td></tr>
+<tr><td><span class="hp"><span class="nb">생태계</span> <span class="nb">변화</span></span></td><td>생물의 서식지와 농작물의 재배지가 변화하여 기존 생물이 멸종하거나 농작물을 재배할 수 없게 된다</td></tr>
+<tr><td><span class="hp"><span class="nb">질병</span> <span class="nb">확산</span></span></td><td>전염병이 더 쉽게 퍼지거나 새로운 전염병이 발생할 수 있고, 온열 질환과 같은 피해가 발생한다</td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🌱 환경과 인간이 공존할 수 있는 방법</div>
+<ul class="ls"><li>시민: 대중교통을 이용한다.</li><li>기업인: 친환경 제품을 개발한다.</li><li>정치인: 탄소 중립을 실현할 수 있는 정책을 수립한다.</li></ul>
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>온실 효과와 지구 온난화는 다르다. 온실 효과는 대기 때문에 지구의 평균 온도가 높게 나타나는 것이고, 지구 온난화는 온실 기체가 늘어 <span class="hp">온실 효과가 강화된</span> 결과이다.</li><li>지구 온난화가 일어나면 복사 평형을 이루는 온도가 이전보다 높아진다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 3</div>
+<div class="quiz-q">화석 연료의 사용량을 줄이면 극지방의 빙하가 녹는 것을 늦추는 데 도움이 된다. 그 까닭을 온실 효과와 관련지어 설명하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 대기 중으로 배출되는 온실 기체의 양이 줄어 온실 효과가 강화되는 것을 줄일 수 있기 때문이다.</strong><br><br>화석 연료를 많이 사용하면 대기 중 온실 기체가 많아져 온실 효과가 강화되고, 지구 온난화가 심해져 빙하가 더 많이 녹는다. 따라서 화석 연료의 사용을 줄이면 지구 온난화에 대응할 수 있다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit1-4">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">04</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 04</div>
+          <div class="acc-htitle">에너지를 운반하는 대기 대순환</div>
+          <div class="acc-hdesc">세 개의 순환 · 무역풍, 편서풍, 극동풍 · 에너지 운반</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">대기 대순환</div>
+지구의 대기는 북반구와 남반구에서 <span class="hp">각각 세 개의 순환</span>으로 나타나는데, 이를 대기 대순환이라고 한다. 지표면 부근에서 부는 바람은 특정 위도를 기준으로 방향이 달라진다.
+</div>
+<figure class="fig"><svg viewBox="0 0 360 218" role="img" aria-label="북반구에서 대기 대순환을 이루는 세 개의 순환 (옆에서 본 모습)"><rect x="24" y="40" width="104" height="114" rx="0" fill="#eef3fc" stroke="#cbd5e1" stroke-width="1"/><rect x="128" y="40" width="104" height="114" rx="0" fill="#ecfdf5" stroke="#cbd5e1" stroke-width="1"/><rect x="232" y="40" width="104" height="114" rx="0" fill="#f3eefc" stroke="#cbd5e1" stroke-width="1"/><line x1="116" y1="66" x2="116.0" y2="124.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="116,132 111.5,124.0 120.5,124.0" fill="#1d4fb8"/><line x1="110" y1="140" x2="50.0" y2="140.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="42,140 50.0,135.5 50.0,144.5" fill="#1d4fb8"/><line x1="36" y1="132" x2="36.0" y2="74.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="36,66 40.5,74.0 31.5,74.0" fill="#1d4fb8"/><line x1="42" y1="58" x2="102.0" y2="58.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="110,58 102.0,62.5 102.0,53.5" fill="#1d4fb8"/><line x1="140" y1="66" x2="140.0" y2="124.0" stroke="#059669" stroke-width="2"/><polygon points="140,132 135.5,124.0 144.5,124.0" fill="#059669"/><line x1="146" y1="140" x2="206.0" y2="140.0" stroke="#059669" stroke-width="2"/><polygon points="214,140 206.0,144.5 206.0,135.5" fill="#059669"/><line x1="220" y1="132" x2="220.0" y2="74.0" stroke="#059669" stroke-width="2"/><polygon points="220,66 224.5,74.0 215.5,74.0" fill="#059669"/><line x1="214" y1="58" x2="154.0" y2="58.0" stroke="#059669" stroke-width="2"/><polygon points="146,58 154.0,53.5 154.0,62.5" fill="#059669"/><line x1="324" y1="66" x2="324.0" y2="124.0" stroke="#7c3aed" stroke-width="2"/><polygon points="324,132 319.5,124.0 328.5,124.0" fill="#7c3aed"/><line x1="318" y1="140" x2="258.0" y2="140.0" stroke="#7c3aed" stroke-width="2"/><polygon points="250,140 258.0,135.5 258.0,144.5" fill="#7c3aed"/><line x1="244" y1="132" x2="244.0" y2="74.0" stroke="#7c3aed" stroke-width="2"/><polygon points="244,66 248.5,74.0 239.5,74.0" fill="#7c3aed"/><line x1="250" y1="58" x2="310.0" y2="58.0" stroke="#7c3aed" stroke-width="2"/><polygon points="318,58 310.0,62.5 310.0,53.5" fill="#7c3aed"/><line x1="16" y1="156" x2="344" y2="156" stroke="#1e293b" stroke-width="2"/><text x="76" y="103" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">해들리 순환</text><text x="180" y="103" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">페렐 순환</text><text x="284" y="103" fill="#5b21b6" text-anchor="middle" font-weight="700" font-size="12">극순환</text><text x="26" y="172" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">0°</text><text x="128" y="172" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">30°</text><text x="232" y="172" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">60°</text><text x="334" y="172" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">90°</text><text x="30" y="30" fill="#dc2626" text-anchor="middle" font-weight="500" font-size="12">상승</text><text x="128" y="30" fill="#1d4fb8" text-anchor="middle" font-weight="500" font-size="12">하강</text><text x="232" y="30" fill="#dc2626" text-anchor="middle" font-weight="500" font-size="12">상승</text><text x="330" y="30" fill="#1d4fb8" text-anchor="middle" font-weight="500" font-size="12">하강</text><text x="76" y="194" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">무역풍</text><text x="180" y="194" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">편서풍</text><text x="284" y="194" fill="#5b21b6" text-anchor="middle" font-weight="700" font-size="12">극동풍</text><text x="180" y="214" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">지표면에서 부는 바람</text></svg><figcaption>북반구에서 대기 대순환을 이루는 세 개의 순환 (옆에서 본 모습)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>위도</th><th>공기의 움직임</th><th>지표면의 바람</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">0°~30°</span><br>저위도</span></td><td>적도 부근에서 상승하여 고위도 쪽으로 이동하고, 30° 부근에서 하강하여 저위도 쪽으로 이동한다</td><td><span class="hp">무역풍</span><br>동쪽에서 서쪽으로 부는 동풍 계열</td></tr>
+<tr><td><span class="hp"><span class="nb">30°~60°</span><br>중위도</span></td><td>30° 부근에서 하강하여 고위도 쪽으로 이동하고, 60° 부근에서 상승하여 저위도 쪽으로 이동한다</td><td><span class="hp">편서풍</span><br>서쪽에서 동쪽으로 부는 서풍 계열</td></tr>
+<tr><td><span class="hp"><span class="nb">60°~90°</span><br>고위도</span></td><td>극 부근에서 하강하여 저위도 쪽으로 이동하고, 60° 부근에서 상승하여 고위도 쪽으로 이동한다</td><td><span class="hp">극동풍</span></td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">대기 대순환의 역할</div>
+<div class="table-wrap"><table>
+<thead><tr><th>지역</th><th>복사 에너지양</th><th>에너지</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">저위도</span></span></td><td>흡수하는 태양 복사 에너지양 &gt; 방출하는 지구 복사 에너지양</td><td>남는다</td></tr>
+<tr><td><span class="hp"><span class="nb">고위도</span></span></td><td>흡수하는 태양 복사 에너지양 &lt; 방출하는 지구 복사 에너지양</td><td>부족하다</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 312" role="img" aria-label="위도별로 지표면 부근에서 부는 바람과 에너지 이동(주황 화살표)"><circle cx="176" cy="166" r="128" fill="#e0ecfb" stroke="#1d4fb8" stroke-width="1.5"/><line x1="77.6" y1="84.1" x2="274.4" y2="84.1" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/><text x="73.6" y="88.1" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">60°N</text><line x1="54.7" y1="125.0" x2="297.3" y2="125.0" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/><text x="50.7" y="129.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">30°N</text><line x1="48.0" y1="166.0" x2="304.0" y2="166.0" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/><text x="44.0" y="170.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0°</text><line x1="54.7" y1="207.0" x2="297.3" y2="207.0" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/><text x="50.7" y="211.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">30°S</text><line x1="77.6" y1="247.9" x2="274.4" y2="247.9" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/><text x="73.6" y="251.9" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">60°S</text><line x1="127.0" y1="136.5" x2="100.1" y2="150.8" stroke="#1d4fb8" stroke-width="3"/><polygon points="93.0,154.5 98.0,146.8 102.2,154.7" fill="#1d4fb8"/><line x1="127.0" y1="195.5" x2="100.1" y2="181.2" stroke="#1d4fb8" stroke-width="3"/><polygon points="93.0,177.5 102.2,177.3 98.0,185.2" fill="#1d4fb8"/><line x1="243.0" y1="136.5" x2="216.1" y2="150.8" stroke="#1d4fb8" stroke-width="3"/><polygon points="209.0,154.5 214.0,146.8 218.2,154.7" fill="#1d4fb8"/><line x1="243.0" y1="195.5" x2="216.1" y2="181.2" stroke="#1d4fb8" stroke-width="3"/><polygon points="209.0,177.5 218.2,177.3 214.0,185.2" fill="#1d4fb8"/><line x1="99.0" y1="114.9" x2="125.9" y2="100.6" stroke="#059669" stroke-width="3"/><polygon points="133.0,96.9 128.0,104.6 123.8,96.7" fill="#059669"/><line x1="99.0" y1="217.1" x2="125.9" y2="231.4" stroke="#059669" stroke-width="3"/><polygon points="133.0,235.1 123.8,235.3 128.0,227.4" fill="#059669"/><line x1="209.0" y1="114.9" x2="235.9" y2="100.6" stroke="#059669" stroke-width="3"/><polygon points="243.0,96.9 238.0,104.6 233.8,96.7" fill="#059669"/><line x1="209.0" y1="217.1" x2="235.9" y2="231.4" stroke="#059669" stroke-width="3"/><polygon points="243.0,235.1 233.8,235.3 238.0,227.4" fill="#059669"/><line x1="149.0" y1="60.7" x2="130.0" y2="70.9" stroke="#7c3aed" stroke-width="3"/><polygon points="123.0,74.7 127.9,66.9 132.2,74.9" fill="#7c3aed"/><line x1="149.0" y1="271.3" x2="130.0" y2="261.1" stroke="#7c3aed" stroke-width="3"/><polygon points="123.0,257.3 132.2,257.1 127.9,265.1" fill="#7c3aed"/><line x1="235.0" y1="60.7" x2="216.0" y2="70.9" stroke="#7c3aed" stroke-width="3"/><polygon points="209.0,74.7 213.9,66.9 218.2,74.9" fill="#7c3aed"/><line x1="235.0" y1="271.3" x2="216.0" y2="261.1" stroke="#7c3aed" stroke-width="3"/><polygon points="209.0,257.3 218.2,257.1 213.9,265.1" fill="#7c3aed"/><text x="168" y="149.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">무역풍</text><text x="168" y="190.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">무역풍</text><text x="171" y="109.9" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">편서풍</text><text x="171" y="230.1" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">편서풍</text><text x="179" y="71.7" fill="#5b21b6" text-anchor="middle" font-weight="700" font-size="12">극동풍</text><text x="179" y="268.3" fill="#5b21b6" text-anchor="middle" font-weight="700" font-size="12">극동풍</text><text x="312" y="162" fill="#dc2626" text-anchor="start" font-weight="700" font-size="12">에너지</text><text x="312" y="178" fill="#dc2626" text-anchor="start" font-weight="700" font-size="12">남음</text><text x="258" y="42" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">에너지 부족</text><text x="258" y="298" fill="#1d4fb8" text-anchor="start" font-weight="700" font-size="12">에너지 부족</text><path d="M318 144 Q312 92 284 62" stroke="#c2410c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polygon points="278,55 289,60 281,67" fill="#c2410c" stroke="#c2410c" stroke-width="0.5"/><path d="M318 188 Q312 240 284 270" stroke="#c2410c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polygon points="278,277 289,272 281,265" fill="#c2410c" stroke="#c2410c" stroke-width="0.5"/></svg><figcaption>위도별로 지표면 부근에서 부는 바람과 에너지 이동(주황 화살표)</figcaption></figure>
+<ul class="ls"><li>대기 대순환은 저위도의 <span class="hp">남는 에너지를 에너지가 부족한 고위도로 운반</span>하여 복사 에너지 불균형을 해소한다.</li><li>그 결과 저위도와 고위도의 기온은 각각 일정하게 유지되고, 두 지역의 기온 차이도 계속해서 커지지 않는다.</li></ul>
+<div class="blue-box">
+<div class="cb-title">🌱 황사와 편서풍</div>
+우리나라가 있는 중위도 지역에서는 편서풍이 분다. 우리나라의 북서쪽 대륙에서 발생한 황사는 <span class="hp">편서풍의 영향</span>으로 우리나라에 영향을 미친다.
+</div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>편서풍은 서쪽으로 부는 바람이 아니라 <span class="hp">서쪽에서 동쪽으로</span> 부는 바람이다.</li><li>적도와 위도 60° 부근에서는 공기가 상승하고, 위도 30°와 극 부근에서는 하강한다.</li><li>위도 약 38°에서는 흡수하는 양과 방출하는 양이 같다. 이보다 저위도에서는 에너지가 남고 고위도에서는 부족하다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 4</div>
+<div class="quiz-q">대기 대순환이 일어나지 않는다면 저위도 지역과 고위도 지역의 기온 차이는 어떻게 될지 까닭과 함께 설명하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 기온 차이가 계속해서 커질 것이다.</strong><br><br>저위도 지역은 에너지가 남고 고위도 지역은 에너지가 부족하다. 대기 대순환이 남는 에너지를 고위도로 운반하지 않으면 불균형이 해소되지 않아 두 지역의 기온 차이가 계속 커진다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="unit2" class="unit-section">
+  <div class="unit-banner">
+    <div class="ub-emoji">☁️</div>
+    <div>
+      <div class="ub-num">중단원 02</div>
+      <div class="ub-title">구름 생성과 강수 과정</div>
+      <div class="ub-desc">수증기압과 상대 습도, 구름이 만들어지는 과정, 비와 눈이 내리는 과정을 정리합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit2-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">대기가 포함하고 있는 수증기</div>
+          <div class="acc-hdesc">포화 수증기압 · 이슬점 · 상대 습도</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">수증기압</span></span></td><td>공기 중에 포함되어 있는 수증기가 나타내는 압력. 수증기량이 많아질수록 높아진다</td></tr>
+<tr><td><span class="hp"><span class="nb">포화</span> <span class="nb">상태</span></span></td><td>어떤 온도에서 일정한 양의 공기가 수증기를 최대로 포함하였을 때</td></tr>
+<tr><td><span class="hp"><span class="nb">포화</span> <span class="nb">수증기압</span></span></td><td>포화 상태일 때 수증기가 나타내는 압력. 온도가 높아질수록 높아진다</td></tr>
+<tr><td><span class="hp"><span class="nb">이슬점</span></span></td><td>수증기가 응결하기 시작할 때의 온도</td></tr>
+<tr><td><span class="hp"><span class="nb">상대</span> <span class="nb">습도</span></span></td><td>현재 기온에서의 포화 수증기압에 대한 현재 공기의 수증기압의 비를 백분율로 나타낸 것</td></tr>
+</tbody>
+</table></div>
+<div class="blue-box">
+<div class="cb-title">🧪 탐구: 온도에 따른 플라스크 안의 변화</div>
+<ul class="ls"><li>따뜻한 물을 조금 넣은 플라스크를 가열하면 증발이 일어나 안이 <span class="hp">맑아진다</span>.</li><li>플라스크를 식히면 응결이 일어나 안이 <span class="hp">흐려진다</span>.</li></ul>
+</div>
+<div class="sec-title">포화 수증기압과 이슬점</div>
+<figure class="fig"><svg viewBox="0 0 360 230" role="img" aria-label="온도에 따른 포화 수증기압. 40 °C인 공기 P는 냉각되어 20 °C가 되면 포화 상태에 도달한다"><line x1="48" y1="190" x2="48.0" y2="24.0" stroke="#64748b" stroke-width="1.5"/><polygon points="48,16 52.5,24.0 43.5,24.0" fill="#64748b"/><line x1="48" y1="190" x2="344.0" y2="190.0" stroke="#64748b" stroke-width="1.5"/><polygon points="352,190 344.0,194.5 344.0,185.5" fill="#64748b"/><path d="M48.0 188.6 C51.4 188.4 61.7 188.1 68.5 187.8 C75.3 187.5 82.2 187.1 89.0 186.7 C95.8 186.3 102.7 185.8 109.5 185.1 C116.3 184.5 123.2 183.8 130.0 183.0 C136.8 182.1 143.7 181.2 150.5 180.0 C157.3 178.8 164.2 177.5 171.0 175.9 C177.8 174.3 184.7 172.6 191.5 170.4 C198.3 168.3 205.2 166.0 212.0 163.2 C218.8 160.4 225.7 157.3 232.5 153.7 C239.3 150.0 246.2 146.0 253.0 141.3 C259.8 136.6 266.7 131.5 273.5 125.5 C280.3 119.4 287.2 112.9 294.0 105.3 C300.8 97.7 307.7 89.4 314.5 79.8 C321.3 70.3 331.6 53.3 335.0 48.0" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="48.0" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">−20</text><text x="89.0" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">−10</text><text x="130.0" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">0</text><text x="171.0" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">10</text><text x="212.0" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">20</text><text x="252.99999999999997" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">30</text><text x="294.0" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">40</text><text x="335.0" y="206" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">50</text><line x1="44" y1="190.0" x2="48" y2="190.0" stroke="#64748b" stroke-width="1"/><text x="41" y="194.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">0</text><line x1="44" y1="167.0" x2="48" y2="167.0" stroke="#64748b" stroke-width="1"/><text x="41" y="171.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">20</text><line x1="44" y1="144.0" x2="48" y2="144.0" stroke="#64748b" stroke-width="1"/><text x="41" y="148.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">40</text><line x1="44" y1="121.0" x2="48" y2="121.0" stroke="#64748b" stroke-width="1"/><text x="41" y="125.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">60</text><line x1="44" y1="98.0" x2="48" y2="98.0" stroke="#64748b" stroke-width="1"/><text x="41" y="102.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">80</text><line x1="44" y1="75.00000000000001" x2="48" y2="75.00000000000001" stroke="#64748b" stroke-width="1"/><text x="41" y="79.00000000000001" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">100</text><line x1="44" y1="52.0" x2="48" y2="52.0" stroke="#64748b" stroke-width="1"/><text x="41" y="56.0" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">120</text><line x1="130.0" y1="182.985" x2="130.0" y2="190" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><circle cx="130.0" cy="182.985" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><line x1="212.0" y1="163.09" x2="212.0" y2="190" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><circle cx="212.0" cy="163.09" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><line x1="294.0" y1="105.13000000000001" x2="294.0" y2="190" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><circle cx="294.0" cy="105.13000000000001" r="3.5" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/><text x="126.0" y="173.985" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">6.1 hPa</text><text x="204.0" y="154.09" fill="#1e293b" text-anchor="end" font-weight="700" font-size="12">23.4 hPa</text><text x="286.0" y="99.13000000000001" fill="#1e293b" text-anchor="end" font-weight="700" font-size="12">73.8 hPa</text><text x="292.09999999999997" y="40" fill="#c2410c" text-anchor="end" font-weight="700" font-size="12">포화 수증기압</text><text x="56" y="20" fill="#64748b" text-anchor="start" font-weight="500" font-size="12">수증기압(hPa)</text><text x="200" y="222" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">온도(°C)</text><line x1="294.0" y1="163.09" x2="227.0" y2="163.1" stroke="#1d4fb8" stroke-width="1.8" stroke-dasharray="5 3"/><polygon points="219.0,163.09 227.0,158.6 227.0,167.6" fill="#1d4fb8"/><circle cx="294.0" cy="163.09" r="4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="1.5"/><text x="302.0" y="167.09" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">P</text><text x="252.99999999999997" y="179.09" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">냉각</text></svg><figcaption>온도에 따른 포화 수증기압. 40 °C인 공기 P는 냉각되어 20 °C가 되면 포화 상태에 도달한다</figcaption></figure>
+<ul class="ls"><li>포화되지 않은 공기가 냉각되면 포화 수증기압이 낮아지면서 포화 상태에 도달하고, 수증기의 일부가 물방울로 응결한다.</li><li>공기의 수증기압이 커지면 이슬점은 <span class="hp">높아지고</span>, 수증기압의 변화가 없으면 이슬점은 <span class="hp">일정</span>하다.</li><li>응결로 나타나는 현상: 새벽에 풀잎에 이슬이 맺힌다, 유리창에 김이 서린다.</li></ul>
+<div class="sec-title">상대 습도</div>
+<div class="formula-box">
+<div class="formula-text">상대 습도(%) = <span class="fr"><span>현재 공기의 수증기압(hPa)</span><span>현재 기온에서의 포화 수증기압(hPa)</span></span> × 100</div>
+<div class="formula-sub">포화 상태일 때 상대 습도는 100 %이다</div>
+</div>
+<div class="green-box">
+<div class="cb-title">🧮 풀이 예시</div>
+기온이 20 °C이고 수증기압이 11.7 hPa인 공기의 상대 습도를 구해 보자.<br><br>
+<strong>1단계:</strong> 20 °C에서의 포화 수증기압은 23.4 hPa이다.<br>
+<strong>2단계:</strong> 11.7 ÷ 23.4 × 100 = 50이므로 상대 습도는 50 %이다.
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>조건</th><th>상대 습도의 변화</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">기온이</span> <span class="nb">일정할</span> <span class="nb">때</span></span></td><td>수증기압이 높아지면 상대 습도가 높아진다</td></tr>
+<tr><td><span class="hp"><span class="nb">수증기압이</span> <span class="nb">일정할</span> <span class="nb">때</span></span></td><td>기온이 높아지면 포화 수증기압이 높아져 상대 습도가 낮아진다</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">맑은 날 하루 동안의 변화</div>
+<figure class="fig"><svg viewBox="0 0 360 218" role="img" aria-label="맑은 날 하루 동안 기온, 상대 습도, 이슬점의 변화"><line x1="40" y1="16" x2="40" y2="176" stroke="#64748b" stroke-width="1.5"/><line x1="313.6" y1="16" x2="313.6" y2="176" stroke="#64748b" stroke-width="1.5"/><line x1="40" y1="176" x2="313.6" y2="176" stroke="#64748b" stroke-width="1.5"/><line x1="40" y1="176" x2="313.6" y2="176" stroke="#dbe3ee" stroke-width="1"/><text x="35" y="180" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">5</text><line x1="40" y1="141" x2="313.6" y2="141" stroke="#dbe3ee" stroke-width="1"/><text x="35" y="145" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">10</text><line x1="40" y1="106" x2="313.6" y2="106" stroke="#dbe3ee" stroke-width="1"/><text x="35" y="110" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">15</text><line x1="40" y1="71" x2="313.6" y2="71" stroke="#dbe3ee" stroke-width="1"/><text x="35" y="75" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">20</text><line x1="40" y1="36" x2="313.6" y2="36" stroke="#dbe3ee" stroke-width="1"/><text x="35" y="40" fill="#c2410c" text-anchor="end" font-weight="500" font-size="12">25</text><text x="318.6" y="180.0" fill="#059669" text-anchor="start" font-weight="500" font-size="12">0</text><text x="318.6" y="145.0" fill="#059669" text-anchor="start" font-weight="500" font-size="12">20</text><text x="318.6" y="110.0" fill="#059669" text-anchor="start" font-weight="500" font-size="12">40</text><text x="318.6" y="75.0" fill="#059669" text-anchor="start" font-weight="500" font-size="12">60</text><text x="318.6" y="40.0" fill="#059669" text-anchor="start" font-weight="500" font-size="12">80</text><line x1="40.0" y1="176" x2="40.0" y2="180" stroke="#64748b" stroke-width="1"/><text x="40.0" y="193" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">0</text><line x1="108.4" y1="176" x2="108.4" y2="180" stroke="#64748b" stroke-width="1"/><text x="108.4" y="193" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">6</text><line x1="176.8" y1="176" x2="176.8" y2="180" stroke="#64748b" stroke-width="1"/><text x="176.8" y="193" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">12</text><line x1="245.20000000000002" y1="176" x2="245.20000000000002" y2="180" stroke="#64748b" stroke-width="1"/><text x="245.20000000000002" y="193" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">18</text><line x1="313.6" y1="176" x2="313.6" y2="180" stroke="#64748b" stroke-width="1"/><text x="313.6" y="193" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">24</text><path d="M40.0 34.2 C43.8 32.8 55.2 28.0 62.8 25.5 C70.4 23.0 78.0 17.6 85.6 19.0 C93.2 20.5 100.8 26.5 108.4 34.2 C116.0 42.0 123.6 56.4 131.2 65.8 C138.8 75.1 146.4 84.1 154.0 90.2 C161.6 96.4 169.2 99.8 176.8 102.5 C184.4 105.2 192.0 106.3 199.6 106.4 C207.2 106.4 214.8 105.3 222.4 103.0 C230.0 100.8 237.6 97.3 245.2 92.9 C252.8 88.4 260.4 82.5 268.0 76.2 C275.6 70.0 283.2 61.7 290.8 55.2 C298.4 48.8 309.8 40.7 313.6 37.8" stroke="#059669" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.0 131.2 C42.9 131.4 51.4 131.8 57.1 132.6 C62.8 133.4 69.1 134.2 74.2 136.1 C79.3 138.0 83.5 142.1 87.9 143.8 C92.2 145.6 97.0 146.8 100.4 146.6 C103.8 146.4 104.2 146.9 108.4 142.4 C112.6 137.8 119.8 126.1 125.5 119.3 C131.2 112.5 136.9 106.9 142.6 101.8 C148.3 96.7 154.0 92.0 159.7 88.5 C165.4 85.0 171.5 83.7 176.8 80.8 C182.1 77.9 185.9 74.7 191.6 71.0 C197.3 67.3 204.0 59.2 211.0 58.4 C218.0 57.6 227.2 63.0 233.8 66.1 C240.5 69.2 245.2 73.6 250.9 77.3 C256.6 81.0 262.3 85.2 268.0 88.5 C273.7 91.8 277.5 92.6 285.1 96.9 C292.7 101.2 308.9 111.5 313.6 114.4" stroke="#c2410c" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.0 148.7 C41.9 148.3 43.8 146.6 51.4 146.6 C59.0 146.6 72.3 148.8 85.6 148.7 C98.9 148.6 117.9 145.9 131.2 145.9 C144.5 145.9 152.1 148.5 165.4 148.7 C178.7 148.9 195.8 147.8 211.0 147.3 C226.2 146.8 244.3 145.7 256.6 145.9 C269.0 146.1 275.6 149.0 285.1 148.7 C294.6 148.3 308.9 144.6 313.6 143.8" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="122.08" y="34" fill="#059669" text-anchor="start" font-weight="700" font-size="12">상대 습도</text><text x="211.0" y="50" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">기온</text><text x="188.20000000000002" y="165" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">이슬점</text><text x="8" y="12" fill="#c2410c" text-anchor="start" font-weight="500" font-size="12">온도(°C)</text><text x="352" y="12" fill="#059669" text-anchor="end" font-weight="500" font-size="12">상대 습도(%)</text><text x="176.8" y="210" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">시간(시)</text></svg><figcaption>맑은 날 하루 동안 기온, 상대 습도, 이슬점의 변화</figcaption></figure>
+<ul class="ls"><li>수증기압의 변화가 거의 없으므로 기온과 상대 습도는 <span class="hp">서로 반대로</span> 나타나고, 이슬점은 거의 일정하다.</li><li>비가 오는 날에는 맑은 날보다 공기의 수증기압이 높으므로 상대 습도가 높다.</li></ul>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>기온이 높아져 상대 습도가 낮아져도 공기 중의 수증기량이 줄어든 것은 아니다. <span class="hp">포화 수증기압이 높아진</span> 것이다.</li><li>이슬점은 기온이 아니라 공기의 <span class="hp">수증기압</span>에 따라 달라진다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 5</div>
+<div class="quiz-q">기온이 40 °C이고 이슬점이 20 °C인 공기가 있다. 이 공기의 상대 습도는 약 몇 %인지 소수 첫째 자리까지 구하시오. (단, 포화 수증기압은 20 °C에서 23.4 hPa, 40 °C에서 73.8 hPa이다.)</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 약 31.7 %</strong><br><br>이슬점인 20 °C에서 포화 상태가 되므로 현재 공기의 수증기압은 23.4 hPa이다. 40 °C에서의 포화 수증기압은 73.8 hPa이므로 상대 습도는 23.4 ÷ 73.8 × 100, 즉 약 31.7 %이다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit2-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">공기의 상승으로 만들어지는 구름</div>
+          <div class="acc-hdesc">단열 팽창 · 구름 생성 과정 · 적운형과 층운형</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">단열 팽창</div>
+공기가 <span class="hp">주변과 열을 주고받지 않고 팽창</span>하는 현상을 단열 팽창이라고 한다. 이때 공기의 온도는 낮아진다.
+</div>
+<div class="blue-box">
+<div class="cb-title">🧪 탐구: 구름 생성 실험</div>
+<ul class="ls"><li>실험 장치 안의 압력을 높인 뒤 밸브를 열면 내부의 공기가 팽창하고 온도가 낮아진다.</li><li>온도가 이슬점에 이르면 수증기가 물로 응결하면서 내부가 흐려진다.</li><li>향 연기를 넣으면 더 뿌옇게 흐려진다. 향 연기가 <span class="hp">수증기의 응결을 도와주기</span> 때문이다.</li></ul>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">응결핵</span></span></td><td>수증기가 물방울로 쉽게 응결할 수 있도록 도와주는 작은 입자. 자연에서는 공기 중에 있는 먼지와 같은 작은 입자가 이 역할을 한다</td></tr>
+<tr><td><span class="hp"><span class="nb">구름</span></span></td><td>수증기가 응결하여 만들어진 물방울이 모여 모양을 이루며 떠 있는 것</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">구름이 만들어지는 과정</div>
+<figure class="fig"><svg viewBox="0 0 360 276" role="img" aria-label="구름 생성 과정"><rect x="0" y="0" width="360" height="250" rx="0" fill="#e0ecfb" stroke="none" stroke-width="0"/><rect x="0" y="250" width="360" height="24" rx="0" fill="#e7f3e4" stroke="none" stroke-width="0"/><circle cx="84" cy="230" r="17" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><circle cx="84" cy="168" r="25" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><path d="M40 100 a18 18 0 0 1 6 -34 a22 22 0 0 1 22 -30 a24 24 0 0 1 40 4 a20 20 0 0 1 20 28 a17 17 0 0 1 0 32 Z" stroke="#64748b" stroke-width="1.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/><line x1="84" y1="210" x2="84.0" y2="204.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="84,196 88.5,204.0 79.5,204.0" fill="#1d4fb8"/><line x1="84" y1="140" x2="84.0" y2="114.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="84,106 88.5,114.0 79.5,114.0" fill="#1d4fb8"/><text x="84" y="76" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">구름</text><text x="84" y="268" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">공기 덩어리</text><rect x="176" y="212" width="168" height="30" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="260.0" y="231.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">공기 덩어리 상승</text><line x1="260" y1="211" x2="260.0" y2="198.0" stroke="#64748b" stroke-width="2"/><polygon points="260,190 264.5,198.0 255.5,198.0" fill="#64748b"/><rect x="176" y="144" width="168" height="44" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="260.0" y="163.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">단열 팽창, 온도 하강</text><text x="260.0" y="178.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">상대 습도 증가</text><line x1="260" y1="143" x2="260.0" y2="130.0" stroke="#64748b" stroke-width="2"/><polygon points="260,122 264.5,130.0 255.5,130.0" fill="#64748b"/><rect x="176" y="76" width="168" height="44" rx="6" fill="#eef3fc" stroke="#1d4fb8" stroke-width="1.5"/><text x="260.0" y="95.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">이슬점 도달</text><text x="260.0" y="110.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">수증기 응결</text><line x1="260" y1="75" x2="260.0" y2="62.0" stroke="#64748b" stroke-width="2"/><polygon points="260,54 264.5,62.0 255.5,62.0" fill="#64748b"/><rect x="176" y="20" width="168" height="32" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="260.0" y="40.5" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">구름 생성</text></svg><figcaption>구름 생성 과정</figcaption></figure>
+<ul class="ls"><li>공기 덩어리가 상승하면 단열 팽창이 일어나 온도가 낮아진다.</li><li>온도가 낮아지면 포화 수증기압은 <span class="hp">낮아지고</span> 상대 습도는 <span class="hp">높아진다</span>.</li><li>온도가 이슬점에 도달하면 수증기가 응결하여 구름이 만들어진다.</li></ul>
+<div class="sec-title">구름의 종류</div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>적운형 구름</th><th>층운형 구름</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">공기</span> <span class="nb">덩어리의</span> <span class="nb">상승</span></span></td><td>강하게 상승할 때</td><td>약하게 상승할 때</td></tr>
+<tr><td><span class="hp"><span class="nb">모양</span></span></td><td>위로 솟는 모양</td><td>옆으로 넓게 퍼지는 모양</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>구름은 공기보다 가벼워서 떠 있는 것이 아니다. 작은 물방울이나 얼음 알갱이로 이루어져 공기보다 무겁지만, <span class="hp">구름 안에서 일어나는 공기의 상승</span> 때문에 떨어지지 않는다.</li><li>온도가 낮아지는 까닭은 주변에 열을 빼앗겨서가 아니라 열을 주고받지 않고 <span class="hp">팽창</span>하기 때문이다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 6</div>
+<div class="quiz-q">지표면에서 온도가 25 °C로 같은 두 공기 덩어리 A와 B가 상승한다. 이슬점은 A가 18 °C, B가 10 °C이다. 구름이 더 낮은 높이에서 만들어지는 것을 고르고, 까닭을 설명하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: A</strong><br><br>온도가 같으므로 포화 수증기압은 서로 같고, 이슬점이 높은 A의 수증기압이 더 높다. A는 B보다 온도가 조금만 낮아져도 이슬점에 도달하므로 더 낮은 높이에서 구름이 만들어진다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit2-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03</div>
+          <div class="acc-htitle">구름에서 내리는 비와 눈</div>
+          <div class="acc-hdesc">강수 · 빙정설 · 병합설</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">강수</div>
+구름을 이루는 작은 물방울이나 얼음 알갱이가 빗방울 크기로 성장하면 지표면으로 떨어진다. 이렇게 <span class="hp">구름에서 지표면으로 떨어지는 비나 눈 등</span>을 강수라고 한다.
+</div>
+<p>강수 과정은 구름 <span class="hp">상층부의 온도</span>에 따라 달라진다.</p>
+<figure class="fig"><svg viewBox="0 0 360 268" role="img" aria-label="구름 상층부의 온도에 따라 달라지는 강수 과정"><path d="M28 190 a19 19 0 0 1 2 -37 a19 19 0 0 1 12 -36 a19 19 0 0 1 12 -35 a30 30 0 0 1 58 0 a19 19 0 0 1 14 35 a19 19 0 0 1 10 36 a19 19 0 0 1 2 37 Z" stroke="#64748b" stroke-width="1.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/><path d="M222 190 a17 17 0 0 1 2 -33 a19 19 0 0 1 18 -29 a28 28 0 0 1 52 0 a19 19 0 0 1 18 29 a17 17 0 0 1 2 33 Z" stroke="#64748b" stroke-width="1.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/><text x="84" y="16" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">빙정설</text><text x="84" y="34" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">상층부가 0 °C보다 낮은 구름</text><text x="268" y="16" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">병합설</text><text x="268" y="34" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">상층부가 0 °C보다 높은 구름</text><line x1="6" y1="148" x2="166" y2="148" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 4"/><text x="176" y="152" fill="#dc2626" text-anchor="middle" font-weight="500" font-size="12">0 °C</text><line x1="210" y1="102" x2="330" y2="102" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 4"/><text x="344" y="106" fill="#dc2626" text-anchor="middle" font-weight="500" font-size="12">0 °C</text><line x1="78.0" y1="80.0" x2="90.0" y2="80.0" stroke="#475569" stroke-width="1.8"/><line x1="81.0" y1="74.8" x2="87.0" y2="85.2" stroke="#475569" stroke-width="1.8"/><line x1="87.0" y1="74.8" x2="81.0" y2="85.2" stroke="#475569" stroke-width="1.8"/><line x1="84" y1="90" x2="84.0" y2="96.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="84,104 79.5,96.0 88.5,96.0" fill="#1d4fb8"/><line x1="74.0" y1="118.0" x2="94.0" y2="118.0" stroke="#475569" stroke-width="1.8"/><line x1="79.0" y1="109.3" x2="89.0" y2="126.7" stroke="#475569" stroke-width="1.8"/><line x1="89.0" y1="109.3" x2="79.0" y2="126.7" stroke="#475569" stroke-width="1.8"/><line x1="84" y1="131" x2="84.0" y2="148.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="84,156 79.5,148.0 88.5,148.0" fill="#1d4fb8"/><circle cx="84" cy="172" r="9" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="56" cy="104" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="112" cy="108" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="52" cy="132" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="116" cy="134" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><line x1="58.0" y1="84.0" x2="66.0" y2="84.0" stroke="#475569" stroke-width="1.8"/><line x1="60.0" y1="80.5" x2="64.0" y2="87.5" stroke="#475569" stroke-width="1.8"/><line x1="64.0" y1="80.5" x2="60.0" y2="87.5" stroke="#475569" stroke-width="1.8"/><circle cx="46" cy="168" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="122" cy="170" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="268" cy="124" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><line x1="268" y1="131" x2="268.0" y2="135.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="268,143 263.5,135.0 272.5,135.0" fill="#1d4fb8"/><circle cx="268" cy="153" r="7" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><line x1="268" y1="162" x2="268.0" y2="162.0" stroke="#1d4fb8" stroke-width="2"/><polygon points="268,170 263.5,162.0 272.5,162.0" fill="#1d4fb8"/><circle cx="268" cy="178" r="9" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="250" cy="148" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="288" cy="150" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="240" cy="174" r="4" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><circle cx="298" cy="172" r="5" fill="#93c5fd" stroke="#1d4fb8" stroke-width="1"/><line x1="48" y1="198" x2="45" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="60" y1="198" x2="57" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="72" y1="198" x2="69" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="84" y1="198" x2="81" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="96" y1="198" x2="93" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="108" y1="198" x2="105" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="120" y1="198" x2="117" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="236" y1="198" x2="233" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="248" y1="198" x2="245" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="260" y1="198" x2="257" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="272" y1="198" x2="269" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="284" y1="198" x2="281" y2="222" stroke="#3b82f6" stroke-width="1.4"/><line x1="296" y1="198" x2="293" y2="222" stroke="#3b82f6" stroke-width="1.4"/><text x="84" y="242" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">얼음 알갱이가 커져 떨어진다</text><text x="84" y="259" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">녹지 않으면 눈, 녹으면 비</text><text x="272" y="242" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">물방울이 합쳐져 떨어진다</text><text x="272" y="259" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">비</text></svg><figcaption>구름 상층부의 온도에 따라 달라지는 강수 과정</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>빙정설</th><th>병합설</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">구름</span> <span class="nb">상층부의</span> <span class="nb">온도</span></span></td><td>0 °C보다 낮다</td><td>0 °C보다 높다</td></tr>
+<tr><td><span class="hp"><span class="nb">구름을</span> <span class="nb">이루는</span> <span class="nb">것</span></span></td><td>작은 물방울과 얼음 알갱이</td><td>크고 작은 물방울</td></tr>
+<tr><td><span class="hp"><span class="nb">성장하는</span> <span class="nb">과정</span></span></td><td>물방울에서 증발한 수증기가 얼음 알갱이에 달라붙어 얼음 알갱이가 커진다</td><td>물방울들이 서로 부딪치고 합쳐지면서 커진다</td></tr>
+<tr><td><span class="hp"><span class="nb">강수</span></span></td><td>떨어지는 동안 녹지 않으면 눈, 녹으면 비</td><td>비</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>빙정설에서 얼음 알갱이는 물방울과 부딪쳐 합쳐지는 것이 아니라 <span class="hp">물방울에서 증발한 수증기</span>가 달라붙어 커진다.</li><li>비가 내렸다고 해서 모두 병합설로 설명하는 것은 아니다. 빙정설에서도 얼음 알갱이가 <span class="hp">떨어지는 동안 녹으면</span> 비로 내린다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 7</div>
+<div class="quiz-q">어느 구름에서 얼음 알갱이가 점점 커지고 무거워져 지표면으로 떨어졌는데, 지표면에는 눈이 아니라 비가 내렸다. 이 강수 과정을 설명하는 이론을 쓰고, 비가 내린 까닭을 설명하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 빙정설, 얼음 알갱이가 떨어지는 동안 녹았기 때문이다.</strong><br><br>얼음 알갱이가 성장하여 떨어지는 과정은 상층부의 온도가 0 °C보다 낮은 구름에서 일어나며 빙정설로 설명한다. 얼음 알갱이가 떨어지는 동안 녹지 않으면 눈으로, 녹으면 비로 내린다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="unit3" class="unit-section">
+  <div class="unit-banner">
+    <div class="ub-emoji">🌀</div>
+    <div>
+      <div class="ub-num">중단원 03</div>
+      <div class="ub-title">기압과 날씨 변화</div>
+      <div class="ub-desc">기압과 바람, 기단과 전선, 저기압과 고기압에 따른 날씨를 정리합니다.</div>
+    </div>
+  </div>
+  <div class="acc-list">
+    <div class="acc-item" id="unit3-1">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">01</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 01</div>
+          <div class="acc-htitle">기압의 변화로 부는 바람</div>
+          <div class="acc-hdesc">기압 · 바람 · 해륙풍</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">기압(대기압)</div>
+<ul class="ls"><li><span class="hp">대기가 작용하는 압력</span>을 기압 또는 대기압이라고 한다.</li><li>기압은 <span class="hp">모든 방향으로</span> 작용한다. 우리가 기압을 느끼지 못하는 것은 기압과 같은 크기의 압력이 몸 안에서 바깥으로 작용하기 때문이다.</li></ul>
+</div>
+<div class="blue-box">
+<div class="cb-title">🧪 토리첼리의 실험</div>
+한쪽 끝이 막혀 있는 유리관에 수은을 가득 채워 수은이 담긴 수조에 거꾸로 세우면 수은이 <span class="hp">약 76 cm 높이</span>에서 멈춘다. 약 76 cm 높이의 수은 기둥이 수은 면에 작용하는 압력과 공기가 수은 면에 작용하는 압력이 같기 때문이다.
+</div>
+<div class="formula-box">
+<div class="formula-text">1 기압 = 수은 기둥 76 cm일 때 대기의 압력</div>
+<div class="formula-sub">약 1013 hPa(헥토파스칼)</div>
+</div>
+<ul class="ls"><li>높이 올라갈수록 공기의 양이 감소하므로 기압은 <span class="hp">낮아진다</span>.</li><li>공기는 끊임없이 움직이므로 같은 높이라도 측정하는 시각과 장소에 따라 기압이 달라진다.</li></ul>
+<div class="sec-title">바람이 부는 까닭</div>
+<div class="concept-box">
+<div class="cb-title">바람</div>
+두 지점 사이에 기압 차이가 생기면 공기가 <span class="hp">기압이 높은 곳에서 낮은 곳으로</span> 이동하는데, 이를 바람이라고 한다.
+</div>
+<figure class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="바람 발생 원리: 공기는 기압이 높은 곳에서 낮은 곳으로 이동한다"><rect x="0" y="150" width="360" height="38" rx="0" fill="#e7f3e4" stroke="none" stroke-width="0"/><ellipse cx="82" cy="166" rx="60" ry="13" fill="#fecaca" stroke="none" stroke-width="0"/><ellipse cx="278" cy="166" rx="60" ry="13" fill="#bfdbfe" stroke="none" stroke-width="0"/><text x="82" y="170" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">따뜻한 지표면</text><text x="278" y="170" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">차가운 지표면</text><line x1="52" y1="144" x2="52.0" y2="68.0" stroke="#dc2626" stroke-width="4"/><polygon points="52,60 56.5,68.0 47.5,68.0" fill="#dc2626"/><line x1="112" y1="144" x2="112.0" y2="68.0" stroke="#dc2626" stroke-width="4"/><polygon points="112,60 116.5,68.0 107.5,68.0" fill="#dc2626"/><line x1="248" y1="60" x2="248.0" y2="136.0" stroke="#1d4fb8" stroke-width="4"/><polygon points="248,144 243.5,136.0 252.5,136.0" fill="#1d4fb8"/><line x1="308" y1="60" x2="308.0" y2="136.0" stroke="#1d4fb8" stroke-width="4"/><polygon points="308,144 303.5,136.0 312.5,136.0" fill="#1d4fb8"/><text x="82" y="48" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="12">공기 상승</text><text x="278" y="48" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="12">공기 하강</text><rect x="58" y="86" width="48" height="38" rx="6" fill="#fff" stroke="#dc2626" stroke-width="1.5"/><text x="82.0" y="102.0" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">기압</text><text x="82.0" y="117.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">낮음</text><rect x="254" y="86" width="48" height="38" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="278.0" y="102.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">기압</text><text x="278.0" y="117.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">높음</text><line x1="232" y1="138" x2="138.0" y2="138.0" stroke="#1e293b" stroke-width="3"/><polygon points="130,138 138.0,133.5 138.0,142.5" fill="#1e293b"/><text x="180" y="128" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="13">바람</text></svg><figcaption>바람 발생 원리: 공기는 기압이 높은 곳에서 낮은 곳으로 이동한다</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>지표면</th><th>공기의 움직임</th><th>지표면 부근의 기압</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">따뜻한</span> <span class="nb">지역</span></span></td><td>온도가 높아져 상승한다</td><td>낮아진다</td></tr>
+<tr><td><span class="hp"><span class="nb">차가운</span> <span class="nb">지역</span></span></td><td>온도가 낮아져 하강한다</td><td>높아진다</td></tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">풍향</span></span></td><td>바람이 불어오는 방향</td></tr>
+<tr><td><span class="hp"><span class="nb">풍속</span></span></td><td>바람의 세기. 기압 차이가 클수록 커진다</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">해륙풍</div>
+<p>해안에서 하루를 주기로 바람의 방향이 바뀌는 것을 <span class="hp">해륙풍</span>이라고 한다.</p>
+<figure class="fig"><svg viewBox="0 0 360 168" role="img" aria-label="해륙풍: 해안에서 하루를 주기로 바람의 방향이 바뀐다"><rect x="4" y="34" width="170" height="92" rx="0" fill="#eaf4ff" stroke="none" stroke-width="0"/><rect x="4" y="126" width="85" height="34" rx="0" fill="#e7f3e4" stroke="none" stroke-width="0"/><rect x="89" y="126" width="85" height="34" rx="0" fill="#cfe3fb" stroke="none" stroke-width="0"/><text x="46" y="147" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">육지</text><text x="131" y="147" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">바다</text><text x="89" y="24" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">낮: 해풍</text><line x1="148" y1="116" x2="38.0" y2="116.0" stroke="#c2410c" stroke-width="3"/><polygon points="30,116 38.0,111.5 38.0,120.5" fill="#c2410c"/><line x1="22" y1="110" x2="22.0" y2="62.0" stroke="#64748b" stroke-width="2"/><polygon points="22,54 26.5,62.0 17.5,62.0" fill="#64748b"/><line x1="30" y1="48" x2="140.0" y2="48.0" stroke="#64748b" stroke-width="2"/><polygon points="148,48 140.0,52.5 140.0,43.5" fill="#64748b"/><line x1="156" y1="54" x2="156.0" y2="102.0" stroke="#64748b" stroke-width="2"/><polygon points="156,110 151.5,102.0 160.5,102.0" fill="#64748b"/><text x="54" y="78" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">기압</text><text x="54" y="94" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">낮음</text><text x="124" y="78" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">기압</text><text x="124" y="94" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">높음</text><rect x="186" y="34" width="170" height="92" rx="0" fill="#dbe4f5" stroke="none" stroke-width="0"/><rect x="186" y="126" width="85" height="34" rx="0" fill="#e7f3e4" stroke="none" stroke-width="0"/><rect x="271" y="126" width="85" height="34" rx="0" fill="#cfe3fb" stroke="none" stroke-width="0"/><text x="228" y="147" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">육지</text><text x="313" y="147" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">바다</text><text x="271" y="24" fill="#163f94" text-anchor="middle" font-weight="700" font-size="14">밤: 육풍</text><line x1="212" y1="116" x2="322.0" y2="116.0" stroke="#c2410c" stroke-width="3"/><polygon points="330,116 322.0,120.5 322.0,111.5" fill="#c2410c"/><line x1="338" y1="110" x2="338.0" y2="62.0" stroke="#64748b" stroke-width="2"/><polygon points="338,54 342.5,62.0 333.5,62.0" fill="#64748b"/><line x1="330" y1="48" x2="220.0" y2="48.0" stroke="#64748b" stroke-width="2"/><polygon points="212,48 220.0,43.5 220.0,52.5" fill="#64748b"/><line x1="204" y1="54" x2="204.0" y2="102.0" stroke="#64748b" stroke-width="2"/><polygon points="204,110 199.5,102.0 208.5,102.0" fill="#64748b"/><text x="236" y="78" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">기압</text><text x="236" y="94" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">높음</text><text x="306" y="78" fill="#64748b" text-anchor="middle" font-weight="500" font-size="12">기압</text><text x="306" y="94" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">낮음</text></svg><figcaption>해륙풍: 해안에서 하루를 주기로 바람의 방향이 바뀐다</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>낮</th><th>밤</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">육지의</span> <span class="nb">온도</span></span></td><td>바다보다 빨리 높아진다</td><td>바다보다 빨리 낮아진다</td></tr>
+<tr><td><span class="hp"><span class="nb">육지의</span> <span class="nb">기압</span></span></td><td>바다보다 낮다</td><td>바다보다 높다</td></tr>
+<tr><td><span class="hp"><span class="nb">바람</span></span></td><td>해풍: 바다에서 육지로 분다</td><td>육풍: 육지에서 바다로 분다</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">여름과 겨울의 바람</div>
+<p>대륙과 해양이 만나는 곳에서는 여름과 겨울에 바람의 방향이 바뀐다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>여름</th><th>겨울</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">대륙의</span> <span class="nb">온도</span></span></td><td>해양보다 높다</td><td>해양보다 낮다</td></tr>
+<tr><td><span class="hp"><span class="nb">대륙의</span> <span class="nb">기압</span></span></td><td>해양보다 낮다</td><td>해양보다 높다</td></tr>
+<tr><td><span class="hp"><span class="nb">바람</span></span></td><td>해양에서 대륙으로 분다</td><td>대륙에서 해양으로 분다</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>풍향은 바람이 불어 가는 방향이 아니라 <span class="hp">불어오는 방향</span>이다. 해풍은 바다에서 불어오는 바람이다.</li><li>온도가 높아진 쪽은 공기가 상승하여 지표면 부근의 기압이 <span class="hp">낮아진다</span>.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 8</div>
+<div class="quiz-q">모래와 물을 각각 담은 수조를 적외선등으로 같은 시간 동안 가열한 뒤 그 사이에 향을 피웠다. 모래 위쪽과 물 위쪽 중 공기의 기압이 더 낮은 곳을 고르고, 향 연기가 이동하는 방향을 쓰시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 모래 위쪽, 물 쪽에서 모래 쪽으로 이동한다.</strong><br><br>모래 위쪽 공기는 물 위쪽 공기보다 온도가 높아져 상승하므로 기압이 낮아진다. 공기는 기압이 높은 물 쪽에서 기압이 낮은 모래 쪽으로 이동한다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit3-2">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">02</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 02</div>
+          <div class="acc-htitle">날씨에 영향을 주는 공기 덩어리</div>
+          <div class="acc-hdesc">기단 · 계절별 날씨 · 전선의 종류</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="concept-box">
+<div class="cb-title">기단</div>
+규모가 큰 공기 덩어리가 대륙이나 해양과 같은 장소에 오랫동안 머물러 <span class="hp">기온이나 습도와 같은 성질이 지표면과 비슷해진 것</span>을 기단이라고 한다.
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>만들어진 장소</th><th>기단의 성질</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">고위도</span> <span class="nb">/</span> <span class="nb">저위도</span></span></td><td>기온이 낮다 / 기온이 높다</td></tr>
+<tr><td><span class="hp"><span class="nb">대륙</span> <span class="nb">/</span> <span class="nb">해양</span></span></td><td>건조하다 / 습하다</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 360 230" role="img" aria-label="우리나라 주변에 있는 기단의 위치와 성질"><rect x="0" y="0" width="360" height="228" rx="0" fill="#cfe3fb" stroke="none" stroke-width="0"/><path d="M0 0 L212 0 Q204 30 186 48 Q168 56 158 74 Q142 66 128 76 Q112 84 118 100 Q136 104 130 118 Q120 134 126 152 Q116 180 84 196 Q50 204 40 228 L0 228 Z" stroke="#a7c79f" stroke-width="1" fill="#e7f3e4" stroke-linejoin="round" stroke-linecap="round"/><path d="M160 74 Q176 78 180 96 Q192 116 188 134 Q176 144 166 136 Q170 118 162 104 Q152 88 160 74 Z" stroke="#059669" stroke-width="1.3" fill="#bfe3c4" stroke-linejoin="round" stroke-linecap="round"/><text x="200" y="117" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">우리나라</text><rect x="6" y="10" width="120" height="50" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/><text x="66.0" y="32.0" fill="#5b21b6" text-anchor="middle" font-weight="700" font-size="12">시베리아 기단</text><text x="66.0" y="47.0" fill="#5b21b6" text-anchor="middle" font-weight="500" font-size="12">기온 낮고 건조</text><rect x="234" y="10" width="120" height="50" rx="6" fill="#fff" stroke="#059669" stroke-width="1.5"/><text x="294.0" y="32.0" fill="#065f46" text-anchor="middle" font-weight="700" font-size="12">오호츠크해 기단</text><text x="294.0" y="47.0" fill="#065f46" text-anchor="middle" font-weight="500" font-size="12">기온 낮고 습함</text><rect x="4" y="136" width="112" height="50" rx="6" fill="#fff" stroke="#c2410c" stroke-width="1.5"/><text x="60.0" y="158.0" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">양쯔강 기단</text><text x="60.0" y="173.0" fill="#9a3412" text-anchor="middle" font-weight="500" font-size="12">기온 높고 건조</text><rect x="234" y="170" width="120" height="50" rx="6" fill="#fff" stroke="#1d4fb8" stroke-width="1.5"/><text x="294.0" y="192.0" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">북태평양 기단</text><text x="294.0" y="207.0" fill="#163f94" text-anchor="middle" font-weight="500" font-size="12">기온 높고 습함</text><line x1="108" y1="62" x2="139.4" y2="83.5" stroke="#7c3aed" stroke-width="2.5"/><polygon points="146,88 136.9,87.2 141.9,79.8" fill="#7c3aed"/><line x1="252" y1="62" x2="208.7" y2="89.7" stroke="#059669" stroke-width="2.5"/><polygon points="202,94 206.3,85.9 211.2,93.5" fill="#059669"/><line x1="118" y1="148" x2="148.8" y2="133.4" stroke="#c2410c" stroke-width="2.5"/><polygon points="156,130 150.7,137.5 146.8,129.4" fill="#c2410c"/><line x1="240" y1="168" x2="207.8" y2="137.5" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="202,132 210.9,134.2 204.7,140.8" fill="#1d4fb8"/></svg><figcaption>우리나라 주변에 있는 기단의 위치와 성질</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>계절</th><th>영향을 주는 기단</th><th>날씨</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">겨울</span></span></td><td>시베리아 기단</td><td>춥고 건조하다. 때때로 한파가 일어나기도 한다</td></tr>
+<tr><td><span class="hp"><span class="nb">봄,</span> <span class="nb">가을</span></span></td><td>양쯔강 기단</td><td>따뜻하고 건조하다</td></tr>
+<tr><td><span class="hp"><span class="nb">초여름</span></span></td><td>오호츠크해 기단</td><td>동해안 지역에서 서늘하고 습한 날씨가 나타나기도 한다</td></tr>
+<tr><td><span class="hp"><span class="nb">여름</span></span></td><td>북태평양 기단</td><td>무덥고 습하다. 폭염이나 열대야가 일어나기도 한다</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">전선면과 전선</div>
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">전선면</span></span></td><td>온도가 다른 두 기단이 만날 때 생기는 경계면</td></tr>
+<tr><td><span class="hp"><span class="nb">전선</span></span></td><td>전선면이 지표면과 만나서 이루는 경계선</td></tr>
+</tbody>
+</table></div>
+<ul class="ls"><li>온도가 다른 두 기단은 바로 섞이지 않는다. 찬 기단은 밑으로, 따뜻한 기단은 위로 이동한다.</li><li>전선을 경계로 온도와 습도가 급격히 달라지며 날씨 변화가 나타난다.</li></ul>
+<div class="sec-title">한랭 전선과 온난 전선</div>
+<figure class="fig"><svg viewBox="0 0 360 362" role="img" aria-label="한랭 전선과 온난 전선의 단면"><rect x="0" y="22" width="360" height="118" rx="0" fill="#fff1ec" stroke="none" stroke-width="0"/><path d="M0 140 L0 46 L96 46 Q160 72 190 140 Z" stroke="#93b4ea" stroke-width="1.5" fill="#dbe8fd" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 46 Q160 72 190 140" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="0" y="140" width="360" height="14" rx="0" fill="#e7f3e4" stroke="none" stroke-width="0"/><path d="M136.1 72 a11.5 11.5 0 0 1 2.3 -20.7 a12.649999999999999 12.649999999999999 0 0 1 11.5 -19.549999999999997 a16.099999999999998 16.099999999999998 0 0 1 32.199999999999996 0 a12.649999999999999 12.649999999999999 0 0 1 11.5 19.549999999999997 a11.5 11.5 0 0 1 2.3 20.7 Z" stroke="#64748b" stroke-width="1.3" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/><line x1="128" y1="96" x2="125" y2="136" stroke="#3b82f6" stroke-width="1.4"/><line x1="136" y1="96" x2="133" y2="136" stroke="#3b82f6" stroke-width="1.4"/><line x1="144" y1="96" x2="141" y2="136" stroke="#3b82f6" stroke-width="1.4"/><line x1="152" y1="96" x2="149" y2="136" stroke="#3b82f6" stroke-width="1.4"/><line x1="18" y1="120" x2="68.0" y2="120.0" stroke="#1d4fb8" stroke-width="4"/><polygon points="76,120 68.0,124.5 68.0,115.5" fill="#1d4fb8"/><text x="50" y="104" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">찬 기단</text><text x="296" y="110" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">따뜻한 기단</text><line x1="204" y1="122" x2="197.3" y2="81.9" stroke="#dc2626" stroke-width="3"/><polygon points="196,74 201.8,81.2 192.9,82.6" fill="#dc2626"/><text x="208" y="70" fill="#dc2626" text-anchor="start" font-weight="500" font-size="12">빠르게 상승</text><text x="208" y="44" fill="#1e293b" text-anchor="start" font-weight="700" font-size="12">적운형 구름</text><text x="60" y="66" fill="#1d4fb8" text-anchor="middle" font-weight="500" font-size="12">전선면(급하다)</text><polygon points="190.0,146.0 198.4,140.0 190.0,134.0" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><text x="192" y="168" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">한랭 전선</text><text x="128" y="168" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">강한 비</text><text x="4" y="15" fill="#163f94" text-anchor="start" font-weight="700" font-size="13">한랭 전선</text><text x="352" y="168" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">이동 방향 →</text><g transform="translate(0 186)"><rect x="0" y="22" width="360" height="118" rx="0" fill="#fff1ec" stroke="none" stroke-width="0"/><path d="M110 140 Q220 116 360 66 L360 140 Z" stroke="#93b4ea" stroke-width="1.5" fill="#dbe8fd" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 118 q-8 -14 10 -16 q14 -14 34 -12 q20 -14 44 -13 q22 -14 46 -12 q22 -14 50 -10 l0 14 Q250 96 150 118 Z" stroke="#64748b" stroke-width="1.3" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/><path d="M110 140 Q220 116 360 66" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="0" y="140" width="360" height="14" rx="0" fill="#e7f3e4" stroke="none" stroke-width="0"/><line x1="196" y1="124" x2="193" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="208" y1="124" x2="205" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="220" y1="124" x2="217" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="232" y1="124" x2="229" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="244" y1="124" x2="241" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="256" y1="124" x2="253" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="268" y1="124" x2="265" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="280" y1="124" x2="277" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="292" y1="124" x2="289" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="304" y1="124" x2="301" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="316" y1="124" x2="313" y2="138" stroke="#3b82f6" stroke-width="1.4"/><line x1="18" y1="122" x2="68.0" y2="122.0" stroke="#dc2626" stroke-width="4"/><polygon points="76,122 68.0,126.5 68.0,117.5" fill="#dc2626"/><text x="50" y="106" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">따뜻한 기단</text><line x1="112" y1="118" x2="137.8" y2="97.0" stroke="#dc2626" stroke-width="3"/><polygon points="144,92 140.6,100.5 135.0,93.6" fill="#dc2626"/><text x="84" y="80" fill="#dc2626" text-anchor="middle" font-weight="500" font-size="12">느리게 상승</text><text x="182" y="66" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">층운형 구름</text><text x="322" y="112" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">찬 기단</text><path d="M110.0 133.5 A6.5 6.5 0 0 1 110.0 146.5 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><text x="110" y="168" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">온난 전선</text><text x="238" y="168" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">지속적으로 약한 비</text><text x="4" y="15" fill="#9a3412" text-anchor="start" font-weight="700" font-size="13">온난 전선</text><text x="352" y="15" fill="#64748b" text-anchor="end" font-weight="500" font-size="12">이동 방향 →</text><text x="354" y="46" fill="#dc2626" text-anchor="end" font-weight="500" font-size="12">전선면(완만하다)</text><line x1="346" y1="51" x2="346" y2="70" stroke="#dc2626" stroke-width="1"/></g></svg><figcaption>한랭 전선과 온난 전선의 단면</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>한랭 전선</th><th>온난 전선</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">만들어지는</span> <span class="nb">과정</span></span></td><td>찬 기단이 따뜻한 기단의 아래로 파고든다</td><td>따뜻한 기단이 찬 기단의 위로 올라간다</td></tr>
+<tr><td><span class="hp"><span class="nb">공기의</span> <span class="nb">상승</span></span></td><td>빠르다</td><td>느리다</td></tr>
+<tr><td><span class="hp"><span class="nb">전선면의</span> <span class="nb">기울기</span></span></td><td>급하다</td><td>완만하다</td></tr>
+<tr><td><span class="hp"><span class="nb">구름</span></span></td><td>적운형 구름</td><td>층운형 구름</td></tr>
+<tr><td><span class="hp"><span class="nb">강수</span></span></td><td>전선 뒤쪽의 좁은 지역에 강한 비</td><td>전선 앞쪽의 넓은 지역에 지속적으로 약한 비</td></tr>
+<tr><td><span class="hp"><span class="nb">이동</span> <span class="nb">속도</span></span></td><td>온난 전선보다 빠르다</td><td>한랭 전선보다 느리다</td></tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>전선</th><th>기호</th><th>만들어지는 경우</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">한랭 전선</span></span></td><td><svg viewBox="0 0 110 24" width="110" height="24" role="img" aria-label="전선 기호"><line x1="3" y1="17" x2="107" y2="17" stroke="#1d4fb8" stroke-width="2"/><polygon points="23.0,17.0 17.0,8.6 11.0,17.0" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><polygon points="48.0,17.0 42.0,8.6 36.0,17.0" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><polygon points="73.0,17.0 67.0,8.6 61.0,17.0" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><polygon points="98.0,17.0 92.0,8.6 86.0,17.0" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/></svg></td><td>찬 기단이 따뜻한 기단 쪽으로 이동할 때</td></tr>
+<tr><td><span class="hp"><span class="nb">온난 전선</span></span></td><td><svg viewBox="0 0 110 24" width="110" height="24" role="img" aria-label="전선 기호"><line x1="3" y1="17" x2="107" y2="17" stroke="#dc2626" stroke-width="2"/><path d="M10.5 17.0 A6.5 6.5 0 0 1 23.5 17.0 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.5 17.0 A6.5 6.5 0 0 1 48.5 17.0 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><path d="M60.5 17.0 A6.5 6.5 0 0 1 73.5 17.0 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><path d="M85.5 17.0 A6.5 6.5 0 0 1 98.5 17.0 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/></svg></td><td>따뜻한 기단이 찬 기단 쪽으로 이동할 때</td></tr>
+<tr><td><span class="hp"><span class="nb">폐색 전선</span></span></td><td><svg viewBox="0 0 110 24" width="110" height="24" role="img" aria-label="전선 기호"><line x1="3" y1="17" x2="107" y2="17" stroke="#7c3aed" stroke-width="2"/><path d="M10.5 17.0 A6.5 6.5 0 0 1 23.5 17.0 Z" stroke="#7c3aed" stroke-width="0.5" fill="#7c3aed" stroke-linejoin="round" stroke-linecap="round"/><polygon points="48.0,17.0 42.0,8.6 36.0,17.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="0.5"/><path d="M60.5 17.0 A6.5 6.5 0 0 1 73.5 17.0 Z" stroke="#7c3aed" stroke-width="0.5" fill="#7c3aed" stroke-linejoin="round" stroke-linecap="round"/><polygon points="98.0,17.0 92.0,8.6 86.0,17.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="0.5"/></svg></td><td>한랭 전선이 온난 전선을 따라잡아 두 전선이 겹칠 때</td></tr>
+<tr><td><span class="hp"><span class="nb">정체 전선</span></span></td><td><svg viewBox="0 0 110 24" width="110" height="24" role="img" aria-label="전선 기호"><line x1="3" y1="12" x2="107" y2="12" stroke="#64748b" stroke-width="2"/><path d="M10.5 12.0 A6.5 6.5 0 0 1 23.5 12.0 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><polygon points="36.0,12.0 42.0,20.4 48.0,12.0" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><path d="M60.5 12.0 A6.5 6.5 0 0 1 73.5 12.0 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><polygon points="86.0,12.0 92.0,20.4 98.0,12.0" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/></svg></td><td>두 기단의 세력이 비슷하여 한 지역에 오랫동안 머물 때</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>한랭 전선과 온난 전선 모두 <span class="hp">따뜻한 공기가 상승</span>하여 구름이 만들어진다.</li><li>비가 내리는 위치가 다르다. 한랭 전선은 <span class="hp">뒤쪽</span>의 좁은 지역, 온난 전선은 <span class="hp">앞쪽</span>의 넓은 지역이다.</li><li>장마가 시작될 시기의 정체 전선은 남쪽의 북태평양 기단 세력이 커지면 북쪽으로, 북쪽의 찬 기단 세력이 커지면 남쪽으로 이동한다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 9</div>
+<div class="quiz-q">어느 지역에 층운형 구름이 넓게 퍼져 있고 약한 비가 지속적으로 내리고 있다. 이 지역으로 다가오고 있는 전선의 종류를 쓰고, 전선이 통과한 뒤 기온이 어떻게 변할지 설명하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 온난 전선, 기온이 높아진다.</strong><br><br>온난 전선 앞쪽의 넓은 지역에서는 층운형 구름에서 약한 비가 지속적으로 내린다. 온난 전선이 통과하면 따뜻한 기단의 영향을 받으므로 기온이 높아진다.</div>
+</div>
+      </div>
+    </div>
+    <div class="acc-item" id="unit3-3">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-num">03</div>
+        <div class="acc-head-info">
+          <div class="acc-subtitle">소단원 03</div>
+          <div class="acc-htitle">흐리거나 맑은 날씨</div>
+          <div class="acc-hdesc">저기압과 고기압 · 중위도 저기압 · 날씨 자료</div>
+        </div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body">
+<div class="table-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">일기도</span></span></td><td>특정 시각의 기압, 기온, 습도, 풍향, 풍속, 등압선, 전선 등을 숫자나 일기 기호로 나타낸 지도</td></tr>
+<tr><td><span class="hp"><span class="nb">등압선</span></span></td><td>일기도에서 기압이 같은 지점을 연결한 선</td></tr>
+<tr><td><span class="hp"><span class="nb">저기압</span></span></td><td>등압선을 비교했을 때 주위보다 기압이 낮은 곳</td></tr>
+<tr><td><span class="hp"><span class="nb">고기압</span></span></td><td>등압선을 비교했을 때 주위보다 기압이 높은 곳</td></tr>
+</tbody>
+</table></div>
+<div class="sec-title">기압에 따른 날씨 (북반구)</div>
+<figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="북반구의 저기압과 고기압 지역에서 부는 바람 (위에서 본 모습)"><circle cx="92" cy="94" r="64" fill="#fff7f5" stroke="#fca5a5" stroke-width="1"/><circle cx="92" cy="94" r="36" fill="none" stroke="#fca5a5" stroke-width="1"/><circle cx="268" cy="94" r="64" fill="#eef3fc" stroke="#93b4ea" stroke-width="1"/><circle cx="268" cy="94" r="36" fill="none" stroke="#93b4ea" stroke-width="1"/><path d="M144.6 74.8 C143.5 74.0 140.3 71.2 138.0 69.8 C135.8 68.3 133.4 67.1 131.1 66.1 C128.7 65.1 126.4 64.4 124.0 63.9 C121.7 63.3 119.4 63.0 117.2 62.9 C114.9 62.8 112.7 62.9 110.7 63.2 C108.6 63.5 106.6 64.0 104.8 64.7 C102.9 65.3 100.5 66.7 99.6 67.1" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="99.6" y1="67.1" x2="99.2" y2="67.4" stroke="#dc2626" stroke-width="2.5"/><polygon points="92.8,72.1 96.6,63.7 101.9,71.0" fill="#dc2626"/><path d="M72.8 41.4 C72.0 42.5 69.2 45.7 67.8 48.0 C66.3 50.2 65.1 52.6 64.1 54.9 C63.1 57.3 62.4 59.6 61.9 62.0 C61.3 64.3 61.0 66.6 60.9 68.8 C60.8 71.1 60.9 73.3 61.2 75.3 C61.5 77.4 62.0 79.4 62.7 81.2 C63.3 83.1 64.7 85.5 65.1 86.4" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="65.1" y1="86.4" x2="65.4" y2="86.8" stroke="#dc2626" stroke-width="2.5"/><polygon points="70.1,93.2 61.7,89.4 69.0,84.1" fill="#dc2626"/><path d="M39.4 113.2 C40.5 114.0 43.7 116.8 46.0 118.2 C48.2 119.7 50.6 120.9 52.9 121.9 C55.3 122.9 57.6 123.6 60.0 124.1 C62.3 124.7 64.6 125.0 66.8 125.1 C69.1 125.2 71.3 125.1 73.3 124.8 C75.4 124.5 77.4 124.0 79.2 123.3 C81.1 122.7 83.5 121.3 84.4 120.9" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="84.4" y1="120.9" x2="84.8" y2="120.6" stroke="#dc2626" stroke-width="2.5"/><polygon points="91.2,115.9 87.4,124.3 82.1,117.0" fill="#dc2626"/><path d="M111.2 146.6 C112.0 145.5 114.8 142.3 116.2 140.0 C117.7 137.8 118.9 135.4 119.9 133.1 C120.9 130.7 121.6 128.4 122.1 126.0 C122.7 123.7 123.0 121.4 123.1 119.2 C123.2 116.9 123.1 114.7 122.8 112.7 C122.5 110.6 122.0 108.6 121.3 106.8 C120.7 104.9 119.3 102.5 118.9 101.6" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="118.9" y1="101.6" x2="118.6" y2="101.2" stroke="#dc2626" stroke-width="2.5"/><polygon points="113.9,94.8 122.3,98.6 115.0,103.9" fill="#dc2626"/><path d="M290.6 85.8 C291.4 86.2 293.8 87.1 295.4 88.1 C296.9 89.0 298.5 90.2 299.9 91.5 C301.3 92.8 302.7 94.4 303.9 96.0 C305.2 97.7 306.3 99.6 307.3 101.6 C308.2 103.6 309.0 105.8 309.7 108.1 C310.3 110.4 310.7 112.9 311.0 115.4 C311.2 117.9 311.0 122.0 311.0 123.3" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="311.0" y1="123.3" x2="310.1" y2="128.5" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="308.8,136.4 305.7,127.8 314.6,129.3" fill="#1d4fb8"/><path d="M259.8 71.4 C260.2 70.6 261.1 68.2 262.1 66.6 C263.0 65.1 264.2 63.5 265.5 62.1 C266.8 60.7 268.4 59.3 270.0 58.1 C271.7 56.8 273.6 55.7 275.6 54.7 C277.6 53.8 279.8 53.0 282.1 52.3 C284.4 51.7 286.9 51.3 289.4 51.0 C291.9 50.8 296.0 51.0 297.3 51.0" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="297.3" y1="51.0" x2="302.5" y2="51.9" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="310.4,53.2 301.8,56.3 303.3,47.4" fill="#1d4fb8"/><path d="M245.4 102.2 C244.6 101.8 242.2 100.9 240.6 99.9 C239.1 99.0 237.5 97.8 236.1 96.5 C234.7 95.2 233.3 93.6 232.1 92.0 C230.8 90.3 229.7 88.4 228.7 86.4 C227.8 84.4 227.0 82.2 226.3 79.9 C225.7 77.6 225.3 75.1 225.0 72.6 C224.8 70.1 225.0 66.0 225.0 64.7" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="225.0" y1="64.7" x2="225.9" y2="59.5" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="227.2,51.6 230.3,60.2 221.4,58.7" fill="#1d4fb8"/><path d="M276.2 116.6 C275.8 117.4 274.9 119.8 273.9 121.4 C273.0 122.9 271.8 124.5 270.5 125.9 C269.2 127.3 267.6 128.7 266.0 129.9 C264.3 131.2 262.4 132.3 260.4 133.3 C258.4 134.2 256.2 135.0 253.9 135.7 C251.6 136.3 249.1 136.7 246.6 137.0 C244.1 137.2 240.0 137.0 238.7 137.0" stroke="#1d4fb8" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><line x1="238.7" y1="137.0" x2="233.5" y2="136.1" stroke="#1d4fb8" stroke-width="2.5"/><polygon points="225.6,134.8 234.2,131.7 232.7,140.6" fill="#1d4fb8"/><text x="92" y="100" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="17">저</text><text x="268" y="100" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="17">고</text><text x="92" y="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="13">저기압</text><text x="268" y="18" fill="#1d4fb8" text-anchor="middle" font-weight="700" font-size="13">고기압</text><text x="92" y="178" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">시계 반대 방향으로 불어 들어온다</text><text x="268" y="178" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">시계 방향으로 불어 나간다</text><text x="92" y="195" fill="#dc2626" text-anchor="middle" font-weight="500" font-size="12">공기 상승, 흐린 날씨</text><text x="268" y="195" fill="#1d4fb8" text-anchor="middle" font-weight="500" font-size="12">공기 하강, 맑은 날씨</text></svg><figcaption>북반구의 저기압과 고기압 지역에서 부는 바람 (위에서 본 모습)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>저기압</th><th>고기압</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">바람</span></span></td><td>시계 반대 방향으로 중심을 향해 불어 들어온다</td><td>시계 방향으로 중심에서 주변으로 불어 나간다</td></tr>
+<tr><td><span class="hp"><span class="nb">중심의</span> <span class="nb">공기</span></span></td><td>상승한다</td><td>하강한다</td></tr>
+<tr><td><span class="hp"><span class="nb">날씨</span></span></td><td>구름이 생기고 비나 눈이 내리는 등 흐린 날씨가 나타나기도 한다</td><td>맑다</td></tr>
+</tbody>
+</table></div>
+<div class="concept-box">
+<div class="cb-title">중위도 저기압</div>
+중위도 지역에서 북쪽의 찬 기단과 남쪽의 따뜻한 기단이 만나 <span class="hp">한랭 전선과 온난 전선이 함께 나타나는 저기압</span>을 중위도 저기압이라고 한다. 편서풍의 영향을 받아 <span class="hp">서쪽에서 동쪽으로</span> 이동한다.
+</div>
+<figure class="fig"><svg viewBox="0 0 360 240" role="img" aria-label="중위도 저기압의 전선과 날씨 (위에서 본 모습)"><rect x="0" y="0" width="360" height="240" rx="0" fill="#e0ecfb" stroke="none" stroke-width="0"/><path d="M182 52 C178 80 160 120 146 136 C130 156 90 190 56 204 L34 176 C80 156 120 116 150 60 Z" stroke="none" stroke-width="0" fill="#b9c6da" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 52 C200 58 236 92 252 118 C270 142 290 180 300 206 L356 176 C340 110 280 40 196 30 Z" stroke="none" stroke-width="0" fill="#dde4ee" stroke-linejoin="round" stroke-linecap="round"/><path d="M182.0 52.0 C180.3 58.7 178.0 78.0 172.0 92.0 C166.0 106.0 157.3 122.0 146.0 136.0 C134.7 150.0 119.0 164.7 104.0 176.0 C89.0 187.3 64.0 199.3 56.0 204.0" stroke="#1d4fb8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M182.0 52.0 C188.0 56.3 206.3 67.0 218.0 78.0 C229.7 89.0 241.7 103.7 252.0 118.0 C262.3 132.3 272.0 149.3 280.0 164.0 C288.0 178.7 296.7 199.0 300.0 206.0" stroke="#dc2626" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polygon points="173.6,86.6 185.2,83.4 178.4,73.4" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><polygon points="157.3,118.9 169.3,118.2 164.7,107.1" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><polygon points="123.3,160.2 135.3,161.6 132.7,149.8" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><polygon points="76.2,193.9 87.5,198.1 87.8,186.1" fill="#1d4fb8" stroke="#1d4fb8" stroke-width="0.5"/><path d="M200.9 64.0 A6.5 6.5 0 0 1 211.1 72.0 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><path d="M231.7 92.2 A6.5 6.5 0 0 1 240.3 101.8 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><path d="M259.4 129.6 A6.5 6.5 0 0 1 266.6 140.4 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><path d="M282.2 168.2 A6.5 6.5 0 0 1 287.8 179.8 Z" stroke="#dc2626" stroke-width="0.5" fill="#dc2626" stroke-linejoin="round" stroke-linecap="round"/><circle cx="182" cy="50" r="13" fill="#fff" stroke="#dc2626" stroke-width="1.5"/><text x="182" y="55" fill="#dc2626" text-anchor="middle" font-weight="700" font-size="14">저</text><text x="64" y="70" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">찬 기단</text><text x="322" y="150" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">찬 기단</text><text x="182" y="176" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">따뜻한 기단</text><text x="182" y="196" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">날씨가 맑다</text><text x="70" y="122" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">적운형 구름</text><text x="70" y="138" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">강한 비</text><text x="300" y="92" fill="#1e293b" text-anchor="middle" font-weight="700" font-size="12">층운형 구름</text><text x="300" y="108" fill="#1e293b" text-anchor="middle" font-weight="500" font-size="12">약한 비</text><text x="50" y="226" fill="#163f94" text-anchor="middle" font-weight="700" font-size="12">한랭 전선</text><text x="306" y="226" fill="#9a3412" text-anchor="middle" font-weight="700" font-size="12">온난 전선</text><line x1="140" y1="222" x2="218.0" y2="222.0" stroke="#c2410c" stroke-width="4"/><polygon points="226,222 218.0,226.5 218.0,217.5" fill="#c2410c"/><text x="182" y="214" fill="#c2410c" text-anchor="middle" font-weight="700" font-size="12">서 → 동 이동</text></svg><figcaption>중위도 저기압의 전선과 날씨 (위에서 본 모습)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>위치</th><th>날씨</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">온난</span> <span class="nb">전선</span> <span class="nb">앞쪽</span></span></td><td>층운형 구름, 지속적으로 약한 비가 내린다</td></tr>
+<tr><td><span class="hp"><span class="nb">두</span> <span class="nb">전선</span> <span class="nb">사이</span></span></td><td>따뜻한 기단의 영향을 받으며 날씨가 맑다</td></tr>
+<tr><td><span class="hp"><span class="nb">한랭</span> <span class="nb">전선</span> <span class="nb">뒤쪽</span></span></td><td>적운형 구름, 강한 비가 내린다</td></tr>
+</tbody>
+</table></div>
+<ul class="ls"><li>중위도 저기압이 지나가는 지역은 <span class="hp">온난 전선 → 한랭 전선</span> 차례로 통과한다.</li><li>기온은 온난 전선이 지나가면서 높아지고, 한랭 전선이 지나가면서 다시 낮아진다.</li></ul>
+<div class="sec-title">날씨를 알 수 있는 자료</div>
+<div class="table-wrap"><table>
+<thead><tr><th>자료</th><th>확인할 수 있는 것</th></tr></thead>
+<tbody>
+<tr><td><span class="hp"><span class="nb">일기도</span></span></td><td>등압선을 비교해 저기압과 고기압이 위치한 지역을 확인한다</td></tr>
+<tr><td><span class="hp"><span class="nb">레이더</span> <span class="nb">영상</span></span></td><td>비가 내리고 있는 지역을 확인한다. 강수량에 따라 색이 다르게 표시된다</td></tr>
+<tr><td><span class="hp"><span class="nb">위성</span> <span class="nb">영상</span></span></td><td>구름의 분포를 확인한다. 흰색이 진할수록 구름의 두께가 두껍다</td></tr>
+</tbody>
+</table></div>
+<div class="amber-box">
+<div class="cb-title">⚠️ 헷갈리기 쉬운 점</div>
+<ul class="ls"><li>저기압과 고기압은 정해진 기압값으로 나누지 않는다. <span class="hp">주위와 비교하여</span> 낮으면 저기압, 높으면 고기압이다.</li><li>중위도 저기압은 서쪽에서 동쪽으로 이동하므로 동쪽에 있는 <span class="hp">온난 전선이 먼저</span> 통과한다.</li></ul>
+</div>
+<div class="quiz-wrap">
+<div class="quiz-label">✏️ 확인 문제 10</div>
+<div class="quiz-q">중위도 저기압이 다가오는 어느 지역에서 약한 비가 지속적으로 내리다가 그치고 날씨가 맑아졌다. 앞으로 이 지역을 통과할 전선의 종류와, 전선이 통과한 뒤의 강수와 기온을 예상하시오.</div>
+<button class="quiz-toggle" onclick="toggleQuiz(this)">정답 확인 ▼</button>
+<div class="quiz-ans"><strong class="hp">정답: 한랭 전선, 강한 비가 내리고 기온이 낮아진다.</strong><br><br>온난 전선이 이미 통과하여 두 전선 사이에 있는 상태이다. 이어서 한랭 전선이 통과하면 적운형 구름에서 강한 비가 내리고, 찬 기단의 영향으로 기온이 낮아진다.</div>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /content-wrap -->
+
+<script>
+function showUnit(n, btn) {
+  document.querySelectorAll('.unit-section').forEach(el => el.classList.remove('visible'));
+  document.getElementById('unit' + n).classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  window.scrollTo({top: document.querySelector('.tabs-wrap').offsetTop - 10, behavior:'smooth'});
+}
+
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) {
+    item.classList.add('open');
+    setTimeout(() => item.scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+  }
+}
+
+function toggleQuiz(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.style.display === 'block';
+  ans.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '정답 확인 ▼' : '정답 닫기 ▲';
+}
+
+const hashMap = {'#unit1':1,'#unit1-1':1,'#unit1-2':1,'#unit1-3':1,'#unit1-4':1,'#unit2':2,'#unit2-1':2,'#unit2-2':2,'#unit2-3':2,'#unit3':3,'#unit3-1':3,'#unit3-2':3,'#unit3-3':3};
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = location.hash;
+  if (hash && hashMap[hash]) {
+    const n = hashMap[hash];
+    const btn = document.querySelectorAll('.tab-btn')[n-1];
+    if (btn) showUnit(n, btn);
+    setTimeout(() => {
+      const el = document.querySelector(hash);
+      if (el) {
+        const hdr = el.querySelector('.acc-header');
+        if (hdr) hdr.click();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }, 400);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.acc-item.open').forEach(el => el.classList.remove('open'));
+});
+</script>
+</body>
+</html>
