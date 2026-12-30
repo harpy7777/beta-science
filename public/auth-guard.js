@@ -41,6 +41,7 @@ const STUDENT_VIEWABLE = [
   /\/middle-science[123]-unit\d/,          // 중등과학 단원
   /\/(miraen|donga|visang)-science[12]-unit\d/, // 통합과학 단원
   /\/physics-unit\d/,                       // 물리학 단원
+  /\/electro-unit\d/,                       // 전자기와 양자 단원
   /\/biology-unit\d/,                       // 생명과학 단원
   /\/chemistry1-unit\d/,                    // 화학1 단원
   /\/chemistry2-unit[\d-]+/                 // 화학2 단원
