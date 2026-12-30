@@ -143,7 +143,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
   const [grade, setGrade] = useState('');
   const [subject, setSubject] = useState('');
   const [codepenUrl, setCodepenUrl] = useState('');
-  // ★ 2026-12 재시험(심화) 시험지인지 — 저장할 때 isRetest 로 들어감
+  // ★ 2026-12 2차시(심화) 시험지인지 — 저장할 때 isRetest 로 들어감
   const [isRetest, setIsRetest] = useState(false);
 
   const [oxBulk, setOxBulk] = useState('');
@@ -457,13 +457,13 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                 기본 정보
               </h2>
 
-              {/* 시험 종류 (★ 2026-12 재시험 칸) */}
+              {/* 시험 종류 (★ 2026-12 2차시 칸) */}
               <div className="mb-4">
                 <span className="block text-xs font-semibold text-gray-600 mb-2 tracking-wide">시험 종류</span>
                 <div className="grid grid-cols-2 gap-2" role="group" aria-label="시험 종류">
                   {[
                     { v: false, label: '기본 시험' },
-                    { v: true, label: '재시험 (심화)' },
+                    { v: true, label: '2차시 (심화)' },
                   ].map(o => (
                     <button
                       key={o.label}
@@ -483,7 +483,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                 </div>
                 {isRetest && (
                   <p className="text-xs text-gray-500 mt-2 leading-relaxed">
-                    대시보드 &lsquo;재시험&rsquo; 탭과 클리닉 배포의 &lsquo;재시험&rsquo; 칸에 따로 모여요. 단원명은 원래 시험과 똑같이 쓰고 끝에 &lsquo;· 재시험&rsquo;을 붙이면 찾기 쉬워요.
+                    대시보드 &lsquo;2차시&rsquo; 탭과 클리닉 배포의 &lsquo;2차시&rsquo; 칸에 따로 모여요. 단원명은 원래 시험과 똑같이 쓰고 끝에 &lsquo;· 2차시&rsquo;를 붙이면 찾기 쉬워요.
                   </p>
                 )}
               </div>
@@ -951,7 +951,7 @@ export default function BasicExamCreator({ user, editId }: { user: User; editId:
                     <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#dce8fb', color: '#1d4fb8' }}>{grade}</span>
                     <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#e3f6ec', color: '#0f7a4a' }}>{subject}</span>
                     {isRetest && (
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#c2410c', color: '#fff' }}>재시험</span>
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: '#c2410c', color: '#fff' }}>2차시</span>
                     )}
                   </div>
                   <h2 className="text-lg font-black text-gray-800 tracking-tight">{title}</h2>
