@@ -7,10 +7,15 @@ import {
   formatCorrectAnswer, buildSubmissionSummary, getSubmissionSummary,
   Exam, SubmissionSummary
 } from '@/lib/examService';
-import { FlaskConical, ChevronLeft, ChevronRight, CheckCircle, ArrowLeft, RefreshCw, PartyPopper, Send, AlertTriangle } from 'lucide-react';
+import { FlaskConical, ChevronLeft, ChevronRight, ArrowLeft, Send, AlertTriangle } from 'lucide-react';
+import ResultReview from '@/components/exam/ResultReview';
 import toast from 'react-hot-toast';
 
 type Phase = 'name' | 'exam' | 'result';
+
+// 결과 화면 버튼 (파랑)
+const RESULT_BTN = 'w-full min-h-[48px] rounded-xl border border-[#dfe4ec] bg-white text-[15px] font-semibold text-[#163f94] hover:bg-[#eef3fc] transition-colors';
+const RESULT_BTN_MAIN = 'w-full min-h-[48px] rounded-xl bg-[#1d4fb8] text-[15px] font-semibold text-white hover:bg-[#163f94] transition-colors';
 
 // ─────────────────────────────────────────────
 // ★ 미응답 판정 (순수 함수)
@@ -489,6 +494,10 @@ function StudentExamInner() {
 
   const wrongQuestions = filteredQuestions.filter(item => !isAnswerCorrect(answers[item.id], item.answer));
 
+  const retryCorrectCount = retryQuestions.filter(item => isAnswerCorrect(retryAnswers[item.id], item.answer)).length;
+  const questionNumber = (id: string) => filteredQuestions.findIndex(item => item.id === id) + 1;
+  const isResultScreen = isRetryMode ? retryPhase === 'result' : phase === 'result';
+
   // ★ 이 시험지가 가진 유형 / 학생이 끝낸 유형
   const examHasOx    = summary ? summary.oxTotal > 0    : exam.questions.some(item => item.type === 'ox');
   const examHasMulti = summary ? summary.multiTotal > 0 : exam.questions.some(item => item.type === 'multiple');
@@ -520,7 +529,7 @@ function StudentExamInner() {
     : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white flex flex-col">
+    <div className={`min-h-screen flex flex-col ${isResultScreen ? 'bg-[#f5f7fa]' : 'bg-gradient-to-b from-green-50 to-white'}`}>
 
       {/* ★ 저장 중 오버레이 — 저장이 끝나기 전에 화면을 건드리지 못하게 한다 */}
       {submitting && (
@@ -534,19 +543,19 @@ function StudentExamInner() {
       )}
 
       {/* Header */}
-      <header className="bg-white border-b border-green-100 sticky top-0 z-50">
+      <header className={`bg-white border-b ${isResultScreen ? 'border-[#dfe4ec]' : 'border-green-100'} sticky top-0 z-50`}>
         <div className="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center shrink-0">
+            <div className={`w-8 h-8 ${isResultScreen ? 'bg-[#1d4fb8]' : 'bg-green-600'} rounded-lg flex items-center justify-center shrink-0`}>
               <FlaskConical size={16} className="text-white" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-bold text-green-900 text-sm whitespace-nowrap">인후쌤의 과학 수업 관리 시스템</span>
-                {(phase === 'exam' || isRetryMode) && (
+                <span className={`font-bold ${isResultScreen ? 'text-[#163f94]' : 'text-green-900'} text-sm whitespace-nowrap`}>인후쌤의 과학 수업 관리 시스템</span>
+                {(phase === 'exam' || isRetryMode) && !isResultScreen && (
                   <span className="text-xs text-green-600 whitespace-nowrap">· {studentName}</span>
                 )}
-                {(phase === 'exam' || isRetryMode) && (
+                {(phase === 'exam' || isRetryMode) && !isResultScreen && (
                   isRetryMode ? (
                     <span className="bg-orange-100 text-orange-700 font-bold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">
                       오답 재풀기
@@ -563,7 +572,7 @@ function StudentExamInner() {
               )}
             </div>
           </div>
-          {(phase === 'exam' || isRetryMode) && (
+          {(phase === 'exam' || isRetryMode) && !isResultScreen && (
             <div className="text-xs text-gray-500 shrink-0 whitespace-nowrap">
               <span className="font-bold text-green-600">{answered}</span>/{questions.length} 답변
             </div>
@@ -781,211 +790,98 @@ function StudentExamInner() {
 
         {/* 재풀기 결과 */}
         {isRetryMode && retryPhase === 'result' && (
-          <div className="flex-1 flex flex-col items-center justify-center">
-            <div className="card p-8 w-full max-w-sm text-center">
-              <RefreshCw size={48} className="text-orange-500 mx-auto mb-4" />
-              <h2 className="text-2xl font-black text-gray-800 mb-1">재풀기 완료!</h2>
-              <p className="text-gray-400 text-sm mb-6">틀린 문제 {retryQuestions.length}개 중</p>
-
-              <div className="bg-orange-50 rounded-2xl p-6 mb-6">
-                <div className="text-6xl font-black text-orange-500 mb-1">{retryScore}</div>
-                <div className="text-orange-600 font-medium">점</div>
+          <div className="w-full max-w-[560px] mx-auto">
+            <div className="flex items-end justify-between gap-4 px-1 pb-5">
+              <div className="min-w-0">
+                <h2 className="text-xl font-semibold text-[#1b2230]">다시 풀기 결과</h2>
+                <p className="text-sm text-[#4d586b]">
+                  {retryQuestions.length}문제 중 {retryCorrectCount}문제 정답
+                </p>
               </div>
-
-              <div className="space-y-3 mb-6 text-left">
-                {retryQuestions.map((item, i) => {
-                  const myAns = retryAnswers[item.id];
-                  const isCorrect = isAnswerCorrect(myAns, item.answer);
-                  return (
-                    <div key={item.id} className={`p-3 rounded-xl text-sm ${
-                      isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
-                    }`}>
-                      <div className="flex items-start gap-2">
-                        <span className={`font-bold shrink-0 ${isCorrect ? 'text-green-600' : 'text-red-500'}`}>
-                          {isCorrect ? '✓' : '✗'} Q{i + 1}
-                        </span>
-                        <div>
-                          <p className={`font-medium ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
-                            {item.text.length > 40 ? item.text.slice(0, 40) + '…' : item.text}
-                          </p>
-                          {!isCorrect && (
-                            <p className="text-xs text-gray-500 mt-0.5">
-                              정답: {formatCorrectAnswer(item)}
-                            </p>
-                          )}
-                          {item.explanation && (
-                            <p className="text-xs text-gray-400 mt-0.5 italic">{item.explanation}</p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="shrink-0 text-[40px] leading-none font-semibold tabular-nums text-[#1d4fb8]">
+                {retryScore}<span className="text-base font-medium ml-0.5">점</span>
               </div>
+            </div>
 
-              <div className="flex flex-col gap-2">
-                <button onClick={exitRetry} className="btn-primary w-full">
-                  전체 결과 보기
-                </button>
-                <button onClick={startRetry} className="btn-secondary w-full">
-                  한 번 더 풀기
-                </button>
-              </div>
+            <ResultReview items={retryQuestions} answers={retryAnswers} numberOf={questionNumber} />
+
+            <div className="flex flex-col gap-2 mt-6">
+              <button onClick={exitRetry} className={RESULT_BTN_MAIN}>전체 결과 보기</button>
+              <button onClick={startRetry} className={RESULT_BTN}>한 번 더 풀기</button>
             </div>
           </div>
         )}
 
         {/* 최종 결과 */}
         {phase === 'result' && !isRetryMode && (
-          <div className="flex-1 flex flex-col items-center justify-center">
-            <div className="card p-8 w-full max-w-sm text-center">
+          <div className="w-full max-w-[560px] mx-auto">
 
-              {/* ★ 전부 끝냈으면 완료 표시, 아니면 이번 유형만 끝난 상태 표시 */}
-              {allDone ? (
-                <>
-                  <PartyPopper size={48} className="text-green-500 mx-auto mb-4" />
-                  <h2 className="text-2xl font-black text-gray-800 mb-1">시험 끝!</h2>
-                  <p className="text-gray-500 text-sm mb-4">
-                    {studentName} · {examHasOx && examHasMulti ? 'OX와 4지선다를 모두 마쳤어요' : '수고했어요'}
-                  </p>
-                </>
-              ) : (
-                <>
-                  <CheckCircle size={48} className="text-green-500 mx-auto mb-4" />
-                  <h2 className="text-2xl font-black text-gray-800 mb-1">
-                    {typeLabel ? `${typeLabel.text} 완료!` : '시험 완료!'}
-                  </h2>
-                  <p className="text-gray-400 text-sm mb-4">{studentName}의 결과</p>
-                </>
-              )}
-
-              {/* 이번에 푼 유형 점수 */}
-              <div className="bg-green-50 rounded-2xl p-6 mb-4">
-                {typeLabel && (
-                  <div className={`inline-block ${typeLabel.bg} ${typeLabel.color} text-xs font-bold px-2.5 py-1 rounded-full mb-2`}>
-                    {typeLabel.text}
-                  </div>
+            {/* 이번에 푼 유형 점수 */}
+            <div className="flex items-end justify-between gap-4 px-1 pb-5">
+              <div className="min-w-0 break-keep">
+                <h2 className="text-xl font-semibold text-[#1b2230]">{examDisplayTitle}</h2>
+                <p className="text-sm text-[#4d586b]">
+                  {studentName} · {filteredQuestions.length}문제 중 {filteredQuestions.length - wrongQuestions.length}문제 정답
+                </p>
+                {allDone && examHasOx && examHasMulti && (
+                  <p className="text-sm text-[#4d586b]">OX와 4지선다를 모두 마쳤어요</p>
                 )}
-                <div className="text-6xl font-black text-green-600 mb-1">{score}</div>
-                <div className="text-green-700 font-medium">점</div>
-                <div className="text-xs text-gray-400 mt-1">
-                  {filteredQuestions.length - wrongQuestions.length} / {filteredQuestions.length} 정답
-                </div>
               </div>
-
-              {/* ★ 두 유형을 다 끝냈을 때만: 종합 점수 카드
-                  점수는 저장값과 같은 '전체 문항 기준'을 쓴다 */}
-              {allDone && examHasOx && examHasMulti && summary && (
-                <div className="rounded-2xl border-2 border-green-200 bg-white p-4 mb-4">
-                  <div className="text-xs font-bold text-gray-400 tracking-wide mb-2">이 시험지 종합 결과</div>
-                  <div className="text-4xl font-black text-green-600 leading-none">
-                    {summary.overallScore}<span className="text-lg ml-1">점</span>
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1 mb-3">
-                    총 {summary.answeredCount}문항 중 {summary.totalCorrect}문항 정답
-                  </div>
-                  <div className="flex gap-2">
-                    <div className="flex-1 rounded-xl bg-green-50 py-2.5">
-                      <div className="text-[11px] font-bold text-green-700 mb-0.5">OX퀴즈</div>
-                      <div className="text-lg font-black text-green-700">
-                        {summary.oxFullScore ?? 0}<span className="text-xs font-semibold ml-0.5">점</span>
-                      </div>
-                      <div className="text-[10px] text-gray-400">{summary.oxCorrect}/{summary.oxTotal}</div>
-                    </div>
-                    <div className="flex-1 rounded-xl bg-blue-50 py-2.5">
-                      <div className="text-[11px] font-bold text-blue-700 mb-0.5">4지선다</div>
-                      <div className="text-lg font-black text-blue-700">
-                        {summary.multiFullScore ?? 0}<span className="text-xs font-semibold ml-0.5">점</span>
-                      </div>
-                      <div className="text-[10px] text-gray-400">{summary.multiCorrect}/{summary.multiTotal}</div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* ★ 아직 남은 유형이 있으면 안내 */}
-              {!allDone && nextType && (
-                <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 mb-4 text-sm text-amber-800 font-semibold">
-                  아직 {nextTypeLabel}
-                  {nextTypeCount > 0 ? ` ${nextTypeCount}문항이` : '가'} 남아 있어요
-                </div>
-              )}
-
-              {wrongQuestions.length > 0 && (
-                <div className="bg-red-50 rounded-xl px-4 py-3 mb-6 text-sm text-red-700 font-semibold">
-                  ❌ 틀린 문제 {wrongQuestions.length}개
-                </div>
-              )}
-              {wrongQuestions.length === 0 && (
-                <div className="bg-green-50 rounded-xl px-4 py-3 mb-6 text-sm text-green-700 font-semibold">
-                  🎉 모두 맞혔어요!
-                </div>
-              )}
-
-              <div className="space-y-3 mb-6 text-left">
-                {filteredQuestions.map((item, i) => {
-                  const myAns = answers[item.id];
-                  const isCorrect = isAnswerCorrect(myAns, item.answer);
-                  return (
-                    <div key={item.id} className={`p-3 rounded-xl text-sm ${
-                      isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
-                    }`}>
-                      <div className="flex items-start gap-2">
-                        <span className={`font-bold shrink-0 ${isCorrect ? 'text-green-600' : 'text-red-500'}`}>
-                          {isCorrect ? '✓' : '✗'} Q{i + 1}
-                        </span>
-                        <div>
-                          <p className={`font-medium ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
-                            {item.text.length > 40 ? item.text.slice(0, 40) + '…' : item.text}
-                          </p>
-                          {!isCorrect && (
-                            <p className="text-xs text-gray-500 mt-0.5">
-                              정답: {formatCorrectAnswer(item)}
-                            </p>
-                          )}
-                          {item.explanation && (
-                            <p className="text-xs text-gray-400 mt-0.5 italic">{item.explanation}</p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="shrink-0 text-[40px] leading-none font-semibold tabular-nums text-[#1d4fb8]">
+                {score}<span className="text-base font-medium ml-0.5">점</span>
               </div>
+            </div>
 
-              <div className="flex flex-col gap-2">
-                {wrongQuestions.length > 0 && (
-                  <button
-                    onClick={startRetry}
-                    className="btn-primary w-full flex items-center justify-center gap-2"
-                  >
-                    <RefreshCw size={16} /> 틀린 문제 다시 풀기 ({wrongQuestions.length}개)
-                  </button>
-                )}
+            {/* ★ 두 유형을 다 끝냈을 때만: 종합 점수
+                점수는 저장값과 같은 '전체 문항 기준'을 쓴다 */}
+            {allDone && examHasOx && examHasMulti && summary && (
+              <table className="w-full mb-4 bg-white text-[15px] text-[#1b2230] tabular-nums rounded-xl overflow-hidden">
+                <tbody>
+                  {[
+                    { name: 'OX퀴즈', correct: summary.oxCorrect, total: summary.oxTotal, point: summary.oxFullScore ?? 0 },
+                    { name: '4지선다', correct: summary.multiCorrect, total: summary.multiTotal, point: summary.multiFullScore ?? 0 },
+                    { name: '종합', correct: summary.totalCorrect, total: summary.answeredCount, point: summary.overallScore },
+                  ].map(row => (
+                    <tr key={row.name} className={row.name === '종합' ? 'bg-[#eef3fc] font-semibold text-[#163f94]' : 'border-b border-[#dfe4ec]'}>
+                      <th scope="row" className="px-4 py-2.5 text-left font-[inherit]">{row.name}</th>
+                      <td className="px-4 py-2.5 text-right">{row.correct}/{row.total}</td>
+                      <td className="px-4 py-2.5 text-right">{row.point}점</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
 
-                {/* ★ 남은 유형이 실제로 있을 때만 이동 버튼을 만든다.
-                    (OX만 있는 시험지에서 4지선다 버튼이 뜨던 문제도 이걸로 사라짐) */}
-                {nextType && (
-                  <button
-                    onClick={() => {
-                      if (submitting) { toast('성적 저장 중이에요. 잠시만요!'); return; }
-                      window.location.href = crossTypeHref(nextType);
-                    }}
-                    className="btn-primary w-full"
-                    style={{
-                      background: nextType === 'ox'
-                        ? 'linear-gradient(135deg, #10b981, #059669)'
-                        : 'linear-gradient(135deg, #1a3fc4, #3b5bdb)'
-                    }}
-                  >
-                    {nextTypeLabel} 풀러 가기 →
-                  </button>
-                )}
+            {/* ★ 아직 남은 유형이 있으면 안내 */}
+            {!allDone && nextType && (
+              <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 mb-4 text-sm text-amber-800 font-semibold">
+                아직 {nextTypeLabel}
+                {nextTypeCount > 0 ? ` ${nextTypeCount}문항이` : '가'} 남아 있어요
+              </div>
+            )}
 
-                <button onClick={goToList} className="btn-secondary w-full">
-                  시험 목록으로
+            <ResultReview items={filteredQuestions} answers={answers} numberOf={questionNumber} />
+
+            <div className="flex flex-col gap-2 mt-6">
+              {/* ★ 남은 유형이 실제로 있을 때만 이동 버튼을 만든다.
+                  (OX만 있는 시험지에서 4지선다 버튼이 뜨던 문제도 이걸로 사라짐) */}
+              {nextType && (
+                <button
+                  onClick={() => {
+                    if (submitting) { toast('성적 저장 중이에요. 잠시만요!'); return; }
+                    window.location.href = crossTypeHref(nextType);
+                  }}
+                  className={RESULT_BTN_MAIN}
+                >
+                  {nextTypeLabel} 풀러 가기
                 </button>
-              </div>
+              )}
+              {wrongQuestions.length > 0 && (
+                <button onClick={startRetry} className={nextType ? RESULT_BTN : RESULT_BTN_MAIN}>
+                  틀린 문제 다시 풀기
+                </button>
+              )}
+              <button onClick={goToList} className={RESULT_BTN}>시험 목록으로</button>
             </div>
           </div>
         )}
